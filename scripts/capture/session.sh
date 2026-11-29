@@ -88,7 +88,8 @@ install_start() {
     observe status web running 0
     observe status worker running 0 online
     observe status digest running 0
-    show python3 /capture/observe.py web
+    observe web >/dev/null
+    show curl -s http://127.0.0.1:8080/
 }
 
 status_table() {
@@ -119,9 +120,11 @@ import_procfile() {
 
 hold_release() {
     show oxidepm hold worker --reason maintenance
-    show python3 /capture/observe.py hold maintenance
+    observe hold maintenance >/dev/null
+    status_table
     show oxidepm release worker
-    show python3 /capture/observe.py hold
+    observe hold >/dev/null
+    status_table
 }
 
 agent_denied() {
