@@ -1,0 +1,5 @@
+[[apps]]
+name = "batch"
+binary = "/usr/bin/python3"
+args = ["/capture/fixtures/app.py", "batch"]
+no_autorestart = true

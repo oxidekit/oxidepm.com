@@ -1,0 +1,17 @@
+[[apps]]
+name = "web"
+binary = "/usr/bin/python3"
+args = ["/capture/fixtures/app.py", "web"]
+protected = true
+
+[[apps]]
+name = "worker"
+binary = "/usr/bin/python3"
+args = ["/capture/fixtures/app.py", "worker"]
+restart = "on-crash"
+restart_delay = 3000
+
+[[apps]]
+name = "digest"
+binary = "/usr/bin/python3"
+args = ["/capture/fixtures/app.py", "digest"]

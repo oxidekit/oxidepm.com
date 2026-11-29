@@ -1,0 +1,3 @@
+web: python3 /capture/fixtures/app.py web
+worker: python3 /capture/fixtures/app.py worker
+digest: python3 /capture/fixtures/app.py digest
