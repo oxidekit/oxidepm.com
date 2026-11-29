@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 658" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 641" role="img" aria-labelledby="title caption">
 <title id="title">OxidePM demo</title>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
-<rect width="856" height="658" rx="8" fill="#1a2733"/>
+<rect width="856" height="641" rx="8" fill="#1a2733"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼─────────┼──────┼───────┼────────┤</text>
 <text x="12" y="40" fill="#e7e7ea" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online  │ 0.0% │ 20.1M │ 12s    │</text>
 <text x="12" y="57" fill="#e7e7ea" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ -   │ 1 │ backoff │ 0.0% │ 0B    │ 0s     │</text>
@@ -32,5 +32,5 @@
 <text x="12" y="550" fill="#e7e7ea" textLength="464" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm audit --security --actor ai:demo-agent --op stop</text>
 <text x="12" y="567" fill="#e7e7ea" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2026-11-29T21:21:23.847Z #3      ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not</text>
 <text x="12" y="584" fill="#e7e7ea" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve">stop protected app(s): web. A protected app is read-only for anything but a person web</text>
-<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="628" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
 </svg>

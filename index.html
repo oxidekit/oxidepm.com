@@ -66,263 +66,293 @@
 
 <main id="main">
 
-<section class="wrap" aria-labelledby="hero-title" style="padding-top:clamp(48px,9vw,120px)">
-  <h1 id="hero-title" class="display display-hero">OxidePM is a process manager written in Rust.</h1>
-  <p class="lede">OxidePM is a process manager written in Rust, for Linux servers. It keeps your apps running: it starts them, restarts them when they crash, keeps their logs and can bring them back after a reboot. You drive it from the command line. It is open source, under the MIT or Apache-2.0 licence, and it has limits for letting AI agents work with it. <a href="/docs/compare/oxidepm-and-pm2/">Compared with PM2</a> and <a href="/docs/compare/oxidepm-and-systemd/">with systemd</a>.</p>
+<!-- Hero: one promise on the left, a product panel built from a real session on the right. -->
+<section class="stage hm-hero" aria-labelledby="hero-title">
+  <div class="wrap hm-hero-grid">
+    <div class="hm-hero-copy">
+      <span class="hm-eyebrow">Process manager for Linux · written in Rust</span>
+      <h1 id="hero-title" class="display hm-title">Your apps stay up. <span class="hm-title-2">Your AI agents stay in bounds.</span></h1>
+      <p class="hm-lede">OxidePM starts your apps, restarts them when they crash, keeps their logs and brings them back after a reboot. AI coding agents get their own connection with firm limits, and the risky calls wait for a person.</p>
 
-  <div class="cta-row">
-    <div class="blueprint install">
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <span class="prompt" aria-hidden="true">$</span>
-      <code id="install-cmd">curl -fsSL https://oxidepm.com/install.sh | sh</code>
-      <button type="button" class="btn btn-secondary" data-copy="install-cmd" data-copy-message="Install command copied to clipboard" aria-label="Copy install command">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-        <span data-copy-label>Copy</span>
-      </button>
+      <div class="hm-cta">
+        <div class="install hm-install">
+          <span class="prompt" aria-hidden="true">$</span>
+          <code id="install-cmd">curl -fsSL https://oxidepm.com/install.sh | sh</code>
+          <button type="button" class="btn btn-secondary" data-copy="install-cmd" data-copy-message="Install command copied to clipboard" aria-label="Copy install command">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+        <div class="hm-cta-links">
+          <a href="/docs/getting-started/install/" class="btn btn-primary btn-md">Get started</a>
+          <a href="/demos/" class="btn btn-md hm-btn-ghost">See it run</a>
+        </div>
+      </div>
+      <p class="hm-fine">Installs 0.4.0 with the Node.js, Python, Go and Rust runtimes. <a href="/install.sh">Read the script</a> · <a href="/docs/getting-started/install/#verify-a-release-download">verify the download</a>.</p>
     </div>
-    <a href="/docs/getting-started/install/" class="btn btn-primary btn-lg blueprint">
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      Read the docs first
-    </a>
+
+    <div class="hm-visual" aria-label="What OxidePM reports during a real session">
+      <figure class="hm-panel hm-panel-apps">
+        <header class="hm-panel-head">
+          <span class="hm-host">deploy@srv-01</span>
+          <span class="hm-pill hm-pill-ok"><i aria-hidden="true"></i>4 apps online</span>
+        </header>
+        <table class="hm-apps">
+          <thead><tr><th scope="col">App</th><th scope="col">Restarts</th><th scope="col">Memory</th><th scope="col">Uptime</th></tr></thead>
+          <tbody>
+            <tr><td><i class="dot ok" aria-hidden="true"></i>db</td><td>0</td><td>2.3M</td><td>5s</td></tr>
+            <tr><td><i class="dot ok" aria-hidden="true"></i>api</td><td>0</td><td>22.0M</td><td>5s</td></tr>
+            <tr><td><i class="dot ok" aria-hidden="true"></i>web</td><td>0</td><td>0B</td><td>0s</td></tr>
+            <tr class="hm-row-hot"><td><i class="dot ok" aria-hidden="true"></i>worker</td><td><b>2</b></td><td>0B</td><td>0s</td></tr>
+          </tbody>
+        </table>
+        <figcaption>From <code>oxidepm status</code></figcaption>
+      </figure>
+
+      <figure class="hm-panel hm-card hm-card-crash">
+        <div class="hm-card-icon warn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></div>
+        <div>
+          <p class="hm-card-title">worker crashed and came back</p>
+          <p class="hm-card-text">“Job failed. Exiting with code 1.” → backoff → “Worker restarted. Resuming the queue.”</p>
+        </div>
+      </figure>
+
+      <figure class="hm-panel hm-card hm-card-deny">
+        <div class="hm-card-icon bad" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg></div>
+        <div>
+          <p class="hm-card-title"><code>ai:demo-agent</code> → stop web</p>
+          <p class="hm-card-text"><span class="hm-pill hm-pill-bad">Denied · E_PROTECTED</span></p>
+          <p class="hm-card-text">A protected app is read-only for anything but a person.</p>
+        </div>
+      </figure>
+    </div>
   </div>
-  <p class="small-note"><a href="/install.sh">Read the install script</a>. This command installs 0.4.0 and enables the bundled runtimes. <a href="/docs/getting-started/install/#verify-a-release-download">Verify the download</a>.</p>
-
-
-  <dl class="platforms">
-    <div><dt>Platform</dt><dd>Linux only (x86_64 and aarch64, glibc)</dd></div>
-  </dl>
-
-  <figure class="blueprint term" style="margin-top:56px" role="img" aria-label="Terminal output of oxidepm status: four apps, db, api, web and worker, all online. The worker has restarted twice.">
-    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-    <div class="term-bar"><span>deploy@srv-01:~</span><span>oxidepm status</span></div>
-    <pre class="term-body hero tight"><span class="t-hi">$</span> oxidepm status
-╭────┬────────┬──────┬─────────┬───┬────────┬──────┬───────┬────────╮
-│ id │ name   │ mode │ pid     │ ↺ │ status │ cpu  │ mem   │ uptime │
-├────┼────────┼──────┼─────────┼───┼────────┼──────┼───────┼────────┤
-│  1 │ db     │ cmd  │ 3400065 │ 0 │ <span class="t-hi">online</span> │ 0.0% │ 2.3M  │ 5s     │
-│  2 │ api    │ cmd  │ 3400066 │ 0 │ <span class="t-hi">online</span> │ 0.0% │ 22.0M │ 5s     │
-│  3 │ web    │ cmd  │ 3404361 │ 0 │ <span class="t-hi">online</span> │ 0.0% │ 0B    │ 0s     │
-│  4 │ worker │ cmd  │ 3405969 │ 2 │ <span class="t-hi">online</span> │ 0.0% │ 0B    │ 0s     │
-╰────┴────────┴──────┴─────────┴───┴────────┴──────┴───────┴────────╯
-<span class="t-hi">$</span> <span class="cursor" aria-hidden="true"></span></pre>
-  </figure>
-  <p class="term-ink">The same table as JSON: <code style="font-size:13.5px">oxidepm status --json</code>. <a href="/demos/">Watch recordings of real sessions</a>.</p>
 </section>
 
-<section class="wrap section" aria-labelledby="ideas-title">
-  <span class="kicker">Three ideas</span>
-  <div class="rule"></div>
-  <h2 id="ideas-title" class="sr-only">Three ideas behind OxidePM</h2>
+<section class="wrap hm-facts" aria-label="At a glance">
+  <ul>
+    <li><b>Linux</b><span>x86_64 and aarch64, glibc</span></li>
+    <li><b>Signed releases</b><span>Minisign; <code>oxidepm update</code> refuses unsigned ones</span></li>
+    <li><b>13 adapters</b><span>runtimes, dashboard, alerts, metrics</span></li>
+    <li><b>Open source</b><span>MIT or Apache-2.0</span></li>
+  </ul>
+</section>
 
-  <article class="idea">
-    <div>
-      <span class="num">01</span>
-      <h3 class="h-idea">A small core that does one job</h3>
-      <p>The daemon supervises processes. It starts your apps, restarts them with a growing delay, and stops restarting an app that is stuck in a crash loop.</p>
-      <p class="muted">The release bundles all 13 adapters. The installer enables the Node.js, Python, Go and Rust runtimes. Add others from the <a href="/docs/adapters/import-and-enable/#import-from-the-catalogue">signed catalogue</a> or the offline bundle. The built-in <code>cmd</code> runtime runs any executable.</p>
+<!-- Story: four things it does for you, each with a drawing of how it works. -->
+<section class="wrap section hm-story" aria-labelledby="story-title">
+  <span class="kicker">What it does for you</span>
+  <h2 id="story-title" class="h-section hm-h2">Set it up once. Share it safely.</h2>
+
+  <article class="hm-feature">
+    <div class="hm-feature-copy">
+      <span class="hm-tag">Supervise</span>
+      <h3>Crashes turn into restarts, not late-night pages.</h3>
+      <p>A crashed app waits half a second and starts again. Each crash in a row doubles the wait, up to a minute, so a broken app can't spin your CPU. A stable minute resets the wait.</p>
+      <p class="muted">An app that crashes more than 15 times in 10 minutes stops as <code>errored</code> and waits for you. Apps come back after a reboot with <code>save</code> and <code>startup</code>.</p>
+      <a class="hm-more" href="/docs/configuration/restarts/">Restarts and states</a>
     </div>
-    <figure class="blueprint term">
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <pre class="term-body tight"><span class="t-hi">$</span> oxidepm status
-╭────┬────────┬──────┬─────┬───┬─────────┬──────┬─────┬────────╮
-│ id │ name   │ mode │ pid │ ↺ │ status  │ cpu  │ mem │ uptime │
-├────┼────────┼──────┼─────┼───┼─────────┼──────┼─────┼────────┤
-│  1 │ mailer │ cmd  │ -   │ 3 │ <span class="t-ox">errored</span> │ 0.0% │ 0B  │ 0s     │
-╰────┴────────┴──────┴─────┴───┴─────────┴──────┴─────┴────────╯
-<span class="t-hi">$</span> oxidepm logs mailer --lines 3
-[2026-11-26 07:30:30.816] cannot reach smtp
-[2026-11-26 07:30:31.219] cannot reach smtp
-[2026-11-26 07:30:32.021] cannot reach smtp</pre>
+    <figure class="hm-diagram" aria-label="Timeline: the worker runs, crashes, waits 0.5 seconds, runs, crashes, waits 1 second, runs, crashes, waits 2 seconds, then runs for a stable minute and the wait resets.">
+      <svg viewBox="0 0 560 230" role="img" aria-hidden="true" class="hm-svg">
+        <text x="0" y="22" class="s-label">worker</text>
+        <line x1="70" y1="60" x2="550" y2="60" class="s-axis"/>
+        <rect x="70" y="46" width="96" height="28" rx="4" class="s-run"/>
+        <rect x="174" y="46" width="22" height="28" rx="4" class="s-wait"/>
+        <rect x="204" y="46" width="78" height="28" rx="4" class="s-run"/>
+        <rect x="290" y="46" width="36" height="28" rx="4" class="s-wait"/>
+        <rect x="334" y="46" width="58" height="28" rx="4" class="s-run"/>
+        <rect x="400" y="46" width="52" height="28" rx="4" class="s-wait"/>
+        <rect x="460" y="46" width="90" height="28" rx="4" class="s-run"/>
+        <g class="s-crash"><path d="M170 34l-6-10h12z"/><path d="M286 34l-6-10h12z"/><path d="M396 34l-6-10h12z"/></g>
+        <text x="185" y="100" class="s-small" text-anchor="middle">0.5 s</text>
+        <text x="308" y="100" class="s-small" text-anchor="middle">1 s</text>
+        <text x="426" y="100" class="s-small" text-anchor="middle">2 s</text>
+        <text x="505" y="100" class="s-small" text-anchor="middle">stable</text>
+        <rect x="70" y="140" width="14" height="14" rx="3" class="s-run"/><text x="92" y="152" class="s-small">running</text>
+        <rect x="170" y="140" width="14" height="14" rx="3" class="s-wait"/><text x="192" y="152" class="s-small">waiting (doubles each crash, 60 s cap)</text>
+        <path d="M76 190l-6-10h12z" class="s-crash"/><text x="92" y="190" class="s-small">crash</text>
+        <text x="170" y="190" class="s-small">More than 15 in 10 min → errored, waits for a person</text>
+      </svg>
+      <figcaption>Default restart policy. Every value can be set per app.</figcaption>
     </figure>
   </article>
 
-  <article class="idea">
-    <div>
-      <span class="num">02</span>
-      <h3 class="h-idea">Adapters for everything else</h3>
-      <p>Each adapter is a separate program. It talks to the daemon through a documented JSON-RPC protocol on its standard input and output, so you can write one in any language.</p>
-      <p class="muted">If an adapter crashes or hangs, the daemon drops it and carries on. The daemon never stops or restarts an app because an adapter failed.</p>
-      <p class="link-row"><a href="/docs/adapter-protocol/overview/">Read the adapter protocol</a></p>
+  <article class="hm-feature hm-flip">
+    <div class="hm-feature-copy">
+      <span class="hm-tag">Safe by default</span>
+      <h3>Agents get their own socket, with limits you set.</h3>
+      <p>The daemon decides who is asking from the connection a request arrives on, so an agent can't talk its way into more. On the agent socket it can read everything, and it may only stop or restart the apps you opened to it.</p>
+      <p class="muted">Mark an app as protected and only a person can change it. What agents ask for, allowed or not, goes into an audit log.</p>
+      <a class="hm-more" href="/security/">How the limits work</a>
     </div>
-    <figure class="blueprint term">
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <pre class="term-body wrap"><span class="t-dim"># daemon and notifier, protocol 1 (version numbers are examples)</span>
-<span class="t-hi">daemon:</span> {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocols":[1],"host":{"name":"oxidepmd","version":"0.4.0"},"adapter":{"name":"notifier","version":"0.4.0"},"kind":"service","grant":{"level":"read","scope":"all"},"paths":{"state":"/home/u/.oxidepm/adapters/state/notifier"},"limits":{"max_line":262144,"max_in_flight":32,"event_queue":1024}}}
-<span class="t-dim">adapter:</span> {"jsonrpc":"2.0","id":1,"result":{"protocol":1,"name":"notifier","version":"0.4.0"}}
-<span class="t-hi">daemon:</span> {"jsonrpc":"2.0","method":"initialized","params":{}}
-<span class="t-hi">daemon:</span> {"jsonrpc":"2.0","method":"event","params":{"seq":17,"kind":"crashed","family":"lifecycle","at":"2026-10-30T10:00:00Z","app":{"id":3,"name":"web","tags":["prod"]},"data":{"exit_code":1,"restarts":2},"options":{"chat":"ops"},"dropped_before":4}}
-<span class="t-dim">If the adapter stops answering ping three times in a row, the daemon kills it and restarts it. The apps are not touched.</span></pre>
+    <figure class="hm-diagram hm-lanes" aria-label="Two connections into the daemon: you on the main socket can do everything; an AI agent on the agent socket can read and restart apps opened to it, and is refused for protected apps, deletes and starts.">
+      <div class="hm-lane">
+        <p class="hm-lane-who"><span class="hm-avatar you" aria-hidden="true">You</span>Main socket</p>
+        <ul class="hm-chips">
+          <li class="ok">start · stop · restart</li>
+          <li class="ok">delete · flush</li>
+          <li class="ok">protect apps</li>
+          <li class="ok">approve requests</li>
+        </ul>
+      </div>
+      <div class="hm-core" aria-hidden="true"><span>oxidepmd</span><small>checks every request · writes the audit log</small></div>
+      <div class="hm-lane">
+        <p class="hm-lane-who"><span class="hm-avatar ai" aria-hidden="true">AI</span>Agent socket</p>
+        <ul class="hm-chips">
+          <li class="ok">read status and logs</li>
+          <li class="ok">restart apps opened to it</li>
+          <li class="bad">change a protected app</li>
+          <li class="bad">start · delete · flush</li>
+        </ul>
+      </div>
     </figure>
   </article>
 
-  <article class="idea">
-    <div>
-      <span class="num">03</span>
-      <h3 class="h-idea">Safe to hand to an AI agent</h3>
-      <p>The daemon decides who is asking from the connection a request arrives on, and a claim can only make a request stricter. An agent on the agent socket is held to limits: it can read everything, may only stop or restart apps you opened to it, and can never start, delete or flush.</p>
-      <p class="muted">Mark an app as protected and agents can't change it. Most commands that change something can be rehearsed with <code style="font-size:0.92em">--dry-run</code>, and what agents ask for is written to an audit log.</p>
-      <p class="link-row"><a href="/security/">How the limits work</a></p>
+  <article class="hm-feature">
+    <div class="hm-feature-copy">
+      <span class="hm-tag">Ask a person <em>new in 0.5.0</em></span>
+      <h3>AI can ask. Only a person decides.</h3>
+      <p>When an agent needs something it may not do, it files a request in the approval inbox. You read who asked and why, then approve or deny it at your terminal. Piped input can never confirm.</p>
+      <p class="muted">A request expires, can be used once, and every step is audited. In the 0.5.0 pre-release, with holds that keep an app from starting while you check something.</p>
+      <a class="hm-more" href="/docs/getting-started/upgrade/">Try the pre-release</a>
     </div>
-    <figure class="blueprint term">
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <pre class="term-body"><span class="t-ox">agent$</span> oxidepm stop web --dry-run
-<span class="t-dim">ℹ</span>︎ Dry run of &#x27;stop&#x27;: this is what would happen. Nothing was changed.
-  stop  web [step 0]  status running
-
-<span class="t-ox">agent$</span> oxidepm restart db
-<span class="t-ox">✗</span> ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person
-<span class="t-ox">Error:</span> ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person
-
-<span class="t-ox">agent$</span> oxidepm delete api
-<span class="t-ox">✗</span> ai:assistant may not make the request &#x27;delete&#x27;: it is a dangerous request. Ask a person to run it
-<span class="t-ox">Error:</span> ai:assistant may not make the request &#x27;delete&#x27;: it is a dangerous request. Ask a person to run it</pre>
+    <figure class="hm-diagram hm-flow" aria-label="Approval flow in four steps: an agent files a request, it waits in the inbox, a person decides at a terminal, and the decision can be used once.">
+      <ol>
+        <li><span class="hm-step">1</span><b>Agent asks</b><span>kind, subject and why</span></li>
+        <li><span class="hm-step">2</span><b>Waits in the inbox</b><span>pending · expires in 10 min</span></li>
+        <li><span class="hm-step">3</span><b>You decide</b><span>at a real terminal: type <code>approve</code></span></li>
+        <li><span class="hm-step">4</span><b>Used once</b><span>audited from request to use</span></li>
+      </ol>
+      <div class="hm-request">
+        <div class="hm-request-head"><span class="hm-pill hm-pill-warn">pending</span><code>apr_b09c…0246</code></div>
+        <dl>
+          <div><dt>Requester</dt><dd><code>ai:example-agent</code> (via agent)</dd></div>
+          <div><dt>Kind</dt><dd><code>docs.publish</code></dd></div>
+          <div><dt>Purpose</dt><dd>Publish the updated worker runbook</dd></div>
+        </dl>
+        <p class="hm-request-foot">From <code>oxidepm approvals show</code></p>
+      </div>
     </figure>
   </article>
+
+  <article class="hm-feature hm-flip">
+    <div class="hm-feature-copy">
+      <span class="hm-tag">Adapters</span>
+      <h3>A small core. Add only what you need.</h3>
+      <p>Runtimes, the terminal dashboard, alerts, metrics and file watching are separate adapters. Each one is checked against its hash before it is installed, shows what it asks for, and runs only after you approve it.</p>
+      <p class="muted">Adapters run in a sandbox (Landlock and seccomp). If one crashes or hangs, the daemon drops it and your apps keep running. You can write your own in any language.</p>
+      <a class="hm-more" href="/adapters/">Browse the adapters</a>
+    </div>
+    <figure class="hm-diagram hm-hub" aria-label="The OxidePM core with the bundled adapters around it, grouped as runtimes, services and tools, inside a sandbox boundary.">
+      <div class="hm-hub-core"><b>oxidepmd</b><span>core daemon</span></div>
+      <div class="hm-hub-ring">
+        <div><p>Runtimes</p><ul><li>node</li><li>python</li><li>go</li><li>rust</li></ul></div>
+        <div><p>Services</p><ul><li>notifier</li><li>exporter-prometheus</li><li>watch</li><li>ui-web</li></ul></div>
+        <div><p>Tools</p><ul><li>ui-tui</li><li>check</li><li>init</li><li>git-start</li><li>deploy</li></ul></div>
+      </div>
+      <figcaption>Sandboxed · hash-checked · only the permissions you approve</figcaption>
+    </figure>
+  </article>
+</section>
+
+<!-- The real interface: the terminal dashboard from the ui-tui adapter. -->
+<section class="stage hm-ui" aria-labelledby="ui-title">
+  <div class="wrap">
+    <span class="hm-eyebrow">The dashboard</span>
+    <h2 id="ui-title" class="h-section hm-h2 hm-on-stage">Everything at a glance, right in your terminal.</h2>
+    <div class="hm-ui-grid">
+      <figure class="hm-window">
+        <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm monit</span><span class="hm-window-tag">ui-tui adapter</span></div>
+        <img src="/assets/rec/tui-processes-dark.svg" width="856" height="267" alt="The OxidePM terminal dashboard listing web, worker and digest as running, asking: Stop 'web'? y/n" loading="lazy">
+      </figure>
+      <ul class="hm-ui-points">
+        <li><b>Every app in one view</b><span>status, restarts, CPU, memory, uptime and port</span></li>
+        <li><b>It asks before it stops</b><span>a stop waits for your y, and n cancels it</span></li>
+        <li><b>Logs one key away</b><span>switch to an app's log and scroll back</span></li>
+      </ul>
+    </div>
+    <p class="hm-stage-note">A frame from a real recording. OxidePM has no web dashboard yet: the <code>ui-web</code> adapter serves a REST and WebSocket API.</p>
+  </div>
+</section>
+
+<!-- Secondary: recordings in a framed player with outcome captions. -->
+<section class="wrap section" aria-labelledby="action-title">
+  <span class="kicker">See it in action</span>
+  <h2 id="action-title" class="h-section hm-h2">Short recordings of real sessions.</h2>
+  <div class="hm-player" data-player>
+    <div class="hm-player-tabs" role="tablist" aria-label="Recordings">
+      <button type="button" role="tab" id="tab-crash" aria-controls="player-screen" aria-selected="true" data-rec="crash-restart" data-secs="6"><b>A crash fixes itself</b><span>The worker fails, backs off and resumes its queue.</span></button>
+      <button type="button" role="tab" id="tab-agent" aria-controls="player-screen" aria-selected="false" data-rec="agent-denied" data-secs="5"><b>An agent is refused</b><span>It can read the logs, but not stop a protected app.</span></button>
+      <button type="button" role="tab" id="tab-hold" aria-controls="player-screen" aria-selected="false" data-rec="hold-release" data-secs="5"><b>Hold a start</b><span>Park the worker with a reason, then release it. <em>0.5.0</em></span></button>
+      <button type="button" role="tab" id="tab-procfile" aria-controls="player-screen" aria-selected="false" data-rec="import-procfile" data-secs="4"><b>A Procfile becomes apps</b><span>One app per entry, grouped by project. <em>0.5.0</em></span></button>
+      <button type="button" role="tab" id="tab-reap" aria-controls="player-screen" aria-selected="false" data-rec="reap-list" data-secs="4"><b>Leftovers, found</b><span>Processes a failed job left behind. <em>0.5.0</em></span></button>
+    </div>
+    <figure class="hm-window hm-player-screen" id="player-screen" role="tabpanel" aria-live="polite">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-player-title>A crash fixes itself</span><button type="button" class="hm-replay" data-player-replay>Replay</button></div>
+      <img data-player-img="dark" src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="454" alt="Recording: a worker crashes, waits out its backoff and restarts" loading="lazy">
+    </figure>
+  </div>
+  <p class="hm-player-foot">Recorded by a script against a real build in a fresh container. Items marked 0.5.0 are in the pre-release. <a href="/demos/">All 11 recordings</a></p>
 </section>
 
 <section class="wrap section" aria-labelledby="core-title">
-  <span class="kicker">The core</span>
-  <div class="rule rule-gap"></div>
-  <div class="head-row">
-    <h2 id="core-title" class="h-section" style="max-width:16ch">What it does out of the box</h2>
-    <p style="max-width:44ch">Everything on this sheet is in the core and works with no adapter. Running a Node.js, Python, Go or Rust app needs the runtime adapter that a release carries.</p>
-  </div>
-  <div class="blueprint">
-    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-    <div class="sheet-head"><span>OxidePM core: features</span><span>Sheet 01</span></div>
-    <div class="feature"><div><span class="n">01</span><h3>Daemon</h3></div><p>Apps keep running after you close the terminal. <code>save</code> writes the list, <code>resurrect</code> starts it again, and <code>startup</code> writes a systemd unit for boot.</p></div>
-    <div class="feature"><div><span class="n">02</span><h3>Crash restarts</h3></div><p>A crashed app waits, then restarts with a delay that doubles up to a cap. More than 15 restarts in 10 minutes end it as <code>errored</code>, until a person starts it.</p></div>
-    <div class="feature"><div><span class="n">03</span><h3>depends_on</h3></div><p>An app waits until the apps it names are running, and fails closed if they never are (60 seconds by default). <code>stop all</code> stops dependents first.</p></div>
-    <div class="feature"><div><span class="n">04</span><h3>Process groups</h3></div><p>Each app runs in its own process group, and stopping the app signals the whole group. A child that starts its own session or detaches itself is not in it.</p></div>
-    <div class="feature"><div><span class="n">05</span><h3>Clean environment</h3></div><p>Apps don’t inherit the daemon’s environment. They get <code>PATH</code>, <code>HOME</code> and a few basics, plus what you pass with <code>--env</code> or <code>env_file</code>.</p></div>
-    <div class="feature"><div><span class="n">06</span><h3>Health checks</h3></div><p>HTTP, TCP or a script of your own.</p></div>
-    <div class="feature"><div><span class="n">07</span><h3>Limits</h3></div><p>Restart an app when it passes a memory or uptime limit.</p></div>
-    <div class="feature"><div><span class="n">08</span><h3>Cron restarts</h3></div><p>Restart an app on a cron schedule (UTC).</p></div>
-    <div class="feature"><div><span class="n">09</span><h3>Clusters</h3></div><p>Run up to 256 instances of one app. Instance <code>i</code> gets port <code>port + i</code>.</p></div>
-    <div class="feature"><div><span class="n">10</span><h3>Logs</h3></div><p>Captured per app and rotated by size (10 MB and 5 files by default). Gzip compression of rotated files is optional.</p></div>
-    <div class="feature"><div><span class="n">11</span><h3>Scripting</h3></div><p><code>--json</code> output, and <code>--dry-run</code> on most commands that change something.</p></div>
-    <div class="feature"><div><span class="n">12</span><h3>Adapter checks</h3></div><p>An adapter is checked against a SHA-256 before it is installed, shows what it asks for before it can be enabled, and runs under Landlock and seccomp.</p></div>
-    <p class="sheet-foot">Errors carry stable <code>E_…</code> codes on the daemon socket, in the audit log and in the adapter protocol.</p>
+  <span class="kicker">In the core</span>
+  <h2 id="core-title" class="h-section hm-h2">What it does out of the box.</h2>
+  <p class="hm-intro">Everything here is in the core and works with no adapter. Running a Node.js, Python, Go or Rust app needs the runtime adapter that a release carries.</p>
+  <div class="hm-grid">
+    <div class="hm-tile"><h3>Daemon</h3><p>Apps keep running after you close the terminal. <code>save</code> writes the list, <code>resurrect</code> starts it again, and <code>startup</code> writes a systemd unit for boot.</p></div>
+    <div class="hm-tile"><h3>Crash restarts</h3><p>A crashed app waits, then restarts with a delay that doubles up to a cap. More than 15 restarts in 10 minutes end it as <code>errored</code>, until a person starts it.</p></div>
+    <div class="hm-tile"><h3>depends_on</h3><p>An app waits until the apps it names are running, and fails closed if they never are (60 seconds by default). <code>stop all</code> stops dependents first.</p></div>
+    <div class="hm-tile"><h3>Process groups</h3><p>Each app runs in its own process group, and stopping the app signals the whole group. A child that starts its own session or detaches itself is not in it.</p></div>
+    <div class="hm-tile"><h3>Clean environment</h3><p>Apps don’t inherit the daemon’s environment. They get <code>PATH</code>, <code>HOME</code> and a few basics, plus what you pass with <code>--env</code> or <code>env_file</code>.</p></div>
+    <div class="hm-tile"><h3>Health checks</h3><p>HTTP, TCP or a script of your own.</p></div>
+    <div class="hm-tile"><h3>Limits</h3><p>Restart an app when it passes a memory or uptime limit.</p></div>
+    <div class="hm-tile"><h3>Cron restarts</h3><p>Restart an app on a cron schedule (UTC).</p></div>
+    <div class="hm-tile"><h3>Clusters</h3><p>Run up to 256 instances of one app. Instance <code>i</code> gets port <code>port + i</code>.</p></div>
+    <div class="hm-tile"><h3>Logs</h3><p>Captured per app and rotated by size (10 MB and 5 files by default). Gzip compression of rotated files is optional.</p></div>
+    <div class="hm-tile"><h3>Scripting</h3><p><code>--json</code> output, and <code>--dry-run</code> on most commands that change something.</p></div>
+    <div class="hm-tile"><h3>Stable errors</h3><p>Errors carry stable <code>E_…</code> codes on the daemon socket, in the audit log and in the adapter protocol.</p></div>
   </div>
 </section>
 
 <section class="wrap section" aria-labelledby="limits-title">
   <span class="kicker">Limits</span>
-  <div class="rule rule-gap"></div>
   <div class="split">
     <div>
-      <h2 id="limits-title" class="h-section" style="margin-bottom:16px">What it doesn't do</h2>
+      <h2 id="limits-title" class="h-section hm-h2" style="margin-bottom:16px">What it doesn't do.</h2>
       <p class="muted" style="max-width:40ch;margin:0">You should know these before you install it.</p>
     </div>
     <dl class="facts">
       <div><dt>Platforms</dt><dd>OxidePM runs on Linux (x86_64 and aarch64, glibc).</dd></div>
       <div><dt>Reload</dt><dd>There is no zero-downtime reload. A reload is a restart.</dd></div>
+      <div><dt>Web dashboard</dt><dd>Not yet. The <code>ui-web</code> adapter serves a REST and WebSocket API, and the dashboard is the terminal one in <code>ui-tui</code>.</dd></div>
       <div><dt>File watching</dt><dd>The <a href="/docs/commands/other-commands/#file-watching">watch adapter</a> restarts opted-in apps when their files change.</dd></div>
       <div><dt>Sandbox</dt><dd>It limits the damage a buggy adapter can do. It does not fully contain a hostile one. That is why every adapter is hash-checked and shows what it asks for before you enable it. <a href="/security/#adapters">Details</a>.</dd></div>
+      <div><dt>Same user</dt><dd>Approvals and holds stop an agent that uses OxidePM. Code running as your own Linux user can do what you can. Run agents as another user or in a container.</dd></div>
     </dl>
   </div>
 </section>
 
-<section class="wrap section" aria-labelledby="adapters-title">
-  <span class="kicker">Adapters</span>
-  <div class="rule rule-gap"></div>
-  <div class="head-row">
-    <h2 id="adapters-title" class="h-section" style="max-width:14ch">Add only what you need</h2>
-    <p>Each adapter is hash-checked before it is installed. You see what it asks for, and you approve it, before it runs.</p>
-  </div>
-
-  <div class="flow" data-flow>
-    <ol class="flow-steps" aria-label="Adapter workflow">
-      <li><button type="button" class="flow-step" data-step="0" aria-pressed="true"><span class="step-no">1</span><span class="step-text"><span class="step-title">Search</span><code class="step-cmd">oxidepm adapter search watch</code><span class="step-note">Find the file watching adapter in the signed online catalogue.</span></span></button></li>
-      <li><button type="button" class="flow-step" data-step="1" aria-pressed="false"><span class="step-no">2</span><span class="step-text"><span class="step-title">Import</span><code class="step-cmd">oxidepm adapter import --bundled watch</code><span class="step-note">Verifies the bundled archive and shows the permissions. The adapter stays disabled while you review them.</span></span></button></li>
-      <li><button type="button" class="flow-step" data-step="2" aria-pressed="false"><span class="step-no">3</span><span class="step-text"><span class="step-title">Enable and approve</span><code class="step-cmd">oxidepm adapter enable watch</code><span class="step-note">Shows the permissions again and asks for approval at the terminal.</span></span></button></li>
-    </ol>
-
-    <figure class="blueprint term flow-term">
-      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <div class="term-bar"><span>deploy@srv-01:~</span><span data-step-label>1 of 3</span></div>
-      <div data-panel="0"><pre class="term-body wrap"><span class="t-hi">$</span> oxidepm adapter search watch
-NAME   KIND     VERSION   SUMMARY
-watch  service  0.4.0     Restart an app when its files change.
-
-Index https://raw.githubusercontent.com/oxidekit/oxidepm/catalogue/index.json (sequence 3), signed by key 04BF7D2A1951790C (official)</pre></div>
-      <div data-panel="1" hidden><pre class="term-body"><span class="t-hi">$</span> oxidepm adapter import --bundled watch
-Adapter   watch 0.4.0 (service)   Restart an app when its files change.
-          Watches the directories an app lists under adapters.watch (paths, ignore, debounce_ms) and restarts that app, and only that app, after a trailing debounce window. It has no network, spawns no programs and writes nothing.
-Source    bundle /usr/local/share/oxidepm/adapters
-Trust     bundled with this release. Archive sha256 bd98b2e85e29528fde6e1b26e541b1c74197e58e0dd23b7751eb623bb61a0154 verified. Program sha256 134b3ed3a3f39847d5e86f368d8e51d9f8c8be18d0e2b67824a69fcb7187f0df
-Needs     host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
-          network   none.                                                                   Enforced on this machine: yes (seccomp)
-          files     writes nothing, reads any file you can read.  <span class="t-ox">[BROAD]</span>                   Enforced on this machine: yes (Landlock 10)
-          programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
-          memory    64 MiB.
-Adds      no commands
-Next      oxidepm adapter enable watch --accept 1f417029ecd44400
-Again, what it needs:
-  host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
-  network   none.                                                                   Enforced on this machine: yes (seccomp)
-  files     writes nothing, reads any file you can read.  <span class="t-ox">[BROAD]</span>                   Enforced on this machine: yes (Landlock 10)
-  programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
-  memory    64 MiB.
-<span class="t-hi">✓</span> Installed watch 0.4.0 (disabled, nothing runs). Enable it with: oxidepm adapter enable watch --accept 1f417029ecd44400</pre></div>
-      <div data-panel="2" hidden><pre class="term-body"><span class="t-hi">$</span> oxidepm adapter enable watch
-Adapter   watch 0.4.0 (service)   Restart an app when its files change.
-          Watches the directories an app lists under adapters.watch (paths, ignore, debounce_ms) and restarts that app, and only that app, after a trailing debounce window. It has no network, spawns no programs and writes nothing.
-Source    bundled installed 2026-11-26T07:30:32Z
-Trust     bundled with this release. Program sha256 134b3ed3a3f39847d5e86f368d8e51d9f8c8be18d0e2b67824a69fcb7187f0df
-Needs     host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
-          network   none.                                                                   Enforced on this machine: yes (seccomp)
-          files     writes nothing, reads any file you can read.  <span class="t-ox">[BROAD]</span>                   Enforced on this machine: yes (Landlock 10)
-          programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
-          memory    64 MiB.
-Adds      no commands
-Next      oxidepm adapter enable watch --accept 1f417029ecd44400
-Again, what it needs:
-  host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
-  network   none.                                                                   Enforced on this machine: yes (seccomp)
-  files     writes nothing, reads any file you can read.  <span class="t-ox">[BROAD]</span>                   Enforced on this machine: yes (Landlock 10)
-  programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
-  memory    64 MiB.
-Enable watch with this grant? [y/N]<span data-pending><button type="button" class="term-btn yes" data-allow>y  allow</button> <button type="button" class="term-btn" data-deny>N  deny</button></span><span data-yes hidden>yes
-<span class="t-hi">✓</span> Enabled watch 0.4.0 (level lifecycle, scope opted-in)
-  Enforced by the OS on this machine: network, fs_write, fs_read, spawn</span><span data-no hidden>no
-<span class="t-ox">Error:</span> Not enabled</span><span data-done hidden>
-<button type="button" class="term-link" data-reset>run it again</button></span></pre></div>
-    </figure>
-  </div>
-  <noscript><style>[data-panel][hidden]{display:block!important}</style></noscript>
-  <p class="term-ink">The example imports from the Linux release bundle, which works offline. To use the catalogue, run <code>oxidepm adapter import watch</code>. <a href="/docs/adapters/import-and-enable/#enable">See how to enable an adapter</a>.</p>
-
-  <div class="lists">
+<section class="stage hm-end" aria-labelledby="end-title">
+  <div class="wrap hm-end-grid">
     <div>
-      <h3 class="h-sub">Bundled</h3>
-      <ul class="chips">
-<li class="tag tag-neutral chip">notifier</li>
-<li class="tag tag-neutral chip">exporter-prometheus</li>
-<li class="tag tag-neutral chip">ui-web</li>
-<li class="tag tag-neutral chip">ui-tui</li>
-<li class="tag tag-neutral chip">runtime-node</li>
-<li class="tag tag-neutral chip">runtime-python</li>
-<li class="tag tag-neutral chip">runtime-go</li>
-<li class="tag tag-neutral chip">runtime-rust</li>
-<li class="tag tag-neutral chip">check</li>
-<li class="tag tag-neutral chip">init</li>
-<li class="tag tag-neutral chip">git-start</li>
-<li class="tag tag-neutral chip">deploy</li>
-<li class="tag tag-neutral chip">watch</li>
-      </ul>
+      <h2 id="end-title" class="h-section hm-on-stage">Install it in one line.</h2>
+      <p class="hm-lede">One script for x86_64 and aarch64 Linux. It checks the download against the signed checksums, and verifies the signature when <code>minisign</code> is installed.</p>
     </div>
-    <div>
-      <h3 class="h-sub">Coming later</h3>
-      <ul class="chips">
-<li class="tag tag-outline chip">AI adapters</li>
-      </ul>
+    <div class="hm-end-cta">
+      <div class="install hm-install">
+        <span class="prompt" aria-hidden="true">$</span>
+        <code id="install-cmd-2">curl -fsSL https://oxidepm.com/install.sh | sh</code>
+        <button type="button" class="btn btn-secondary" data-copy="install-cmd-2" data-copy-message="Install command copied to clipboard" aria-label="Copy install command">
+          <span data-copy-label>Copy</span>
+        </button>
+      </div>
+      <div class="hm-cta-links">
+        <a href="/docs/getting-started/install/" class="btn btn-primary btn-md">Read the install guide</a>
+        <a href="/docs/compare/oxidepm-and-pm2/" class="btn btn-md hm-btn-ghost">Compare with PM2</a>
+        <a href="/docs/compare/oxidepm-and-systemd/" class="btn btn-md hm-btn-ghost">Compare with systemd</a>
+      </div>
     </div>
   </div>
-  <p class="btn-row">
-    <a href="/adapters/" class="btn btn-secondary btn-sm btn-upper">Browse all adapters</a>
-    <a href="/docs/adapter-protocol/write-an-adapter/" class="btn btn-ghost btn-sm">Write your own</a>
-  </p>
 </section>
 
 </main>

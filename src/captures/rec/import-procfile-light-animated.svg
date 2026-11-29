@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 658" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 641" role="img" aria-labelledby="title caption">
 <title id="title">Import a Procfile.dev</title>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
-<rect width="856" height="658" rx="8" fill="#e9e9ea"/>
+<rect width="856" height="641" rx="8" fill="#e9e9ea"/>
 <g class="playback">
 <g visibility="hidden">
 <set attributeName="visibility" to="visible" begin="0.000000s" dur="1.881500s"/>
@@ -79,5 +79,5 @@
 <text x="12" y="567" fill="#1d1f20" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[apps.env]</text>
 <text x="12" y="584" fill="#1d1f20" textLength="104" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PORT = "3200"</text>
 </g>
-<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="628" fill="#1d1f20">Recorded from a real run · Session script</text></a>
 </svg>

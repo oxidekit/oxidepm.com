@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 658" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 199" role="img" aria-labelledby="title caption">
 <title id="title">List recorded job survivors</title>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
-<rect width="856" height="658" rx="8" fill="#e9e9ea"/>
+<rect width="856" height="199" rx="8" fill="#e9e9ea"/>
 <g class="playback">
 <g visibility="hidden">
 <set attributeName="visibility" to="visible" begin="0.000000s" dur="1.112546s"/>
@@ -33,5 +33,5 @@
 <text x="12" y="125" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Reaper method: pgid/session scan</text>
 <text x="12" y="142" fill="#1d1f20" textLength="360" lengthAdjust="spacingAndGlyphs" xml:space="preserve">batch (id 1, group 34, session 34): PIDs [36]</text>
 </g>
-<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="186" fill="#1d1f20">Recorded from a real run · Session script</text></a>
 </svg>

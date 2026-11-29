@@ -62,148 +62,130 @@
   </div>
 </header>
 
-<main id="main" class="wrap page-top">
-  <h1 class="display display-page" style="max-width:14ch">See it run</h1>
-  <p style="font-size:19px;line-height:1.55;max-width:60ch;margin:24px 0 0" class="muted">Each recording was made by a script against a real OxidePM build in a fresh container, then rendered in the site's light and dark terminal colours. Nothing is mocked up. The <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">session script</a> shows every command.</p>
-  <p class="small-note">Recorded with OxidePM 0.5.0-rc.3, a pre-release. Items marked &ldquo;new in 0.5.0&rdquo; are not in 0.4.0, the current release; to try them, run <code>oxidepm update --version 0.5.0-rc.3</code>. Visitors who prefer reduced motion see the final frame. Select a recording to open it full size.</p>
+<main id="main">
+<section class="stage demo-hero" aria-labelledby="demos-title">
+  <div class="wrap">
+    <span class="hm-eyebrow">See it in action</span>
+    <h1 id="demos-title" class="display hm-title">Real sessions, <span class="hm-title-2">recorded.</span></h1>
+    <p class="hm-lede">Each recording was made by a <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> against a real OxidePM build in a fresh container. Nothing is mocked up. Select one to open it full size.</p>
+    <p class="hm-fine">Recorded with 0.5.0-rc.3, a pre-release. Items marked 0.5.0 are not in 0.4.0, the current release; to try them, run <code>oxidepm update --version 0.5.0-rc.3</code>.</p>
+  </div>
+</section>
 
-<ol class="recs">
-  <li class="rec" id="hero">
-    <div class="rec-meta">
+<section class="wrap section demo-list" aria-label="Recordings">
+<div class="demo-grid">
+  <article class="demo-card" id="hero">
+    <figure class="hm-window demo-window" id="fig-hero">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm start</span><button type="button" class="hm-replay" data-replay="fig-hero">Replay</button></div>
+      <a href="/assets/rec/hero-dark-animated.svg" title="Open full size"><img src="/assets/rec/hero-dark-animated.svg" width="856" height="641" loading="lazy" alt="Recording: The short tour"></a>
+    </figure>
+    <div class="demo-meta">
       <h2>The short tour</h2>
-      <p>Start the apps, read the status, watch a worker crash and come back, then see an AI agent refused.</p>
-      <code>oxidepm start · status · logs · audit</code>
-      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-hero">Replay</button>
+      <p>Start three apps, read their status, watch a worker crash and come back, then see an AI agent refused.</p>
     </div>
-    <figure class="rec-shot" id="fig-hero">
-      <a class="rec-light" href="/assets/rec/hero-light-animated.svg" title="Open full size"><img src="/assets/rec/hero-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: The short tour"></a>
-      <a class="rec-dark" href="/assets/rec/hero-dark-animated.svg" title="Open full size"><img src="/assets/rec/hero-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: The short tour"></a>
+  </article>
+  <article class="demo-card" id="crash-restart">
+    <figure class="hm-window demo-window" id="fig-crash-restart">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm status</span><button type="button" class="hm-replay" data-replay="fig-crash-restart">Replay</button></div>
+      <a href="/assets/rec/crash-restart-dark-animated.svg" title="Open full size"><img src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="454" loading="lazy" alt="Recording: A crash fixes itself"></a>
     </figure>
-  </li>
-  <li class="rec" id="install-start">
-    <div class="rec-meta">
-      <h2>Check the install and start the apps</h2>
-      <p>Check both programs and the daemon, start three apps from a config file, then ask the web app for a page.</p>
-      <code>oxidepmd --check · oxidepm start</code>
-      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-install-start">Replay</button>
+    <div class="demo-meta">
+      <h2>A crash fixes itself</h2>
+      <p>The worker fails on a job. OxidePM waits out the backoff, starts it again, and the log shows what happened.</p>
     </div>
-    <figure class="rec-shot" id="fig-install-start">
-      <a class="rec-light" href="/assets/rec/install-start-light-animated.svg" title="Open full size"><img src="/assets/rec/install-start-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Check the install and start the apps"></a>
-      <a class="rec-dark" href="/assets/rec/install-start-dark-animated.svg" title="Open full size"><img src="/assets/rec/install-start-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Check the install and start the apps"></a>
+  </article>
+  <article class="demo-card" id="agent-denied">
+    <figure class="hm-window demo-window" id="fig-agent-denied">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm stop web  (as ai:demo-agent)</span><button type="button" class="hm-replay" data-replay="fig-agent-denied">Replay</button></div>
+      <a href="/assets/rec/agent-denied-dark-animated.svg" title="Open full size"><img src="/assets/rec/agent-denied-dark-animated.svg" width="856" height="284" loading="lazy" alt="Recording: An agent is refused"></a>
     </figure>
-  </li>
-  <li class="rec" id="status">
-    <div class="rec-meta">
-      <h2>Read the status as a table and as JSON</h2>
-      <p>The status table, then the same apps as JSON that a script or status bar can read.</p>
-      <code>oxidepm status · oxidepm status --json</code>
-      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-status">Replay</button>
+    <div class="demo-meta">
+      <h2>An agent is refused</h2>
+      <p>On its own socket an agent may read the logs, but its stop of a protected app is refused and audited.</p>
     </div>
-    <figure class="rec-shot" id="fig-status">
-      <a class="rec-light" href="/assets/rec/status-light-animated.svg" title="Open full size"><img src="/assets/rec/status-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Read the status as a table and as JSON"></a>
-      <a class="rec-dark" href="/assets/rec/status-dark-animated.svg" title="Open full size"><img src="/assets/rec/status-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Read the status as a table and as JSON"></a>
+  </article>
+  <article class="demo-card" id="hold-release">
+    <figure class="hm-window demo-window" id="fig-hold-release">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm hold worker</span><button type="button" class="hm-replay" data-replay="fig-hold-release">Replay</button></div>
+      <a href="/assets/rec/hold-release-dark-animated.svg" title="Open full size"><img src="/assets/rec/hold-release-dark-animated.svg" width="856" height="471" loading="lazy" alt="Recording: Hold a start"></a>
     </figure>
-  </li>
-  <li class="rec" id="crash-restart">
-    <div class="rec-meta">
-      <h2>Watch a worker back off and restart</h2>
-      <p>A worker is made to crash. OxidePM waits out the backoff, starts it again, and its log shows what happened.</p>
-      <code>oxidepm status · oxidepm logs</code>
-      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-crash-restart">Replay</button>
+    <div class="demo-meta">
+      <h2>Hold a start <em>0.5.0</em></h2>
+      <p>A hold with a reason keeps the worker from being started until a person releases it.</p>
     </div>
-    <figure class="rec-shot" id="fig-crash-restart">
-      <a class="rec-light" href="/assets/rec/crash-restart-light-animated.svg" title="Open full size"><img src="/assets/rec/crash-restart-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Watch a worker back off and restart"></a>
-      <a class="rec-dark" href="/assets/rec/crash-restart-dark-animated.svg" title="Open full size"><img src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Watch a worker back off and restart"></a>
+  </article>
+  <article class="demo-card" id="import-procfile">
+    <figure class="hm-window demo-window" id="fig-import-procfile">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm import procfile</span><button type="button" class="hm-replay" data-replay="fig-import-procfile">Replay</button></div>
+      <a href="/assets/rec/import-procfile-dark-animated.svg" title="Open full size"><img src="/assets/rec/import-procfile-dark-animated.svg" width="856" height="641" loading="lazy" alt="Recording: A Procfile becomes apps"></a>
     </figure>
-  </li>
-  <li class="rec" id="import-procfile">
-    <div class="rec-meta">
-      <h2>Import a Procfile.dev</h2>
-      <span class="rec-tag">new in 0.5.0</span>
+    <div class="demo-meta">
+      <h2>A Procfile becomes apps <em>0.5.0</em></h2>
       <p>Each Procfile entry becomes an app, grouped under one project, with PORT set.</p>
-      <code>oxidepm import procfile</code>
-      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-import-procfile">Replay</button>
     </div>
-    <figure class="rec-shot" id="fig-import-procfile">
-      <a class="rec-light" href="/assets/rec/import-procfile-light-animated.svg" title="Open full size"><img src="/assets/rec/import-procfile-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Import a Procfile.dev"></a>
-      <a class="rec-dark" href="/assets/rec/import-procfile-dark-animated.svg" title="Open full size"><img src="/assets/rec/import-procfile-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Import a Procfile.dev"></a>
+  </article>
+  <article class="demo-card" id="reap-list">
+    <figure class="hm-window demo-window" id="fig-reap-list">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm reap --list</span><button type="button" class="hm-replay" data-replay="fig-reap-list">Replay</button></div>
+      <a href="/assets/rec/reap-list-dark-animated.svg" title="Open full size"><img src="/assets/rec/reap-list-dark-animated.svg" width="856" height="199" loading="lazy" alt="Recording: Leftovers, found"></a>
     </figure>
-  </li>
-  <li class="rec" id="hold-release">
-    <div class="rec-meta">
-      <h2>Hold and release a worker</h2>
-      <span class="rec-tag">new in 0.5.0</span>
-      <p>A hold with a reason stops the worker from being started until a person releases it.</p>
-      <code>oxidepm hold · oxidepm release</code>
-      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-hold-release">Replay</button>
-    </div>
-    <figure class="rec-shot" id="fig-hold-release">
-      <a class="rec-light" href="/assets/rec/hold-release-light-animated.svg" title="Open full size"><img src="/assets/rec/hold-release-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Hold and release a worker"></a>
-      <a class="rec-dark" href="/assets/rec/hold-release-dark-animated.svg" title="Open full size"><img src="/assets/rec/hold-release-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Hold and release a worker"></a>
-    </figure>
-  </li>
-  <li class="rec" id="agent-denied">
-    <div class="rec-meta">
-      <h2>An AI agent&#x27;s stop is refused</h2>
-      <p>An agent on its own socket may read logs, but its stop is refused, and the security audit records the refusal.</p>
-      <code>oxidepm stop (as an agent) · oxidepm audit --security</code>
-      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-agent-denied">Replay</button>
-    </div>
-    <figure class="rec-shot" id="fig-agent-denied">
-      <a class="rec-light" href="/assets/rec/agent-denied-light-animated.svg" title="Open full size"><img src="/assets/rec/agent-denied-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: An AI agent&#x27;s stop is refused"></a>
-      <a class="rec-dark" href="/assets/rec/agent-denied-dark-animated.svg" title="Open full size"><img src="/assets/rec/agent-denied-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: An AI agent&#x27;s stop is refused"></a>
-    </figure>
-  </li>
-  <li class="rec" id="reap-list">
-    <div class="rec-meta">
-      <h2>List processes a job left behind</h2>
-      <span class="rec-tag">new in 0.5.0</span>
+    <div class="demo-meta">
+      <h2>Leftovers, found <em>0.5.0</em></h2>
       <p>A batch job leaves a process behind. OxidePM finds it through the job&#x27;s recorded session, never by name.</p>
-      <code>oxidepm reap --list</code>
-      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-reap-list">Replay</button>
     </div>
-    <figure class="rec-shot" id="fig-reap-list">
-      <a class="rec-light" href="/assets/rec/reap-list-light-animated.svg" title="Open full size"><img src="/assets/rec/reap-list-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: List processes a job left behind"></a>
-      <a class="rec-dark" href="/assets/rec/reap-list-dark-animated.svg" title="Open full size"><img src="/assets/rec/reap-list-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: List processes a job left behind"></a>
+  </article>
+  <article class="demo-card" id="status">
+    <figure class="hm-window demo-window" id="fig-status">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm status --json</span><button type="button" class="hm-replay" data-replay="fig-status">Replay</button></div>
+      <a href="/assets/rec/status-dark-animated.svg" title="Open full size"><img src="/assets/rec/status-dark-animated.svg" width="856" height="641" loading="lazy" alt="Recording: Status for people and scripts"></a>
     </figure>
-  </li>
-  <li class="rec" id="top">
-    <div class="rec-meta">
-      <h2>Live process monitor</h2>
-      <p>The live per-process view in the terminal.</p>
-      <code>oxidepm top</code>
-      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-top">Replay</button>
+    <div class="demo-meta">
+      <h2>Status for people and scripts</h2>
+      <p>The status table, then the same apps as JSON that a script or status bar can read.</p>
     </div>
-    <figure class="rec-shot" id="fig-top">
-      <a class="rec-light" href="/assets/rec/top-light-animated.svg" title="Open full size"><img src="/assets/rec/top-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Live process monitor"></a>
-      <a class="rec-dark" href="/assets/rec/top-dark-animated.svg" title="Open full size"><img src="/assets/rec/top-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Live process monitor"></a>
+  </article>
+  <article class="demo-card" id="install-start">
+    <figure class="hm-window demo-window" id="fig-install-start">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepmd --check</span><button type="button" class="hm-replay" data-replay="fig-install-start">Replay</button></div>
+      <a href="/assets/rec/install-start-dark-animated.svg" title="Open full size"><img src="/assets/rec/install-start-dark-animated.svg" width="856" height="369" loading="lazy" alt="Recording: First run"></a>
     </figure>
-  </li>
-  <li class="rec" id="tui">
-    <div class="rec-meta">
-      <h2>Terminal dashboard</h2>
-      <p>The full-screen dashboard from the ui-tui adapter: preview a stop, decline it, and switch to an app&#x27;s logs.</p>
-      <code>oxidepm monit</code>
-      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-tui">Replay</button>
+    <div class="demo-meta">
+      <h2>First run</h2>
+      <p>Check both programs and the daemon, start three apps from a config file, then ask the web app for a page.</p>
     </div>
-    <figure class="rec-shot" id="fig-tui">
-      <a class="rec-light" href="/assets/rec/tui-light-animated.svg" title="Open full size"><img src="/assets/rec/tui-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Terminal dashboard"></a>
-      <a class="rec-dark" href="/assets/rec/tui-dark-animated.svg" title="Open full size"><img src="/assets/rec/tui-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Terminal dashboard"></a>
+  </article>
+  <article class="demo-card" id="top">
+    <figure class="hm-window demo-window" id="fig-top">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm top</span><button type="button" class="hm-replay" data-replay="fig-top">Replay</button></div>
+      <a href="/assets/rec/top-dark-animated.svg" title="Open full size"><img src="/assets/rec/top-dark-animated.svg" width="856" height="216" loading="lazy" alt="Recording: Live process view"></a>
     </figure>
-  </li>
-  <li class="rec" id="tui-narrow">
-    <div class="rec-meta">
-      <h2>Terminal dashboard on a small terminal</h2>
+    <div class="demo-meta">
+      <h2>Live process view</h2>
+      <p>The per-process view that refreshes every two seconds.</p>
+    </div>
+  </article>
+  <article class="demo-card" id="tui">
+    <figure class="hm-window demo-window" id="fig-tui">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm monit</span><button type="button" class="hm-replay" data-replay="fig-tui">Replay</button></div>
+      <a href="/assets/rec/tui-dark-animated.svg" title="Open full size"><img src="/assets/rec/tui-dark-animated.svg" width="856" height="658" loading="lazy" alt="Recording: The terminal dashboard"></a>
+    </figure>
+    <div class="demo-meta">
+      <h2>The terminal dashboard</h2>
+      <p>The ui-tui adapter: every app at a glance, a stop that asks first and is declined, then an app&#x27;s logs.</p>
+    </div>
+  </article>
+  <article class="demo-card narrow-shot" id="tui-narrow">
+    <figure class="hm-window demo-window" id="fig-tui-narrow">
+      <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm monit</span><button type="button" class="hm-replay" data-replay="fig-tui-narrow">Replay</button></div>
+      <a href="/assets/rec/tui-narrow-dark-animated.svg" title="Open full size"><img src="/assets/rec/tui-narrow-dark-animated.svg" width="536" height="420" loading="lazy" alt="Recording: The dashboard in a small window"></a>
+    </figure>
+    <div class="demo-meta">
+      <h2>The dashboard in a small window</h2>
       <p>The same dashboard in a 64 by 22 terminal.</p>
-      <code>oxidepm monit</code>
-      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-tui-narrow">Replay</button>
     </div>
-    <figure class="rec-shot narrow" id="fig-tui-narrow">
-      <a class="rec-light" href="/assets/rec/tui-narrow-light-animated.svg" title="Open full size"><img src="/assets/rec/tui-narrow-light-animated.svg" width="536" height="420" loading="lazy" alt="Terminal recording: Terminal dashboard on a small terminal"></a>
-      <a class="rec-dark" href="/assets/rec/tui-narrow-dark-animated.svg" title="Open full size"><img src="/assets/rec/tui-narrow-dark-animated.svg" width="536" height="420" loading="lazy" alt="Terminal recording: Terminal dashboard on a small terminal"></a>
-    </figure>
-  </li>
-</ol>
+  </article>
+</div>
+</section>
 </main>
 
 <footer class="site-footer">

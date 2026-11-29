@@ -31,3 +31,6 @@ color-scheme: dark;
 --shadow-sm: 0 0 0 1px color-mix(in srgb, #fff 6%, transparent);
 --shadow-md: 0 4px 14px rgb(0 0 0 / .45);
 --shadow-lg: 0 14px 36px rgb(0 0 0 / .55);
+--ok: #6fcf97;
+--warn: #f2b84b;
+--bad: #ef6b6b;

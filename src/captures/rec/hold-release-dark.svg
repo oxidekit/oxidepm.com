@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 658" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 471" role="img" aria-labelledby="title caption">
 <title id="title">Hold and release a worker</title>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
-<rect width="856" height="658" rx="8" fill="#1a2733"/>
+<rect width="856" height="471" rx="8" fill="#1a2733"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm hold worker --reason maintenance</text>
 <text x="12" y="40" fill="#91d2ad" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
 <text x="20" y="40" fill="#e7e7ea" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Hold set for worker</text>
@@ -25,5 +25,5 @@
 <text x="12" y="380" fill="#e7e7ea" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 35  │ 0 │ online │ 0.0% │ 19.3M │ 2s     │</text>
 <text x="12" y="397" fill="#e7e7ea" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 33  │ 0 │ online │ 0.0% │ 19.0M │ 2s     │</text>
 <text x="12" y="414" fill="#e7e7ea" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="458" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
 </svg>

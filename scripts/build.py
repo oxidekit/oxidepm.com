@@ -779,6 +779,7 @@ def main():
     dark_block = "\n    ".join(dark)
     css = css.replace("/*DARK:tokens*/", dark_block, 1)
     css = css.replace("/*DARK:tokens*/", "\n  ".join(dark), 1)
+    css += read(SRC / "home.css")
     write("assets/site.css", css)
     write("assets/site.js", read(SRC / "site.js"))
     # terminal recordings (src/captures/rec, made by scripts/capture) are served as files

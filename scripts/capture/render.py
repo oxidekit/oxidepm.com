@@ -296,10 +296,22 @@ def svg(header, snapshots, theme, animate=False):
     return "\n".join(out) + "\n"
 
 
+def trim(header, snapshots):
+    """Drop the blank rows at the bottom that no frame ever uses, keeping one spare row."""
+    used = 0
+    for _, snapshot in snapshots:
+        for row_num, row in enumerate(snapshot):
+            if any(cell[0].strip() for cell in row):
+                used = max(used, row_num + 1)
+    rows = min(header["height"], used + 1)
+    return dict(header, height=rows), [(t, snapshot[:rows]) for t, snapshot in snapshots]
+
+
 def render_cast(cast):
     with cast.open(encoding="utf-8") as stream:
         header = json.loads(next(stream))
         snapshots = frames(header, (json.loads(line) for line in stream))
+    header, snapshots = trim(header, snapshots)
     for theme in PALETTES:
         for animated in (False, True):
             suffix = "-animated" if animated else ""

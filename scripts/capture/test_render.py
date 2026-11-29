@@ -1,7 +1,7 @@
 import unittest
 from xml.etree import ElementTree
 
-from render import CAPTION, SESSION_LINK, Screen, frames, svg
+from render import CAPTION, SESSION_LINK, Screen, frames, svg, trim
 
 
 class ScreenTests(unittest.TestCase):
@@ -56,3 +56,13 @@ class SvgTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TrimTest(unittest.TestCase):
+    def test_drops_rows_no_frame_uses_and_keeps_one_spare(self):
+        header = {"width": 4, "height": 6}
+        screen = Screen(4, 6)
+        screen.feed("ab\r\ncd")
+        header2, snapshots = trim(header, [(0.0, screen.snapshot())])
+        self.assertEqual(header2["height"], 3)
+        self.assertEqual(len(snapshots[0][1]), 3)

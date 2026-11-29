@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 267" role="img" aria-labelledby="title caption">
+<title id="title">OxidePM terminal dashboard</title>
+<style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
+<rect width="856" height="267" rx="8" fill="#e9e9ea"/>
+<text x="20" y="40" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────────────────────────────────────────────┐</text>
+<text x="20" y="57" fill="#2b2b2d" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="36" y="57" fill="#79501d" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Processes</text>
+<text x="108" y="57" fill="#2b2b2d" textLength="728" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │ Details │ Logs                                                                         │</text>
+<text x="20" y="74" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
+<text x="12" y="91" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Processes───────────────────────────────────────────────────────────────────────────────────────────┐</text>
+<text x="12" y="108" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
+<text x="28" y="108" fill="#79501d" font-weight="700" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID</text>
+<text x="68" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Name</text>
+<text x="324" y="108" fill="#79501d" font-weight="700" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Runtime</text>
+<text x="388" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PID</text>
+<text x="452" y="108" fill="#79501d" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↺</text>
+<text x="484" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Status</text>
+<text x="572" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">CPU</text>
+<text x="636" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Mem</text>
+<text x="708" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Uptime</text>
+<text x="780" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Port</text>
+<text x="828" y="108" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="12" y="125" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
+<text x="12" y="142" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
+<rect x="28" y="129" width="456" height="17" fill="#d4d4d7"/>
+<text x="28" y="142" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1    web                             cmd     33      0</text>
+<rect x="484" y="129" width="80" height="17" fill="#d4d4d7"/>
+<text x="484" y="142" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
+<rect x="564" y="129" width="264" height="17" fill="#d4d4d7"/>
+<text x="564" y="142" fill="#1d1f20" textLength="224" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.8M    5s       -</text>
+<text x="828" y="142" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="12" y="159" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │2    worker                          cmd     35      0</text>
+<text x="484" y="159" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
+<text x="564" y="159" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.5%    19.3M    5s       -     │</text>
+<text x="12" y="176" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │3    digest                          cmd     34      0</text>
+<text x="484" y="176" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
+<text x="564" y="176" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.1M    5s       -     │</text>
+<text x="12" y="193" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
+<text x="12" y="210" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
+<text x="12" y="227" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="254" fill="#1d1f20">Recorded from a real run · Session script</text></a>
+</svg>

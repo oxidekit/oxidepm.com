@@ -47,6 +47,61 @@
     });
   });
 
+  /* ---- recordings player on the home page: pick a recording, it loops while visible ---- */
+  var player = $("[data-player]");
+  if (player) {
+    var tabs = $$("[role=tab]", player);
+    var imgs = $$("[data-player-img]", player);
+    var title = $("[data-player-title]", player);
+    var current = tabs[0];
+    var timer = null;
+    var visible = true;
+    var play = function () {
+      var name = current.getAttribute("data-rec");
+      var stamp = Date.now();
+      imgs.forEach(function (img) {
+        img.removeAttribute("height");
+        img.src = "/assets/rec/" + name + "-" + img.getAttribute("data-player-img") + "-animated.svg?r=" + stamp;
+        img.alt = "Recording: " + current.querySelector("b").textContent;
+      });
+      if (title) title.textContent = current.querySelector("b").textContent;
+      clearTimeout(timer);
+      var reduce = false;
+      try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+      if (!reduce) {
+        timer = setTimeout(function () { if (visible) play(); else timer = null; },
+          (+current.getAttribute("data-secs") || 6) * 1000 + 2500);
+      }
+    };
+    var select = function (tab) {
+      current = tab;
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      play();
+    };
+    tabs.forEach(function (t, i) {
+      t.tabIndex = i === 0 ? 0 : -1;
+      t.addEventListener("click", function () { select(t); });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key, n = null;
+        if (k === "ArrowDown" || k === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+        if (k === "ArrowUp" || k === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (n) { e.preventDefault(); n.focus(); select(n); }
+      });
+    });
+    var replay = $("[data-player-replay]", player);
+    if (replay) replay.addEventListener("click", play);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible && timer === null) play();
+      }).observe(player);
+    }
+  }
+
   /* ---- header menu (below 760px) ---- */
   var menuBtn = $("[data-menu-toggle]");
   var menu = $("#site-menu");

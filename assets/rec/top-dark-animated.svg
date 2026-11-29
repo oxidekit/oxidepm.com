@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 658" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 216" role="img" aria-labelledby="title caption">
 <title id="title">OxidePM live process monitor</title>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
-<rect width="856" height="658" rx="8" fill="#1a2733"/>
+<rect width="856" height="216" rx="8" fill="#1a2733"/>
 <g class="playback">
 <g visibility="hidden">
 <set attributeName="visibility" to="visible" begin="0.000000s" dur="1.312451s"/>
@@ -78,5 +78,5 @@
 <text x="244" y="125" fill="#e7e7ea" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.1M       33         2s</text>
 <text x="12" y="159" fill="#e7e7ea" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Refreshing every 2s — Ctrl+C to exit</text>
 </g>
-<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="203" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
 </svg>
