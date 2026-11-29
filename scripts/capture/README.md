@@ -29,7 +29,9 @@ demo daemon. With the bundle supplied, the dashboard opens at both 104×36 and
 
 Use `--session` to record one session or repeat it to select several. Use
 `--out` to choose where to write recordings. The default is `src/captures/rec/`.
-The runner writes the casts and light/dark still and animated SVGs together.
+For each completed session, the runner writes its cast and light/dark still and
+animated SVGs together. Status tables run with terminal colours disabled so the
+columns align.
 The SVGs show the last visible terminal frame as a still. For `monit` this is
 the last dashboard frame before the terminal returns to the shell. The animated
 versions show the same final frame with reduced motion enabled. They play once

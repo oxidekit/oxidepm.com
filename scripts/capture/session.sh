@@ -91,8 +91,13 @@ install_start() {
     show python3 /capture/observe.py web
 }
 
+status_table() {
+    # Keep the columns aligned on builds that include ANSI escapes in table widths.
+    NO_COLOR=1 show oxidepm status
+}
+
 status() {
-    show oxidepm status
+    status_table
     show oxidepm status --json
 }
 
@@ -100,10 +105,10 @@ crash_restart() {
     prompt touch worker.job
     touch worker.job
     observe status worker backoff 1 backoff
-    show oxidepm status
+    status_table
     observe status worker running 1 recovered
     observe worker-log
-    show oxidepm status
+    status_table
     show oxidepm logs worker --lines 8
 }
 
@@ -165,7 +170,7 @@ case "$session" in
     reap-list) reap_list ;;
     hero)
         install_start
-        show oxidepm status
+        status_table
         crash_restart
         agent_denied
         observe trace

@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 import pty
 import select
-import shutil
+import signal
 import struct
 import subprocess
 from tempfile import TemporaryDirectory
@@ -155,14 +155,16 @@ def record(command, cast, header, name):
                     raise RuntimeError(f"Session exited with status {result}. Last output:\n{recent}")
             finally:
                 if process.poll() is None:
-                    subprocess.run(["docker", "rm", "-f", name], stdout=subprocess.DEVNULL,
-                                   stderr=subprocess.DEVNULL, timeout=10)
-                    process.terminate()
                     try:
-                        process.wait(timeout=5)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                        process.wait()
+                        subprocess.run(["docker", "rm", "-f", name], stdout=subprocess.DEVNULL,
+                                       stderr=subprocess.DEVNULL, timeout=10)
+                    finally:
+                        process.terminate()
+                        try:
+                            process.wait(timeout=5)
+                        except subprocess.TimeoutExpired:
+                            process.kill()
+                            process.wait()
     finally:
         if slave is not None:
             os.close(slave)
@@ -231,11 +233,16 @@ def main():
                 render_cast(cast)
                 if session == "hero":
                     trace_metadata(staging, header)
-            for asset in sorted(staging.iterdir()):
-                asset.replace(args.out / asset.name)
+                for asset in sorted(staging.iterdir()):
+                    asset.replace(args.out / asset.name)
         finally:
             run("docker", "image", "rm", tag, stdout=subprocess.DEVNULL)
 
 
+def terminate(signum, _frame):
+    raise SystemExit(128 + signum)
+
+
 if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, terminate)
     main()
