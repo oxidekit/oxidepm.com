@@ -10,8 +10,8 @@ python3 scripts/capture/capture.py --core ../oxidepm
 ```
 
 The core checkout needs to contain the `hold` and `reap` commands. The runner
-builds the given checkout's current commit with the dedicated capture target
-directory under `/mnt/storage`. Pass `--revision` to choose another commit without
+builds the given checkout's current commit in its own Cargo target directory
+(`$CAPTURE_TARGET_DIR`, default `~/.cache/oxidepm-capture-target`). Pass `--revision` to choose another commit without
 switching the checkout. Cargo uses its local cache by default. Pass `--online`
 to allow it to download build dependencies. To reuse existing core binaries
 for the Docker host's architecture, pass `--bin-dir` with a directory containing

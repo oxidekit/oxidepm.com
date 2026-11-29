@@ -23,7 +23,7 @@ from render import CAPTION, SESSION_LINK, Screen, render_cast
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-TARGET = Path("/mnt/storage/oxidepm-target-ws02")
+TARGET = Path(os.environ.get("CAPTURE_TARGET_DIR") or Path.home() / ".cache" / "oxidepm-capture-target")
 BINARIES = ("oxidepm", "oxidepmd", "oxidepm-sandbox")
 SESSIONS = {
     "hero": "OxidePM demo",
