@@ -14,13 +14,13 @@
 <text x="12" y="74" fill="#1d1f20" opacity="0.76" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────</text>
 <text x="12" y="91" fill="#1d1f20" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    1 web</text>
 <text x="196" y="91" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="91" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    20.1M       33         2s</text>
+<text x="244" y="91" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.8M       34         2s</text>
 <text x="12" y="108" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    2 worker</text>
 <text x="196" y="108" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="108" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.2M       35         2s</text>
+<text x="244" y="108" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.5M       35         2s</text>
 <text x="12" y="125" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    3 digest</text>
 <text x="196" y="125" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="125" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.3M       34         2s</text>
+<text x="244" y="125" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.1M       33         2s</text>
 <text x="12" y="159" fill="#1d1f20" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Refreshing every 2s — Ctrl+C to exit</text>
-<a href="../../../scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
 </svg>

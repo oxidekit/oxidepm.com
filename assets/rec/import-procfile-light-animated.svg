@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 658" role="img" aria-labelledby="title caption">
+<title id="title">Import a Procfile.dev</title>
+<style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
+<rect width="856" height="658" rx="8" fill="#e9e9ea"/>
+<g class="playback">
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="1.881500s"/>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="1.881500s" dur="0.823617s"/>
+<text x="12" y="23" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ cat Procfile.dev</text>
+<text x="12" y="40" fill="#1d1f20" textLength="328" lengthAdjust="spacingAndGlyphs" xml:space="preserve">web: python3 /capture/fixtures/app.py web</text>
+<text x="12" y="57" fill="#1d1f20" textLength="376" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker: python3 /capture/fixtures/app.py worker</text>
+<text x="12" y="74" fill="#1d1f20" textLength="376" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest: python3 /capture/fixtures/app.py digest</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="2.705117s" fill="freeze"/>
+<text x="12" y="23" fill="#1d1f20" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[apps.env]</text>
+<text x="12" y="40" fill="#1d1f20" textLength="104" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PORT = "3000"</text>
+<text x="12" y="74" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[[apps]]</text>
+<text x="12" y="91" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">name = "demo-worker"</text>
+<text x="12" y="108" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">mode = "cmd"</text>
+<text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">binary = "/bin/sh"</text>
+<text x="12" y="142" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">args = [</text>
+<text x="12" y="159" fill="#1d1f20" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    "-c",</text>
+<text x="12" y="176" fill="#1d1f20" textLength="408" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    "exec python3 /capture/fixtures/app.py worker",</text>
+<text x="12" y="193" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">]</text>
+<text x="12" y="210" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cwd = "/demo/project"</text>
+<text x="12" y="227" fill="#1d1f20" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">tags = ["demo"]</text>
+<text x="12" y="244" fill="#1d1f20" textLength="88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">port = 3100</text>
+<text x="12" y="261" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">kill_timeout = 10000</text>
+<text x="12" y="295" fill="#1d1f20" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[apps.env]</text>
+<text x="12" y="312" fill="#1d1f20" textLength="104" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PORT = "3100"</text>
+<text x="12" y="346" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[[apps]]</text>
+<text x="12" y="363" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">name = "demo-digest"</text>
+<text x="12" y="380" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">mode = "cmd"</text>
+<text x="12" y="397" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">binary = "/bin/sh"</text>
+<text x="12" y="414" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">args = [</text>
+<text x="12" y="431" fill="#1d1f20" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    "-c",</text>
+<text x="12" y="448" fill="#1d1f20" textLength="408" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    "exec python3 /capture/fixtures/app.py digest",</text>
+<text x="12" y="465" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">]</text>
+<text x="12" y="482" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cwd = "/demo/project"</text>
+<text x="12" y="499" fill="#1d1f20" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">tags = ["demo"]</text>
+<text x="12" y="516" fill="#1d1f20" textLength="88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">port = 3200</text>
+<text x="12" y="533" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">kill_timeout = 10000</text>
+<text x="12" y="567" fill="#1d1f20" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[apps.env]</text>
+<text x="12" y="584" fill="#1d1f20" textLength="104" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PORT = "3200"</text>
+</g>
+</g>
+<g class="still">
+<text x="12" y="23" fill="#1d1f20" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[apps.env]</text>
+<text x="12" y="40" fill="#1d1f20" textLength="104" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PORT = "3000"</text>
+<text x="12" y="74" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[[apps]]</text>
+<text x="12" y="91" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">name = "demo-worker"</text>
+<text x="12" y="108" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">mode = "cmd"</text>
+<text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">binary = "/bin/sh"</text>
+<text x="12" y="142" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">args = [</text>
+<text x="12" y="159" fill="#1d1f20" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    "-c",</text>
+<text x="12" y="176" fill="#1d1f20" textLength="408" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    "exec python3 /capture/fixtures/app.py worker",</text>
+<text x="12" y="193" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">]</text>
+<text x="12" y="210" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cwd = "/demo/project"</text>
+<text x="12" y="227" fill="#1d1f20" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">tags = ["demo"]</text>
+<text x="12" y="244" fill="#1d1f20" textLength="88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">port = 3100</text>
+<text x="12" y="261" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">kill_timeout = 10000</text>
+<text x="12" y="295" fill="#1d1f20" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[apps.env]</text>
+<text x="12" y="312" fill="#1d1f20" textLength="104" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PORT = "3100"</text>
+<text x="12" y="346" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[[apps]]</text>
+<text x="12" y="363" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">name = "demo-digest"</text>
+<text x="12" y="380" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">mode = "cmd"</text>
+<text x="12" y="397" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">binary = "/bin/sh"</text>
+<text x="12" y="414" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">args = [</text>
+<text x="12" y="431" fill="#1d1f20" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    "-c",</text>
+<text x="12" y="448" fill="#1d1f20" textLength="408" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    "exec python3 /capture/fixtures/app.py digest",</text>
+<text x="12" y="465" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">]</text>
+<text x="12" y="482" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cwd = "/demo/project"</text>
+<text x="12" y="499" fill="#1d1f20" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">tags = ["demo"]</text>
+<text x="12" y="516" fill="#1d1f20" textLength="88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">port = 3200</text>
+<text x="12" y="533" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">kill_timeout = 10000</text>
+<text x="12" y="567" fill="#1d1f20" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[apps.env]</text>
+<text x="12" y="584" fill="#1d1f20" textLength="104" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PORT = "3200"</text>
+</g>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
+</svg>

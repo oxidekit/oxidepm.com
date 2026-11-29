@@ -32,5 +32,5 @@
 <text x="12" y="533" fill="#e7e7ea" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">kill_timeout = 10000</text>
 <text x="12" y="567" fill="#e7e7ea" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[apps.env]</text>
 <text x="12" y="584" fill="#e7e7ea" textLength="104" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PORT = "3200"</text>
-<a href="../../../scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
 </svg>

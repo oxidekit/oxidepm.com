@@ -4,10 +4,10 @@
 <rect width="856" height="658" rx="8" fill="#e9e9ea"/>
 <g class="playback">
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.000000s" dur="0.391250s"/>
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="0.849504s"/>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.391250s" dur="0.803851s"/>
+<set attributeName="visibility" to="visible" begin="0.849504s" dur="0.806645s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
 <text x="12" y="40" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬─────┬────────╮</text>
 <text x="12" y="57" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem │ uptime │</text>
@@ -18,7 +18,7 @@
 <text x="12" y="142" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴─────┴────────╯</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="1.195101s" fill="freeze"/>
+<set attributeName="visibility" to="visible" begin="1.656149s" fill="freeze"/>
 <text x="12" y="23" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "hold_until": null,</text>
 <text x="12" y="40" fill="#1d1f20" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "wait_reason": null,</text>
 <text x="12" y="57" fill="#1d1f20" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "health": {</text>
@@ -91,5 +91,5 @@
 <text x="12" y="567" fill="#1d1f20" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  ]</text>
 <text x="12" y="584" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">}</text>
 </g>
-<a href="../../../scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
 </svg>

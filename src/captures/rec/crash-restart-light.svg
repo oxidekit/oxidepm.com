@@ -7,21 +7,21 @@
 <text x="12" y="57" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬─────────┬──────┬─────┬────────╮</text>
 <text x="12" y="74" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status  │ cpu  │ mem │ uptime │</text>
 <text x="12" y="91" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼─────────┼──────┼─────┼────────┤</text>
-<text x="12" y="108" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 33  │ 0 │ online  │ 0.0% │ 0B  │ 0s     │</text>
+<text x="12" y="108" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 34  │ 0 │ online  │ 0.0% │ 0B  │ 0s     │</text>
 <text x="12" y="125" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ -   │ 1 │ backoff │ 0.0% │ 0B  │ 0s     │</text>
-<text x="12" y="142" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 34  │ 0 │ online  │ 0.0% │ 0B  │ 0s     │</text>
+<text x="12" y="142" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 33  │ 0 │ online  │ 0.0% │ 0B  │ 0s     │</text>
 <text x="12" y="159" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴─────────┴──────┴─────┴────────╯</text>
 <text x="12" y="193" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
 <text x="12" y="210" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
 <text x="12" y="227" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
 <text x="12" y="244" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="261" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 33  │ 0 │ online │ 0.0% │ 19.9M │ 3s     │</text>
-<text x="12" y="278" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 180 │ 1 │ online │ 0.0% │ 0B    │ 0s     │</text>
-<text x="12" y="295" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 34  │ 0 │ online │ 0.0% │ 19.2M │ 3s     │</text>
+<text x="12" y="261" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 34  │ 0 │ online │ 0.0% │ 19.9M │ 3s     │</text>
+<text x="12" y="278" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 182 │ 1 │ online │ 0.0% │ 0B    │ 0s     │</text>
+<text x="12" y="295" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 33  │ 0 │ online │ 0.0% │ 19.2M │ 3s     │</text>
 <text x="12" y="312" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
 <text x="12" y="346" fill="#1d1f20" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm logs worker --lines 8</text>
-<text x="12" y="363" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 16:37:30.006] Worker ready for the first job</text>
-<text x="12" y="380" fill="#1d1f20" textLength="464" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 16:37:30.107] Job failed. Exiting with code 1.</text>
-<text x="12" y="397" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 16:37:33.140] Worker restarted. Resuming the queue.</text>
-<a href="../../../scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
+<text x="12" y="363" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:41.886] Worker ready for the first job</text>
+<text x="12" y="380" fill="#1d1f20" textLength="464" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:41.986] Job failed. Exiting with code 1.</text>
+<text x="12" y="397" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:45.027] Worker restarted. Resuming the queue.</text>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
 </svg>

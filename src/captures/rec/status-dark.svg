@@ -36,5 +36,5 @@
 <text x="12" y="550" fill="#e7e7ea" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    }</text>
 <text x="12" y="567" fill="#e7e7ea" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  ]</text>
 <text x="12" y="584" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">}</text>
-<a href="../../../scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
 </svg>

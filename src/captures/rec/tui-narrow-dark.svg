@@ -8,8 +8,8 @@
 <text x="244" y="57" fill="#ffffff" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve">                                 │</text>
 <text x="20" y="74" fill="#ffffff" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
 <text x="12" y="91" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Logs - web──────────────────────────────────────────────────┐</text>
-<text x="12" y="108" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 16:38:01.164] Listening on http://127.0.0.1:8080│</text>
-<text x="12" y="125" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 16:38:01.277] 127.0.0.1 - - [29/Nov/2026 16:38:0│</text>
+<text x="12" y="108" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:20.717] Listening on http://127.0.0.1:8080│</text>
+<text x="12" y="125" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:20.833] 127.0.0.1 - - [29/Nov/2026 21:22:2│</text>
 <text x="12" y="142" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="159" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
@@ -24,5 +24,5 @@
 <text x="20" y="329" fill="#9fb0c2" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌────────────────────────────────────────────────────────────┐</text>
 <text x="20" y="346" fill="#9fb0c2" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│↑/↓ PgUp/PgDn: Scroll | End: Latest | Tab: Switch | q: Quit │</text>
 <text x="20" y="363" fill="#9fb0c2" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
-<a href="../../../scripts/capture/session.sh"><text id="caption" x="12" y="407" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="407" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
 </svg>

@@ -21,7 +21,7 @@ PALETTES = {
     )),
 }
 CAPTION = "Recorded from a real run"
-SESSION_LINK = "../../../scripts/capture/session.sh"
+SESSION_LINK = "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"
 
 
 @dataclass(frozen=True)

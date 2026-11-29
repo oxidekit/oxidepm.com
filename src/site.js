@@ -35,6 +35,18 @@
   });
   syncThemeLabels();
 
+  /* ---- replay a terminal recording (the SVG animations play once) ---- */
+  $$("[data-replay]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var fig = document.getElementById(b.getAttribute("data-replay"));
+      if (!fig) return;
+      var stamp = Date.now();
+      $$("img", fig).forEach(function (img) {
+        img.src = img.getAttribute("src").split("?")[0] + "?r=" + stamp;
+      });
+    });
+  });
+
   /* ---- header menu (below 760px) ---- */
   var menuBtn = $("[data-menu-toggle]");
   var menu = $("#site-menu");

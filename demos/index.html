@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See OxidePM run: terminal recordings of real sessions</title>
+<meta name="description" content="Recordings of real OxidePM sessions on Linux: start apps, JSON status, crash and restart, Procfile import, holds, an AI agent refused, job cleanup, dashboards.">
+<link rel="canonical" href="https://oxidepm.com/demos/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OxidePM">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="See OxidePM run: terminal recordings of real sessions">
+<meta property="og:description" content="Recordings of real OxidePM sessions on Linux: start apps, JSON status, crash and restart, Procfile import, holds, an AI agent refused, job cleanup, dashboards.">
+<meta property="og:url" content="https://oxidepm.com/demos/">
+<meta property="og:image" content="https://oxidepm.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="See OxidePM run: terminal recordings of real sessions">
+<meta name="twitter:description" content="Recordings of real OxidePM sessions on Linux: start apps, JSON status, crash and restart, Procfile import, holds, an AI agent refused, job cleanup, dashboards.">
+<meta name="twitter:image" content="https://oxidepm.com/og-image.png">
+<meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"Demos"}]}</script>
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="OxidePM home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.75" y="0.75" width="20.5" height="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="brand-dot" cx="15" cy="7" r="2.4"/></svg>
+      <span class="brand-word">oxide<span>pm</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/docs/">Docs</a>
+      <a href="/demos/" aria-current="page">Demos</a>
+      <a href="/adapters/">Adapters</a>
+      <a href="/security/">Security</a>
+      <a href="https://github.com/oxidekit/oxidepm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+    </div>
+    <button type="button" class="btn btn-ghost btn-icon theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    </button>
+    <button type="button" class="btn btn-secondary menu-btn" data-menu-toggle aria-expanded="false" aria-controls="site-menu">Menu</button>
+  </nav>
+  <div id="site-menu" class="site-menu" hidden>
+    <a href="/docs/">Docs</a>
+    <a href="/demos/" aria-current="page">Demos</a>
+    <a href="/adapters/">Adapters</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/oxidekit/oxidepm">GitHub</a>
+  </div>
+</header>
+
+<main id="main" class="wrap page-top">
+  <h1 class="display display-page" style="max-width:14ch">See it run</h1>
+  <p style="font-size:19px;line-height:1.55;max-width:60ch;margin:24px 0 0" class="muted">Each recording was made by a script against a real OxidePM build in a fresh container, then rendered in the site's light and dark terminal colours. Nothing is mocked up. The <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">session script</a> shows every command.</p>
+  <p class="small-note">Recorded with OxidePM 0.5.0-rc.3, a pre-release. Items marked &ldquo;new in 0.5.0&rdquo; are not in 0.4.0, the current release; to try them, run <code>oxidepm update --version 0.5.0-rc.3</code>. Visitors who prefer reduced motion see the final frame. Select a recording to open it full size.</p>
+
+<ol class="recs">
+  <li class="rec" id="hero">
+    <div class="rec-meta">
+      <h2>The short tour</h2>
+      <p>Start the apps, read the status, watch a worker crash and come back, then see an AI agent refused.</p>
+      <code>oxidepm start · status · logs · audit</code>
+      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-hero">Replay</button>
+    </div>
+    <figure class="rec-shot" id="fig-hero">
+      <a class="rec-light" href="/assets/rec/hero-light-animated.svg" title="Open full size"><img src="/assets/rec/hero-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: The short tour"></a>
+      <a class="rec-dark" href="/assets/rec/hero-dark-animated.svg" title="Open full size"><img src="/assets/rec/hero-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: The short tour"></a>
+    </figure>
+  </li>
+  <li class="rec" id="install-start">
+    <div class="rec-meta">
+      <h2>Check the install and start the apps</h2>
+      <p>Check both programs and the daemon, start three apps from a config file, then ask the web app for a page.</p>
+      <code>oxidepmd --check · oxidepm start</code>
+      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-install-start">Replay</button>
+    </div>
+    <figure class="rec-shot" id="fig-install-start">
+      <a class="rec-light" href="/assets/rec/install-start-light-animated.svg" title="Open full size"><img src="/assets/rec/install-start-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Check the install and start the apps"></a>
+      <a class="rec-dark" href="/assets/rec/install-start-dark-animated.svg" title="Open full size"><img src="/assets/rec/install-start-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Check the install and start the apps"></a>
+    </figure>
+  </li>
+  <li class="rec" id="status">
+    <div class="rec-meta">
+      <h2>Read the status as a table and as JSON</h2>
+      <p>The status table, then the same apps as JSON that a script or status bar can read.</p>
+      <code>oxidepm status · oxidepm status --json</code>
+      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-status">Replay</button>
+    </div>
+    <figure class="rec-shot" id="fig-status">
+      <a class="rec-light" href="/assets/rec/status-light-animated.svg" title="Open full size"><img src="/assets/rec/status-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Read the status as a table and as JSON"></a>
+      <a class="rec-dark" href="/assets/rec/status-dark-animated.svg" title="Open full size"><img src="/assets/rec/status-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Read the status as a table and as JSON"></a>
+    </figure>
+  </li>
+  <li class="rec" id="crash-restart">
+    <div class="rec-meta">
+      <h2>Watch a worker back off and restart</h2>
+      <p>A worker is made to crash. OxidePM waits out the backoff, starts it again, and its log shows what happened.</p>
+      <code>oxidepm status · oxidepm logs</code>
+      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-crash-restart">Replay</button>
+    </div>
+    <figure class="rec-shot" id="fig-crash-restart">
+      <a class="rec-light" href="/assets/rec/crash-restart-light-animated.svg" title="Open full size"><img src="/assets/rec/crash-restart-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Watch a worker back off and restart"></a>
+      <a class="rec-dark" href="/assets/rec/crash-restart-dark-animated.svg" title="Open full size"><img src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Watch a worker back off and restart"></a>
+    </figure>
+  </li>
+  <li class="rec" id="import-procfile">
+    <div class="rec-meta">
+      <h2>Import a Procfile.dev</h2>
+      <span class="rec-tag">new in 0.5.0</span>
+      <p>Each Procfile entry becomes an app, grouped under one project, with PORT set.</p>
+      <code>oxidepm import procfile</code>
+      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-import-procfile">Replay</button>
+    </div>
+    <figure class="rec-shot" id="fig-import-procfile">
+      <a class="rec-light" href="/assets/rec/import-procfile-light-animated.svg" title="Open full size"><img src="/assets/rec/import-procfile-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Import a Procfile.dev"></a>
+      <a class="rec-dark" href="/assets/rec/import-procfile-dark-animated.svg" title="Open full size"><img src="/assets/rec/import-procfile-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Import a Procfile.dev"></a>
+    </figure>
+  </li>
+  <li class="rec" id="hold-release">
+    <div class="rec-meta">
+      <h2>Hold and release a worker</h2>
+      <span class="rec-tag">new in 0.5.0</span>
+      <p>A hold with a reason stops the worker from being started until a person releases it.</p>
+      <code>oxidepm hold · oxidepm release</code>
+      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-hold-release">Replay</button>
+    </div>
+    <figure class="rec-shot" id="fig-hold-release">
+      <a class="rec-light" href="/assets/rec/hold-release-light-animated.svg" title="Open full size"><img src="/assets/rec/hold-release-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Hold and release a worker"></a>
+      <a class="rec-dark" href="/assets/rec/hold-release-dark-animated.svg" title="Open full size"><img src="/assets/rec/hold-release-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Hold and release a worker"></a>
+    </figure>
+  </li>
+  <li class="rec" id="agent-denied">
+    <div class="rec-meta">
+      <h2>An AI agent&#x27;s stop is refused</h2>
+      <p>An agent on its own socket may read logs, but its stop is refused, and the security audit records the refusal.</p>
+      <code>oxidepm stop (as an agent) · oxidepm audit --security</code>
+      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-agent-denied">Replay</button>
+    </div>
+    <figure class="rec-shot" id="fig-agent-denied">
+      <a class="rec-light" href="/assets/rec/agent-denied-light-animated.svg" title="Open full size"><img src="/assets/rec/agent-denied-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: An AI agent&#x27;s stop is refused"></a>
+      <a class="rec-dark" href="/assets/rec/agent-denied-dark-animated.svg" title="Open full size"><img src="/assets/rec/agent-denied-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: An AI agent&#x27;s stop is refused"></a>
+    </figure>
+  </li>
+  <li class="rec" id="reap-list">
+    <div class="rec-meta">
+      <h2>List processes a job left behind</h2>
+      <span class="rec-tag">new in 0.5.0</span>
+      <p>A batch job leaves a process behind. OxidePM finds it through the job&#x27;s recorded session, never by name.</p>
+      <code>oxidepm reap --list</code>
+      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-reap-list">Replay</button>
+    </div>
+    <figure class="rec-shot" id="fig-reap-list">
+      <a class="rec-light" href="/assets/rec/reap-list-light-animated.svg" title="Open full size"><img src="/assets/rec/reap-list-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: List processes a job left behind"></a>
+      <a class="rec-dark" href="/assets/rec/reap-list-dark-animated.svg" title="Open full size"><img src="/assets/rec/reap-list-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: List processes a job left behind"></a>
+    </figure>
+  </li>
+  <li class="rec" id="top">
+    <div class="rec-meta">
+      <h2>Live process monitor</h2>
+      <p>The live per-process view in the terminal.</p>
+      <code>oxidepm top</code>
+      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-top">Replay</button>
+    </div>
+    <figure class="rec-shot" id="fig-top">
+      <a class="rec-light" href="/assets/rec/top-light-animated.svg" title="Open full size"><img src="/assets/rec/top-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Live process monitor"></a>
+      <a class="rec-dark" href="/assets/rec/top-dark-animated.svg" title="Open full size"><img src="/assets/rec/top-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Live process monitor"></a>
+    </figure>
+  </li>
+  <li class="rec" id="tui">
+    <div class="rec-meta">
+      <h2>Terminal dashboard</h2>
+      <p>The full-screen dashboard from the ui-tui adapter: preview a stop, decline it, and switch to an app&#x27;s logs.</p>
+      <code>oxidepm monit</code>
+      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-tui">Replay</button>
+    </div>
+    <figure class="rec-shot" id="fig-tui">
+      <a class="rec-light" href="/assets/rec/tui-light-animated.svg" title="Open full size"><img src="/assets/rec/tui-light-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Terminal dashboard"></a>
+      <a class="rec-dark" href="/assets/rec/tui-dark-animated.svg" title="Open full size"><img src="/assets/rec/tui-dark-animated.svg" width="856" height="658" loading="lazy" alt="Terminal recording: Terminal dashboard"></a>
+    </figure>
+  </li>
+  <li class="rec" id="tui-narrow">
+    <div class="rec-meta">
+      <h2>Terminal dashboard on a small terminal</h2>
+      <p>The same dashboard in a 64 by 22 terminal.</p>
+      <code>oxidepm monit</code>
+      <button type="button" class="btn btn-secondary rec-replay" data-replay="fig-tui-narrow">Replay</button>
+    </div>
+    <figure class="rec-shot narrow" id="fig-tui-narrow">
+      <a class="rec-light" href="/assets/rec/tui-narrow-light-animated.svg" title="Open full size"><img src="/assets/rec/tui-narrow-light-animated.svg" width="536" height="420" loading="lazy" alt="Terminal recording: Terminal dashboard on a small terminal"></a>
+      <a class="rec-dark" href="/assets/rec/tui-narrow-dark-animated.svg" title="Open full size"><img src="/assets/rec/tui-narrow-dark-animated.svg" width="536" height="420" loading="lazy" alt="Terminal recording: Terminal dashboard on a small terminal"></a>
+    </figure>
+  </li>
+</ol>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="OxidePM home">
+        <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.75" y="0.75" width="20.5" height="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="brand-dot" cx="15" cy="7" r="2.4"/></svg>
+        <span class="brand-word">oxide<span>pm</span></span>
+      </a>
+      <p>A process manager written in Rust, for Linux servers. Open source.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Source</h2>
+      <ul>
+        <li><a href="https://github.com/oxidekit/oxidepm">oxidepm</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/releases">Releases</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/issues">Issues</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/docs/getting-started/install/">Getting started</a></li>
+        <li><a href="/demos/">See it run</a></li>
+        <li><a href="/docs/configuration/config-file/">Configuration</a></li>
+        <li><a href="/docs/commands/overview/">Commands</a></li>
+        <li><a href="/docs/adapter-protocol/overview/">Adapter protocol</a></li>
+        <li><a href="/security/">Security and AI safety</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="/adapters/">Adapters</a></li>
+        <li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li>
+        <li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm#license">MIT or Apache-2.0</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/security/advisories/new">Report a vulnerability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="https://github.com/oxidekit/oxidepm/issues">GitHub issues</a></li>
+        <li><a href="mailto:nayiem@mono-labs.org">nayiem@mono-labs.org</a></li>
+        <li><a href="https://t.me/nayiem">Telegram @nayiem</a></li>
+        <li><a href="https://x.com/NayiemW">X @NayiemW</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>OxidePM is released under the MIT or Apache-2.0 licence, at your option.</span>
+    <span>This site has no tracking and sets no cookies.</span>
+  </div>
+</footer>
+
+<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -4,11 +4,11 @@
 <rect width="536" height="420" rx="8" fill="#1a2733"/>
 <g class="playback">
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.000000s" dur="0.631311s"/>
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="3.634051s"/>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.631311s" dur="0.155063s"/>
-<text x="12" y="23" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">116968bc39ba3247c3b36494af2c6b62b09783a30b17ec192. No signature</text>
+<set attributeName="visibility" to="visible" begin="3.634051s" dur="0.998767s"/>
+<text x="12" y="23" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2922175c0e8a00554dd638b843b43c75ae416545df3a1877f. No signature</text>
 <text x="12" y="40" fill="#e7e7ea" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Needs     host      may stop, restart and reload apps.</text>
 <text x="12" y="57" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          network   none.                               Enforced</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> on this machine: yes (seccomp)</text>
@@ -18,8 +18,8 @@
 <text x="12" y="142" fill="#e7e7ea" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> on this machine: yes (Landlock 10)</text>
 <text x="12" y="159" fill="#e7e7ea" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          memory    64 MiB.</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="344" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Adds      commands: monit (caution, writes)</text>
-<text x="12" y="193" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept 26293e3f0c0934c</text>
-<text x="12" y="210" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text x="12" y="193" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept c70083e6344a227</text>
+<text x="12" y="210" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">b</text>
 <text x="12" y="227" fill="#e7e7ea" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Again, what it needs:</text>
 <text x="12" y="244" fill="#e7e7ea" textLength="368" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  host      may stop, restart and reload apps.</text>
 <text x="12" y="261" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  network   none.                               Enforced on this</text>
@@ -31,7 +31,7 @@
 <text x="12" y="363" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  memory    64 MiB.</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.786374s" dur="0.220798s"/>
+<set attributeName="visibility" to="visible" begin="4.632818s" dur="1.404519s"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          network   none.                               Enforced</text>
 <text x="12" y="40" fill="#e7e7ea" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> on this machine: yes (seccomp)</text>
 <text x="12" y="57" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          files     writes nothing.                     Enforced</text>
@@ -40,8 +40,8 @@
 <text x="12" y="108" fill="#e7e7ea" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> on this machine: yes (Landlock 10)</text>
 <text x="12" y="125" fill="#e7e7ea" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          memory    64 MiB.</text>
 <text x="12" y="142" fill="#e7e7ea" textLength="344" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Adds      commands: monit (caution, writes)</text>
-<text x="12" y="159" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept 26293e3f0c0934c</text>
-<text x="12" y="176" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text x="12" y="159" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept c70083e6344a227</text>
+<text x="12" y="176" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">b</text>
 <text x="12" y="193" fill="#e7e7ea" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Again, what it needs:</text>
 <text x="12" y="210" fill="#e7e7ea" textLength="368" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  host      may stop, restart and reload apps.</text>
 <text x="12" y="227" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  network   none.                               Enforced on this</text>
@@ -52,17 +52,17 @@
 <text x="12" y="312" fill="#e7e7ea" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> machine: yes (Landlock 10)</text>
 <text x="12" y="329" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  memory    64 MiB.</text>
 <text x="12" y="346" fill="#91d2ad" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
-<text x="20" y="346" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Installed ui-tui 0.5.0-rc.2 (disabled, nothing runs). Enable i</text>
-<text x="12" y="363" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">t with: oxidepm adapter enable ui-tui --accept 26293e3f0c0934c3</text>
+<text x="20" y="346" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Installed ui-tui 0.5.0-rc.3 (disabled, nothing runs). Enable i</text>
+<text x="12" y="363" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">t with: oxidepm adapter enable ui-tui --accept c70083e6344a227b</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="1.007172s" dur="0.159247s"/>
+<set attributeName="visibility" to="visible" begin="6.037337s" dur="1.056568s"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          programs  none.                               Enforced</text>
 <text x="12" y="40" fill="#e7e7ea" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> on this machine: yes (Landlock 10)</text>
 <text x="12" y="57" fill="#e7e7ea" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          memory    64 MiB.</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="344" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Adds      commands: monit (caution, writes)</text>
-<text x="12" y="91" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept 26293e3f0c0934c</text>
-<text x="12" y="108" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text x="12" y="91" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept c70083e6344a227</text>
+<text x="12" y="108" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">b</text>
 <text x="12" y="125" fill="#e7e7ea" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Again, what it needs:</text>
 <text x="12" y="142" fill="#e7e7ea" textLength="368" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  host      may stop, restart and reload apps.</text>
 <text x="12" y="159" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  network   none.                               Enforced on this</text>
@@ -73,16 +73,16 @@
 <text x="12" y="244" fill="#e7e7ea" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> machine: yes (Landlock 10)</text>
 <text x="12" y="261" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  memory    64 MiB.</text>
 <text x="12" y="278" fill="#91d2ad" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
-<text x="20" y="278" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Installed ui-tui 0.5.0-rc.2 (disabled, nothing runs). Enable i</text>
-<text x="12" y="295" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">t with: oxidepm adapter enable ui-tui --accept 26293e3f0c0934c3</text>
+<text x="20" y="278" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Installed ui-tui 0.5.0-rc.3 (disabled, nothing runs). Enable i</text>
+<text x="12" y="295" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">t with: oxidepm adapter enable ui-tui --accept c70083e6344a227b</text>
 <text x="12" y="312" fill="#91d2ad" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
-<text x="20" y="312" fill="#e7e7ea" textLength="440" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Enabled ui-tui 0.5.0-rc.2 (level lifecycle, scope all)</text>
+<text x="20" y="312" fill="#e7e7ea" textLength="440" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Enabled ui-tui 0.5.0-rc.3 (level lifecycle, scope all)</text>
 <text x="12" y="329" fill="#e7e7ea" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  Enforced by the OS on this machine: network, fs_write, fs_read</text>
 <text x="12" y="346" fill="#e7e7ea" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">, spawn</text>
 <text x="12" y="363" fill="#e7e7ea" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm monit</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="1.166419s" dur="0.713799s"/>
+<set attributeName="visibility" to="visible" begin="7.093905s" dur="0.712067s"/>
 <text x="20" y="40" fill="#ffffff" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────┐</text>
 <text x="20" y="57" fill="#ffffff" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
 <text x="36" y="57" fill="#e5bd7f" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Processes</text>
@@ -108,14 +108,14 @@
 <rect x="356" y="129" width="24" height="17" fill="#2c455d"/>
 <text x="356" y="142" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
 <rect x="380" y="129" width="128" height="17" fill="#2c455d"/>
-<text x="380" y="142" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  0s  -</text>
+<text x="380" y="142" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 20. 5s  -</text>
 <text x="508" y="142" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
 <text x="12" y="159" fill="#e7e7ea" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │2    worker          cmd     35      0</text>
 <text x="356" y="159" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
-<text x="380" y="159" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  0s  -  │</text>
+<text x="380" y="159" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 5s  -  │</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │3    digest          cmd     33      0</text>
 <text x="356" y="176" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
-<text x="380" y="176" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  0s  -  │</text>
+<text x="380" y="176" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 5s  -  │</text>
 <text x="12" y="193" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="210" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="227" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
@@ -129,7 +129,7 @@
 <text x="20" y="363" fill="#9fb0c2" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="1.880218s" dur="0.289332s"/>
+<set attributeName="visibility" to="visible" begin="7.805972s" dur="0.291865s"/>
 <text x="20" y="40" fill="#ffffff" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────┐</text>
 <text x="20" y="57" fill="#ffffff" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
 <text x="36" y="57" fill="#e5bd7f" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Processes</text>
@@ -155,14 +155,14 @@
 <rect x="356" y="129" width="24" height="17" fill="#2c455d"/>
 <text x="356" y="142" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
 <rect x="380" y="129" width="128" height="17" fill="#2c455d"/>
-<text x="380" y="142" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  0s  -</text>
+<text x="380" y="142" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 20. 5s  -</text>
 <text x="508" y="142" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
 <text x="12" y="159" fill="#e7e7ea" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │2    worker          cmd     35      0</text>
 <text x="356" y="159" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
-<text x="380" y="159" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  0s  -  │</text>
+<text x="380" y="159" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 5s  -  │</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │3    digest          cmd     33      0</text>
 <text x="356" y="176" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
-<text x="380" y="176" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  0s  -  │</text>
+<text x="380" y="176" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 5s  -  │</text>
 <text x="12" y="193" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="210" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="227" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
@@ -176,7 +176,7 @@
 <text x="20" y="363" fill="#e5bd7f" font-weight="700" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="2.169550s" dur="0.453020s"/>
+<set attributeName="visibility" to="visible" begin="8.097837s" dur="0.451920s"/>
 <text x="20" y="40" fill="#ffffff" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────┐</text>
 <text x="20" y="57" fill="#ffffff" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
 <text x="36" y="57" fill="#e5bd7f" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Processes</text>
@@ -202,14 +202,14 @@
 <rect x="356" y="129" width="24" height="17" fill="#2c455d"/>
 <text x="356" y="142" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
 <rect x="380" y="129" width="128" height="17" fill="#2c455d"/>
-<text x="380" y="142" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  1s  -</text>
+<text x="380" y="142" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 20. 6s  -</text>
 <text x="508" y="142" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
 <text x="12" y="159" fill="#e7e7ea" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │2    worker          cmd     35      0</text>
 <text x="356" y="159" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
-<text x="380" y="159" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  1s  -  │</text>
+<text x="380" y="159" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 6s  -  │</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │3    digest          cmd     33      0</text>
 <text x="356" y="176" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
-<text x="380" y="176" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  1s  -  │</text>
+<text x="380" y="176" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 6s  -  │</text>
 <text x="12" y="193" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="210" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="227" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
@@ -223,7 +223,7 @@
 <text x="20" y="363" fill="#e5bd7f" font-weight="700" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="2.622570s" dur="0.546926s"/>
+<set attributeName="visibility" to="visible" begin="8.549757s" dur="0.548514s"/>
 <text x="20" y="40" fill="#ffffff" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────┐</text>
 <text x="20" y="57" fill="#ffffff" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
 <text x="36" y="57" fill="#e5bd7f" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Processes</text>
@@ -249,14 +249,14 @@
 <rect x="356" y="129" width="24" height="17" fill="#2c455d"/>
 <text x="356" y="142" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
 <rect x="380" y="129" width="128" height="17" fill="#2c455d"/>
-<text x="380" y="142" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  1s  -</text>
+<text x="380" y="142" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 20. 6s  -</text>
 <text x="508" y="142" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
 <text x="12" y="159" fill="#e7e7ea" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │2    worker          cmd     35      0</text>
 <text x="356" y="159" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
-<text x="380" y="159" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  1s  -  │</text>
+<text x="380" y="159" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 6s  -  │</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │3    digest          cmd     33      0</text>
 <text x="356" y="176" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
-<text x="380" y="176" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 0B  1s  -  │</text>
+<text x="380" y="176" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 6s  -  │</text>
 <text x="12" y="193" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="210" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="227" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
@@ -270,7 +270,7 @@
 <text x="20" y="363" fill="#91d2ad" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="3.169496s" dur="0.201603s"/>
+<set attributeName="visibility" to="visible" begin="9.098271s" dur="0.201537s"/>
 <text x="20" y="40" fill="#ffffff" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────┐</text>
 <text x="20" y="57" fill="#ffffff" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
 <text x="36" y="57" fill="#e5bd7f" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Processes</text>
@@ -296,14 +296,14 @@
 <rect x="356" y="129" width="24" height="17" fill="#2c455d"/>
 <text x="356" y="142" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
 <rect x="380" y="129" width="128" height="17" fill="#2c455d"/>
-<text x="380" y="142" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 20. 2s  -</text>
+<text x="380" y="142" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 20. 7s  -</text>
 <text x="508" y="142" fill="#e7e7ea" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
 <text x="12" y="159" fill="#e7e7ea" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │2    worker          cmd     35      0</text>
 <text x="356" y="159" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
-<text x="380" y="159" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 2s  -  │</text>
+<text x="380" y="159" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 7s  -  │</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │3    digest          cmd     33      0</text>
 <text x="356" y="176" fill="#91d2ad" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">run</text>
-<text x="380" y="176" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 2s  -  │</text>
+<text x="380" y="176" fill="#e7e7ea" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0 19. 7s  -  │</text>
 <text x="12" y="193" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="210" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="227" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
@@ -317,15 +317,15 @@
 <text x="20" y="363" fill="#91d2ad" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="3.371099s" fill="freeze"/>
+<set attributeName="visibility" to="visible" begin="9.299808s" fill="freeze"/>
 <text x="20" y="40" fill="#ffffff" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────┐</text>
 <text x="20" y="57" fill="#ffffff" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ Processes │ Details │</text>
 <text x="212" y="57" fill="#e5bd7f" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Logs</text>
 <text x="244" y="57" fill="#ffffff" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve">                                 │</text>
 <text x="20" y="74" fill="#ffffff" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
 <text x="12" y="91" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Logs - web──────────────────────────────────────────────────┐</text>
-<text x="12" y="108" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 16:38:01.164] Listening on http://127.0.0.1:8080│</text>
-<text x="12" y="125" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 16:38:01.277] 127.0.0.1 - - [29/Nov/2026 16:38:0│</text>
+<text x="12" y="108" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:20.717] Listening on http://127.0.0.1:8080│</text>
+<text x="12" y="125" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:20.833] 127.0.0.1 - - [29/Nov/2026 21:22:2│</text>
 <text x="12" y="142" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="159" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
@@ -349,8 +349,8 @@
 <text x="244" y="57" fill="#ffffff" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve">                                 │</text>
 <text x="20" y="74" fill="#ffffff" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
 <text x="12" y="91" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Logs - web──────────────────────────────────────────────────┐</text>
-<text x="12" y="108" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 16:38:01.164] Listening on http://127.0.0.1:8080│</text>
-<text x="12" y="125" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 16:38:01.277] 127.0.0.1 - - [29/Nov/2026 16:38:0│</text>
+<text x="12" y="108" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:20.717] Listening on http://127.0.0.1:8080│</text>
+<text x="12" y="125" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:20.833] 127.0.0.1 - - [29/Nov/2026 21:22:2│</text>
 <text x="12" y="142" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="159" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
@@ -366,5 +366,5 @@
 <text x="20" y="346" fill="#9fb0c2" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│↑/↓ PgUp/PgDn: Scroll | End: Latest | Tab: Switch | q: Quit │</text>
 <text x="20" y="363" fill="#9fb0c2" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
 </g>
-<a href="../../../scripts/capture/session.sh"><text id="caption" x="12" y="407" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="407" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
 </svg>

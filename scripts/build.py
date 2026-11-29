@@ -38,7 +38,7 @@ AI_CRAWLERS = [
     "Applebot-Extended", "Amazonbot", "cohere-ai", "DuckAssistBot", "MistralAI-User", "Meta-ExternalAgent",
 ]
 
-NAV_LINKS = [("docs", "Docs", "/docs/"), ("adapters", "Adapters", "/adapters/"), ("security", "Security", "/security/")]
+NAV_LINKS = [("docs", "Docs", "/docs/"), ("demos", "Demos", "/demos/"), ("adapters", "Adapters", "/adapters/"), ("security", "Security", "/security/")]
 
 
 def read(path):
@@ -781,6 +781,10 @@ def main():
     css = css.replace("/*DARK:tokens*/", "\n  ".join(dark), 1)
     write("assets/site.css", css)
     write("assets/site.js", read(SRC / "site.js"))
+    # terminal recordings (src/captures/rec, made by scripts/capture) are served as files
+    shutil.rmtree(ROOT / "assets" / "rec", ignore_errors=True)
+    for svg in sorted((SRC / "captures" / "rec").glob("*.svg")):
+        write("assets/rec/" + svg.name, read(svg))
 
     adapters = json.loads(read(SRC / "adapters.json"))
     counts = {
