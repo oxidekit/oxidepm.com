@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 658" role="img" aria-labelledby="title caption">
+<title id="title">List recorded job survivors</title>
+<style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
+<rect width="856" height="658" rx="8" fill="#e9e9ea"/>
+<g class="playback">
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="0.291812s"/>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="0.291812s" dur="1.098610s"/>
+<text x="12" y="23" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start reap.toml</text>
+<text x="12" y="40" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="40" fill="#1d1f20" textLength="176" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started batch (id: 1)</text>
+<text x="12" y="74" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 1 apps</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="1.390422s" fill="freeze"/>
+<text x="12" y="23" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start reap.toml</text>
+<text x="12" y="40" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="40" fill="#1d1f20" textLength="176" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started batch (id: 1)</text>
+<text x="12" y="74" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 1 apps</text>
+<text x="12" y="108" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm reap --list batch</text>
+<text x="12" y="125" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Reaper method: pgid/session scan</text>
+<text x="12" y="142" fill="#1d1f20" textLength="360" lengthAdjust="spacingAndGlyphs" xml:space="preserve">batch (id 1, group 34, session 34): PIDs [36]</text>
+</g>
+</g>
+<g class="still">
+<text x="12" y="23" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start reap.toml</text>
+<text x="12" y="40" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="40" fill="#1d1f20" textLength="176" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started batch (id: 1)</text>
+<text x="12" y="74" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 1 apps</text>
+<text x="12" y="108" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm reap --list batch</text>
+<text x="12" y="125" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Reaper method: pgid/session scan</text>
+<text x="12" y="142" fill="#1d1f20" textLength="360" lengthAdjust="spacingAndGlyphs" xml:space="preserve">batch (id 1, group 34, session 34): PIDs [36]</text>
+</g>
+<a href="../../../scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 658" role="img" aria-labelledby="title caption">
+<title id="title">Check the install and start the apps</title>
+<style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
+<rect width="856" height="658" rx="8" fill="#e9e9ea"/>
+<g class="playback">
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="0.416808s"/>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="0.416808s" dur="0.803155s"/>
+<text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.2</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="1.219963s" dur="0.802754s"/>
+<text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.2</text>
+<text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.2</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="2.022717s" dur="0.804968s"/>
+<text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.2</text>
+<text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.2</text>
+<text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
+<text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="2.827685s" dur="0.917964s"/>
+<text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.2</text>
+<text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.2</text>
+<text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
+<text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
+<text x="12" y="176" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
+<text x="12" y="193" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="193" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started web (id: 1)</text>
+<text x="12" y="210" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="210" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started worker (id: 2)</text>
+<text x="12" y="227" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="227" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started digest (id: 3)</text>
+<text x="12" y="261" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="3.745649s" fill="freeze"/>
+<text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.2</text>
+<text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.2</text>
+<text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
+<text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
+<text x="12" y="176" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
+<text x="12" y="193" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="193" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started web (id: 1)</text>
+<text x="12" y="210" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="210" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started worker (id: 2)</text>
+<text x="12" y="227" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="227" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started digest (id: 3)</text>
+<text x="12" y="261" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
+<text x="12" y="295" fill="#1d1f20" textLength="264" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ python3 /capture/observe.py web</text>
+<text x="12" y="312" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
+</g>
+</g>
+<g class="still">
+<text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.2</text>
+<text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.2</text>
+<text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
+<text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
+<text x="12" y="176" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
+<text x="12" y="193" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="193" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started web (id: 1)</text>
+<text x="12" y="210" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="210" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started worker (id: 2)</text>
+<text x="12" y="227" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="227" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started digest (id: 3)</text>
+<text x="12" y="261" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
+<text x="12" y="295" fill="#1d1f20" textLength="264" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ python3 /capture/observe.py web</text>
+<text x="12" y="312" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
+</g>
+<a href="../../../scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 658" role="img" aria-labelledby="title caption">
+<title id="title">OxidePM live process monitor</title>
+<style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
+<rect width="856" height="658" rx="8" fill="#1a2733"/>
+<text x="12" y="23" fill="#8ad4dc" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm top</text>
+<text x="100" y="23" fill="#e7e7ea" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> — 3 processes (3 running)</text>
+<text x="28" y="57" fill="#e7e7ea" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ID</text>
+<text x="60" y="57" fill="#e7e7ea" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">NAME</text>
+<text x="196" y="57" fill="#e7e7ea" opacity="0.76" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">STATUS</text>
+<text x="268" y="57" fill="#e7e7ea" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    CPU</text>
+<text x="332" y="57" fill="#e7e7ea" opacity="0.76" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">     MEM</text>
+<text x="404" y="57" fill="#e7e7ea" opacity="0.76" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">     PID</text>
+<text x="476" y="57" fill="#e7e7ea" opacity="0.76" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    UPTIME</text>
+<text x="12" y="74" fill="#e7e7ea" opacity="0.76" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────</text>
+<text x="12" y="91" fill="#e7e7ea" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    1 web</text>
+<text x="196" y="91" fill="#91d2ad" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
+<text x="244" y="91" fill="#e7e7ea" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    20.1M       33         2s</text>
+<text x="12" y="108" fill="#e7e7ea" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    2 worker</text>
+<text x="196" y="108" fill="#91d2ad" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
+<text x="244" y="108" fill="#e7e7ea" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.2M       35         2s</text>
+<text x="12" y="125" fill="#e7e7ea" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    3 digest</text>
+<text x="196" y="125" fill="#91d2ad" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
+<text x="244" y="125" fill="#e7e7ea" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.3M       34         2s</text>
+<text x="12" y="159" fill="#e7e7ea" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Refreshing every 2s — Ctrl+C to exit</text>
+<a href="../../../scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
+</svg>

@@ -1,0 +1,10 @@
+{"version": 2, "width": 104, "height": 36, "timestamp": 1795970260, "title": "An agent's request is denied", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "../../../scripts/capture/session.sh", "core_revision": "0221640f61097b9f911e138e97fcb445cb59225c"}
+[0.486494, "o", "$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3\r\n"]
+[0.492564, "o", "[2026-11-29 16:37:41.336] Listening on http://127.0.0.1:8080\r\n[2026-11-29 16:37:41.459] 127.0.0.1 - - [29/Nov/2026 16:37:41] \"GET / HTTP/1.1\" 200 -\r\n"]
+[0.492952, "o", "\r\n"]
+[1.295547, "o", "$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web\r\n"]
+[1.303089, "o", "\u001b[31m✗\u001b[0m ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person\r\nError: ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person\r\n"]
+[1.303479, "o", "\r\n"]
+[2.190265, "o", "$ oxidepm audit --security --actor ai:demo-agent --op stop\r\n"]
+[2.192635, "o", "2026-11-29T16:37:42.283Z #3      ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person web\r\n"]
+[2.192979, "o", "\r\n"]

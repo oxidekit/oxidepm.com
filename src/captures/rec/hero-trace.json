@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "caption": "Recorded from a real run",
+  "session_script": "../../../scripts/capture/session.sh",
+  "recording": "hero.cast",
+  "events": [
+    {
+      "event": "start",
+      "observed_at": "2026-11-29T16:36:41.736017Z",
+      "source": "oxidepmd log",
+      "data": "2026-11-29T16:36:41.736017Z  INFO oxidepmd::supervisor::actor: Started worker with PID 47"
+    },
+    {
+      "event": "online",
+      "observed_at": "2026-11-29T16:36:45.819759+00:00",
+      "source": "oxidepm status --json",
+      "data": {
+        "id": 2,
+        "name": "worker",
+        "state": "running",
+        "desired": "running",
+        "pid": 47,
+        "tree": {
+          "process_count": 1,
+          "cpu_percent": 0.0,
+          "memory_bytes": 19591168
+        },
+        "seconds_since_output": 4,
+        "restarts": 0,
+        "hold_reason": null,
+        "hold_until": null,
+        "wait_reason": null,
+        "health": {
+          "healthy": true,
+          "last_check_at": null,
+          "failures": 0
+        },
+        "last_exit": null
+      }
+    },
+    {
+      "event": "crash",
+      "observed_at": "2026-11-29T16:36:53.959508Z",
+      "source": "oxidepmd log",
+      "data": "2026-11-29T16:36:53.959508Z  WARN oxidepmd::supervisor::actor: Process worker exited unexpectedly (code Some(1), signal None, after 12.223419864s)"
+    },
+    {
+      "event": "backoff",
+      "observed_at": "2026-11-29T16:36:54.002605+00:00",
+      "source": "oxidepm status --json",
+      "data": {
+        "id": 2,
+        "name": "worker",
+        "state": "backoff",
+        "desired": "running",
+        "pid": null,
+        "tree": {
+          "process_count": 0,
+          "cpu_percent": 0.0,
+          "memory_bytes": 0
+        },
+        "seconds_since_output": null,
+        "restarts": 1,
+        "hold_reason": null,
+        "hold_until": null,
+        "wait_reason": null,
+        "health": {
+          "healthy": false,
+          "last_check_at": null,
+          "failures": 0
+        },
+        "last_exit": {
+          "code": 1,
+          "signal": null
+        }
+      }
+    },
+    {
+      "event": "restart",
+      "observed_at": "2026-11-29T16:36:56.961152Z",
+      "source": "oxidepmd log",
+      "data": "2026-11-29T16:36:56.961152Z  INFO oxidepmd::supervisor::actor: Restarting process worker (attempt 1)"
+    },
+    {
+      "event": "recovered",
+      "observed_at": "2026-11-29T16:36:58.056937+00:00",
+      "source": "oxidepm status --json",
+      "data": {
+        "id": 2,
+        "name": "worker",
+        "state": "running",
+        "desired": "running",
+        "pid": 81,
+        "tree": {
+          "process_count": 1,
+          "cpu_percent": 0.0,
+          "memory_bytes": 18632704
+        },
+        "seconds_since_output": 1,
+        "restarts": 1,
+        "hold_reason": null,
+        "hold_until": null,
+        "wait_reason": null,
+        "health": {
+          "healthy": true,
+          "last_check_at": null,
+          "failures": 0
+        },
+        "last_exit": {
+          "code": 1,
+          "signal": null
+        }
+      }
+    },
+    {
+      "event": "agent_denied",
+      "observed_at": "2026-11-29T16:37:14.217530+00:00",
+      "source": "oxidepm audit --security --json",
+      "data": {
+        "actor": {
+          "class": "ai",
+          "label": "demo-agent",
+          "pid": 99,
+          "uid": 1001,
+          "via": "agent"
+        },
+        "client_req": "63-1",
+        "decision": "deny",
+        "deny": {
+          "code": "E_PROTECTED",
+          "why": "ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person"
+        },
+        "dry_run": false,
+        "op": "stop",
+        "phase": "decision",
+        "req": "r13",
+        "selector": "web",
+        "seq": 3,
+        "tier": "caution",
+        "ts": "2026-11-29T16:37:10.153Z",
+        "v": 1
+      }
+    }
+  ]
+}

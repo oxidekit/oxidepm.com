@@ -1,0 +1,13 @@
+{"version": 2, "width": 104, "height": 36, "timestamp": 1795970257, "title": "Hold and release a worker", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "../../../scripts/capture/session.sh", "core_revision": "0221640f61097b9f911e138e97fcb445cb59225c"}
+[0.409864, "o", "$ oxidepm hold worker --reason maintenance\r\n"]
+[0.413671, "o", "\u001b[32m✓\u001b[0m Hold set for worker\r\n"]
+[0.414146, "o", "\r\n"]
+[1.216708, "o", "$ python3 /capture/observe.py hold maintenance\r\n"]
+[1.245263, "o", "{\"name\": \"worker\", \"state\": \"running\", \"hold_reason\": \"maintenance\"}\r\n"]
+[1.251164, "o", "\r\n"]
+[2.055388, "o", "$ oxidepm release worker\r\n"]
+[2.064266, "o", "\u001b[32m✓\u001b[0m Hold cleared for worker\r\n"]
+[2.068395, "o", "\r\n"]
+[2.870133, "o", "$ python3 /capture/observe.py hold\r\n"]
+[2.901751, "o", "{\"name\": \"worker\", \"state\": \"running\", \"hold_reason\": null}\r\n"]
+[2.90749, "o", "\r\n"]
