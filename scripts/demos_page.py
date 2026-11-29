@@ -28,7 +28,7 @@ RECS = [
     ("import-procfile", "A Procfile becomes apps",
      "Each Procfile entry becomes an app, grouped under one project, with PORT set.",
      "oxidepm import procfile", NEW, False),
-    ("reap-list", "Leftovers, found",
+    ("reap-list", "What a job left behind",
      "A batch job leaves a process behind. OxidePM finds it through the job's recorded session, never by name.",
      "oxidepm reap --list", NEW, False),
     ("status", "Status for people and scripts",
