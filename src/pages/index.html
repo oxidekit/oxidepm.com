@@ -29,40 +29,10 @@ path: /
       <p class="hm-fine">Installs {{release_version}} with the Node.js, Python, Go and Rust runtimes. <a href="/install.sh">Read the script</a> · <a href="/docs/getting-started/install/#verify-a-release-download">verify the download</a>.</p>
     </div>
 
-    <div class="hm-visual" aria-label="What OxidePM reports during a real session">
-      <figure class="hm-panel hm-panel-apps">
-        <header class="hm-panel-head">
-          <span class="hm-host">deploy@srv-01</span>
-          <span class="hm-pill hm-pill-ok"><i aria-hidden="true"></i>4 apps online</span>
-        </header>
-        <table class="hm-apps">
-          <thead><tr><th scope="col">App</th><th scope="col">Restarts</th><th scope="col">Memory</th><th scope="col">Uptime</th></tr></thead>
-          <tbody>
-            <tr><td><i class="dot ok" aria-hidden="true"></i>db</td><td>0</td><td>2.3M</td><td>5s</td></tr>
-            <tr><td><i class="dot ok" aria-hidden="true"></i>api</td><td>0</td><td>22.0M</td><td>5s</td></tr>
-            <tr><td><i class="dot ok" aria-hidden="true"></i>web</td><td>0</td><td>0B</td><td>0s</td></tr>
-            <tr class="hm-row-hot"><td><i class="dot ok" aria-hidden="true"></i>worker</td><td><b>2</b></td><td>0B</td><td>0s</td></tr>
-          </tbody>
-        </table>
-        <figcaption>From <code>oxidepm status</code></figcaption>
-      </figure>
-
-      <figure class="hm-panel hm-card hm-card-crash">
-        <div class="hm-card-icon warn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></div>
-        <div>
-          <p class="hm-card-title">worker crashed and came back</p>
-          <p class="hm-card-text">“Job failed. Exiting with code 1.” → backoff → “Worker restarted. Resuming the queue.”</p>
-        </div>
-      </figure>
-
-      <figure class="hm-panel hm-card hm-card-deny">
-        <div class="hm-card-icon bad" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg></div>
-        <div>
-          <p class="hm-card-title"><code>ai:demo-agent</code> → stop web</p>
-          <p class="hm-card-text"><span class="hm-pill hm-pill-bad">Denied · E_PROTECTED</span></p>
-          <p class="hm-card-text">A protected app is read-only for anything but a person.</p>
-        </div>
-      </figure>
+    <div class="hm-visual" aria-label="Output from a real oxidepm session">
+      {{window:status-table|pal=dark|class=hm-shot hm-shot-status}}
+      {{screen:crash-log|pal=dark|class=hm-shot hm-shot-crash}}
+      {{screen:denied-protected|pal=dark|class=hm-shot hm-shot-deny}}
     </div>
   </div>
 </section>
@@ -160,15 +130,7 @@ path: /
         <li><span class="hm-step">3</span><b>You decide</b><span>at a real terminal: type <code>approve</code></span></li>
         <li><span class="hm-step">4</span><b>Used once</b><span>audited from request to use</span></li>
       </ol>
-      <div class="hm-request">
-        <div class="hm-request-head"><span class="hm-pill hm-pill-warn">pending</span><code>apr_b09c…0246</code></div>
-        <dl>
-          <div><dt>Requester</dt><dd><code>ai:example-agent</code> (via agent)</dd></div>
-          <div><dt>Kind</dt><dd><code>docs.publish</code></dd></div>
-          <div><dt>Purpose</dt><dd>Publish the updated worker runbook</dd></div>
-        </dl>
-        <p class="hm-request-foot">From <code>oxidepm approvals show</code></p>
-      </div>
+      {{screen:approval-pending|pal=auto|class=hm-shot-approval}}
     </figure>
   </article>
 
@@ -198,17 +160,14 @@ path: /
     <span class="hm-eyebrow">The dashboard</span>
     <h2 id="ui-title" class="h-section hm-h2 hm-on-stage">Everything at a glance, right in your terminal.</h2>
     <div class="hm-ui-grid">
-      <figure class="hm-window">
-        <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm monit</span><span class="hm-window-tag">ui-tui adapter</span></div>
-        <img src="/assets/rec/tui-processes-dark.svg" width="856" height="267" alt="The OxidePM terminal dashboard listing web, worker and digest as running, asking: Stop 'web'? y/n" loading="lazy">
-      </figure>
+      {{window:tui-processes|pal=dark|class=hm-shot-ui}}
       <ul class="hm-ui-points">
         <li><b>Every app in one view</b><span>status, restarts, CPU, memory, uptime and port</span></li>
         <li><b>It asks before it stops</b><span>a stop waits for your y, and n cancels it</span></li>
         <li><b>Logs one key away</b><span>switch to an app's log and scroll back</span></li>
       </ul>
     </div>
-    <p class="hm-stage-note">A frame from a real recording. OxidePM has no web dashboard yet: the <code>ui-web</code> adapter serves a REST and WebSocket API.</p>
+    <p class="hm-stage-note">A frame from a real session, generated at build time. OxidePM has no web dashboard yet: the <code>ui-web</code> adapter serves a REST and WebSocket API.</p>
   </div>
 </section>
 
