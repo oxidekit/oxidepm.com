@@ -1,0 +1,4 @@
+{"version": 2, "width": 20, "height": 6, "timestamp": 1796091100, "title": "t", "env": {"TERM": "xterm-256color"}, "caption": "Recorded from a real run", "session_script": "https://example.invalid/s", "core_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+[0.1, "o", "$ oxidepm status\r\n"]
+[0.2, "o", "\u001b[1mweb\u001b[0m \u001b[32m\u25cf online\u001b[0m\r\n"]
+[0.3, "o", "\u001b[2mdone\u001b[0m \u001b[7mrev\u001b[0m <&>"]

@@ -1,0 +1,11 @@
+# Docs sources and pages that still show a typed terminal panel instead of a recorded screen.
+# One path per line. Remove a line when its panel is replaced; the build prints how many are left.
+src/docs/adapters/exporter-prometheus.md
+src/docs/ai-safety/protected-apps.md
+src/docs/commands/json-output.md
+src/docs/commands/overview.md
+src/docs/commands/start-stop-restart.md
+src/docs/configuration/config-file.md
+src/docs/configuration/dependencies.md
+src/docs/configuration/environment-and-hooks.md
+src/pages/404.html

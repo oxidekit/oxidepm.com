@@ -22,8 +22,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import screens  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
+OUT = ROOT  # where the site is written; python3 scripts/build.py --out DIR writes it elsewhere
 SITE = "https://oxidepm.com"
 GENERATED_DIRS = ["docs", "adapters", "security"]
 IMAGE = SITE + "/og-image.png"
@@ -46,7 +50,7 @@ def read(path):
 
 
 def write(rel, text):
-    out = ROOT / rel
+    out = OUT / rel
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
 
@@ -144,6 +148,16 @@ def captures_used(text):
             if opts.get("cap"):
                 names.append(opts["cap"])
     return [SRC / "captures" / (name + ".txt") for name in dict.fromkeys(names)]
+
+
+def screen_sources(text):
+    """The manifest and the recordings of the screens a source shows, for the sitemap dates."""
+    found = [SRC / "captures" / "screens" / "manifest.json"]
+    entries = {e["id"]: e for e in screens.load_manifest(ROOT).get("screens", [])}
+    for _, screen_id, _ in dict.fromkeys(screens.TOKEN.findall(text)):
+        if screen_id in entries:
+            found.append(SRC / "captures" / "screens" / entries[screen_id]["cast"])
+    return found
 
 
 def corners():
@@ -628,7 +642,7 @@ def llms_files(nav, flat, adapters):
     full = list(head)
     full += ["This file holds every documentation page of oxidepm.com in Markdown. Each page also has its own `.md` address next to its HTML address.", ""]
     for p in flat:
-        full += ["---", "", read(ROOT / (p["path"].strip("/") + ".md")).rstrip("\n"), ""]
+        full += ["---", "", read(OUT / (p["path"].strip("/") + ".md")).rstrip("\n"), ""]
     full += ["---", "", "# Adapters", "",
              "Details: %s/adapters/" % SITE, ""]
     for a in adapters:
@@ -769,9 +783,26 @@ def build_docs(site):
 
 # ---------------------------------------------------------------- main
 
-def main():
+def copy_static():
+    """A site written outside the repository still needs the files that are not generated."""
+    for name in ("favicon.svg", "install.sh", "og-image.png", "CNAME", ".nojekyll"):
+        if (ROOT / name).is_file():
+            shutil.copy2(ROOT / name, OUT / name)
+    shutil.rmtree(OUT / "assets" / "fonts", ignore_errors=True)
+    shutil.copytree(ROOT / "assets" / "fonts", OUT / "assets" / "fonts")
+
+
+def main(argv=None):
+    global OUT
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["--out"] and len(argv) == 2:
+        OUT = Path(argv[1]).resolve()
+        OUT.mkdir(parents=True, exist_ok=True)
+        copy_static()
+    elif argv:
+        raise SystemExit("usage: build.py [--out DIR]")
     for d in GENERATED_DIRS:
-        shutil.rmtree(ROOT / d, ignore_errors=True)
+        shutil.rmtree(OUT / d, ignore_errors=True)
 
     # styles: put the dark tokens in both places they are needed
     css = read(SRC / "site.css")
@@ -780,12 +811,17 @@ def main():
     css = css.replace("/*DARK:tokens*/", dark_block, 1)
     css = css.replace("/*DARK:tokens*/", "\n  ".join(dark), 1)
     css += read(SRC / "home.css")
+    css += screens.palette_css()
     write("assets/site.css", css)
     write("assets/site.js", read(SRC / "site.js"))
     # terminal recordings (src/captures/rec, made by scripts/capture) are served as files
-    shutil.rmtree(ROOT / "assets" / "rec", ignore_errors=True)
+    shutil.rmtree(OUT / "assets" / "rec", ignore_errors=True)
     for svg in sorted((SRC / "captures" / "rec").glob("*.svg")):
         write("assets/rec/" + svg.name, read(svg))
+    # the manifest of the generated screens is served next to the pages that show them
+    screens_dir = SRC / "captures" / "screens"
+    manifest = screens.load_manifest(ROOT)
+    write("assets/screens/manifest.json", read(screens_dir / "manifest.json"))
 
     adapters = json.loads(read(SRC / "adapters.json"))
     counts = {
@@ -808,8 +844,9 @@ def main():
     site = Site()
     for page_file in sorted((SRC / "pages").glob("*.html")):
         meta, body = split_front(read(page_file))
-        captures = captures_used(body)
-        body = fill(resolve_captures(body), values) if "{{" in body else body
+        captures = captures_used(body) + screen_sources(body)
+        if "{{" in body:
+            body = fill(screens.resolve(resolve_captures(body), RELEASE_VERSION, ROOT, manifest), values)
         path = meta["path"]
         sources = [page_file] + ([SRC / "adapters.json"] if path in ("/", "/adapters/") else [])
         if path in ("/", "/adapters/"):
@@ -842,6 +879,12 @@ def main():
     robots.append("Sitemap: %s/sitemap.xml" % SITE)
     write("robots.txt", "\n".join(robots) + "\n")
     print("built %d pages" % len(entries))
+    for warning in dict.fromkeys(screens.WARNINGS):
+        print(warning, file=sys.stderr)
+    problems = screens.verify(ROOT, OUT)
+    for problem in problems:
+        print("error: " + problem, file=sys.stderr)
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
