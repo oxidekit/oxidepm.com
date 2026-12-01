@@ -142,9 +142,10 @@
       "frame": {
         "contains": "Stop 'web'?"
       },
-      "captured_at": "2026-12-01T02:12:41Z",
+      "captured_at": "2026-12-01T02:17:31Z",
       "script": "scripts/capture/session.sh",
-      "kind": "generated"
+      "kind": "generated",
+      "tag": "ui-tui adapter"
     },
     {
       "id": "tui-processes",
@@ -154,14 +155,15 @@
         "oxidepm monit"
       ],
       "cols": 104,
-      "rows": 36,
+      "rows": 12,
       "since": "0.5.0",
       "frame": {
         "contains": "Stop 'web'?"
       },
-      "captured_at": "2026-12-01T02:12:26Z",
+      "captured_at": "2026-12-01T02:17:15Z",
       "script": "scripts/capture/session.sh",
-      "kind": "generated"
+      "kind": "generated",
+      "tag": "ui-tui adapter"
     }
   ]
 }

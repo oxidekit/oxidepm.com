@@ -63,10 +63,12 @@ SCREENS = {
     "hold-status": dict(title="A worker on hold", cols=80, rows=24,
                         shown=["oxidepm hold worker --reason maintenance", "oxidepm status"],
                         since="0.5.0", frame="last"),
-    "tui-processes": dict(title="The terminal dashboard asking before it stops an app", cols=104, rows=36,
-                          shown=["oxidepm monit"], since="0.5.0", frame={"contains": "Stop 'web'?"}),
+    "tui-processes": dict(title="The terminal dashboard asking before it stops an app", cols=104, rows=12,
+                          shown=["oxidepm monit"], since="0.5.0", frame={"contains": "Stop 'web'?"},
+                          tag="ui-tui adapter"),
     "tui-narrow": dict(title="The terminal dashboard on a narrow terminal", cols=64, rows=22,
-                       shown=["oxidepm monit"], since="0.5.0", frame={"contains": "Stop 'web'?"}),
+                       shown=["oxidepm monit"], since="0.5.0", frame={"contains": "Stop 'web'?"},
+                       tag="ui-tui adapter"),
 }
 SCREEN_PREFIX = "screen-"
 for _id, _screen in SCREENS.items():
@@ -313,6 +315,8 @@ def screen_entry(screen_id, rows, captured_at, binaries=None):
              "shown": screen["shown"], "cols": screen["cols"], "rows": rows, "since": screen["since"],
              "frame": screen["frame"], "captured_at": captured_at, "script": SESSION_SCRIPT,
              "kind": "generated"}
+    if screen.get("tag"):
+        entry["tag"] = screen["tag"]
     if binaries is not None:
         entry["binaries"] = binaries
     return entry
