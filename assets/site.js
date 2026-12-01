@@ -44,6 +44,10 @@
   flagScroll();
   window.addEventListener("resize", flagScroll);
   window.addEventListener("load", flagScroll);
+  if (window.ResizeObserver) {
+    var watcher = new ResizeObserver(flagScroll);
+    $$(".screen-scroll, .rec-scroll").forEach(function (el) { watcher.observe(el); });
+  }
 
   /* ---- replay a terminal recording (the SVG animations play once) ---- */
   $$("[data-replay]").forEach(function (b) {

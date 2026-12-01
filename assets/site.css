@@ -767,7 +767,7 @@ html * { font-variant-ligatures: none !important; font-feature-settings: "liga" 
 .hm-ui { padding-block: clamp(64px, 9vw, 112px); }
 .hm-on-stage { color: var(--stage-ink); }
 .hm-ui .hm-h2 { margin-bottom: clamp(28px, 4vw, 48px); }
-.hm-ui-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.hm-ui-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
 .hm-window { margin: 0; min-width: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--stage-line, var(--color-divider)); box-shadow: 0 30px 70px rgb(0 0 0 / .45); background: #1a2733; }
 .hm-window img { display: block; width: 100%; height: auto; }
 .hm-window-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; font-family: var(--font-mono); font-size: 12.5px; color: #a7b6c4; background: #111d27; border-bottom: 1px solid rgb(255 255 255 / .06); }
@@ -781,7 +781,7 @@ html * { font-variant-ligatures: none !important; font-feature-settings: "liga" 
 .hm-stage-note { margin: 28px 0 0; font-size: 14px; color: var(--stage-ink-2); max-width: 80ch; }
 
 /* recordings player */
-.hm-player { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); margin-top: clamp(28px, 4vw, 44px); align-items: start; }
+.hm-player { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); margin-top: clamp(28px, 4vw, 44px); align-items: start; }
 .hm-player-tabs { display: grid; gap: 8px; }
 .hm-player-tabs button {
   display: grid; gap: 3px; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer;

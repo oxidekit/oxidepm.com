@@ -1,7 +1,6 @@
-{"version": 2, "width": 100, "height": 24, "timestamp": 1796091119, "title": "An agent's stop of a protected app is denied", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68"}
-[1.176874, "o", "$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web\r\n"]
-[1.185458, "o", "\u001b[31m✗\u001b[0m ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person\r\n"]
-[1.185556, "o", "\r\n"]
-[2.109122, "o", "$ oxidepm audit --security --actor ai:demo-agent --op stop\r\n"]
-[2.114469, "o", "\u001b[2m2026-12-01T02:12:01.056Z #3     \u001b[0m\u001b[31m ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person web\u001b[0m\r\n"]
-[2.115311, "o", "\r\n"]
+{"version": 2, "width": 68, "height": 30, "timestamp": 1796093578, "title": "An agent's stop of a protected app is denied", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68"}
+[3.294765, "o", "$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web\r\n"]
+[3.303118, "o", "\u001b[31m✗\u001b[0m ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person\r\n\r\n"]
+[4.245562, "o", "$ oxidepm audit --security --actor ai:demo-agent --op stop\r\n"]
+[4.250261, "o", "\u001b[2m2026-12-01T02:53:01.675Z #3     \u001b[0m\u001b[31m ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person web\u001b[0m\r\n"]
+[4.250478, "o", "\r\n"]
