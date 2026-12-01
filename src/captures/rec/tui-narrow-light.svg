@@ -2,27 +2,26 @@
 <title id="title">OxidePM terminal dashboard on a narrow terminal</title>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
 <rect width="536" height="420" rx="8" fill="#e9e9ea"/>
-<text x="20" y="40" fill="#2b2b2d" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────┐</text>
-<text x="20" y="57" fill="#2b2b2d" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ Processes │ Details │</text>
-<text x="212" y="57" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Logs</text>
-<text x="244" y="57" fill="#2b2b2d" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve">                                 │</text>
-<text x="20" y="74" fill="#2b2b2d" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
-<text x="12" y="91" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Logs - web──────────────────────────────────────────────────┐</text>
-<text x="12" y="108" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:20.717] Listening on http://127.0.0.1:8080│</text>
-<text x="12" y="125" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:20.833] 127.0.0.1 - - [29/Nov/2026 21:22:2│</text>
-<text x="12" y="142" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
-<text x="12" y="159" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
-<text x="12" y="176" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
-<text x="12" y="193" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
-<text x="12" y="210" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
-<text x="12" y="261" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
-<text x="12" y="278" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
-<text x="12" y="295" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                            │</text>
-<text x="12" y="312" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> └────────────────────────────────────────────────────────────┘</text>
-<text x="20" y="329" fill="#5d5d60" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="346" fill="#5d5d60" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│↑/↓ PgUp/PgDn: Scroll | End: Latest | Tab: Switch | q: Quit │</text>
-<text x="20" y="363" fill="#5d5d60" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────┘</text>
+<text x="20" y="23" fill="#79501d" font-weight="700" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM Monitor</text>
+<text x="156" y="23" fill="#1d1f20" opacity="0.76" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Processes  Details</text>
+<rect x="316" y="10" width="48" height="17" fill="#416180"/>
+<text x="316" y="23" fill="#e9e9ea" font-weight="700" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Logs</text>
+<text x="380" y="23" fill="#1d1f20" opacity="0.76" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3 apps  3 running</text>
+<text x="20" y="40" fill="#1d1f20" opacity="0.76" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────</text>
+<text x="20" y="57" fill="#416180" font-weight="700" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Logs</text>
+<text x="60" y="57" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> - web</text>
+<text x="28" y="74" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-01 02:15:17.521]</text>
+<text x="228" y="74" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Listening on http://127.0.0.1:8080</text>
+<text x="28" y="91" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-01 02:15:17.653]</text>
+<text x="228" y="91" fill="#1d1f20" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 127.0.0.1 - - [01/Dec/2026 02:15:17</text>
+<text x="20" y="363" fill="#1d1f20" opacity="0.76" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────</text>
+<text x="20" y="380" fill="#416180" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↑↓ PgUp PgDn</text>
+<text x="116" y="380" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> scroll</text>
+<text x="196" y="380" fill="#416180" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">End</text>
+<text x="220" y="380" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> latest</text>
+<text x="300" y="380" fill="#416180" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">tab</text>
+<text x="324" y="380" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> switch</text>
+<text x="404" y="380" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">q</text>
+<text x="412" y="380" fill="#1d1f20" opacity="0.76" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> quit</text>
 <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="407" fill="#1d1f20">Recorded from a real run · Session script</text></a>
 </svg>

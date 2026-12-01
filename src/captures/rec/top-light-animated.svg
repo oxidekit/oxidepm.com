@@ -1,82 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 216" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 199" role="img" aria-labelledby="title caption">
 <title id="title">OxidePM live process monitor</title>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
-<rect width="856" height="216" rx="8" fill="#e9e9ea"/>
+<rect width="856" height="199" rx="8" fill="#e9e9ea"/>
 <g class="playback">
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.000000s" dur="1.312451s"/>
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="1.306548s"/>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="1.312451s" dur="2.005516s"/>
-<text x="12" y="23" fill="#27646c" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm top</text>
-<text x="100" y="23" fill="#1d1f20" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> — 3 processes (3 running)</text>
-<text x="28" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ID</text>
-<text x="60" y="57" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">NAME</text>
-<text x="196" y="57" fill="#1d1f20" opacity="0.76" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">STATUS</text>
-<text x="268" y="57" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    CPU</text>
-<text x="332" y="57" fill="#1d1f20" opacity="0.76" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">     MEM</text>
-<text x="404" y="57" fill="#1d1f20" opacity="0.76" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">     PID</text>
-<text x="476" y="57" fill="#1d1f20" opacity="0.76" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    UPTIME</text>
-<text x="12" y="74" fill="#1d1f20" opacity="0.76" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────</text>
-<text x="12" y="91" fill="#1d1f20" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    1 web</text>
-<text x="196" y="91" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="91" fill="#1d1f20" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%       0B       34</text>
-<text x="468" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">-</text>
-<text x="12" y="108" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    2 worker</text>
-<text x="196" y="108" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="108" fill="#1d1f20" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%       0B       35</text>
-<text x="468" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">-</text>
-<text x="12" y="125" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    3 digest</text>
-<text x="196" y="125" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="125" fill="#1d1f20" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%       0B       33</text>
-<text x="468" y="125" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">-</text>
-<text x="12" y="159" fill="#1d1f20" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Refreshing every 2s — Ctrl+C to exit</text>
+<set attributeName="visibility" to="visible" begin="1.306548s" dur="2.012642s"/>
+<text x="12" y="23" fill="#416180" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm top</text>
+<text x="108" y="23" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">— 3 processes (3 running)</text>
+<text x="12" y="57" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID</text>
+<text x="44" y="57" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">NAME</text>
+<text x="108" y="57" fill="#1d1f20" opacity="0.76" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">STATUS</text>
+<text x="188" y="57" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↺</text>
+<text x="220" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">CPU</text>
+<text x="260" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">MEM</text>
+<text x="300" y="57" fill="#1d1f20" opacity="0.76" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">UPTIME</text>
+<text x="364" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PID</text>
+<text x="404" y="57" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">MODE</text>
+<text x="20" y="74" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1</text>
+<text x="44" y="74" fill="#1d1f20" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">web</text>
+<text x="108" y="74" fill="#236442" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text x="188" y="74" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="74" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%   0B      0s</text>
+<text x="372" y="74" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">40</text>
+<text x="404" y="74" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="20" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2</text>
+<text x="44" y="91" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text x="108" y="91" fill="#236442" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text x="188" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%   0B      0s</text>
+<text x="372" y="91" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">39</text>
+<text x="404" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="20" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text x="44" y="108" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text x="108" y="108" fill="#236442" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text x="188" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="108" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%   0B      0s</text>
+<text x="372" y="108" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">38</text>
+<text x="404" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="12" y="142" fill="#1d1f20" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Refreshing every 2s — Ctrl+C to exit</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="3.317967s" fill="freeze"/>
-<text x="12" y="23" fill="#27646c" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm top</text>
-<text x="100" y="23" fill="#1d1f20" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> — 3 processes (3 running)</text>
-<text x="28" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ID</text>
-<text x="60" y="57" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">NAME</text>
-<text x="196" y="57" fill="#1d1f20" opacity="0.76" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">STATUS</text>
-<text x="268" y="57" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    CPU</text>
-<text x="332" y="57" fill="#1d1f20" opacity="0.76" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">     MEM</text>
-<text x="404" y="57" fill="#1d1f20" opacity="0.76" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">     PID</text>
-<text x="476" y="57" fill="#1d1f20" opacity="0.76" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    UPTIME</text>
-<text x="12" y="74" fill="#1d1f20" opacity="0.76" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────</text>
-<text x="12" y="91" fill="#1d1f20" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    1 web</text>
-<text x="196" y="91" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="91" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.8M       34         2s</text>
-<text x="12" y="108" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    2 worker</text>
-<text x="196" y="108" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="108" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.5M       35         2s</text>
-<text x="12" y="125" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    3 digest</text>
-<text x="196" y="125" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="125" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.1M       33         2s</text>
-<text x="12" y="159" fill="#1d1f20" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Refreshing every 2s — Ctrl+C to exit</text>
+<set attributeName="visibility" to="visible" begin="3.319190s" fill="freeze"/>
+<text x="12" y="23" fill="#416180" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm top</text>
+<text x="108" y="23" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">— 3 processes (3 running)</text>
+<text x="12" y="57" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID</text>
+<text x="44" y="57" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">NAME</text>
+<text x="108" y="57" fill="#1d1f20" opacity="0.76" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">STATUS</text>
+<text x="188" y="57" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↺</text>
+<text x="220" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">CPU</text>
+<text x="276" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">MEM</text>
+<text x="316" y="57" fill="#1d1f20" opacity="0.76" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">UPTIME</text>
+<text x="380" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PID</text>
+<text x="420" y="57" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">MODE</text>
+<text x="20" y="74" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1</text>
+<text x="44" y="74" fill="#1d1f20" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">web</text>
+<text x="108" y="74" fill="#236442" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text x="188" y="74" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="74" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  20.1M      2s</text>
+<text x="388" y="74" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">40</text>
+<text x="420" y="74" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="20" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2</text>
+<text x="44" y="91" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text x="108" y="91" fill="#236442" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text x="188" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="91" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.3M      2s</text>
+<text x="388" y="91" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">39</text>
+<text x="420" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="20" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text x="44" y="108" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text x="108" y="108" fill="#236442" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text x="188" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="108" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.5M      2s</text>
+<text x="388" y="108" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">38</text>
+<text x="420" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="12" y="142" fill="#1d1f20" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Refreshing every 2s — Ctrl+C to exit</text>
 </g>
 </g>
 <g class="still">
-<text x="12" y="23" fill="#27646c" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm top</text>
-<text x="100" y="23" fill="#1d1f20" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> — 3 processes (3 running)</text>
-<text x="28" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ID</text>
-<text x="60" y="57" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">NAME</text>
-<text x="196" y="57" fill="#1d1f20" opacity="0.76" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">STATUS</text>
-<text x="268" y="57" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    CPU</text>
-<text x="332" y="57" fill="#1d1f20" opacity="0.76" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">     MEM</text>
-<text x="404" y="57" fill="#1d1f20" opacity="0.76" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">     PID</text>
-<text x="476" y="57" fill="#1d1f20" opacity="0.76" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    UPTIME</text>
-<text x="12" y="74" fill="#1d1f20" opacity="0.76" textLength="560" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────</text>
-<text x="12" y="91" fill="#1d1f20" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    1 web</text>
-<text x="196" y="91" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="91" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.8M       34         2s</text>
-<text x="12" y="108" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    2 worker</text>
-<text x="196" y="108" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="108" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.5M       35         2s</text>
-<text x="12" y="125" fill="#1d1f20" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    3 digest</text>
-<text x="196" y="125" fill="#236442" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">online</text>
-<text x="244" y="125" fill="#1d1f20" textLength="296" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    0.0%    19.1M       33         2s</text>
-<text x="12" y="159" fill="#1d1f20" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Refreshing every 2s — Ctrl+C to exit</text>
+<text x="12" y="23" fill="#416180" font-weight="700" textLength="88" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm top</text>
+<text x="108" y="23" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">— 3 processes (3 running)</text>
+<text x="12" y="57" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID</text>
+<text x="44" y="57" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">NAME</text>
+<text x="108" y="57" fill="#1d1f20" opacity="0.76" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">STATUS</text>
+<text x="188" y="57" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↺</text>
+<text x="220" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">CPU</text>
+<text x="276" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">MEM</text>
+<text x="316" y="57" fill="#1d1f20" opacity="0.76" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">UPTIME</text>
+<text x="380" y="57" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PID</text>
+<text x="420" y="57" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">MODE</text>
+<text x="20" y="74" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1</text>
+<text x="44" y="74" fill="#1d1f20" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">web</text>
+<text x="108" y="74" fill="#236442" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text x="188" y="74" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="74" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  20.1M      2s</text>
+<text x="388" y="74" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">40</text>
+<text x="420" y="74" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="20" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2</text>
+<text x="44" y="91" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text x="108" y="91" fill="#236442" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text x="188" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="91" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.3M      2s</text>
+<text x="388" y="91" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">39</text>
+<text x="420" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="20" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text x="44" y="108" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text x="108" y="108" fill="#236442" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text x="188" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="108" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.5M      2s</text>
+<text x="388" y="108" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">38</text>
+<text x="420" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="12" y="142" fill="#1d1f20" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Refreshing every 2s — Ctrl+C to exit</text>
 </g>
-<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="203" fill="#1d1f20">Recorded from a real run · Session script</text></a>
+<a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="186" fill="#1d1f20">Recorded from a real run · Session script</text></a>
 </svg>

@@ -4,35 +4,45 @@
 <rect width="856" height="369" rx="8" fill="#1a2733"/>
 <g class="playback">
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.000000s" dur="1.691945s"/>
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="1.025132s"/>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="1.691945s" dur="0.805703s"/>
+<set attributeName="visibility" to="visible" begin="1.025132s" dur="0.818901s"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="2.497648s" dur="0.803267s"/>
+<set attributeName="visibility" to="visible" begin="1.844033s" dur="0.793345s"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
+<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="3.300915s" dur="0.807147s"/>
+<set attributeName="visibility" to="visible" begin="2.637378s" dur="0.808204s"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
+<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
 <text x="12" y="125" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
 <text x="12" y="142" fill="#e7e7ea" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="4.108062s" dur="0.991217s"/>
+<set attributeName="visibility" to="visible" begin="3.445582s" dur="0.055583s"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
+<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
+<text x="12" y="125" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
+<text x="12" y="142" fill="#e7e7ea" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
+<text x="12" y="176" fill="#e7e7ea" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="3.501165s" dur="0.990653s"/>
+<text x="12" y="23" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
+<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
+<text x="12" y="74" fill="#e7e7ea" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
+<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
 <text x="12" y="125" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
 <text x="12" y="142" fill="#e7e7ea" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
@@ -45,11 +55,11 @@
 <text x="12" y="261" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="5.099279s" fill="freeze"/>
+<set attributeName="visibility" to="visible" begin="4.491818s" fill="freeze"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
+<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
 <text x="12" y="125" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
 <text x="12" y="142" fill="#e7e7ea" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
@@ -66,9 +76,9 @@
 </g>
 <g class="still">
 <text x="12" y="23" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
+<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
 <text x="12" y="125" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
 <text x="12" y="142" fill="#e7e7ea" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>

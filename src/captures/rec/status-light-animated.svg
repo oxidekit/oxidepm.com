@@ -4,21 +4,18 @@
 <rect width="856" height="641" rx="8" fill="#e9e9ea"/>
 <g class="playback">
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.000000s" dur="0.849504s"/>
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="1.250909s"/>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.849504s" dur="0.806645s"/>
+<set attributeName="visibility" to="visible" begin="1.250909s" dur="0.807703s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="40" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬─────┬────────╮</text>
-<text x="12" y="57" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem │ uptime │</text>
-<text x="12" y="74" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼─────┼────────┤</text>
-<text x="12" y="91" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 34  │ 0 │ online │ 0.0% │ 0B  │ 0s     │</text>
-<text x="12" y="108" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 35  │ 0 │ online │ 0.0% │ 0B  │ 0s     │</text>
-<text x="12" y="125" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 33  │ 0 │ online │ 0.0% │ 0B  │ 0s     │</text>
-<text x="12" y="142" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴─────┴────────╯</text>
+<text x="12" y="40" fill="#1d1f20" textLength="408" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU  MEM  UPTIME  PID  MODE</text>
+<text x="12" y="57" fill="#1d1f20" textLength="400" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%   0B      0s   40  cmd</text>
+<text x="12" y="74" fill="#1d1f20" textLength="400" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.0%   0B      0s   38  cmd</text>
+<text x="12" y="91" fill="#1d1f20" textLength="400" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%   0B      0s   39  cmd</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="1.656149s" fill="freeze"/>
+<set attributeName="visibility" to="visible" begin="2.058612s" fill="freeze"/>
 <text x="12" y="23" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "hold_until": null,</text>
 <text x="12" y="40" fill="#1d1f20" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "wait_reason": null,</text>
 <text x="12" y="57" fill="#1d1f20" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "health": {</text>
@@ -33,7 +30,7 @@
 <text x="12" y="210" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "name": "digest",</text>
 <text x="12" y="227" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "state": "running",</text>
 <text x="12" y="244" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "desired": "running",</text>
-<text x="12" y="261" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "pid": 33,</text>
+<text x="12" y="261" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "pid": 39,</text>
 <text x="12" y="278" fill="#1d1f20" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "tree": {</text>
 <text x="12" y="295" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "process_count": 0,</text>
 <text x="12" y="312" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "cpu_percent": 0.0,</text>
@@ -70,7 +67,7 @@
 <text x="12" y="210" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "name": "digest",</text>
 <text x="12" y="227" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "state": "running",</text>
 <text x="12" y="244" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "desired": "running",</text>
-<text x="12" y="261" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "pid": 33,</text>
+<text x="12" y="261" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "pid": 39,</text>
 <text x="12" y="278" fill="#1d1f20" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "tree": {</text>
 <text x="12" y="295" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "process_count": 0,</text>
 <text x="12" y="312" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "cpu_percent": 0.0,</text>
