@@ -7,10 +7,17 @@ The page shows the dark recordings in window frames, captioned with what happens
 """
 import html
 import re
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build  # noqa: E402
+import screens  # noqa: E402
+
 site = Path(__file__).resolve().parent.parent
-NEW = "0.5.0"
+# the version the recordings were made with comes from the screens manifest, the release from build.py
+RECORDED = screens.load_manifest(site)["binaries"]["version"].split()[-1]
+NEW = screens.base(RECORDED)
 # name, outcome title, what happens, window title, new-in-0.5.0 tag, wide card
 RECS = [
     ("hero", "The short tour",
@@ -76,7 +83,7 @@ nav: demos
     <span class="hm-eyebrow">See it in action</span>
     <h1 id="demos-title" class="display hm-title">Real sessions, <span class="hm-title-2">recorded.</span></h1>
     <p class="hm-lede">Each recording was made by a <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> against a real OxidePM build in a fresh container. Nothing is mocked up. Select one to open it full size.</p>
-    <p class="hm-fine">Recorded with 0.5.0-rc.3, a pre-release. Items marked {NEW} are not in {{{{release_version}}}}, the current release; to try them, run <code>oxidepm update --version 0.5.0-rc.3</code>.</p>
+    <p class="hm-fine">Recorded with {RECORDED}{", a pre-release" if screens.is_prerelease(RECORDED, build.RELEASE_VERSION) else ""}. Items marked {NEW} are not in {{{{release_version}}}}, the current release; to try them, run <code>oxidepm update --version {RECORDED}</code>.</p>
   </div>
 </section>
 
