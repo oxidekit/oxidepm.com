@@ -4,35 +4,35 @@
 <rect width="856" height="641" rx="8" fill="#e9e9ea"/>
 <g class="playback">
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.000000s" dur="2.112115s"/>
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="4.736266s"/>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="2.112115s" dur="4.009162s"/>
+<set attributeName="visibility" to="visible" begin="4.736266s" dur="4.007606s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="6.121277s" dur="4.004019s"/>
+<set attributeName="visibility" to="visible" begin="8.743872s" dur="4.007728s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 <text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="10.125296s" dur="4.006044s"/>
+<set attributeName="visibility" to="visible" begin="12.751600s" dur="4.004442s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 <text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
 <text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
 <text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="14.131340s" dur="4.197164s"/>
+<set attributeName="visibility" to="visible" begin="16.756042s" dur="4.356669s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 <text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
 <text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
 <text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
 <text x="12" y="176" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
@@ -45,11 +45,29 @@
 <text x="12" y="261" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="18.328504s" dur="4.010546s"/>
+<set attributeName="visibility" to="visible" begin="21.112711s" dur="0.044759s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 <text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
+<text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
+<text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
+<text x="12" y="176" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
+<text x="12" y="193" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="193" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started web (id: 1)</text>
+<text x="12" y="210" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="210" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started worker (id: 2)</text>
+<text x="12" y="227" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="227" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started digest (id: 3)</text>
+<text x="12" y="261" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
+<text x="12" y="295" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ curl -s http://127.0.0.1:8080/</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="21.157470s" dur="4.003307s"/>
+<text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
+<text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
 <text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
 <text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
 <text x="12" y="176" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
@@ -64,38 +82,11 @@
 <text x="12" y="312" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="22.339050s" dur="4.005351s"/>
+<set attributeName="visibility" to="visible" begin="25.160777s" dur="4.006693s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
 <text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
-<text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
-<text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
-<text x="12" y="176" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
-<text x="12" y="193" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
-<text x="20" y="193" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started web (id: 1)</text>
-<text x="12" y="210" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
-<text x="20" y="210" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started worker (id: 2)</text>
-<text x="12" y="227" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
-<text x="20" y="227" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started digest (id: 3)</text>
-<text x="12" y="261" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
-<text x="12" y="295" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ curl -s http://127.0.0.1:8080/</text>
-<text x="12" y="312" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
-<text x="12" y="346" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="363" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
-<text x="12" y="380" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="414" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 8s     │</text>
-<text x="12" y="431" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 46  │ 0 │ online │ 0.0% │ 19.3M │ 8s     │</text>
-<text x="12" y="448" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 8s     │</text>
-<text x="12" y="465" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-</g>
-<g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="26.344401s" dur="0.091733s"/>
-<text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.3</text>
-<text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
 <text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
 <text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
 <text x="12" y="176" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
@@ -109,19 +100,70 @@
 <text x="12" y="295" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ curl -s http://127.0.0.1:8080/</text>
 <text x="12" y="312" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
 <text x="12" y="346" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="363" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
-<text x="12" y="380" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="414" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 8s     │</text>
-<text x="12" y="431" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 46  │ 0 │ online │ 0.0% │ 19.3M │ 8s     │</text>
-<text x="12" y="448" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 8s     │</text>
-<text x="12" y="465" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-<text x="12" y="499" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
+<text x="12" y="363" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="380" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M      8s   50  cmd</text>
+<text x="12" y="397" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.5%  19.4M      8s   51  cmd</text>
+<text x="12" y="414" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M      8s   49  cmd</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="26.436134s" dur="4.216548s"/>
+<set attributeName="visibility" to="visible" begin="29.167470s" dur="0.038446s"/>
+<text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
+<text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
+<text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
+<text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
+<text x="12" y="176" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
+<text x="12" y="193" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="193" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started web (id: 1)</text>
+<text x="12" y="210" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="210" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started worker (id: 2)</text>
+<text x="12" y="227" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="227" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started digest (id: 3)</text>
+<text x="12" y="261" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
+<text x="12" y="295" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ curl -s http://127.0.0.1:8080/</text>
+<text x="12" y="312" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
+<text x="12" y="346" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="363" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="380" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M      8s   50  cmd</text>
+<text x="12" y="397" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.5%  19.4M      8s   51  cmd</text>
+<text x="12" y="414" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M      8s   49  cmd</text>
+<text x="12" y="448" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="29.205916s" dur="4.114427s"/>
+<text x="12" y="23" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
+<text x="12" y="40" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
+<text x="12" y="74" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
+<text x="12" y="91" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
+<text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
+<text x="12" y="142" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
+<text x="12" y="176" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
+<text x="12" y="193" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="193" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started web (id: 1)</text>
+<text x="12" y="210" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="210" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started worker (id: 2)</text>
+<text x="12" y="227" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="227" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started digest (id: 3)</text>
+<text x="12" y="261" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
+<text x="12" y="295" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ curl -s http://127.0.0.1:8080/</text>
+<text x="12" y="312" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
+<text x="12" y="346" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="363" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="380" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M      8s   50  cmd</text>
+<text x="12" y="397" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.5%  19.4M      8s   51  cmd</text>
+<text x="12" y="414" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M      8s   49  cmd</text>
+<text x="12" y="448" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
+<text x="12" y="465" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="482" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS   ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="499" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online   0  0.0%  19.9M     12s   50  cmd</text>
+<text x="12" y="516" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  backoff  1  0.0%     0B      0s    -  cmd</text>
+<text x="12" y="533" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online   0  0.0%  19.2M     12s   49  cmd</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="33.320343s" dur="4.011705s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="40" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.3</text>
+<text x="12" y="40" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
 <text x="12" y="74" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
 <text x="12" y="91" fill="#1d1f20" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
 <text x="12" y="125" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
@@ -135,221 +177,209 @@
 <text x="12" y="244" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ curl -s http://127.0.0.1:8080/</text>
 <text x="12" y="261" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
 <text x="12" y="295" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="312" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
-<text x="12" y="329" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="346" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="363" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 8s     │</text>
-<text x="12" y="380" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 46  │ 0 │ online │ 0.0% │ 19.3M │ 8s     │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 8s     │</text>
-<text x="12" y="414" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-<text x="12" y="448" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
-<text x="12" y="465" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="482" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬─────────┬──────┬───────┬────────╮</text>
-<text x="12" y="499" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status  │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="516" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼─────────┼──────┼───────┼────────┤</text>
-<text x="12" y="533" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online  │ 0.0% │ 20.1M │ 12s    │</text>
-<text x="12" y="550" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ -   │ 1 │ backoff │ 0.0% │ 0B    │ 0s     │</text>
-<text x="12" y="567" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online  │ 0.0% │ 19.1M │ 12s    │</text>
-<text x="12" y="584" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴─────────┴──────┴───────┴────────╯</text>
+<text x="12" y="312" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="329" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M      8s   50  cmd</text>
+<text x="12" y="346" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.5%  19.4M      8s   51  cmd</text>
+<text x="12" y="363" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M      8s   49  cmd</text>
+<text x="12" y="397" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
+<text x="12" y="414" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="431" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS   ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="448" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online   0  0.0%  19.9M     12s   50  cmd</text>
+<text x="12" y="465" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  backoff  1  0.0%     0B      0s    -  cmd</text>
+<text x="12" y="482" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online   0  0.0%  19.2M     12s   49  cmd</text>
+<text x="12" y="516" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="533" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="550" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M     16s   50  cmd</text>
+<text x="12" y="567" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  1  0.0%  19.3M      1s   83  cmd</text>
+<text x="12" y="584" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M     16s   49  cmd</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="30.652682s" dur="4.008309s"/>
-<text x="12" y="23" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
-<text x="20" y="23" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started digest (id: 3)</text>
-<text x="12" y="57" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
-<text x="12" y="91" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ curl -s http://127.0.0.1:8080/</text>
-<text x="12" y="108" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
-<text x="12" y="142" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="159" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
-<text x="12" y="176" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="193" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="210" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 8s     │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 46  │ 0 │ online │ 0.0% │ 19.3M │ 8s     │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 8s     │</text>
-<text x="12" y="261" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-<text x="12" y="295" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
-<text x="12" y="312" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="329" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬─────────┬──────┬───────┬────────╮</text>
-<text x="12" y="346" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status  │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="363" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼─────────┼──────┼───────┼────────┤</text>
-<text x="12" y="380" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online  │ 0.0% │ 20.1M │ 12s    │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ -   │ 1 │ backoff │ 0.0% │ 0B    │ 0s     │</text>
-<text x="12" y="414" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online  │ 0.0% │ 19.1M │ 12s    │</text>
-<text x="12" y="431" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴─────────┴──────┴───────┴────────╯</text>
-<text x="12" y="465" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="482" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
-<text x="12" y="499" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="516" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="533" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 16s    │</text>
-<text x="12" y="550" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 81  │ 1 │ online │ 0.0% │ 19.6M │ 1s     │</text>
-<text x="12" y="567" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 16s    │</text>
-<text x="12" y="584" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
+<set attributeName="visibility" to="visible" begin="37.332048s" dur="4.013980s"/>
+<text x="12" y="40" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>
+<text x="12" y="57" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="57" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started web (id: 1)</text>
+<text x="12" y="74" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="74" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started worker (id: 2)</text>
+<text x="12" y="91" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="91" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started digest (id: 3)</text>
+<text x="12" y="125" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
+<text x="12" y="159" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ curl -s http://127.0.0.1:8080/</text>
+<text x="12" y="176" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
+<text x="12" y="210" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="227" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="244" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M      8s   50  cmd</text>
+<text x="12" y="261" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.5%  19.4M      8s   51  cmd</text>
+<text x="12" y="278" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M      8s   49  cmd</text>
+<text x="12" y="312" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
+<text x="12" y="329" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="346" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS   ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="363" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online   0  0.0%  19.9M     12s   50  cmd</text>
+<text x="12" y="380" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  backoff  1  0.0%     0B      0s    -  cmd</text>
+<text x="12" y="397" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online   0  0.0%  19.2M     12s   49  cmd</text>
+<text x="12" y="431" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="448" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="465" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M     16s   50  cmd</text>
+<text x="12" y="482" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  1  0.0%  19.3M      1s   83  cmd</text>
+<text x="12" y="499" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M     16s   49  cmd</text>
+<text x="12" y="533" fill="#1d1f20" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm logs worker --lines 8</text>
+<text x="12" y="550" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="550" fill="#1d1f20" textLength="456" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:41.887] Worker ready for the first job</text>
+<text x="12" y="567" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="567" fill="#1d1f20" textLength="472" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:54.130] Job failed. Exiting with code 1.</text>
+<text x="12" y="584" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="584" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:57.168] Worker restarted. Resuming the queue.</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="34.660991s" dur="4.010203s"/>
+<set attributeName="visibility" to="visible" begin="41.346028s" dur="4.013391s"/>
+<text x="12" y="40" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 3 apps</text>
+<text x="12" y="74" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ curl -s http://127.0.0.1:8080/</text>
+<text x="12" y="91" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
+<text x="12" y="125" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="142" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="159" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M      8s   50  cmd</text>
+<text x="12" y="176" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.5%  19.4M      8s   51  cmd</text>
+<text x="12" y="193" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M      8s   49  cmd</text>
+<text x="12" y="227" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
+<text x="12" y="244" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="261" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS   ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="278" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online   0  0.0%  19.9M     12s   50  cmd</text>
+<text x="12" y="295" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  backoff  1  0.0%     0B      0s    -  cmd</text>
+<text x="12" y="312" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online   0  0.0%  19.2M     12s   49  cmd</text>
+<text x="12" y="346" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="363" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="380" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M     16s   50  cmd</text>
+<text x="12" y="397" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  1  0.0%  19.3M      1s   83  cmd</text>
+<text x="12" y="414" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M     16s   49  cmd</text>
+<text x="12" y="448" fill="#1d1f20" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm logs worker --lines 8</text>
+<text x="12" y="465" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="465" fill="#1d1f20" textLength="456" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:41.887] Worker ready for the first job</text>
+<text x="12" y="482" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="482" fill="#1d1f20" textLength="472" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:54.130] Job failed. Exiting with code 1.</text>
+<text x="12" y="499" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="499" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:57.168] Worker restarted. Resuming the queue.</text>
+<text x="12" y="533" fill="#1d1f20" textLength="800" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3</text>
+<text x="12" y="550" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="550" fill="#1d1f20" textLength="488" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:41.887] Listening on http://127.0.0.1:8080</text>
+<text x="12" y="567" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="567" fill="#1d1f20" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:46.052] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -</text>
+<text x="12" y="584" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="584" fill="#1d1f20" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:46.113] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="45.359419s" dur="4.135894s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM demo is ready</text>
 <text x="12" y="57" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="74" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
-<text x="12" y="91" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="108" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="125" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 8s     │</text>
-<text x="12" y="142" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 46  │ 0 │ online │ 0.0% │ 19.3M │ 8s     │</text>
-<text x="12" y="159" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 8s     │</text>
-<text x="12" y="176" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-<text x="12" y="210" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
-<text x="12" y="227" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="244" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬─────────┬──────┬───────┬────────╮</text>
-<text x="12" y="261" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status  │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="278" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼─────────┼──────┼───────┼────────┤</text>
-<text x="12" y="295" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online  │ 0.0% │ 20.1M │ 12s    │</text>
-<text x="12" y="312" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ -   │ 1 │ backoff │ 0.0% │ 0B    │ 0s     │</text>
-<text x="12" y="329" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online  │ 0.0% │ 19.1M │ 12s    │</text>
-<text x="12" y="346" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴─────────┴──────┴───────┴────────╯</text>
-<text x="12" y="380" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="397" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
-<text x="12" y="414" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="431" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="448" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 16s    │</text>
-<text x="12" y="465" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 81  │ 1 │ online │ 0.0% │ 19.6M │ 1s     │</text>
-<text x="12" y="482" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 16s    │</text>
-<text x="12" y="499" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-<text x="12" y="533" fill="#1d1f20" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm logs worker --lines 8</text>
-<text x="12" y="550" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:55.337] Worker ready for the first job</text>
-<text x="12" y="567" fill="#1d1f20" textLength="464" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:07.538] Job failed. Exiting with code 1.</text>
-<text x="12" y="584" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:10.577] Worker restarted. Resuming the queue.</text>
+<text x="12" y="74" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="91" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M      8s   50  cmd</text>
+<text x="12" y="108" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.5%  19.4M      8s   51  cmd</text>
+<text x="12" y="125" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M      8s   49  cmd</text>
+<text x="12" y="159" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
+<text x="12" y="176" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="193" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS   ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="210" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online   0  0.0%  19.9M     12s   50  cmd</text>
+<text x="12" y="227" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  backoff  1  0.0%     0B      0s    -  cmd</text>
+<text x="12" y="244" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online   0  0.0%  19.2M     12s   49  cmd</text>
+<text x="12" y="278" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="295" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="312" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M     16s   50  cmd</text>
+<text x="12" y="329" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  1  0.0%  19.3M      1s   83  cmd</text>
+<text x="12" y="346" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M     16s   49  cmd</text>
+<text x="12" y="380" fill="#1d1f20" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm logs worker --lines 8</text>
+<text x="12" y="397" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="397" fill="#1d1f20" textLength="456" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:41.887] Worker ready for the first job</text>
+<text x="12" y="414" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="414" fill="#1d1f20" textLength="472" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:54.130] Job failed. Exiting with code 1.</text>
+<text x="12" y="431" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="431" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:57.168] Worker restarted. Resuming the queue.</text>
+<text x="12" y="465" fill="#1d1f20" textLength="800" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3</text>
+<text x="12" y="482" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="482" fill="#1d1f20" textLength="488" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:41.887] Listening on http://127.0.0.1:8080</text>
+<text x="12" y="499" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="499" fill="#1d1f20" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:46.052] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -</text>
+<text x="12" y="516" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="516" fill="#1d1f20" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:46.113] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -</text>
+<text x="12" y="550" fill="#1d1f20" textLength="720" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web</text>
+<text x="12" y="567" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✗</text>
+<text x="20" y="567" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a pers</text>
+<text x="12" y="584" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">on</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="38.671194s" dur="4.010020s"/>
-<text x="12" y="23" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="40" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 8s     │</text>
-<text x="12" y="57" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 46  │ 0 │ online │ 0.0% │ 19.3M │ 8s     │</text>
-<text x="12" y="74" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 8s     │</text>
-<text x="12" y="91" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-<text x="12" y="125" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
-<text x="12" y="142" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="159" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬─────────┬──────┬───────┬────────╮</text>
-<text x="12" y="176" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status  │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="193" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼─────────┼──────┼───────┼────────┤</text>
-<text x="12" y="210" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online  │ 0.0% │ 20.1M │ 12s    │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ -   │ 1 │ backoff │ 0.0% │ 0B    │ 0s     │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online  │ 0.0% │ 19.1M │ 12s    │</text>
-<text x="12" y="261" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴─────────┴──────┴───────┴────────╯</text>
-<text x="12" y="295" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="312" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
-<text x="12" y="329" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="346" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="363" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 16s    │</text>
-<text x="12" y="380" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 81  │ 1 │ online │ 0.0% │ 19.6M │ 1s     │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 16s    │</text>
-<text x="12" y="414" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-<text x="12" y="448" fill="#1d1f20" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm logs worker --lines 8</text>
-<text x="12" y="465" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:55.337] Worker ready for the first job</text>
-<text x="12" y="482" fill="#1d1f20" textLength="464" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:07.538] Job failed. Exiting with code 1.</text>
-<text x="12" y="499" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:10.577] Worker restarted. Resuming the queue.</text>
-<text x="12" y="533" fill="#1d1f20" textLength="800" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3</text>
-<text x="12" y="550" fill="#1d1f20" textLength="480" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:55.337] Listening on http://127.0.0.1:8080</text>
-<text x="12" y="567" fill="#1d1f20" textLength="680" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:59.482] 127.0.0.1 - - [29/Nov/2026 21:20:59] "GET / HTTP/1.1" 200 -</text>
-<text x="12" y="584" fill="#1d1f20" textLength="680" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:59.495] 127.0.0.1 - - [29/Nov/2026 21:20:59] "GET / HTTP/1.1" 200 -</text>
-</g>
-<g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="42.681214s" dur="4.073799s"/>
-<text x="12" y="23" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
-<text x="12" y="40" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="57" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬─────────┬──────┬───────┬────────╮</text>
-<text x="12" y="74" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status  │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="91" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼─────────┼──────┼───────┼────────┤</text>
-<text x="12" y="108" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online  │ 0.0% │ 20.1M │ 12s    │</text>
-<text x="12" y="125" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ -   │ 1 │ backoff │ 0.0% │ 0B    │ 0s     │</text>
-<text x="12" y="142" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online  │ 0.0% │ 19.1M │ 12s    │</text>
-<text x="12" y="159" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴─────────┴──────┴───────┴────────╯</text>
-<text x="12" y="193" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="210" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
-<text x="12" y="227" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="261" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 16s    │</text>
-<text x="12" y="278" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 81  │ 1 │ online │ 0.0% │ 19.6M │ 1s     │</text>
-<text x="12" y="295" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 16s    │</text>
-<text x="12" y="312" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-<text x="12" y="346" fill="#1d1f20" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm logs worker --lines 8</text>
-<text x="12" y="363" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:55.337] Worker ready for the first job</text>
-<text x="12" y="380" fill="#1d1f20" textLength="464" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:07.538] Job failed. Exiting with code 1.</text>
-<text x="12" y="397" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:10.577] Worker restarted. Resuming the queue.</text>
-<text x="12" y="431" fill="#1d1f20" textLength="800" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3</text>
-<text x="12" y="448" fill="#1d1f20" textLength="480" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:55.337] Listening on http://127.0.0.1:8080</text>
-<text x="12" y="465" fill="#1d1f20" textLength="680" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:59.482] 127.0.0.1 - - [29/Nov/2026 21:20:59] "GET / HTTP/1.1" 200 -</text>
-<text x="12" y="482" fill="#1d1f20" textLength="680" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:59.495] 127.0.0.1 - - [29/Nov/2026 21:20:59] "GET / HTTP/1.1" 200 -</text>
-<text x="12" y="516" fill="#1d1f20" textLength="720" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web</text>
-<text x="12" y="533" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✗</text>
-<text x="20" y="533" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a pers</text>
-<text x="12" y="550" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">on</text>
-<text x="12" y="567" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Error: ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a</text>
-<text x="12" y="584" fill="#1d1f20" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> person</text>
-</g>
-<g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="46.755013s" fill="freeze"/>
-<text x="12" y="23" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼─────────┼──────┼───────┼────────┤</text>
-<text x="12" y="40" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online  │ 0.0% │ 20.1M │ 12s    │</text>
-<text x="12" y="57" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ -   │ 1 │ backoff │ 0.0% │ 0B    │ 0s     │</text>
-<text x="12" y="74" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online  │ 0.0% │ 19.1M │ 12s    │</text>
-<text x="12" y="91" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴─────────┴──────┴───────┴────────╯</text>
-<text x="12" y="125" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="142" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
-<text x="12" y="159" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="176" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="193" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 16s    │</text>
-<text x="12" y="210" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 81  │ 1 │ online │ 0.0% │ 19.6M │ 1s     │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 16s    │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-<text x="12" y="278" fill="#1d1f20" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm logs worker --lines 8</text>
-<text x="12" y="295" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:55.337] Worker ready for the first job</text>
-<text x="12" y="312" fill="#1d1f20" textLength="464" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:07.538] Job failed. Exiting with code 1.</text>
-<text x="12" y="329" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:10.577] Worker restarted. Resuming the queue.</text>
-<text x="12" y="363" fill="#1d1f20" textLength="800" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3</text>
-<text x="12" y="380" fill="#1d1f20" textLength="480" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:55.337] Listening on http://127.0.0.1:8080</text>
-<text x="12" y="397" fill="#1d1f20" textLength="680" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:59.482] 127.0.0.1 - - [29/Nov/2026 21:20:59] "GET / HTTP/1.1" 200 -</text>
-<text x="12" y="414" fill="#1d1f20" textLength="680" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:59.495] 127.0.0.1 - - [29/Nov/2026 21:20:59] "GET / HTTP/1.1" 200 -</text>
-<text x="12" y="448" fill="#1d1f20" textLength="720" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web</text>
-<text x="12" y="465" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✗</text>
-<text x="20" y="465" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a pers</text>
-<text x="12" y="482" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">on</text>
-<text x="12" y="499" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Error: ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a</text>
-<text x="12" y="516" fill="#1d1f20" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> person</text>
+<set attributeName="visibility" to="visible" begin="49.495313s" fill="freeze"/>
+<text x="12" y="23" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M      8s   50  cmd</text>
+<text x="12" y="40" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.5%  19.4M      8s   51  cmd</text>
+<text x="12" y="57" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M      8s   49  cmd</text>
+<text x="12" y="91" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
+<text x="12" y="108" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="125" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS   ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="142" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online   0  0.0%  19.9M     12s   50  cmd</text>
+<text x="12" y="159" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  backoff  1  0.0%     0B      0s    -  cmd</text>
+<text x="12" y="176" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online   0  0.0%  19.2M     12s   49  cmd</text>
+<text x="12" y="210" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="227" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="244" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M     16s   50  cmd</text>
+<text x="12" y="261" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  1  0.0%  19.3M      1s   83  cmd</text>
+<text x="12" y="278" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M     16s   49  cmd</text>
+<text x="12" y="312" fill="#1d1f20" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm logs worker --lines 8</text>
+<text x="12" y="329" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="329" fill="#1d1f20" textLength="456" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:41.887] Worker ready for the first job</text>
+<text x="12" y="346" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="346" fill="#1d1f20" textLength="472" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:54.130] Job failed. Exiting with code 1.</text>
+<text x="12" y="363" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="363" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:57.168] Worker restarted. Resuming the queue.</text>
+<text x="12" y="397" fill="#1d1f20" textLength="800" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3</text>
+<text x="12" y="414" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="414" fill="#1d1f20" textLength="488" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:41.887] Listening on http://127.0.0.1:8080</text>
+<text x="12" y="431" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="431" fill="#1d1f20" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:46.052] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -</text>
+<text x="12" y="448" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="448" fill="#1d1f20" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:46.113] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -</text>
+<text x="12" y="482" fill="#1d1f20" textLength="720" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web</text>
+<text x="12" y="499" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✗</text>
+<text x="20" y="499" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a pers</text>
+<text x="12" y="516" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">on</text>
 <text x="12" y="550" fill="#1d1f20" textLength="464" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm audit --security --actor ai:demo-agent --op stop</text>
-<text x="12" y="567" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2026-11-29T21:21:23.847Z #3      ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not</text>
-<text x="12" y="584" fill="#1d1f20" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve">stop protected app(s): web. A protected app is read-only for anything but a person web</text>
+<text x="12" y="567" fill="#1d1f20" opacity="0.76" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2026-12-01T02:14:10.323Z #3</text>
+<text x="268" y="567" fill="#9e3333" textLength="568" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not</text>
+<text x="12" y="584" fill="#9e3333" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve">stop protected app(s): web. A protected app is read-only for anything but a person web</text>
 </g>
 </g>
 <g class="still">
-<text x="12" y="23" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼─────────┼──────┼───────┼────────┤</text>
-<text x="12" y="40" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online  │ 0.0% │ 20.1M │ 12s    │</text>
-<text x="12" y="57" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ -   │ 1 │ backoff │ 0.0% │ 0B    │ 0s     │</text>
-<text x="12" y="74" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online  │ 0.0% │ 19.1M │ 12s    │</text>
-<text x="12" y="91" fill="#1d1f20" textLength="528" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴─────────┴──────┴───────┴────────╯</text>
-<text x="12" y="125" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
-<text x="12" y="142" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╭────┬────────┬──────┬─────┬───┬────────┬──────┬───────┬────────╮</text>
-<text x="12" y="159" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ id │ name   │ mode │ pid │ ↺ │ status │ cpu  │ mem   │ uptime │</text>
-<text x="12" y="176" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">├────┼────────┼──────┼─────┼───┼────────┼──────┼───────┼────────┤</text>
-<text x="12" y="193" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  1 │ web    │ cmd  │ 45  │ 0 │ online │ 0.0% │ 20.1M │ 16s    │</text>
-<text x="12" y="210" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  2 │ worker │ cmd  │ 81  │ 1 │ online │ 0.0% │ 19.6M │ 1s     │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│  3 │ digest │ cmd  │ 44  │ 0 │ online │ 0.0% │ 19.1M │ 16s    │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">╰────┴────────┴──────┴─────┴───┴────────┴──────┴───────┴────────╯</text>
-<text x="12" y="278" fill="#1d1f20" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm logs worker --lines 8</text>
-<text x="12" y="295" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:55.337] Worker ready for the first job</text>
-<text x="12" y="312" fill="#1d1f20" textLength="464" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:07.538] Job failed. Exiting with code 1.</text>
-<text x="12" y="329" fill="#1d1f20" textLength="504" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:21:10.577] Worker restarted. Resuming the queue.</text>
-<text x="12" y="363" fill="#1d1f20" textLength="800" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3</text>
-<text x="12" y="380" fill="#1d1f20" textLength="480" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:55.337] Listening on http://127.0.0.1:8080</text>
-<text x="12" y="397" fill="#1d1f20" textLength="680" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:59.482] 127.0.0.1 - - [29/Nov/2026 21:20:59] "GET / HTTP/1.1" 200 -</text>
-<text x="12" y="414" fill="#1d1f20" textLength="680" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-11-29 21:20:59.495] 127.0.0.1 - - [29/Nov/2026 21:20:59] "GET / HTTP/1.1" 200 -</text>
-<text x="12" y="448" fill="#1d1f20" textLength="720" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web</text>
-<text x="12" y="465" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✗</text>
-<text x="20" y="465" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a pers</text>
-<text x="12" y="482" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">on</text>
-<text x="12" y="499" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Error: ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a</text>
-<text x="12" y="516" fill="#1d1f20" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> person</text>
+<text x="12" y="23" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M      8s   50  cmd</text>
+<text x="12" y="40" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.5%  19.4M      8s   51  cmd</text>
+<text x="12" y="57" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M      8s   49  cmd</text>
+<text x="12" y="91" fill="#1d1f20" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ touch worker.job</text>
+<text x="12" y="108" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="125" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS   ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="142" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online   0  0.0%  19.9M     12s   50  cmd</text>
+<text x="12" y="159" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  backoff  1  0.0%     0B      0s    -  cmd</text>
+<text x="12" y="176" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online   0  0.0%  19.2M     12s   49  cmd</text>
+<text x="12" y="210" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text x="12" y="227" fill="#1d1f20" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
+<text x="12" y="244" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M     16s   50  cmd</text>
+<text x="12" y="261" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  1  0.0%  19.3M      1s   83  cmd</text>
+<text x="12" y="278" fill="#1d1f20" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M     16s   49  cmd</text>
+<text x="12" y="312" fill="#1d1f20" textLength="248" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm logs worker --lines 8</text>
+<text x="12" y="329" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="329" fill="#1d1f20" textLength="456" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:41.887] Worker ready for the first job</text>
+<text x="12" y="346" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="346" fill="#1d1f20" textLength="472" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:54.130] Job failed. Exiting with code 1.</text>
+<text x="12" y="363" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="363" fill="#1d1f20" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:57.168] Worker restarted. Resuming the queue.</text>
+<text x="12" y="397" fill="#1d1f20" textLength="800" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3</text>
+<text x="12" y="414" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="414" fill="#1d1f20" textLength="488" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:41.887] Listening on http://127.0.0.1:8080</text>
+<text x="12" y="431" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="431" fill="#1d1f20" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:46.052] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -</text>
+<text x="12" y="448" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
+<text x="20" y="448" fill="#1d1f20" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:13:46.113] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -</text>
+<text x="12" y="482" fill="#1d1f20" textLength="720" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web</text>
+<text x="12" y="499" fill="#9e3333" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✗</text>
+<text x="20" y="499" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a pers</text>
+<text x="12" y="516" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">on</text>
 <text x="12" y="550" fill="#1d1f20" textLength="464" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm audit --security --actor ai:demo-agent --op stop</text>
-<text x="12" y="567" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2026-11-29T21:21:23.847Z #3      ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not</text>
-<text x="12" y="584" fill="#1d1f20" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve">stop protected app(s): web. A protected app is read-only for anything but a person web</text>
+<text x="12" y="567" fill="#1d1f20" opacity="0.76" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2026-12-01T02:14:10.323Z #3</text>
+<text x="268" y="567" fill="#9e3333" textLength="568" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not</text>
+<text x="12" y="584" fill="#9e3333" textLength="688" lengthAdjust="spacingAndGlyphs" xml:space="preserve">stop protected app(s): web. A protected app is read-only for anything but a person web</text>
 </g>
 <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="628" fill="#1d1f20">Recorded from a real run · Session script</text></a>
 </svg>

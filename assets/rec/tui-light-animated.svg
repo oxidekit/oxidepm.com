@@ -4,25 +4,25 @@
 <rect width="856" height="658" rx="8" fill="#e9e9ea"/>
 <g class="playback">
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.000000s" dur="2.397552s"/>
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="4.099657s"/>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="2.397552s" dur="1.024430s"/>
+<set attributeName="visibility" to="visible" begin="4.099657s" dur="1.607592s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="712" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Adapter   ui-tui 0.5.0-rc.3 (tool)   The terminal dashboard for the apps OxidePM manages.</text>
 <text x="12" y="40" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          oxidepm monit opens a full-screen dashboard on your terminal: the apps with their state, CPU a</text>
 <text x="12" y="57" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">nd memory, the details of the selected app, and its recent log lines. Stopping and restarting an app ask</text>
 <text x="12" y="74" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">s for y or n first. It can stop and restart apps (the lifecycle level), nothing else, and it runs only w</text>
 <text x="12" y="91" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">hile the dashboard is open.</text>
 <text x="12" y="108" fill="#1d1f20" textLength="360" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Source    /demo-bundle.tar.gz (pinned by you)</text>
-<text x="12" y="125" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Trust     pinned by you: sha256 43ef651a28cc597d4ef7f5d883fdf6713237653e8afaadaa388307aa53756ec8. Progra</text>
-<text x="12" y="142" fill="#1d1f20" textLength="696" lengthAdjust="spacingAndGlyphs" xml:space="preserve">m sha256 a6ea22f7ce6b4452922175c0e8a00554dd638b843b43c75ae416545df3a1877f. No signature</text>
+<text x="12" y="125" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Trust     pinned by you: sha256 fcad884e0413eae8aeb152aeb1cbc873b5b7eda5972a185adb2b450245b94f83. Progra</text>
+<text x="12" y="142" fill="#1d1f20" textLength="696" lengthAdjust="spacingAndGlyphs" xml:space="preserve">m sha256 e82881b7e3c10b67701fa0b521f638f5a5b4078fdf68422ae6d5ef1f6779c108. No signature</text>
 <text x="12" y="159" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Needs     host      may stop, restart and reload apps.</text>
 <text x="12" y="176" fill="#1d1f20" textLength="760" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          network   none.                               Enforced on this machine: yes (seccomp)</text>
 <text x="12" y="193" fill="#1d1f20" textLength="792" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          files     writes nothing.                     Enforced on this machine: yes (Landlock 10)</text>
 <text x="12" y="210" fill="#1d1f20" textLength="792" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          programs  none.                               Enforced on this machine: yes (Landlock 10)</text>
 <text x="12" y="227" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          memory    64 MiB.</text>
 <text x="12" y="244" fill="#1d1f20" textLength="344" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Adds      commands: monit (caution, writes)</text>
-<text x="12" y="261" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept c70083e6344a227b</text>
+<text x="12" y="261" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept 2f683260fc39010c</text>
 <text x="12" y="278" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Again, what it needs:</text>
 <text x="12" y="295" fill="#1d1f20" textLength="368" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  host      may stop, restart and reload apps.</text>
 <text x="12" y="312" fill="#1d1f20" textLength="696" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  network   none.                               Enforced on this machine: yes (seccomp)</text>
@@ -31,49 +31,22 @@
 <text x="12" y="363" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  memory    64 MiB.</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="3.421982s" dur="1.410085s"/>
+<set attributeName="visibility" to="visible" begin="5.707249s" dur="2.096559s"/>
 <text x="12" y="23" fill="#1d1f20" textLength="712" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Adapter   ui-tui 0.5.0-rc.3 (tool)   The terminal dashboard for the apps OxidePM manages.</text>
 <text x="12" y="40" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          oxidepm monit opens a full-screen dashboard on your terminal: the apps with their state, CPU a</text>
 <text x="12" y="57" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">nd memory, the details of the selected app, and its recent log lines. Stopping and restarting an app ask</text>
 <text x="12" y="74" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">s for y or n first. It can stop and restart apps (the lifecycle level), nothing else, and it runs only w</text>
 <text x="12" y="91" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">hile the dashboard is open.</text>
 <text x="12" y="108" fill="#1d1f20" textLength="360" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Source    /demo-bundle.tar.gz (pinned by you)</text>
-<text x="12" y="125" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Trust     pinned by you: sha256 43ef651a28cc597d4ef7f5d883fdf6713237653e8afaadaa388307aa53756ec8. Progra</text>
-<text x="12" y="142" fill="#1d1f20" textLength="696" lengthAdjust="spacingAndGlyphs" xml:space="preserve">m sha256 a6ea22f7ce6b4452922175c0e8a00554dd638b843b43c75ae416545df3a1877f. No signature</text>
+<text x="12" y="125" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Trust     pinned by you: sha256 fcad884e0413eae8aeb152aeb1cbc873b5b7eda5972a185adb2b450245b94f83. Progra</text>
+<text x="12" y="142" fill="#1d1f20" textLength="696" lengthAdjust="spacingAndGlyphs" xml:space="preserve">m sha256 e82881b7e3c10b67701fa0b521f638f5a5b4078fdf68422ae6d5ef1f6779c108. No signature</text>
 <text x="12" y="159" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Needs     host      may stop, restart and reload apps.</text>
 <text x="12" y="176" fill="#1d1f20" textLength="760" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          network   none.                               Enforced on this machine: yes (seccomp)</text>
 <text x="12" y="193" fill="#1d1f20" textLength="792" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          files     writes nothing.                     Enforced on this machine: yes (Landlock 10)</text>
 <text x="12" y="210" fill="#1d1f20" textLength="792" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          programs  none.                               Enforced on this machine: yes (Landlock 10)</text>
 <text x="12" y="227" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          memory    64 MiB.</text>
 <text x="12" y="244" fill="#1d1f20" textLength="344" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Adds      commands: monit (caution, writes)</text>
-<text x="12" y="261" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept c70083e6344a227b</text>
-<text x="12" y="278" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Again, what it needs:</text>
-<text x="12" y="295" fill="#1d1f20" textLength="368" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  host      may stop, restart and reload apps.</text>
-<text x="12" y="312" fill="#1d1f20" textLength="696" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  network   none.                               Enforced on this machine: yes (seccomp)</text>
-<text x="12" y="329" fill="#1d1f20" textLength="728" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  files     writes nothing.                     Enforced on this machine: yes (Landlock 10)</text>
-<text x="12" y="346" fill="#1d1f20" textLength="728" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  programs  none.                               Enforced on this machine: yes (Landlock 10)</text>
-<text x="12" y="363" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  memory    64 MiB.</text>
-<text x="12" y="380" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
-<text x="20" y="380" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Installed ui-tui 0.5.0-rc.3 (disabled, nothing runs). Enable it with: oxidepm adapter enable ui-tui --</text>
-<text x="12" y="397" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">accept c70083e6344a227b</text>
-</g>
-<g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="4.832067s" dur="1.105933s"/>
-<text x="12" y="23" fill="#1d1f20" textLength="712" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Adapter   ui-tui 0.5.0-rc.3 (tool)   The terminal dashboard for the apps OxidePM manages.</text>
-<text x="12" y="40" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          oxidepm monit opens a full-screen dashboard on your terminal: the apps with their state, CPU a</text>
-<text x="12" y="57" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">nd memory, the details of the selected app, and its recent log lines. Stopping and restarting an app ask</text>
-<text x="12" y="74" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">s for y or n first. It can stop and restart apps (the lifecycle level), nothing else, and it runs only w</text>
-<text x="12" y="91" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">hile the dashboard is open.</text>
-<text x="12" y="108" fill="#1d1f20" textLength="360" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Source    /demo-bundle.tar.gz (pinned by you)</text>
-<text x="12" y="125" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Trust     pinned by you: sha256 43ef651a28cc597d4ef7f5d883fdf6713237653e8afaadaa388307aa53756ec8. Progra</text>
-<text x="12" y="142" fill="#1d1f20" textLength="696" lengthAdjust="spacingAndGlyphs" xml:space="preserve">m sha256 a6ea22f7ce6b4452922175c0e8a00554dd638b843b43c75ae416545df3a1877f. No signature</text>
-<text x="12" y="159" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Needs     host      may stop, restart and reload apps.</text>
-<text x="12" y="176" fill="#1d1f20" textLength="760" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          network   none.                               Enforced on this machine: yes (seccomp)</text>
-<text x="12" y="193" fill="#1d1f20" textLength="792" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          files     writes nothing.                     Enforced on this machine: yes (Landlock 10)</text>
-<text x="12" y="210" fill="#1d1f20" textLength="792" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          programs  none.                               Enforced on this machine: yes (Landlock 10)</text>
-<text x="12" y="227" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          memory    64 MiB.</text>
-<text x="12" y="244" fill="#1d1f20" textLength="344" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Adds      commands: monit (caution, writes)</text>
-<text x="12" y="261" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept c70083e6344a227b</text>
+<text x="12" y="261" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept 2f683260fc39010c</text>
 <text x="12" y="278" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Again, what it needs:</text>
 <text x="12" y="295" fill="#1d1f20" textLength="368" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  host      may stop, restart and reload apps.</text>
 <text x="12" y="312" fill="#1d1f20" textLength="696" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  network   none.                               Enforced on this machine: yes (seccomp)</text>
@@ -82,394 +55,279 @@
 <text x="12" y="363" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  memory    64 MiB.</text>
 <text x="12" y="380" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
 <text x="20" y="380" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Installed ui-tui 0.5.0-rc.3 (disabled, nothing runs). Enable it with: oxidepm adapter enable ui-tui --</text>
-<text x="12" y="397" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">accept c70083e6344a227b</text>
+<text x="12" y="397" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">accept 2f683260fc39010c</text>
+</g>
+<g visibility="hidden">
+<set attributeName="visibility" to="visible" begin="7.803808s" dur="1.629010s"/>
+<text x="12" y="23" fill="#1d1f20" textLength="712" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Adapter   ui-tui 0.5.0-rc.3 (tool)   The terminal dashboard for the apps OxidePM manages.</text>
+<text x="12" y="40" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          oxidepm monit opens a full-screen dashboard on your terminal: the apps with their state, CPU a</text>
+<text x="12" y="57" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">nd memory, the details of the selected app, and its recent log lines. Stopping and restarting an app ask</text>
+<text x="12" y="74" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">s for y or n first. It can stop and restart apps (the lifecycle level), nothing else, and it runs only w</text>
+<text x="12" y="91" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">hile the dashboard is open.</text>
+<text x="12" y="108" fill="#1d1f20" textLength="360" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Source    /demo-bundle.tar.gz (pinned by you)</text>
+<text x="12" y="125" fill="#1d1f20" textLength="832" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Trust     pinned by you: sha256 fcad884e0413eae8aeb152aeb1cbc873b5b7eda5972a185adb2b450245b94f83. Progra</text>
+<text x="12" y="142" fill="#1d1f20" textLength="696" lengthAdjust="spacingAndGlyphs" xml:space="preserve">m sha256 e82881b7e3c10b67701fa0b521f638f5a5b4078fdf68422ae6d5ef1f6779c108. No signature</text>
+<text x="12" y="159" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Needs     host      may stop, restart and reload apps.</text>
+<text x="12" y="176" fill="#1d1f20" textLength="760" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          network   none.                               Enforced on this machine: yes (seccomp)</text>
+<text x="12" y="193" fill="#1d1f20" textLength="792" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          files     writes nothing.                     Enforced on this machine: yes (Landlock 10)</text>
+<text x="12" y="210" fill="#1d1f20" textLength="792" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          programs  none.                               Enforced on this machine: yes (Landlock 10)</text>
+<text x="12" y="227" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">          memory    64 MiB.</text>
+<text x="12" y="244" fill="#1d1f20" textLength="344" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Adds      commands: monit (caution, writes)</text>
+<text x="12" y="261" fill="#1d1f20" textLength="520" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Next      oxidepm adapter enable ui-tui --accept 2f683260fc39010c</text>
+<text x="12" y="278" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Again, what it needs:</text>
+<text x="12" y="295" fill="#1d1f20" textLength="368" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  host      may stop, restart and reload apps.</text>
+<text x="12" y="312" fill="#1d1f20" textLength="696" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  network   none.                               Enforced on this machine: yes (seccomp)</text>
+<text x="12" y="329" fill="#1d1f20" textLength="728" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  files     writes nothing.                     Enforced on this machine: yes (Landlock 10)</text>
+<text x="12" y="346" fill="#1d1f20" textLength="728" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  programs  none.                               Enforced on this machine: yes (Landlock 10)</text>
+<text x="12" y="363" fill="#1d1f20" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  memory    64 MiB.</text>
+<text x="12" y="380" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="380" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Installed ui-tui 0.5.0-rc.3 (disabled, nothing runs). Enable it with: oxidepm adapter enable ui-tui --</text>
+<text x="12" y="397" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">accept 2f683260fc39010c</text>
 <text x="12" y="414" fill="#236442" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
 <text x="20" y="414" fill="#1d1f20" textLength="440" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Enabled ui-tui 0.5.0-rc.3 (level lifecycle, scope all)</text>
 <text x="12" y="431" fill="#1d1f20" textLength="568" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  Enforced by the OS on this machine: network, fs_write, fs_read, spawn</text>
 <text x="12" y="448" fill="#1d1f20" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm monit</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="5.938000s" dur="0.711673s"/>
-<text x="20" y="40" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="57" fill="#2b2b2d" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="36" y="57" fill="#79501d" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Processes</text>
-<text x="108" y="57" fill="#2b2b2d" textLength="728" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │ Details │ Logs                                                                         │</text>
-<text x="20" y="74" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="12" y="91" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Processes───────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="12" y="108" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
-<text x="28" y="108" fill="#79501d" font-weight="700" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID</text>
-<text x="68" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Name</text>
-<text x="324" y="108" fill="#79501d" font-weight="700" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Runtime</text>
-<text x="388" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PID</text>
-<text x="452" y="108" fill="#79501d" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↺</text>
-<text x="484" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Status</text>
-<text x="572" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">CPU</text>
-<text x="636" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Mem</text>
-<text x="708" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Uptime</text>
-<text x="780" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Port</text>
-<text x="828" y="108" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="12" y="125" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="142" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
-<rect x="28" y="129" width="456" height="17" fill="#d4d4d7"/>
-<text x="28" y="142" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1    web                             cmd     33      0</text>
-<rect x="484" y="129" width="80" height="17" fill="#d4d4d7"/>
-<text x="484" y="142" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<rect x="564" y="129" width="264" height="17" fill="#d4d4d7"/>
-<text x="564" y="142" fill="#1d1f20" textLength="224" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.8M    5s       -</text>
-<text x="828" y="142" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="12" y="159" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │2    worker                          cmd     35      0</text>
-<text x="484" y="159" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<text x="564" y="159" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.5%    19.3M    5s       -     │</text>
-<text x="12" y="176" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │3    digest                          cmd     34      0</text>
-<text x="484" y="176" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<text x="564" y="176" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.1M    5s       -     │</text>
-<text x="12" y="193" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="210" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="261" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="278" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="295" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="312" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="329" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="346" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="363" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="380" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="414" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="431" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="448" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="465" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="482" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="499" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="516" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="533" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="550" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> └────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="20" y="567" fill="#5d5d60" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌────────────────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="584" fill="#5d5d60" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│↑/↓: Select | s: Stop | r: Restart | l: Logs | Tab: Switch | q: Quit                                │</text>
-<text x="20" y="601" fill="#5d5d60" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
+<set attributeName="visibility" to="visible" begin="9.432818s" dur="0.739044s"/>
+<text x="20" y="23" fill="#79501d" font-weight="700" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM Monitor</text>
+<rect x="156" y="10" width="88" height="17" fill="#416180"/>
+<text x="156" y="23" fill="#e9e9ea" font-weight="700" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Processes</text>
+<text x="244" y="23" fill="#1d1f20" opacity="0.76" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Details  Logs</text>
+<text x="700" y="23" fill="#1d1f20" opacity="0.76" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3 apps  3 running</text>
+<text x="20" y="40" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="57" fill="#1d1f20" opacity="0.76" textLength="544" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   ID  NAME    STATUS     ↺   CPU    MEM  UPTIME  PID  PORT  RUNTIME</text>
+<rect x="20" y="61" width="8" height="17" fill="#d4d4d7"/>
+<text x="20" y="74" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">▌</text>
+<rect x="28" y="61" width="112" height="17" fill="#d4d4d7"/>
+<text x="28" y="74" fill="#2b2b2d" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   1  web</text>
+<rect x="140" y="61" width="72" height="17" fill="#d4d4d7"/>
+<text x="140" y="74" fill="#236442" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<rect x="212" y="61" width="624" height="17" fill="#d4d4d7"/>
+<text x="212" y="74" fill="#2b2b2d" font-weight="700" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0  0.0%  20.2M      8s   38     -  cmd</text>
+<text x="44" y="91" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2</text>
+<text x="76" y="91" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text x="140" y="91" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text x="228" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="91" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.5%  19.3M      8s</text>
+<text x="420" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 40</text>
+<text x="460" y="91" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text x="508" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="44" y="108" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3</text>
+<text x="76" y="108" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text x="140" y="108" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text x="228" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="108" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.3M      8s</text>
+<text x="420" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 39</text>
+<text x="460" y="108" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text x="508" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="20" y="601" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="618" fill="#416180" font-weight="700" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↑↓</text>
+<text x="36" y="618" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> select</text>
+<text x="116" y="618" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">s</text>
+<text x="124" y="618" fill="#1d1f20" opacity="0.76" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> stop</text>
+<text x="188" y="618" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">r</text>
+<text x="196" y="618" fill="#1d1f20" opacity="0.76" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> restart</text>
+<text x="284" y="618" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">l</text>
+<text x="292" y="618" fill="#1d1f20" opacity="0.76" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> logs</text>
+<text x="356" y="618" fill="#416180" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">tab</text>
+<text x="380" y="618" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> switch</text>
+<text x="460" y="618" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">q</text>
+<text x="468" y="618" fill="#1d1f20" opacity="0.76" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> quit</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="6.649673s" dur="0.293178s"/>
-<text x="20" y="40" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="57" fill="#2b2b2d" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="36" y="57" fill="#79501d" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Processes</text>
-<text x="108" y="57" fill="#2b2b2d" textLength="728" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │ Details │ Logs                                                                         │</text>
-<text x="20" y="74" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="12" y="91" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Processes───────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="12" y="108" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
-<text x="28" y="108" fill="#79501d" font-weight="700" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID</text>
-<text x="68" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Name</text>
-<text x="324" y="108" fill="#79501d" font-weight="700" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Runtime</text>
-<text x="388" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PID</text>
-<text x="452" y="108" fill="#79501d" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↺</text>
-<text x="484" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Status</text>
-<text x="572" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">CPU</text>
-<text x="636" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Mem</text>
-<text x="708" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Uptime</text>
-<text x="780" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Port</text>
-<text x="828" y="108" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="12" y="125" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="142" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
-<rect x="28" y="129" width="456" height="17" fill="#d4d4d7"/>
-<text x="28" y="142" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1    web                             cmd     33      0</text>
-<rect x="484" y="129" width="80" height="17" fill="#d4d4d7"/>
-<text x="484" y="142" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<rect x="564" y="129" width="264" height="17" fill="#d4d4d7"/>
-<text x="564" y="142" fill="#1d1f20" textLength="224" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.8M    5s       -</text>
-<text x="828" y="142" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="12" y="159" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │2    worker                          cmd     35      0</text>
-<text x="484" y="159" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<text x="564" y="159" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.5%    19.3M    5s       -     │</text>
-<text x="12" y="176" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │3    digest                          cmd     34      0</text>
-<text x="484" y="176" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<text x="564" y="176" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.1M    5s       -     │</text>
-<text x="12" y="193" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="210" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="261" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="278" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="295" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="312" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="329" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="346" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="363" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="380" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="414" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="431" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="448" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="465" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="482" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="499" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="516" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="533" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="550" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> └────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="20" y="567" fill="#79501d" font-weight="700" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌────────────────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="584" fill="#79501d" font-weight="700" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│Stop 'web'? y/n                                                                                     │</text>
-<text x="20" y="601" fill="#79501d" font-weight="700" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
+<set attributeName="visibility" to="visible" begin="10.171862s" dur="0.267430s"/>
+<text x="20" y="23" fill="#79501d" font-weight="700" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM Monitor</text>
+<rect x="156" y="10" width="88" height="17" fill="#416180"/>
+<text x="156" y="23" fill="#e9e9ea" font-weight="700" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Processes</text>
+<text x="244" y="23" fill="#1d1f20" opacity="0.76" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Details  Logs</text>
+<text x="700" y="23" fill="#1d1f20" opacity="0.76" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3 apps  3 running</text>
+<text x="20" y="40" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="57" fill="#1d1f20" opacity="0.76" textLength="544" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   ID  NAME    STATUS     ↺   CPU    MEM  UPTIME  PID  PORT  RUNTIME</text>
+<rect x="20" y="61" width="8" height="17" fill="#d4d4d7"/>
+<text x="20" y="74" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">▌</text>
+<rect x="28" y="61" width="112" height="17" fill="#d4d4d7"/>
+<text x="28" y="74" fill="#2b2b2d" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   1  web</text>
+<rect x="140" y="61" width="72" height="17" fill="#d4d4d7"/>
+<text x="140" y="74" fill="#236442" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<rect x="212" y="61" width="624" height="17" fill="#d4d4d7"/>
+<text x="212" y="74" fill="#2b2b2d" font-weight="700" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0  0.0%  20.2M      8s   38     -  cmd</text>
+<text x="44" y="91" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2</text>
+<text x="76" y="91" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text x="140" y="91" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text x="228" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="91" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.5%  19.3M      8s</text>
+<text x="420" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 40</text>
+<text x="460" y="91" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text x="508" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="44" y="108" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3</text>
+<text x="76" y="108" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text x="140" y="108" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text x="228" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="108" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.3M      8s</text>
+<text x="420" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 39</text>
+<text x="460" y="108" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text x="508" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="20" y="601" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="618" fill="#79501d" font-weight="700" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Stop 'web'? y/n</text>
+<text x="140" y="618" fill="#1d1f20" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   y confirms, any other key cancels</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="6.942851s" dur="0.453508s"/>
-<text x="20" y="40" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="57" fill="#2b2b2d" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="36" y="57" fill="#79501d" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Processes</text>
-<text x="108" y="57" fill="#2b2b2d" textLength="728" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │ Details │ Logs                                                                         │</text>
-<text x="20" y="74" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="12" y="91" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Processes───────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="12" y="108" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
-<text x="28" y="108" fill="#79501d" font-weight="700" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID</text>
-<text x="68" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Name</text>
-<text x="324" y="108" fill="#79501d" font-weight="700" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Runtime</text>
-<text x="388" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PID</text>
-<text x="452" y="108" fill="#79501d" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↺</text>
-<text x="484" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Status</text>
-<text x="572" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">CPU</text>
-<text x="636" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Mem</text>
-<text x="708" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Uptime</text>
-<text x="780" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Port</text>
-<text x="828" y="108" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="12" y="125" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="142" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
-<rect x="28" y="129" width="456" height="17" fill="#d4d4d7"/>
-<text x="28" y="142" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1    web                             cmd     33      0</text>
-<rect x="484" y="129" width="80" height="17" fill="#d4d4d7"/>
-<text x="484" y="142" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<rect x="564" y="129" width="264" height="17" fill="#d4d4d7"/>
-<text x="564" y="142" fill="#1d1f20" textLength="224" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.8M    6s       -</text>
-<text x="828" y="142" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="12" y="159" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │2    worker                          cmd     35      0</text>
-<text x="484" y="159" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<text x="564" y="159" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.3M    6s       -     │</text>
-<text x="12" y="176" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │3    digest                          cmd     34      0</text>
-<text x="484" y="176" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<text x="564" y="176" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.1M    6s       -     │</text>
-<text x="12" y="193" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="210" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="261" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="278" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="295" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="312" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="329" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="346" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="363" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="380" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="414" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="431" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="448" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="465" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="482" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="499" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="516" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="533" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="550" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> └────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="20" y="567" fill="#79501d" font-weight="700" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌────────────────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="584" fill="#79501d" font-weight="700" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│Stop 'web'? y/n                                                                                     │</text>
-<text x="20" y="601" fill="#79501d" font-weight="700" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
+<set attributeName="visibility" to="visible" begin="10.439292s" dur="0.459893s"/>
+<text x="20" y="23" fill="#79501d" font-weight="700" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM Monitor</text>
+<rect x="156" y="10" width="88" height="17" fill="#416180"/>
+<text x="156" y="23" fill="#e9e9ea" font-weight="700" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Processes</text>
+<text x="244" y="23" fill="#1d1f20" opacity="0.76" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Details  Logs</text>
+<text x="700" y="23" fill="#1d1f20" opacity="0.76" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3 apps  3 running</text>
+<text x="20" y="40" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="57" fill="#1d1f20" opacity="0.76" textLength="544" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   ID  NAME    STATUS     ↺   CPU    MEM  UPTIME  PID  PORT  RUNTIME</text>
+<rect x="20" y="61" width="8" height="17" fill="#d4d4d7"/>
+<text x="20" y="74" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">▌</text>
+<rect x="28" y="61" width="112" height="17" fill="#d4d4d7"/>
+<text x="28" y="74" fill="#2b2b2d" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   1  web</text>
+<rect x="140" y="61" width="72" height="17" fill="#d4d4d7"/>
+<text x="140" y="74" fill="#236442" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<rect x="212" y="61" width="624" height="17" fill="#d4d4d7"/>
+<text x="212" y="74" fill="#2b2b2d" font-weight="700" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0  0.0%  20.2M      9s   38     -  cmd</text>
+<text x="44" y="91" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2</text>
+<text x="76" y="91" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text x="140" y="91" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text x="228" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="91" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.5%  19.3M      9s</text>
+<text x="420" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 40</text>
+<text x="460" y="91" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text x="508" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="44" y="108" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3</text>
+<text x="76" y="108" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text x="140" y="108" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text x="228" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="108" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.3M      9s</text>
+<text x="420" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 39</text>
+<text x="460" y="108" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text x="508" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="20" y="601" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="618" fill="#79501d" font-weight="700" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Stop 'web'? y/n</text>
+<text x="140" y="618" fill="#1d1f20" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   y confirms, any other key cancels</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="7.396359s" dur="0.547085s"/>
-<text x="20" y="40" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="57" fill="#2b2b2d" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="36" y="57" fill="#79501d" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Processes</text>
-<text x="108" y="57" fill="#2b2b2d" textLength="728" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │ Details │ Logs                                                                         │</text>
-<text x="20" y="74" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="12" y="91" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Processes───────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="12" y="108" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
-<text x="28" y="108" fill="#79501d" font-weight="700" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID</text>
-<text x="68" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Name</text>
-<text x="324" y="108" fill="#79501d" font-weight="700" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Runtime</text>
-<text x="388" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PID</text>
-<text x="452" y="108" fill="#79501d" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↺</text>
-<text x="484" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Status</text>
-<text x="572" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">CPU</text>
-<text x="636" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Mem</text>
-<text x="708" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Uptime</text>
-<text x="780" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Port</text>
-<text x="828" y="108" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="12" y="125" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="142" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
-<rect x="28" y="129" width="456" height="17" fill="#d4d4d7"/>
-<text x="28" y="142" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1    web                             cmd     33      0</text>
-<rect x="484" y="129" width="80" height="17" fill="#d4d4d7"/>
-<text x="484" y="142" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<rect x="564" y="129" width="264" height="17" fill="#d4d4d7"/>
-<text x="564" y="142" fill="#1d1f20" textLength="224" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.8M    6s       -</text>
-<text x="828" y="142" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="12" y="159" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │2    worker                          cmd     35      0</text>
-<text x="484" y="159" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<text x="564" y="159" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.3M    6s       -     │</text>
-<text x="12" y="176" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │3    digest                          cmd     34      0</text>
-<text x="484" y="176" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<text x="564" y="176" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.1M    6s       -     │</text>
-<text x="12" y="193" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="210" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="261" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="278" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="295" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="312" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="329" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="346" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="363" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="380" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="414" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="431" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="448" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="465" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="482" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="499" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="516" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="533" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="550" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> └────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="20" y="567" fill="#236442" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌────────────────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="584" fill="#236442" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│cancelled                                                                                           │</text>
-<text x="20" y="601" fill="#236442" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
+<set attributeName="visibility" to="visible" begin="10.899185s" dur="0.539350s"/>
+<text x="20" y="23" fill="#79501d" font-weight="700" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM Monitor</text>
+<rect x="156" y="10" width="88" height="17" fill="#416180"/>
+<text x="156" y="23" fill="#e9e9ea" font-weight="700" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Processes</text>
+<text x="244" y="23" fill="#1d1f20" opacity="0.76" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Details  Logs</text>
+<text x="700" y="23" fill="#1d1f20" opacity="0.76" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3 apps  3 running</text>
+<text x="20" y="40" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="57" fill="#1d1f20" opacity="0.76" textLength="544" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   ID  NAME    STATUS     ↺   CPU    MEM  UPTIME  PID  PORT  RUNTIME</text>
+<rect x="20" y="61" width="8" height="17" fill="#d4d4d7"/>
+<text x="20" y="74" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">▌</text>
+<rect x="28" y="61" width="112" height="17" fill="#d4d4d7"/>
+<text x="28" y="74" fill="#2b2b2d" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   1  web</text>
+<rect x="140" y="61" width="72" height="17" fill="#d4d4d7"/>
+<text x="140" y="74" fill="#236442" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<rect x="212" y="61" width="624" height="17" fill="#d4d4d7"/>
+<text x="212" y="74" fill="#2b2b2d" font-weight="700" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0  0.0%  20.2M      9s   38     -  cmd</text>
+<text x="44" y="91" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2</text>
+<text x="76" y="91" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text x="140" y="91" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text x="228" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="91" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.5%  19.3M      9s</text>
+<text x="420" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 40</text>
+<text x="460" y="91" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text x="508" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="44" y="108" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3</text>
+<text x="76" y="108" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text x="140" y="108" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text x="228" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="108" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.3M      9s</text>
+<text x="420" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 39</text>
+<text x="460" y="108" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text x="508" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="20" y="601" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="618" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cancelled</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="7.943444s" dur="0.202301s"/>
-<text x="20" y="40" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="57" fill="#2b2b2d" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="36" y="57" fill="#79501d" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Processes</text>
-<text x="108" y="57" fill="#2b2b2d" textLength="728" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │ Details │ Logs                                                                         │</text>
-<text x="20" y="74" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="12" y="91" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Processes───────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="12" y="108" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
-<text x="28" y="108" fill="#79501d" font-weight="700" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID</text>
-<text x="68" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Name</text>
-<text x="324" y="108" fill="#79501d" font-weight="700" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Runtime</text>
-<text x="388" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PID</text>
-<text x="452" y="108" fill="#79501d" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↺</text>
-<text x="484" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Status</text>
-<text x="572" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">CPU</text>
-<text x="636" y="108" fill="#79501d" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Mem</text>
-<text x="708" y="108" fill="#79501d" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Uptime</text>
-<text x="780" y="108" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Port</text>
-<text x="828" y="108" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="12" y="125" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="142" fill="#1d1f20" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │</text>
-<rect x="28" y="129" width="456" height="17" fill="#d4d4d7"/>
-<text x="28" y="142" fill="#1d1f20" textLength="432" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1    web                             cmd     33      0</text>
-<rect x="484" y="129" width="80" height="17" fill="#d4d4d7"/>
-<text x="484" y="142" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<rect x="564" y="129" width="264" height="17" fill="#d4d4d7"/>
-<text x="564" y="142" fill="#1d1f20" textLength="224" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.8M    7s       -</text>
-<text x="828" y="142" fill="#1d1f20" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
-<text x="12" y="159" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │2    worker                          cmd     35      0</text>
-<text x="484" y="159" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<text x="564" y="159" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.3M    7s       -     │</text>
-<text x="12" y="176" fill="#1d1f20" textLength="448" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │3    digest                          cmd     34      0</text>
-<text x="484" y="176" fill="#236442" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve">running</text>
-<text x="564" y="176" fill="#1d1f20" textLength="272" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 0.0%    19.1M    7s       -     │</text>
-<text x="12" y="193" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="210" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="261" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="278" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="295" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="312" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="329" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="346" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="363" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="380" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="414" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="431" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="448" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="465" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="482" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="499" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="516" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="533" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="550" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> └────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="20" y="567" fill="#236442" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌────────────────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="584" fill="#236442" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│cancelled                                                                                           │</text>
-<text x="20" y="601" fill="#236442" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
+<set attributeName="visibility" to="visible" begin="11.438535s" dur="0.206144s"/>
+<text x="20" y="23" fill="#79501d" font-weight="700" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM Monitor</text>
+<rect x="156" y="10" width="88" height="17" fill="#416180"/>
+<text x="156" y="23" fill="#e9e9ea" font-weight="700" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Processes</text>
+<text x="244" y="23" fill="#1d1f20" opacity="0.76" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Details  Logs</text>
+<text x="700" y="23" fill="#1d1f20" opacity="0.76" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3 apps  3 running</text>
+<text x="20" y="40" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="57" fill="#1d1f20" opacity="0.76" textLength="544" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   ID  NAME    STATUS     ↺   CPU    MEM  UPTIME  PID  PORT  RUNTIME</text>
+<rect x="20" y="61" width="8" height="17" fill="#d4d4d7"/>
+<text x="20" y="74" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">▌</text>
+<rect x="28" y="61" width="112" height="17" fill="#d4d4d7"/>
+<text x="28" y="74" fill="#2b2b2d" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   1  web</text>
+<rect x="140" y="61" width="72" height="17" fill="#d4d4d7"/>
+<text x="140" y="74" fill="#236442" font-weight="700" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<rect x="212" y="61" width="624" height="17" fill="#d4d4d7"/>
+<text x="212" y="74" fill="#2b2b2d" font-weight="700" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0  0.0%  20.2M     10s   38     -  cmd</text>
+<text x="44" y="91" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2</text>
+<text x="76" y="91" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text x="140" y="91" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text x="228" y="91" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="91" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.3M     10s</text>
+<text x="420" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 40</text>
+<text x="460" y="91" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text x="508" y="91" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="44" y="108" fill="#1d1f20" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3</text>
+<text x="76" y="108" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text x="140" y="108" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text x="228" y="108" fill="#1d1f20" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="108" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.3M     10s</text>
+<text x="420" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 39</text>
+<text x="460" y="108" fill="#1d1f20" opacity="0.76" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text x="508" y="108" fill="#1d1f20" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text x="20" y="601" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="618" fill="#236442" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cancelled</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="8.145745s" fill="freeze"/>
-<text x="20" y="40" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="57" fill="#2b2b2d" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ Processes │ Details │</text>
-<text x="212" y="57" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Logs</text>
-<text x="244" y="57" fill="#2b2b2d" textLength="592" lengthAdjust="spacingAndGlyphs" xml:space="preserve">                                                                         │</text>
-<text x="20" y="74" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="12" y="91" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Logs - web──────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="12" y="108" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:10.324] Listening on http://127.0.0.1:8080                                        │</text>
-<text x="12" y="125" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:10.436] 127.0.0.1 - - [29/Nov/2026 21:22:10] "GET / HTTP/1.1" 200 -               │</text>
-<text x="12" y="142" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="159" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="176" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="193" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="210" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="261" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="278" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="295" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="312" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="329" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="346" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="363" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="380" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="414" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="431" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="448" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="465" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="482" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="499" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="516" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="533" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="550" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> └────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="20" y="567" fill="#5d5d60" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌────────────────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="584" fill="#5d5d60" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│↑/↓ PgUp/PgDn: Scroll | End: Latest | Tab: Switch | q: Quit                                         │</text>
-<text x="20" y="601" fill="#5d5d60" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
+<set attributeName="visibility" to="visible" begin="11.644679s" fill="freeze"/>
+<text x="20" y="23" fill="#79501d" font-weight="700" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM Monitor</text>
+<text x="156" y="23" fill="#1d1f20" opacity="0.76" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Processes  Details</text>
+<rect x="316" y="10" width="48" height="17" fill="#416180"/>
+<text x="316" y="23" fill="#e9e9ea" font-weight="700" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Logs</text>
+<text x="700" y="23" fill="#1d1f20" opacity="0.76" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3 apps  3 running</text>
+<text x="20" y="40" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="57" fill="#416180" font-weight="700" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Logs</text>
+<text x="60" y="57" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> - web</text>
+<text x="28" y="74" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-01 02:15:04.624]</text>
+<text x="228" y="74" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Listening on http://127.0.0.1:8080</text>
+<text x="28" y="91" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-01 02:15:04.808]</text>
+<text x="228" y="91" fill="#1d1f20" textLength="480" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 127.0.0.1 - - [01/Dec/2026 02:15:04] "GET / HTTP/1.1" 200 -</text>
+<text x="20" y="601" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="618" fill="#416180" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↑↓ PgUp PgDn</text>
+<text x="116" y="618" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> scroll</text>
+<text x="196" y="618" fill="#416180" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">End</text>
+<text x="220" y="618" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> latest</text>
+<text x="300" y="618" fill="#416180" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">tab</text>
+<text x="324" y="618" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> switch</text>
+<text x="404" y="618" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">q</text>
+<text x="412" y="618" fill="#1d1f20" opacity="0.76" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> quit</text>
 </g>
 </g>
 <g class="still">
-<text x="20" y="40" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌OxidePM Monitor─────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="57" fill="#2b2b2d" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│ Processes │ Details │</text>
-<text x="212" y="57" fill="#79501d" font-weight="700" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Logs</text>
-<text x="244" y="57" fill="#2b2b2d" textLength="592" lengthAdjust="spacingAndGlyphs" xml:space="preserve">                                                                         │</text>
-<text x="20" y="74" fill="#2b2b2d" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="12" y="91" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ┌Logs - web──────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="12" y="108" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:10.324] Listening on http://127.0.0.1:8080                                        │</text>
-<text x="12" y="125" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │[2026-11-29 21:22:10.436] 127.0.0.1 - - [29/Nov/2026 21:22:10] "GET / HTTP/1.1" 200 -               │</text>
-<text x="12" y="142" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="159" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="176" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="193" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="210" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="227" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="244" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="261" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="278" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="295" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="312" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="329" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="346" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="363" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="380" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="397" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="414" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="431" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="448" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="465" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="482" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="499" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="516" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="533" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> │                                                                                                    │</text>
-<text x="12" y="550" fill="#1d1f20" textLength="824" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> └────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
-<text x="20" y="567" fill="#5d5d60" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">┌────────────────────────────────────────────────────────────────────────────────────────────────────┐</text>
-<text x="20" y="584" fill="#5d5d60" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│↑/↓ PgUp/PgDn: Scroll | End: Latest | Tab: Switch | q: Quit                                         │</text>
-<text x="20" y="601" fill="#5d5d60" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">└────────────────────────────────────────────────────────────────────────────────────────────────────┘</text>
+<text x="20" y="23" fill="#79501d" font-weight="700" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM Monitor</text>
+<text x="156" y="23" fill="#1d1f20" opacity="0.76" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Processes  Details</text>
+<rect x="316" y="10" width="48" height="17" fill="#416180"/>
+<text x="316" y="23" fill="#e9e9ea" font-weight="700" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Logs</text>
+<text x="700" y="23" fill="#1d1f20" opacity="0.76" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3 apps  3 running</text>
+<text x="20" y="40" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="57" fill="#416180" font-weight="700" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Logs</text>
+<text x="60" y="57" fill="#1d1f20" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> - web</text>
+<text x="28" y="74" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-01 02:15:04.624]</text>
+<text x="228" y="74" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Listening on http://127.0.0.1:8080</text>
+<text x="28" y="91" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-01 02:15:04.808]</text>
+<text x="228" y="91" fill="#1d1f20" textLength="480" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 127.0.0.1 - - [01/Dec/2026 02:15:04] "GET / HTTP/1.1" 200 -</text>
+<text x="20" y="601" fill="#1d1f20" opacity="0.76" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="20" y="618" fill="#416180" font-weight="700" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↑↓ PgUp PgDn</text>
+<text x="116" y="618" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> scroll</text>
+<text x="196" y="618" fill="#416180" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">End</text>
+<text x="220" y="618" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> latest</text>
+<text x="300" y="618" fill="#416180" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">tab</text>
+<text x="324" y="618" fill="#1d1f20" opacity="0.76" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> switch</text>
+<text x="404" y="618" fill="#416180" font-weight="700" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">q</text>
+<text x="412" y="618" fill="#1d1f20" opacity="0.76" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> quit</text>
 </g>
 <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="645" fill="#1d1f20">Recorded from a real run · Session script</text></a>
 </svg>
