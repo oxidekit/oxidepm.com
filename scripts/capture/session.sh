@@ -15,7 +15,7 @@ fi
 umask 077
 export LANG=C.UTF-8 TZ=UTC TERM=xterm-256color TOKIO_WORKER_THREADS=2
 export HOME=/demo OXIDEPM_HOME=/demo/oxidepm
-unset OXIDEPM_SOCKET OXIDEPM_ACTOR NO_COLOR
+unset OXIDEPM_SOCKET OXIDEPM_ACTOR NO_COLOR COLORTERM
 
 session=$1
 show_pause=0.8
@@ -162,7 +162,86 @@ dashboard() {
     script -q -f -e -c 'oxidepm monit' /dev/null
 }
 
+record_versions() {
+    {
+        printf 'version=%s\n' "$(oxidepm --version)"
+        printf 'daemon_version=%s\n' "$(oxidepmd --version)"
+        printf 'arch=%s\n' "$(uname -m)"
+    } >"/recordings/$session.meta"
+}
+
+# A request the fixture agent files on its own socket. Prints the approval id.
+agent_request() {
+    OXIDEPM_SOCKET="$OXIDEPM_HOME/agent.sock" OXIDEPM_ACTOR=ai:demo-agent \
+        python3 /capture/fixtures/agent_request.py
+}
+
+# The screen sessions do their setup silently and print only the commands they show.
+screen_status_table() {
+    ready >/dev/null
+    touch worker.job
+    observe status worker running 1
+    show oxidepm status
+}
+
+screen_status_backoff() {
+    ready >/dev/null
+    touch worker.job
+    observe status worker backoff 1
+    show oxidepm status
+}
+
+screen_crash_log() {
+    ready >/dev/null
+    touch worker.job
+    observe status worker running 1
+    observe worker-log
+    show oxidepm logs worker --lines 6
+}
+
+screen_denied_protected() {
+    ready >/dev/null
+    observe web >/dev/null
+    agent_socket="$OXIDEPM_HOME/agent.sock"
+    [ -S "$agent_socket" ]
+    OXIDEPM_SOCKET="$agent_socket" OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3 >/dev/null
+    if show env OXIDEPM_SOCKET="$agent_socket" OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web; then
+        printf 'The policy unexpectedly allowed the stop\n' >&2
+        return 1
+    fi
+    printf '\n'
+    sleep "$show_pause"
+    observe status web running 0
+    observe denial
+    show oxidepm audit --security --actor ai:demo-agent --op stop
+}
+
+screen_approval_pending() {
+    ready >/dev/null
+    id=$(agent_request)
+    show oxidepm approvals show "$id"
+}
+
+screen_approval_decided() {
+    ready >/dev/null
+    id=$(agent_request)
+    prompt oxidepm approvals approve "$id"
+    # The daemon wants a terminal on the operator's side, so type the word at a real PTY.
+    printf 'approve\n' | script -q -f -e -c "oxidepm approvals approve $id" /dev/null
+    printf '\n'
+    sleep "$show_pause"
+    show oxidepm approvals show "$id"
+}
+
+screen_hold_status() {
+    ready >/dev/null
+    show oxidepm hold worker --reason maintenance
+    observe hold maintenance >/dev/null
+    show oxidepm status
+}
+
 daemon
+record_versions
 case "$session" in
     install-start) install_start ;;
     status) ready; status ;;
@@ -178,7 +257,14 @@ case "$session" in
         agent_denied
         observe trace
         ;;
-    tui | tui-narrow) dashboard ;;
+    tui | tui-narrow | screen-tui-processes | screen-tui-narrow) dashboard ;;
+    screen-status-table) screen_status_table ;;
+    screen-status-backoff) screen_status_backoff ;;
+    screen-crash-log) screen_crash_log ;;
+    screen-denied-protected) screen_denied_protected ;;
+    screen-approval-pending) screen_approval_pending ;;
+    screen-approval-decided) screen_approval_decided ;;
+    screen-hold-status) screen_hold_status ;;
     top) ready; printf '$ oxidepm top\n'; timeout -s INT 4 oxidepm top || [ "$?" -eq 124 ] ;;
     *) printf 'Unknown session %s\n' "$session" >&2; exit 2 ;;
 esac

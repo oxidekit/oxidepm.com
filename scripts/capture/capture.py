@@ -1,25 +1,29 @@
 #!/usr/bin/env python3
-"""Record the OxidePM demos in fresh Ubuntu containers."""
+"""Record the OxidePM demos and screens in fresh Ubuntu containers."""
 
 import argparse
 import codecs
+from datetime import datetime, timezone
 import errno
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
 import pty
+import re
 import select
 import signal
 import struct
 import subprocess
-from tempfile import TemporaryDirectory
+import sys
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 import termios
 import time
 import tty
 from uuid import uuid4
 
-from render import CAPTION, SESSION_LINK, Screen, render_cast
+from render import CAPTION, SESSION_LINK, Screen, frames, render_cast, trim
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -38,17 +42,112 @@ SESSIONS = {
     "tui": "OxidePM terminal dashboard",
     "tui-narrow": "OxidePM terminal dashboard on a narrow terminal",
 }
-TUI = {"tui", "tui-narrow"}
+# Screens are single terminal views for the site. Each one is recorded by the session
+# "screen-<id>" and described here: terminal size, the commands it shows, the first
+# release with its content or look, and which frame is the screen.
+SCREENS = {
+    "status-table": dict(title="The status table after a worker recovered", cols=80, rows=24,
+                         shown=["oxidepm status"], since="0.5.0", frame="last"),
+    "status-backoff": dict(title="The status table while a worker is in backoff", cols=80, rows=24,
+                           shown=["oxidepm status"], since="0.5.0", frame="last"),
+    "crash-log": dict(title="The log of a worker that crashed and restarted", cols=80, rows=24,
+                      shown=["oxidepm logs worker --lines 6"], since="0.4.0", frame="last"),
+    "denied-protected": dict(title="An agent's stop of a protected app is denied", cols=100, rows=24,
+                             shown=["oxidepm stop web", "oxidepm audit --security --actor ai:demo-agent --op stop"],
+                             since="0.4.0", frame="last"),
+    "approval-pending": dict(title="An approval request waiting for a person", cols=80, rows=24,
+                             shown=["oxidepm approvals show <id>"], since="0.5.0", frame="last"),
+    "approval-decided": dict(title="A person approves a request at the terminal", cols=80, rows=24,
+                             shown=["oxidepm approvals approve <id>", "oxidepm approvals show <id>"],
+                             since="0.5.0", frame="last"),
+    "hold-status": dict(title="A worker on hold", cols=80, rows=24,
+                        shown=["oxidepm hold worker --reason maintenance", "oxidepm status"],
+                        since="0.5.0", frame="last"),
+    "tui-processes": dict(title="The terminal dashboard asking before it stops an app", cols=104, rows=36,
+                          shown=["oxidepm monit"], since="0.5.0", frame={"contains": "Stop 'web'?"}),
+    "tui-narrow": dict(title="The terminal dashboard on a narrow terminal", cols=64, rows=22,
+                       shown=["oxidepm monit"], since="0.5.0", frame={"contains": "Stop 'web'?"}),
+}
+SCREEN_PREFIX = "screen-"
+for _id, _screen in SCREENS.items():
+    SESSIONS[SCREEN_PREFIX + _id] = _screen["title"]
+TUI = {"tui", "tui-narrow", "screen-tui-processes", "screen-tui-narrow"}
+SESSION_SCRIPT = "scripts/capture/session.sh"
+COMMIT = re.compile(r"[0-9a-f]{40}")
 DASHBOARD_KEYS = (
     (("Processes", "web", "worker"), b"s"),
     (("Stop 'web'? y/n",), b"n"),
     (("Processes", "web"), b"l"),
     (("Logs - web", "Listening on"), b"q"),
 )
+NO_IMAGE = ("base image missing: run python3 scripts/capture/capture.py --prepare-image "
+            "(needs network once)")
 
 
 def run(*command, **kwargs):
     return subprocess.run(command, check=True, **kwargs)
+
+
+def terminal_size(session):
+    screen = SCREENS.get(session.removeprefix(SCREEN_PREFIX)) if session.startswith(SCREEN_PREFIX) else None
+    if screen:
+        return screen["cols"], screen["rows"]
+    return (64, 22) if session == "tui-narrow" else (104, 36)
+
+
+def image_tag():
+    """The base image is named after the Dockerfile so a changed Dockerfile needs a new image."""
+    digest = hashlib.sha256((HERE / "Dockerfile").read_bytes()).hexdigest()
+    return f"oxidepm-capture-base:{digest[:8]}"
+
+
+def image_id(tag):
+    result = subprocess.run(["docker", "image", "inspect", "--format", "{{.Id}}", tag],
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def prepare_image():
+    tag = image_tag()
+    with (HERE / "Dockerfile").open("rb") as dockerfile:
+        run("docker", "build", "-t", tag, "-", stdin=dockerfile)
+    print(f"Prepared {tag}", flush=True)
+
+
+def image_python(tag):
+    output = subprocess.run(["docker", "run", "--rm", "--network", "none", tag, "python3", "--version"],
+                            stdout=subprocess.PIPE, text=True, check=True).stdout
+    return output.strip().removeprefix("Python ")
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def provenance(core, binaries, build_info, revision, adapter_commit=None):
+    """Where the binaries came from: BUILD-INFO.json next to them, or a checked --revision."""
+    path = build_info or binaries / "BUILD-INFO.json"
+    if path.is_file():
+        info = json.loads(path.read_text())
+        commit = str(info.get("commit", ""))
+        if not COMMIT.fullmatch(commit):
+            raise SystemExit(f"{path} needs a 40-character commit")
+        return {"commit": commit, "branch": info.get("branch") or "unknown",
+                "tui_adapter_commit": adapter_commit or info.get("tui_adapter_commit")}
+    if not revision or not COMMIT.fullmatch(revision):
+        raise SystemExit(f"No {path}: pass --revision with the full 40-character commit of the binaries")
+    check = subprocess.run(["git", "-C", str(core), "rev-parse", "--verify", f"{revision}^{{commit}}"],
+                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    if check.returncode != 0 or check.stdout.strip() != revision:
+        raise SystemExit(f"Commit {revision} does not exist in {core}")
+    branch = subprocess.run(["git", "-C", str(core), "branch", "--contains", revision, "--format=%(refname:short)"],
+                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True).stdout.split()
+    return {"commit": revision, "branch": branch[0] if branch else "unknown",
+            "tui_adapter_commit": adapter_commit}
 
 
 def build(core, revision, online):
@@ -182,61 +281,181 @@ def trace_metadata(staging, header):
     (staging / "hero-trace.json").write_text(json.dumps(trace, indent=2) + "\n")
 
 
+def read_meta(path):
+    meta = {}
+    if path.is_file():
+        for line in path.read_text().splitlines():
+            key, _, value = line.partition("=")
+            meta[key] = value
+        path.unlink()
+    return meta
+
+
+def screen_rows(screen, cast):
+    """Rows the screen uses: the chosen frame for the dashboard, the whole run otherwise."""
+    with cast.open(encoding="utf-8") as stream:
+        header = json.loads(next(stream))
+        snapshots = frames(header, (json.loads(line) for line in stream))
+    frame = screen["frame"]
+    if isinstance(frame, dict):
+        for snapshot in snapshots:
+            if frame["contains"] in "\n".join("".join(cell[0] for cell in row) for row in snapshot[1]):
+                snapshots = [snapshot]
+                break
+        else:
+            raise RuntimeError(f"No frame of {cast.name} contains {frame['contains']!r}")
+    return trim(header, snapshots)[0]["height"]
+
+
+def screen_entry(screen_id, rows, captured_at, binaries=None):
+    screen = SCREENS[screen_id]
+    entry = {"id": screen_id, "session": SCREEN_PREFIX + screen_id, "cast": f"{screen_id}.cast",
+             "shown": screen["shown"], "cols": screen["cols"], "rows": rows, "since": screen["since"],
+             "frame": screen["frame"], "captured_at": captured_at, "script": SESSION_SCRIPT,
+             "kind": "generated"}
+    if binaries is not None:
+        entry["binaries"] = binaries
+    return entry
+
+
+def check_binaries(binaries):
+    if not COMMIT.fullmatch(str(binaries.get("core_commit", ""))):
+        raise RuntimeError("The manifest needs the 40-character core commit of the binaries")
+    for key in ("version", "daemon_version", "arch"):
+        if not binaries.get(key):
+            raise RuntimeError(f"The manifest needs {key}")
+    if not all(binaries.get("sha256", {}).get(name) for name in BINARIES):
+        raise RuntimeError("The manifest needs the sha256 of every binary")
+
+
+def same_build(a, b):
+    return a.get("core_commit") == b.get("core_commit") and a.get("sha256") == b.get("sha256")
+
+
+def merge_manifest(path, binaries, image, entries):
+    """Replace only the entries just recorded; every other entry keeps its own binaries."""
+    check_binaries(binaries)
+    manifest = json.loads(path.read_text()) if path.is_file() else {}
+    old_top = manifest.get("binaries")
+    kept = {}
+    for entry in manifest.get("screens", []):
+        entry = dict(entry)
+        if old_top and "binaries" not in entry:
+            entry["binaries"] = old_top
+        kept[entry["id"]] = entry
+    for entry in entries:
+        kept[entry["id"]] = entry
+    screens = []
+    dropped = []
+    for screen_id in sorted(kept):
+        entry = kept[screen_id]
+        own = entry.get("binaries")
+        if own is not None and own == binaries:
+            del entry["binaries"]
+        elif own is not None and not same_build(own, binaries) and entry not in entries:
+            dropped.append(screen_id)
+            continue
+        screens.append(entry)
+    document = {"schema": 1, "generated_by": "scripts/capture/capture.py", "binaries": binaries,
+                "image": image, "screens": screens}
+    with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=".manifest-",
+                            suffix=".tmp", delete=False) as stream:
+        stream.write(json.dumps(document, indent=2) + "\n")
+    os.replace(stream.name, path)
+    return dropped
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--core", type=Path, default=ROOT.parent / "oxidepm")
-    parser.add_argument("--revision", help="Core Git revision to build, or provenance of the supplied binaries")
-    parser.add_argument("--bin-dir", type=Path, help="Directory containing existing Linux core binaries")
-    parser.add_argument("--online", action="store_true", help="Let Cargo download dependencies")
+    parser.add_argument("--revision", help="Full commit of the supplied binaries, when there is no BUILD-INFO.json")
+    parser.add_argument("--bin-dir", type=Path, help="Directory containing the Linux core binaries")
+    parser.add_argument("--build-info", type=Path,
+                        help="JSON with commit, branch and tui_adapter_commit (default: <bin-dir>/BUILD-INFO.json)")
+    parser.add_argument("--online", action="store_true", help="Let Cargo download dependencies when building")
+    parser.add_argument("--prepare-image", action="store_true",
+                        help="Build the base image, the one step that needs the network, and exit")
     parser.add_argument("--tui-bundle", type=Path, help="Local ui-tui adapter archive for this architecture")
+    parser.add_argument("--tui-adapter-commit", help="Commit of the adapter the bundle was built from")
     parser.add_argument("--out", type=Path, default=ROOT / "src/captures/rec")
+    parser.add_argument("--screens-out", type=Path, default=ROOT / "src/captures/screens")
     parser.add_argument("--session", action="append", choices=SESSIONS, help="Repeat to select sessions")
     args = parser.parse_args()
+    if args.prepare_image:
+        prepare_image()
+        return
     sessions = args.session or [name for name in SESSIONS if args.tui_bundle or name not in TUI]
     if TUI.intersection(sessions) and not args.tui_bundle:
-        parser.error("TUI sessions require --tui-bundle")
+        if args.session:
+            parser.error("TUI sessions require --tui-bundle")
     bundle = args.tui_bundle.resolve(strict=True) if args.tui_bundle else None
     if args.bin_dir:
-        binaries, revision = args.bin_dir.resolve(strict=True), args.revision
+        binaries = args.bin_dir.resolve(strict=True)
+        origin = provenance(args.core, binaries, args.build_info, args.revision, args.tui_adapter_commit)
     else:
         binaries, revision = build(args.core.resolve(strict=True), args.revision or "HEAD", args.online)
+        origin = provenance(args.core, binaries, args.build_info, revision, args.tui_adapter_commit)
+    revision = origin["commit"]
     for binary in BINARIES:
         if not (binaries / binary).is_file() or not os.access(binaries / binary, os.X_OK):
             parser.error(f"missing executable {binaries / binary}")
+    tag = image_tag()
+    base_id = image_id(tag)
+    if base_id is None:
+        print(NO_IMAGE, file=sys.stderr)
+        raise SystemExit(2)
+    sessions = [name for name in sessions if bundle or name not in TUI]
+    skipped = [name for name in (args.session or SESSIONS) if name not in sessions]
+    if skipped:
+        print(f"Skipping {', '.join(skipped)}: no --tui-bundle", flush=True)
     args.out.mkdir(parents=True, exist_ok=True)
+    args.screens_out.mkdir(parents=True, exist_ok=True)
+    image = {"tag": tag, "id": base_id, "python": None}
+    top = {"version": None, "daemon_version": None, "core_commit": revision,
+           "core_branch": origin["branch"], "arch": None,
+           "sha256": {name: sha256_file(binaries / name) for name in BINARIES},
+           "tui_bundle_sha256": sha256_file(bundle) if bundle else None,
+           "tui_adapter_commit": origin["tui_adapter_commit"] if bundle else None}
     with TemporaryDirectory(prefix=".capture-", dir=args.out) as directory:
         staging = Path(directory).resolve()
         owner = (os.getuid(), os.getgid())
         if owner[0] == 0:
             owner = (1000, 1000)
             os.chown(staging, *owner)
-        tag = f"oxidepm-capture:{uuid4().hex}"
-        with (HERE / "Dockerfile").open("rb") as dockerfile:
-            run("docker", "build", "-t", tag, "-", stdin=dockerfile)
-        try:
-            for session in dict.fromkeys(sessions):
-                width, height = (64, 22) if session == "tui-narrow" else (104, 36)
-                header = {
-                    "version": 2, "width": width, "height": height, "timestamp": int(time.time()),
-                    "title": SESSIONS[session], "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"},
-                    "caption": CAPTION, "session_script": SESSION_LINK,
-                }
-                if revision:
-                    header["core_revision"] = revision
-                if session in TUI:
-                    header["screen"] = "alternate"
-                name = f"oxidepm-capture-{uuid4().hex}"
-                cast = staging / f"{session}.cast"
-                print(f"Recording {session}", flush=True)
-                command = docker_command(name, tag, binaries, bundle, staging, session, width, height, owner)
-                record(command, cast, header, name)
-                render_cast(cast)
-                if session == "hero":
-                    trace_metadata(staging, header)
-                for asset in sorted(staging.iterdir()):
-                    asset.replace(args.out / asset.name)
-        finally:
-            run("docker", "image", "rm", tag, stdout=subprocess.DEVNULL)
+        for session in dict.fromkeys(sessions):
+            width, height = terminal_size(session)
+            header = {
+                "version": 2, "width": width, "height": height, "timestamp": int(time.time()),
+                "title": SESSIONS[session], "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"},
+                "caption": CAPTION, "session_script": SESSION_LINK,
+                "core_revision": revision,
+            }
+            if session in TUI:
+                header["screen"] = "alternate"
+            name = f"oxidepm-capture-{uuid4().hex}"
+            cast = staging / f"{session}.cast"
+            print(f"Recording {session}", flush=True)
+            command = docker_command(name, tag, binaries, bundle, staging, session, width, height, owner)
+            record(command, cast, header, name)
+            meta = read_meta(staging / f"{session}.meta")
+            if session.startswith(SCREEN_PREFIX):
+                screen_id = session.removeprefix(SCREEN_PREFIX)
+                rows = screen_rows(SCREENS[screen_id], cast)
+                if image["python"] is None:
+                    image["python"] = image_python(tag)
+                top.update({key: meta.get(key) or top[key] for key in ("version", "daemon_version", "arch")})
+                captured_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                cast.replace(args.screens_out / f"{screen_id}.cast")
+                entry = screen_entry(screen_id, rows, captured_at)
+                dropped = merge_manifest(args.screens_out / "manifest.json", top, dict(image), [entry])
+                for gone in dropped:
+                    print(f"Screen {gone} came from other binaries and is now missing: record it again", flush=True)
+                continue
+            render_cast(cast)
+            if session == "hero":
+                trace_metadata(staging, header)
+            for asset in sorted(staging.iterdir()):
+                asset.replace(args.out / asset.name)
 
 
 def terminate(signum, _frame):
