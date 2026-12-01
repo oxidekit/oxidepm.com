@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 199" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 199" role="img" aria-labelledby="title desc caption">
 <title id="title">List recorded job survivors</title>
+<desc id="desc">$ oxidepm start reap.toml
+✓ Started batch (id: 1)
+
+Started 1 apps
+
+$ oxidepm reap --list batch
+Reaper method: pgid/session scan
+batch (id 1, group 38, session 38): PIDs [40]</desc>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
 <rect width="856" height="199" rx="8" fill="#1a2733"/>
 <g class="playback">

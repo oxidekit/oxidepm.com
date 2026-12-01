@@ -682,15 +682,12 @@ html * { font-variant-ligatures: none !important; font-feature-settings: "liga" 
 .hm-cta-links .btn { border-radius: 6px; }
 .hm-fine { margin: 16px 0 0; font-size: 14.5px; color: var(--stage-ink-2); }
 
-/* generated terminal screens in the hero: the status window, then two shots that overlap it a little */
-.hm-visual { position: relative; min-width: 0; display: grid; }
+/* generated terminal screens in the hero: three shots stacked with a gap, none drawn smaller than 11px text */
+.hm-visual { position: relative; min-width: 0; display: grid; gap: 16px; }
 .hm-shot { position: relative; margin: 0; box-shadow: 0 24px 60px rgb(0 0 0 / .45); }
 .hm-shot.screen { border-radius: 12px; overflow: hidden; border: 1px solid var(--stage-line); background: var(--sc-bg); }
 .hm-shot-status { z-index: 1; }
-.hm-shot-crash, .hm-shot-deny { z-index: 2; width: 94%; }
-.hm-shot-crash { justify-self: start; margin: -12px 0 0 -32px; }
-.hm-shot-deny { justify-self: end; margin: -12px -16px 0 0; }
-@media (min-width: 1001px) { .hm-shot .screen-svg { min-width: 0; } }
+.hm-shot-crash, .hm-shot-deny { z-index: 2; }
 
 /* facts strip */
 .hm-facts { padding-block: 28px 0; }
@@ -753,7 +750,7 @@ html * { font-variant-ligatures: none !important; font-feature-settings: "liga" 
 .hm-flow b { font-size: 15px; }
 .hm-flow li > span:last-child { font-size: 13px; line-height: 1.4; color: var(--ink-2); overflow-wrap: break-word; }
 .hm-step { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 700; background: color-mix(in srgb, var(--color-accent) 20%, transparent); color: var(--color-accent-700); margin-bottom: 4px; }
-.hm-shot-approval { margin-top: 16px; }
+.hm-flow > .hm-window { margin-top: 16px; box-shadow: none; }
 
 /* adapter hub */
 .hm-hub { display: grid; gap: 16px; position: relative; }
@@ -817,8 +814,6 @@ html * { font-variant-ligatures: none !important; font-feature-settings: "liga" 
 @media (max-width: 1000px) {
   .hm-hero-grid, .hm-feature, .hm-ui-grid, .hm-end-grid, .hm-player { grid-template-columns: minmax(0, 1fr); }
   .hm-flip .hm-feature-copy { order: 0; }
-  .hm-visual { gap: 14px; }
-  .hm-shot-crash, .hm-shot-deny { width: auto; justify-self: stretch; margin: 0; }
   .hm-facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-player-tabs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
@@ -852,6 +847,16 @@ html * { font-variant-ligatures: none !important; font-feature-settings: "liga" 
 .demo-card.narrow-shot .demo-window { max-width: 560px; }
 .demo-window a { display: block; }
 .demo-window img { background: #1a2733; }
+.rec-scroll { overflow-x: auto; }
+.rec-scroll:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.hm-player-screen .rec-scroll img { min-width: 725px; }
+.screen-hint { display: none; margin: 0; padding: 6px 14px; font-size: 12px; color: #a7b6c4; background: var(--sc-bg, #1a2733); }
+.is-scrollable + .screen-hint { display: block; }
+.demo-facts { margin-top: 10px !important; font-size: 13.5px; }
+.demo-facts code { font-family: var(--font-mono); font-size: .92em; }
+.demo-text { margin-top: 12px; max-width: 46ch; }
+.demo-text summary { cursor: pointer; font-size: 14px; color: var(--ink-2); }
+.demo-text pre { margin: 8px 0 0; padding: 12px 14px; max-height: 20rem; overflow: auto; font-family: var(--font-mono); font-size: 12px; line-height: 1.45; border: 1px solid var(--color-divider); border-radius: 8px; white-space: pre; }
 .demo-window a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
 .demo-meta { padding-top: 8px; }
 .demo-meta h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-family: var(--font-heading); font-weight: 600; font-size: 28px; line-height: 1.1; margin: 0 0 8px; text-wrap: balance; }
@@ -863,7 +868,7 @@ html * { font-variant-ligatures: none !important; font-feature-settings: "liga" 
 .screen { margin: 0; min-width: 0; }
 .screen-scroll { overflow-x: auto; border-radius: inherit; background: var(--sc-bg); }
 .screen-scroll:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
-.screen-svg { display: block; width: 100%; min-width: 34rem; height: auto; }
+.screen-svg { display: block; width: 100%; height: auto; }
 .screen-svg text { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 13px; font-variant-ligatures: none; white-space: pre; }
 .screen > figcaption { padding: 8px 14px 10px; font-size: 12px; line-height: 1.5; color: var(--ink-2); background: var(--sc-bg); border-top: 1px solid color-mix(in srgb, var(--sc-fg) 12%, transparent); overflow-wrap: anywhere; }
 .screen > figcaption code { font-family: var(--font-mono); font-size: .9em; color: var(--sc-fg); background: none; padding: 0; border: 0; }

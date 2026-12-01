@@ -35,6 +35,16 @@
   });
   syncThemeLabels();
 
+  /* ---- terminal screens that are wider than their box scroll sideways: say so ---- */
+  var flagScroll = function () {
+    $$(".screen-scroll, .rec-scroll").forEach(function (el) {
+      el.classList.toggle("is-scrollable", el.scrollWidth > el.clientWidth + 1);
+    });
+  };
+  flagScroll();
+  window.addEventListener("resize", flagScroll);
+  window.addEventListener("load", flagScroll);
+
   /* ---- replay a terminal recording (the SVG animations play once) ---- */
   $$("[data-replay]").forEach(function (b) {
     b.addEventListener("click", function () {

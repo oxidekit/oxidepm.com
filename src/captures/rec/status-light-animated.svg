@@ -1,5 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 641" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 641" role="img" aria-labelledby="title desc caption">
 <title id="title">Read the app status in a table and as JSON</title>
+<desc id="desc">      "hold_until": null,
+      "wait_reason": null,
+      "health": {
+        "healthy": true,
+        "last_check_at": null,
+        "failures": 0
+      },
+      "last_exit": null
+    },
+    {
+      "id": 3,
+      "name": "digest",
+      "state": "running",
+      "desired": "running",
+      "pid": 39,
+      "tree": {
+        "process_count": 0,
+        "cpu_percent": 0.0,
+        "memory_bytes": 0
+      },
+      "seconds_since_output": 0,
+      "restarts": 0,
+      "hold_reason": null,
+      "hold_until": null,
+      "wait_reason": null,
+      "health": {
+        "healthy": true,
+        "last_check_at": null,
+        "failures": 0
+      },
+      "last_exit": null
+    }
+  ]
+}</desc>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
 <rect width="856" height="641" rx="8" fill="#e9e9ea"/>
 <g class="playback">

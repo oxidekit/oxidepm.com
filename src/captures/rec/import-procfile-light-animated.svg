@@ -1,5 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 641" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 641" role="img" aria-labelledby="title desc caption">
 <title id="title">Import a Procfile.dev</title>
+<desc id="desc">[apps.env]
+PORT = "3000"
+
+[[apps]]
+name = "demo-worker"
+mode = "cmd"
+binary = "/bin/sh"
+args = [
+    "-c",
+    "exec python3 /capture/fixtures/app.py worker",
+]
+cwd = "/demo/project"
+tags = ["demo"]
+port = 3100
+kill_timeout = 10000
+
+[apps.env]
+PORT = "3100"
+
+[[apps]]
+name = "demo-digest"
+mode = "cmd"
+binary = "/bin/sh"
+args = [
+    "-c",
+    "exec python3 /capture/fixtures/app.py digest",
+]
+cwd = "/demo/project"
+tags = ["demo"]
+port = 3200
+kill_timeout = 10000
+
+[apps.env]
+PORT = "3200"</desc>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
 <rect width="856" height="641" rx="8" fill="#e9e9ea"/>
 <g class="playback">

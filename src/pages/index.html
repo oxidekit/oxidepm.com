@@ -10,7 +10,7 @@ path: /
     <div class="hm-hero-copy">
       <span class="hm-eyebrow">Process manager for Linux · written in Rust</span>
       <h1 id="hero-title" class="display hm-title">Your apps stay up. <span class="hm-title-2">Your AI agents stay in bounds.</span></h1>
-      <p class="hm-lede">OxidePM starts your apps, restarts them when they crash, keeps their logs and brings them back after a reboot. AI coding agents get their own connection with firm limits, and the risky calls wait for a person.</p>
+      <p class="hm-lede">OxidePM starts your apps, restarts them when they crash, keeps their logs and brings them back after a reboot. AI coding agents get their own connection with firm limits. Risky calls are refused, and in the 0.5.0 pre-release they can be sent to a person to approve.</p>
 
       <div class="hm-cta">
         <div class="install hm-install">
@@ -88,8 +88,8 @@ path: /
     <div class="hm-feature-copy">
       <span class="hm-tag">Safe by default</span>
       <h3>Agents get their own socket, with limits you set.</h3>
-      <p>The daemon decides who is asking from the connection a request arrives on, so an agent can't talk its way into more. On the agent socket it can read everything, and it may only stop or restart the apps you opened to it.</p>
-      <p class="muted">Mark an app as protected and only a person can change it. What agents ask for, allowed or not, goes into an audit log.</p>
+      <p>The daemon decides who is asking from the connection a request arrives on, so what an agent says about itself changes nothing. On the agent socket it can read status and logs, with secret values redacted, and it may only stop or restart the apps you opened to it.</p>
+      <p class="muted">Mark an app as protected and only a person can change it. What agents ask for, allowed or not, goes into an audit log. Run agents under a separate Linux user, or give them only the agent socket: a process running as the daemon's own user can reach the main socket.</p>
       <a class="hm-more" href="/security/">How the limits work</a>
     </div>
     <figure class="hm-diagram hm-lanes" aria-label="Two connections into the daemon: you on the main socket can do everything; an AI agent on the agent socket can read and restart apps opened to it, and is refused for protected apps, deletes and starts.">
@@ -118,9 +118,9 @@ path: /
   <article class="hm-feature">
     <div class="hm-feature-copy">
       <span class="hm-tag">Ask a person <em>new in 0.5.0</em></span>
-      <h3>AI can ask. Only a person decides.</h3>
-      <p>When an agent needs something it may not do, it files a request in the approval inbox. You read who asked and why, then approve or deny it at your terminal. Piped input can never confirm.</p>
-      <p class="muted">A request expires, can be used once, and every step is audited. In the 0.5.0 pre-release, with holds that keep an app from starting while you check something.</p>
+      <h3>An agent can ask. A person decides.</h3>
+      <p>An agent can file a request in the approval inbox for something it may not do on its own. You read who asked and why, then approve or deny it at your terminal. Piped input can never confirm.</p>
+      <p class="muted">An approval is single-use, covers only the recorded action and expires, and every step is audited. Agents should run under a separate Linux user, because a process running as the daemon's own user could pose as a person on the main socket. This is in the 0.5.0 pre-release, with holds that keep an app from starting while you check something.</p>
       <a class="hm-more" href="/docs/getting-started/upgrade/">Try the pre-release</a>
     </div>
     <figure class="hm-diagram hm-flow" aria-label="Approval flow in four steps: an agent files a request, it waits in the inbox, a person decides at a terminal, and the decision can be used once.">
@@ -130,7 +130,7 @@ path: /
         <li><span class="hm-step">3</span><b>You decide</b><span>at a real terminal: type <code>approve</code></span></li>
         <li><span class="hm-step">4</span><b>Used once</b><span>audited from request to use</span></li>
       </ol>
-      {{screen:approval-pending|pal=auto|class=hm-shot-approval}}
+      {{window:approval-pending|pal=dark|class=hm-shot-approval}}
     </figure>
   </article>
 
@@ -177,18 +177,19 @@ path: /
   <h2 id="action-title" class="h-section hm-h2">Short recordings of real sessions.</h2>
   <div class="hm-player" data-player>
     <div class="hm-player-tabs" role="tablist" aria-label="Recordings">
-      <button type="button" role="tab" id="tab-crash" aria-controls="player-screen" aria-selected="true" data-rec="crash-restart" data-secs="6"><b>A crash fixes itself</b><span>The worker fails, backs off and resumes its queue.</span></button>
-      <button type="button" role="tab" id="tab-agent" aria-controls="player-screen" aria-selected="false" data-rec="agent-denied" data-secs="5"><b>An agent is refused</b><span>It can read the logs, but not stop a protected app.</span></button>
+      <button type="button" role="tab" id="tab-crash" aria-controls="player-screen" aria-selected="true" data-rec="crash-restart" data-secs="6"><b>A crash fixes itself</b><span>The worker fails, backs off and resumes its queue. <em>0.5.0</em></span></button>
+      <button type="button" role="tab" id="tab-agent" aria-controls="player-screen" aria-selected="false" data-rec="agent-denied" data-secs="5"><b>An agent is refused</b><span>It can read the logs, but not stop a protected app. <em>0.5.0</em></span></button>
       <button type="button" role="tab" id="tab-hold" aria-controls="player-screen" aria-selected="false" data-rec="hold-release" data-secs="5"><b>Hold a start</b><span>Park the worker with a reason, then release it. <em>0.5.0</em></span></button>
       <button type="button" role="tab" id="tab-procfile" aria-controls="player-screen" aria-selected="false" data-rec="import-procfile" data-secs="4"><b>A Procfile becomes apps</b><span>One app per entry, grouped by project. <em>0.5.0</em></span></button>
       <button type="button" role="tab" id="tab-reap" aria-controls="player-screen" aria-selected="false" data-rec="reap-list" data-secs="4"><b>What a job left behind</b><span>Processes a failed job left behind. <em>0.5.0</em></span></button>
     </div>
     <figure class="hm-window hm-player-screen" id="player-screen" role="tabpanel" aria-live="polite">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-player-title>A crash fixes itself</span><button type="button" class="hm-replay" data-player-replay>Replay</button></div>
-      <img data-player-img="dark" src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="454" alt="Recording: a worker crashes, waits out its backoff and restarts" loading="lazy">
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="Recording, scrolls sideways on a narrow screen"><img data-player-img="dark" src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="454" alt="Recording: a worker crashes, waits out its backoff and restarts" loading="lazy"></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
   </div>
-  <p class="hm-player-foot">Recorded by a script against a real build in a fresh container. Items marked 0.5.0 are in the pre-release. <a href="/demos/">All 11 recordings</a></p>
+  <p class="hm-player-foot">Recorded by a script against a real build in a fresh container, with oxidepm {{recorded_version}}, a pre-release. They show the 0.5.0 output, and items marked 0.5.0 are not in {{release_version}}, the current release. <a href="/demos/">All 11 recordings</a></p>
 </section>
 
 <section class="wrap section" aria-labelledby="core-title">

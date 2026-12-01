@@ -67,8 +67,8 @@
   <div class="wrap">
     <span class="hm-eyebrow">See it in action</span>
     <h1 id="demos-title" class="display hm-title">Real sessions, <span class="hm-title-2">recorded.</span></h1>
-    <p class="hm-lede">Each recording was made by a <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> against a real OxidePM build in a fresh container. Nothing is mocked up. Select one to open it full size.</p>
-    <p class="hm-fine">Recorded with 0.5.0-rc.4, a pre-release. Items marked 0.5.0 are not in 0.4.0, the current release; to try them, run <code>oxidepm update --version 0.5.0-rc.4</code>.</p>
+    <p class="hm-lede">Each recording was made by a <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> against a real OxidePM build in a fresh container. Select one to open it full size. The <a href="/assets/screens/manifest.json">manifest</a> lists each recording with the SHA-256 of its cast, the commit of the build and the time.</p>
+    <p class="hm-fine">All of them were recorded with oxidepm 0.5.0-rc.4, a pre-release. The current release is 0.4.0, so what you see here is the output of the 0.5.0 pre-release, including the new status table. Releases before it print plainer output, and items marked 0.5.0 are not in 0.4.0. To try them, run <code>oxidepm update --version 0.5.0-rc.4</code>.</p>
   </div>
 </section>
 
@@ -77,111 +77,373 @@
   <article class="demo-card" id="hero">
     <figure class="hm-window demo-window" id="fig-hero">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm start</span><button type="button" class="hm-replay" data-replay="fig-hero">Replay</button></div>
-      <a href="/assets/rec/hero-dark-animated.svg" title="Open full size"><img src="/assets/rec/hero-dark-animated.svg" width="856" height="641" loading="lazy" alt="Recording: The short tour"></a>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="The short tour, scrolls sideways on a narrow screen"><a href="/assets/rec/hero-dark-animated.svg" title="Open full size"><img src="/assets/rec/hero-dark-animated.svg" width="856" height="641" style="min-width:728px" loading="lazy" alt="Recording: The short tour"></a></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
     <div class="demo-meta">
-      <h2>The short tour</h2>
+      <h2>The short tour <em>0.5.0</em></h2>
       <p>Start three apps, read their status, watch a worker crash and come back, then see an AI agent refused.</p>
+      <p class="demo-facts">From oxidepm 0.5.0-rc.4, a pre-release, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
+      <details class="demo-text"><summary>Read the final screen as text</summary><pre> 1  web     online  0  0.0%  19.9M      8s   50  cmd
+ 2  worker  online  0  0.5%  19.4M      8s   51  cmd
+ 3  digest  online  0  0.0%  19.2M      8s   49  cmd
+
+$ touch worker.job
+$ oxidepm status
+ID  NAME    STATUS   ↺   CPU    MEM  UPTIME  PID  MODE
+ 1  web     online   0  0.0%  19.9M     12s   50  cmd
+ 2  worker  backoff  1  0.0%     0B      0s    -  cmd
+ 3  digest  online   0  0.0%  19.2M     12s   49  cmd
+
+$ oxidepm status
+ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
+ 1  web     online  0  0.0%  19.9M     16s   50  cmd
+ 2  worker  online  1  0.0%  19.3M      1s   83  cmd
+ 3  digest  online  0  0.0%  19.2M     16s   49  cmd
+
+$ oxidepm logs worker --lines 8
+│ [2026-12-01 02:13:41.887] Worker ready for the first job
+│ [2026-12-01 02:13:54.130] Job failed. Exiting with code 1.
+│ [2026-12-01 02:13:57.168] Worker restarted. Resuming the queue.
+
+$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3
+│ [2026-12-01 02:13:41.887] Listening on http://127.0.0.1:8080
+│ [2026-12-01 02:13:46.052] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -
+│ [2026-12-01 02:13:46.113] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -
+
+$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web
+✗ ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a pers
+on
+
+$ oxidepm audit --security --actor ai:demo-agent --op stop
+2026-12-01T02:14:10.323Z #3      ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not
+stop protected app(s): web. A protected app is read-only for anything but a person web</pre></details>
     </div>
   </article>
   <article class="demo-card" id="crash-restart">
     <figure class="hm-window demo-window" id="fig-crash-restart">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm status</span><button type="button" class="hm-replay" data-replay="fig-crash-restart">Replay</button></div>
-      <a href="/assets/rec/crash-restart-dark-animated.svg" title="Open full size"><img src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="352" loading="lazy" alt="Recording: A crash fixes itself"></a>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="A crash fixes itself, scrolls sideways on a narrow screen"><a href="/assets/rec/crash-restart-dark-animated.svg" title="Open full size"><img src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="352" style="min-width:728px" loading="lazy" alt="Recording: A crash fixes itself"></a></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
     <div class="demo-meta">
-      <h2>A crash fixes itself</h2>
+      <h2>A crash fixes itself <em>0.5.0</em></h2>
       <p>The worker fails on a job. OxidePM waits out the backoff, starts it again, and the log shows what happened.</p>
+      <p class="demo-facts">From oxidepm 0.5.0-rc.4, a pre-release, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
+      <details class="demo-text"><summary>Read the final screen as text</summary><pre>$ touch worker.job
+$ oxidepm status
+ID  NAME    STATUS   ↺   CPU  MEM  UPTIME  PID  MODE
+ 1  web     online   0  0.0%   0B      0s   40  cmd
+ 2  worker  backoff  1  0.0%   0B      0s    -  cmd
+ 3  digest  online   0  0.0%   0B      0s   39  cmd
+
+$ oxidepm status
+ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
+ 1  web     online  0  0.0%  19.9M      3s   40  cmd
+ 2  worker  online  1  0.0%     0B      0s  180  cmd
+ 3  digest  online  0  0.0%  19.1M      3s   39  cmd
+
+$ oxidepm logs worker --lines 8
+│ [2026-12-01 02:14:30.355] Worker ready for the first job
+│ [2026-12-01 02:14:30.506] Job failed. Exiting with code 1.
+│ [2026-12-01 02:14:33.539] Worker restarted. Resuming the queue.</pre></details>
     </div>
   </article>
   <article class="demo-card" id="agent-denied">
     <figure class="hm-window demo-window" id="fig-agent-denied">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm stop web  (as ai:demo-agent)</span><button type="button" class="hm-replay" data-replay="fig-agent-denied">Replay</button></div>
-      <a href="/assets/rec/agent-denied-dark-animated.svg" title="Open full size"><img src="/assets/rec/agent-denied-dark-animated.svg" width="856" height="250" loading="lazy" alt="Recording: An agent is refused"></a>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="An agent is refused, scrolls sideways on a narrow screen"><a href="/assets/rec/agent-denied-dark-animated.svg" title="Open full size"><img src="/assets/rec/agent-denied-dark-animated.svg" width="856" height="250" style="min-width:728px" loading="lazy" alt="Recording: An agent is refused"></a></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
     <div class="demo-meta">
-      <h2>An agent is refused</h2>
+      <h2>An agent is refused <em>0.5.0</em></h2>
       <p>On its own socket an agent may read the logs, but its stop of a protected app is refused and audited.</p>
+      <p class="demo-facts">From oxidepm 0.5.0-rc.4, a pre-release, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
+      <details class="demo-text"><summary>Read the final screen as text</summary><pre>$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3
+│ [2026-12-01 02:14:45.061] Listening on http://127.0.0.1:8080
+│ [2026-12-01 02:14:45.207] 127.0.0.1 - - [01/Dec/2026 02:14:45] "GET / HTTP/1.1" 200 -
+
+$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web
+✗ ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a pers
+on
+
+$ oxidepm audit --security --actor ai:demo-agent --op stop
+2026-12-01T02:14:46.031Z #3      ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not
+stop protected app(s): web. A protected app is read-only for anything but a person web</pre></details>
     </div>
   </article>
   <article class="demo-card" id="hold-release">
     <figure class="hm-window demo-window" id="fig-hold-release">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm hold worker</span><button type="button" class="hm-replay" data-replay="fig-hold-release">Replay</button></div>
-      <a href="/assets/rec/hold-release-dark-animated.svg" title="Open full size"><img src="/assets/rec/hold-release-dark-animated.svg" width="856" height="369" loading="lazy" alt="Recording: Hold a start"></a>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="Hold a start, scrolls sideways on a narrow screen"><a href="/assets/rec/hold-release-dark-animated.svg" title="Open full size"><img src="/assets/rec/hold-release-dark-animated.svg" width="856" height="369" style="min-width:728px" loading="lazy" alt="Recording: Hold a start"></a></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
     <div class="demo-meta">
       <h2>Hold a start <em>0.5.0</em></h2>
       <p>A hold with a reason keeps the worker from being started until a person releases it.</p>
+      <p class="demo-facts">From oxidepm 0.5.0-rc.4, a pre-release, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
+      <details class="demo-text"><summary>Read the final screen as text</summary><pre>$ oxidepm hold worker --reason maintenance
+✓ Hold set for worker
+
+$ oxidepm status
+ID  NAME    STATUS  ↺   CPU  MEM  UPTIME  PID  MODE
+ 1  web     online  0  0.0%   0B      0s   39  cmd
+ 2  worker  online  0  0.0%   0B      0s   40  cmd
+ 3  digest  online  0  0.0%   0B      0s   38  cmd
+held     worker: maintenance
+
+$ oxidepm release worker
+✓ Hold cleared for worker
+
+$ oxidepm status
+ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
+ 1  web     online  0  0.0%  20.0M      2s   39  cmd
+ 2  worker  online  0  0.0%  19.3M      2s   40  cmd
+ 3  digest  online  0  0.0%  19.2M      2s   38  cmd</pre></details>
     </div>
   </article>
   <article class="demo-card" id="import-procfile">
     <figure class="hm-window demo-window" id="fig-import-procfile">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm import procfile</span><button type="button" class="hm-replay" data-replay="fig-import-procfile">Replay</button></div>
-      <a href="/assets/rec/import-procfile-dark-animated.svg" title="Open full size"><img src="/assets/rec/import-procfile-dark-animated.svg" width="856" height="641" loading="lazy" alt="Recording: A Procfile becomes apps"></a>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="A Procfile becomes apps, scrolls sideways on a narrow screen"><a href="/assets/rec/import-procfile-dark-animated.svg" title="Open full size"><img src="/assets/rec/import-procfile-dark-animated.svg" width="856" height="641" style="min-width:728px" loading="lazy" alt="Recording: A Procfile becomes apps"></a></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
     <div class="demo-meta">
       <h2>A Procfile becomes apps <em>0.5.0</em></h2>
       <p>Each Procfile entry becomes an app, grouped under one project, with PORT set.</p>
+      <p class="demo-facts">From oxidepm 0.5.0-rc.4, a pre-release, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
+      <details class="demo-text"><summary>Read the final screen as text</summary><pre>[apps.env]
+PORT = "3000"
+
+[[apps]]
+name = "demo-worker"
+mode = "cmd"
+binary = "/bin/sh"
+args = [
+    "-c",
+    "exec python3 /capture/fixtures/app.py worker",
+]
+cwd = "/demo/project"
+tags = ["demo"]
+port = 3100
+kill_timeout = 10000
+
+[apps.env]
+PORT = "3100"
+
+[[apps]]
+name = "demo-digest"
+mode = "cmd"
+binary = "/bin/sh"
+args = [
+    "-c",
+    "exec python3 /capture/fixtures/app.py digest",
+]
+cwd = "/demo/project"
+tags = ["demo"]
+port = 3200
+kill_timeout = 10000
+
+[apps.env]
+PORT = "3200"</pre></details>
     </div>
   </article>
   <article class="demo-card" id="reap-list">
     <figure class="hm-window demo-window" id="fig-reap-list">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm reap --list</span><button type="button" class="hm-replay" data-replay="fig-reap-list">Replay</button></div>
-      <a href="/assets/rec/reap-list-dark-animated.svg" title="Open full size"><img src="/assets/rec/reap-list-dark-animated.svg" width="856" height="199" loading="lazy" alt="Recording: What a job left behind"></a>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="What a job left behind, scrolls sideways on a narrow screen"><a href="/assets/rec/reap-list-dark-animated.svg" title="Open full size"><img src="/assets/rec/reap-list-dark-animated.svg" width="856" height="199" style="min-width:728px" loading="lazy" alt="Recording: What a job left behind"></a></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
     <div class="demo-meta">
       <h2>What a job left behind <em>0.5.0</em></h2>
       <p>A batch job leaves a process behind. OxidePM finds it through the job&#x27;s recorded session, never by name.</p>
+      <p class="demo-facts">From oxidepm 0.5.0-rc.4, a pre-release, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
+      <details class="demo-text"><summary>Read the final screen as text</summary><pre>$ oxidepm start reap.toml
+✓ Started batch (id: 1)
+
+Started 1 apps
+
+$ oxidepm reap --list batch
+Reaper method: pgid/session scan
+batch (id 1, group 38, session 38): PIDs [40]</pre></details>
     </div>
   </article>
   <article class="demo-card" id="status">
     <figure class="hm-window demo-window" id="fig-status">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm status --json</span><button type="button" class="hm-replay" data-replay="fig-status">Replay</button></div>
-      <a href="/assets/rec/status-dark-animated.svg" title="Open full size"><img src="/assets/rec/status-dark-animated.svg" width="856" height="641" loading="lazy" alt="Recording: Status for people and scripts"></a>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="Status for people and scripts, scrolls sideways on a narrow screen"><a href="/assets/rec/status-dark-animated.svg" title="Open full size"><img src="/assets/rec/status-dark-animated.svg" width="856" height="641" style="min-width:728px" loading="lazy" alt="Recording: Status for people and scripts"></a></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
     <div class="demo-meta">
-      <h2>Status for people and scripts</h2>
+      <h2>Status for people and scripts <em>0.5.0</em></h2>
       <p>The status table, then the same apps as JSON that a script or status bar can read.</p>
+      <p class="demo-facts">From oxidepm 0.5.0-rc.4, a pre-release, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
+      <details class="demo-text"><summary>Read the final screen as text</summary><pre>      "hold_until": null,
+      "wait_reason": null,
+      "health": {
+        "healthy": true,
+        "last_check_at": null,
+        "failures": 0
+      },
+      "last_exit": null
+    },
+    {
+      "id": 3,
+      "name": "digest",
+      "state": "running",
+      "desired": "running",
+      "pid": 39,
+      "tree": {
+        "process_count": 0,
+        "cpu_percent": 0.0,
+        "memory_bytes": 0
+      },
+      "seconds_since_output": 0,
+      "restarts": 0,
+      "hold_reason": null,
+      "hold_until": null,
+      "wait_reason": null,
+      "health": {
+        "healthy": true,
+        "last_check_at": null,
+        "failures": 0
+      },
+      "last_exit": null
+    }
+  ]
+}</pre></details>
     </div>
   </article>
   <article class="demo-card" id="install-start">
     <figure class="hm-window demo-window" id="fig-install-start">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepmd --check</span><button type="button" class="hm-replay" data-replay="fig-install-start">Replay</button></div>
-      <a href="/assets/rec/install-start-dark-animated.svg" title="Open full size"><img src="/assets/rec/install-start-dark-animated.svg" width="856" height="369" loading="lazy" alt="Recording: First run"></a>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="First run, scrolls sideways on a narrow screen"><a href="/assets/rec/install-start-dark-animated.svg" title="Open full size"><img src="/assets/rec/install-start-dark-animated.svg" width="856" height="369" style="min-width:728px" loading="lazy" alt="Recording: First run"></a></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
     <div class="demo-meta">
-      <h2>First run</h2>
+      <h2>First run <em>0.5.0</em></h2>
       <p>Check both programs and the daemon, start three apps from a config file, then ask the web app for a page.</p>
+      <p class="demo-facts">From oxidepm 0.5.0-rc.4, a pre-release, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
+      <details class="demo-text"><summary>Read the final screen as text</summary><pre>$ oxidepm --version
+oxidepm 0.5.0-rc.4
+
+$ oxidepmd --version
+oxidepmd 0.5.0-rc.4
+
+$ oxidepmd --check
+oxidepmd: state in /demo/oxidepm is usable
+
+$ oxidepm start oxidepm.config.toml
+✓ Started web (id: 1)
+✓ Started worker (id: 2)
+✓ Started digest (id: 3)
+
+Started 3 apps
+
+$ curl -s http://127.0.0.1:8080/
+OxidePM demo is ready</pre></details>
     </div>
   </article>
   <article class="demo-card" id="top">
     <figure class="hm-window demo-window" id="fig-top">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm top</span><button type="button" class="hm-replay" data-replay="fig-top">Replay</button></div>
-      <a href="/assets/rec/top-dark-animated.svg" title="Open full size"><img src="/assets/rec/top-dark-animated.svg" width="856" height="199" loading="lazy" alt="Recording: Live process view"></a>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="Live process view, scrolls sideways on a narrow screen"><a href="/assets/rec/top-dark-animated.svg" title="Open full size"><img src="/assets/rec/top-dark-animated.svg" width="856" height="199" style="min-width:728px" loading="lazy" alt="Recording: Live process view"></a></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
     <div class="demo-meta">
-      <h2>Live process view</h2>
+      <h2>Live process view <em>0.5.0</em></h2>
       <p>The per-process view that refreshes every two seconds.</p>
+      <p class="demo-facts">From oxidepm 0.5.0-rc.4, a pre-release, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
+      <details class="demo-text"><summary>Read the final screen as text</summary><pre>oxidepm top — 3 processes (3 running)
+
+ID  NAME    STATUS    ↺   CPU    MEM  UPTIME  PID  MODE
+ 1  web     ● online  0  0.0%  20.1M      2s   40  cmd
+ 2  worker  ● online  0  0.0%  19.3M      2s   39  cmd
+ 3  digest  ● online  0  0.0%  19.5M      2s   38  cmd
+
+Refreshing every 2s — Ctrl+C to exit</pre></details>
     </div>
   </article>
   <article class="demo-card" id="tui">
     <figure class="hm-window demo-window" id="fig-tui">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm monit</span><button type="button" class="hm-replay" data-replay="fig-tui">Replay</button></div>
-      <a href="/assets/rec/tui-dark-animated.svg" title="Open full size"><img src="/assets/rec/tui-dark-animated.svg" width="856" height="658" loading="lazy" alt="Recording: The terminal dashboard"></a>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="The terminal dashboard, scrolls sideways on a narrow screen"><a href="/assets/rec/tui-dark-animated.svg" title="Open full size"><img src="/assets/rec/tui-dark-animated.svg" width="856" height="658" style="min-width:728px" loading="lazy" alt="Recording: The terminal dashboard"></a></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
     <div class="demo-meta">
-      <h2>The terminal dashboard</h2>
+      <h2>The terminal dashboard <em>0.5.0</em></h2>
       <p>The ui-tui adapter: every app at a glance, a stop that asks first and is declined, then an app&#x27;s logs.</p>
+      <p class="demo-facts">From oxidepm 0.5.0-rc.4, a pre-release, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
+      <details class="demo-text"><summary>Read the final screen as text</summary><pre> OxidePM Monitor   Processes  Details  Logs                                           3 apps  3 running
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  Logs - web
+  [2026-12-01 02:15:04.624] Listening on http://127.0.0.1:8080
+  [2026-12-01 02:15:04.808] 127.0.0.1 - - [01/Dec/2026 02:15:04] "GET / HTTP/1.1" 200 -
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────
+ ↑↓ PgUp PgDn scroll   End latest   tab switch   q quit</pre></details>
     </div>
   </article>
   <article class="demo-card narrow-shot" id="tui-narrow">
     <figure class="hm-window demo-window" id="fig-tui-narrow">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm monit</span><button type="button" class="hm-replay" data-replay="fig-tui-narrow">Replay</button></div>
-      <a href="/assets/rec/tui-narrow-dark-animated.svg" title="Open full size"><img src="/assets/rec/tui-narrow-dark-animated.svg" width="536" height="420" loading="lazy" alt="Recording: The dashboard in a small window"></a>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="The dashboard in a small window, scrolls sideways on a narrow screen"><a href="/assets/rec/tui-narrow-dark-animated.svg" title="Open full size"><img src="/assets/rec/tui-narrow-dark-animated.svg" width="536" height="420" style="min-width:456px" loading="lazy" alt="Recording: The dashboard in a small window"></a></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
     <div class="demo-meta">
-      <h2>The dashboard in a small window</h2>
+      <h2>The dashboard in a small window <em>0.5.0</em></h2>
       <p>The same dashboard in a 64 by 22 terminal.</p>
+      <p class="demo-facts">From oxidepm 0.5.0-rc.4, a pre-release, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
+      <details class="demo-text"><summary>Read the final screen as text</summary><pre> OxidePM Monitor   Processes  Details  Logs   3 apps  3 running
+ ──────────────────────────────────────────────────────────────
+  Logs - web
+  [2026-12-01 02:15:17.521] Listening on http://127.0.0.1:8080
+  [2026-12-01 02:15:17.653] 127.0.0.1 - - [01/Dec/2026 02:15:17
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ──────────────────────────────────────────────────────────────
+ ↑↓ PgUp PgDn scroll   End latest   tab switch   q quit</pre></details>
     </div>
   </article>
 </div>

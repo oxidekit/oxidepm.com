@@ -33,7 +33,7 @@ class CaptureTests(unittest.TestCase):
         def record(command, path, header, name):
             if path.stem == "status":
                 raise RuntimeError("Session failed")
-            path.write_text("completed cast")
+            path.write_text(json.dumps({"version": 2, "timestamp": 1796091269, "core_revision": GOOD}) + "\n")
 
         with TemporaryDirectory() as directory:
             path = Path(directory)
@@ -41,14 +41,22 @@ class CaptureTests(unittest.TestCase):
                 (path / binary).touch(mode=0o755)
             (path / "BUILD-INFO.json").write_text(json.dumps({"commit": GOOD, "branch": "main"}))
             output = path / "recordings"
-            args = ["capture.py", "--bin-dir", directory, "--out", str(output),
+            shows = path / "screens"
+            args = ["capture.py", "--bin-dir", directory, "--out", str(output), "--screens-out", str(shows),
                     "--session", "install-start", "--session", "status"]
+            meta = {"version": "oxidepm 0.5.0-rc.4", "daemon_version": "oxidepmd 0.5.0-rc.4", "arch": "x86_64"}
             with patch("sys.argv", args), patch("capture.run"), patch("capture.record", record), \
-                    patch("capture.image_id", return_value="sha256:abc"), patch("capture.render_cast"):
+                    patch("capture.image_id", return_value="sha256:abc"), patch("capture.render_cast"), \
+                    patch("capture.read_meta", return_value=meta), patch("capture.image_python", return_value="3.14"):
                 with self.assertRaisesRegex(RuntimeError, "Session failed"):
                     main()
-            self.assertEqual((output / "install-start.cast").read_text(), "completed cast")
             self.assertEqual(list(output.iterdir()), [output / "install-start.cast"])
+            recorded = json.loads((shows / "manifest.json").read_text())["recordings"]
+            self.assertEqual([r["id"] for r in recorded], ["install-start"])
+            self.assertEqual(recorded[0]["kind"], "recording")
+            self.assertEqual(recorded[0]["core_revision"], GOOD)
+            self.assertEqual(recorded[0]["captured_at"], "2026-12-01T02:14:29Z")
+            self.assertEqual(len(recorded[0]["cast_sha256"]), 64)
 
 
 class ProvenanceTests(unittest.TestCase):
@@ -113,8 +121,8 @@ class ImageTests(unittest.TestCase):
 
 
 class ManifestTests(unittest.TestCase):
-    def merge(self, path, top, entries):
-        return merge_manifest(path, top, {"tag": "t", "id": "sha256:1", "python": "3.14"}, entries)
+    def merge(self, path, top, entries, recordings=()):
+        return merge_manifest(path, top, {"tag": "t", "id": "sha256:1", "python": "3.14"}, entries, recordings)
 
     def test_keeps_the_other_entries(self):
         with TemporaryDirectory() as directory:
@@ -145,6 +153,40 @@ class ManifestTests(unittest.TestCase):
             self.assertEqual(self.merge(path, binaries(commit=OTHER), [entry("hold-status")]),
                              ["crash-log", "status-table", "tui-narrow"])
             self.assertEqual([s["id"] for s in json.loads(path.read_text())["screens"]], ["hold-status"])
+
+    def test_recordings_are_kept_beside_the_screens_and_follow_the_same_rules(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "manifest.json"
+            show = {"id": "hero", "session": "hero", "cast": "../rec/hero.cast", "kind": "recording"}
+            self.merge(path, binaries(), [entry("crash-log")], [show])
+            self.merge(path, binaries(), [entry("status-table")])
+            document = json.loads(path.read_text())
+            self.assertEqual([r["id"] for r in document["recordings"]], ["hero"])
+            self.assertNotIn("binaries", document["recordings"][0])
+            self.assertEqual(self.merge(path, binaries(commit=OTHER), [entry("hold-status")]),
+                             ["crash-log", "status-table", "hero"])
+
+    def test_a_dropped_screen_loses_its_orphan_cast(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "manifest.json"
+            self.merge(path, binaries(), [entry("crash-log")])
+            cast = Path(directory) / "crash-log.cast"
+            cast.write_text("x")
+            self.merge(path, binaries(commit=OTHER), [entry("hold-status")])
+            self.assertFalse(cast.exists())
+
+    def test_catalog_refuses_a_cast_from_another_commit(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "manifest.json"
+            self.merge(path, binaries(), [entry("status-table")])
+            for name, commit in (("hero", GOOD), ("top", OTHER)):
+                (root / f"{name}.cast").write_text(
+                    json.dumps({"version": 2, "timestamp": 1, "core_revision": commit}) + "\n")
+            self.assertEqual(capture.catalog_recordings(path, root, ["hero"]), [])
+            self.assertEqual(json.loads(path.read_text())["recordings"][0]["id"], "hero")
+            with self.assertRaisesRegex(SystemExit, "record it again"):
+                capture.catalog_recordings(path, root, ["top"])
 
     def test_every_screen_has_a_session_and_a_size(self):
         for screen_id, screen in SCREENS.items():

@@ -1,0 +1,11 @@
+{"version": 2, "width": 104, "height": 36, "timestamp": 1796091269, "title": "Watch a worker back off and restart", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68"}
+[0.998984, "o", "$ touch worker.job\r\n"]
+[1.103478, "o", "$ oxidepm status\r\n"]
+[1.11127, "o", "ID  NAME    STATUS   ↺   CPU  MEM  UPTIME  PID  MODE\r\n 1  web     online   0  0.0%   0B      0s   40  cmd\r\n 2  worker  backoff  1  0.0%   0B      0s    -  cmd\r\n 3  digest  online   0  0.0%   0B      0s   39  cmd\r\n"]
+[1.114075, "o", "\r\n"]
+[4.147865, "o", "$ oxidepm status\r\n"]
+[4.15158, "o", "ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE\r\n 1  web     online  0  0.0%  19.9M      3s   40  cmd\r\n 2  worker  online  1  0.0%     0B      0s  180  cmd\r\n 3  digest  online  0  0.0%  19.1M      3s   39  cmd\r\n"]
+[4.152563, "o", "\r\n"]
+[4.954992, "o", "$ oxidepm logs worker --lines 8\r\n"]
+[4.960426, "o", "\u001b[2m│\u001b[0m [2026-12-01 02:14:30.355] Worker ready for the first job\r\n\u001b[2m│\u001b[0m [2026-12-01 02:14:30.506] Job failed. Exiting with code 1.\r\n\u001b[2m│\u001b[0m [2026-12-01 02:14:33.539] Worker restarted. Resuming the queue.\r\n"]
+[4.960742, "o", "\r\n"]

@@ -70,6 +70,9 @@ SCREENS = {
                        shown=["oxidepm monit"], since="0.5.0", frame={"contains": "Stop 'web'?"},
                        tag="ui-tui adapter"),
 }
+# The demo recordings are described in the manifest too. Every one shows the output of the
+# binaries it was recorded with, which is the look of the next release.
+RECORDING_SINCE = "0.5.0"
 SCREEN_PREFIX = "screen-"
 for _id, _screen in SCREENS.items():
     SESSIONS[SCREEN_PREFIX + _id] = _screen["title"]
@@ -322,6 +325,24 @@ def screen_entry(screen_id, rows, captured_at, binaries=None):
     return entry
 
 
+def iso_time(timestamp):
+    return datetime.fromtimestamp(timestamp, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def recording_entry(session, cast, binaries=None):
+    """The manifest entry of a demo recording, read from its cast: the file's SHA-256, the commit
+    and the time that the cast header records."""
+    with Path(cast).open(encoding="utf-8") as stream:
+        header = json.loads(next(stream))
+    entry = {"id": session, "session": session, "cast": f"../rec/{session}.cast",
+             "cast_sha256": sha256_file(cast), "since": RECORDING_SINCE,
+             "core_revision": header.get("core_revision"), "captured_at": iso_time(header["timestamp"]),
+             "script": SESSION_SCRIPT, "kind": "recording"}
+    if binaries is not None:
+        entry["binaries"] = binaries
+    return entry
+
+
 def check_binaries(binaries):
     if not COMMIT.fullmatch(str(binaries.get("core_commit", ""))):
         raise RuntimeError("The manifest needs the 40-character core commit of the binaries")
@@ -336,37 +357,65 @@ def same_build(a, b):
     return a.get("core_commit") == b.get("core_commit") and a.get("sha256") == b.get("sha256")
 
 
-def merge_manifest(path, binaries, image, entries):
-    """Replace only the entries just recorded; every other entry keeps its own binaries."""
-    check_binaries(binaries)
-    manifest = json.loads(path.read_text()) if path.is_file() else {}
-    old_top = manifest.get("binaries")
+def merge_entries(old_entries, old_top, binaries, entries):
+    """One list of the manifest: the new entries replace the old ones with the same id. An entry
+    from other binaries keeps its own `binaries`; one from a different build is dropped."""
     kept = {}
-    for entry in manifest.get("screens", []):
+    for entry in old_entries:
         entry = dict(entry)
         if old_top and "binaries" not in entry:
             entry["binaries"] = old_top
         kept[entry["id"]] = entry
     for entry in entries:
         kept[entry["id"]] = entry
-    screens = []
-    dropped = []
-    for screen_id in sorted(kept):
-        entry = kept[screen_id]
+    merged, dropped = [], []
+    for entry_id in sorted(kept):
+        entry = kept[entry_id]
         own = entry.get("binaries")
         if own is not None and own == binaries:
             del entry["binaries"]
         elif own is not None and not same_build(own, binaries) and entry not in entries:
-            dropped.append(screen_id)
+            dropped.append(entry)
             continue
-        screens.append(entry)
+        merged.append(entry)
+    return merged, dropped
+
+
+def merge_manifest(path, binaries, image, entries, recordings=()):
+    """Replace only the entries just recorded; every other entry keeps its own binaries. Returns the
+    ids dropped because they came from a different build; a dropped screen's cast is deleted."""
+    check_binaries(binaries)
+    manifest = json.loads(path.read_text()) if path.is_file() else {}
+    old_top = manifest.get("binaries")
+    merged, dropped = merge_entries(manifest.get("screens", []), old_top, binaries, entries)
+    shows, dropped_shows = merge_entries(manifest.get("recordings", []), old_top, binaries, recordings)
     document = {"schema": 1, "generated_by": "scripts/capture/capture.py", "binaries": binaries,
-                "image": image, "screens": screens}
+                "image": image, "screens": merged}
+    if shows:
+        document["recordings"] = shows
     with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=".manifest-",
                             suffix=".tmp", delete=False) as stream:
         stream.write(json.dumps(document, indent=2) + "\n")
     os.replace(stream.name, path)
-    return dropped
+    for gone in dropped:
+        (path.parent / gone["cast"]).unlink(missing_ok=True)
+    return [e["id"] for e in dropped] + [e["id"] for e in dropped_shows]
+
+
+def catalog_recordings(manifest_path, rec_dir, sessions):
+    """Describe casts that are already in rec_dir, without recording them again. Only a cast made
+    with the commit of the manifest's binaries is accepted, and it takes those binaries."""
+    manifest = json.loads(manifest_path.read_text())
+    top = manifest["binaries"]
+    entries = []
+    for session in sessions:
+        cast = rec_dir / f"{session}.cast"
+        entry = recording_entry(session, cast)
+        if entry["core_revision"] != top["core_commit"]:
+            raise SystemExit(f"{cast.name} was recorded with {entry['core_revision']}, not the manifest "
+                             f"commit {top['core_commit']}: record it again")
+        entries.append(entry)
+    return merge_manifest(manifest_path, top, manifest["image"], [], entries)
 
 
 def main():
@@ -384,9 +433,18 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "src/captures/rec")
     parser.add_argument("--screens-out", type=Path, default=ROOT / "src/captures/screens")
     parser.add_argument("--session", action="append", choices=SESSIONS, help="Repeat to select sessions")
+    parser.add_argument("--catalog", action="store_true",
+                        help="Add the casts already in --out to the manifest (no Docker, no binaries) and exit")
     args = parser.parse_args()
     if args.prepare_image:
         prepare_image()
+        return
+    if args.catalog:
+        names = args.session or [name for name in SESSIONS if not name.startswith(SCREEN_PREFIX)
+                                 and (args.out / f"{name}.cast").is_file()]
+        for gone in catalog_recordings(args.screens_out / "manifest.json", args.out, names):
+            print(f"{gone} came from other binaries and is now missing: record it again", flush=True)
+        print(f"Catalogued {len(names)} recordings", flush=True)
         return
     sessions = args.session or [name for name in SESSIONS if args.tui_bundle or name not in TUI]
     if TUI.intersection(sessions) and not args.tui_bundle:
@@ -460,6 +518,13 @@ def main():
                 trace_metadata(staging, header)
             for asset in sorted(staging.iterdir()):
                 asset.replace(args.out / asset.name)
+            if image["python"] is None:
+                image["python"] = image_python(tag)
+            top.update({key: meta.get(key) or top[key] for key in ("version", "daemon_version", "arch")})
+            dropped = merge_manifest(args.screens_out / "manifest.json", top, dict(image), [],
+                                     [recording_entry(session, args.out / f"{session}.cast")])
+            for gone in dropped:
+                print(f"{gone} came from other binaries and is now missing: record it again", flush=True)
 
 
 def terminate(signum, _frame):

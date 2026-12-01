@@ -235,13 +235,22 @@ def frames(header, events):
     return snapshots
 
 
+def transcript_text(snapshot):
+    """The text of one frame, trailing spaces and blank rows removed."""
+    lines = ["".join(cell[0] for cell in row).rstrip() for row in snapshot]
+    while lines and not lines[-1]:
+        lines.pop()
+    return "\n".join(lines)
+
+
 def svg(header, snapshots, theme, animate=False):
     bg, fg, selection, palette = PALETTES[theme]
     width, height = 24 + header["width"] * 8, 46 + header["height"] * 17
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        'role="img" aria-labelledby="title caption">',
+        'role="img" aria-labelledby="title desc caption">',
         f'<title id="title">{escape(header["title"])}</title>',
+        f'<desc id="desc">{escape(transcript_text(snapshots[-1][1]), quote=False)}</desc>',
         '<style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;'
         'font-variant-ligatures:none;white-space:pre}.still{display:none}'
         '@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>',

@@ -18,10 +18,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent / "capture"))
 
-from render import PALETTES, SESSION_LINK, Screen, frames, trim  # noqa: E402
+from render import PALETTES, SESSION_LINK, Screen, frames, transcript_text, trim  # noqa: E402
 
 MANIFEST_URL = "/assets/screens/manifest.json"
 TRANSCRIPT_LIMIT = 3000
+# a screen is never drawn smaller than this share of its natural size (13px text), so the text stays
+# about 11px or more; a narrower container scrolls sideways instead
+MIN_SCALE = 0.85
 RETIRED_CLASSES = ("hm-panel", "hm-apps", "hm-card-crash", "hm-card-deny", "hm-request")
 LEGACY_FILE = "scripts/screens-legacy.txt"
 WARNINGS = []
@@ -105,10 +108,7 @@ def load_snapshot(root, entry):
 
 
 def transcript(snapshot):
-    lines = ["".join(cell[0] for cell in row).rstrip() for row in snapshot]
-    while lines and not lines[-1]:
-        lines.pop()
-    text = "\n".join(lines)
+    text = transcript_text(snapshot)
     if len(text) > TRANSCRIPT_LIMIT:
         raise ValueError(f"transcript is {len(text)} characters, the limit is {TRANSCRIPT_LIMIT}")
     return text
@@ -214,12 +214,12 @@ def screen_fragment(screen_id, pal="auto", root=ROOT, manifest=None, release="0.
         f'<figure class="{html.escape(classes, quote=True)}" data-screen="{screen_id}" data-pal="{pal}">'
         f'<div class="screen-scroll" tabindex="0" role="group" aria-label="{label}, scrolls sideways on a narrow screen">'
         f'<svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'width="{width}" height="{height}" role="img" aria-labelledby="{uid}-t {uid}-d">'
+        f'width="{width}" height="{height}" style="min-width:{round(width * MIN_SCALE)}px" role="img" aria-labelledby="{uid}-t {uid}-d">'
         f'<title id="{uid}-t">Terminal: {html.escape(shown)}</title>'
         f'<desc id="{uid}-d">{html.escape(text, quote=False)}</desc>'
         f'<rect class="sc-bg" width="{width}" height="{height}"/>\n'
         f'{rows_svg(snapshot, screen_id)}\n'
-        f'</svg></div>{caption_html(manifest, entry, release)}</figure>'
+        f'</svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p>{caption_html(manifest, entry, release)}</figure>'
     )
 
 

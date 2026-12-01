@@ -1,5 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 420" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 420" role="img" aria-labelledby="title desc caption">
 <title id="title">OxidePM terminal dashboard on a narrow terminal</title>
+<desc id="desc"> OxidePM Monitor   Processes  Details  Logs   3 apps  3 running
+ ──────────────────────────────────────────────────────────────
+  Logs - web
+  [2026-12-01 02:15:17.521] Listening on http://127.0.0.1:8080
+  [2026-12-01 02:15:17.653] 127.0.0.1 - - [01/Dec/2026 02:15:17
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ──────────────────────────────────────────────────────────────
+ ↑↓ PgUp PgDn scroll   End latest   tab switch   q quit</desc>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
 <rect width="536" height="420" rx="8" fill="#1a2733"/>
 <g class="playback">

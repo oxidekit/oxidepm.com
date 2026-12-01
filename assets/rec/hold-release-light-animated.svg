@@ -1,5 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 369" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 369" role="img" aria-labelledby="title desc caption">
 <title id="title">Hold and release a worker</title>
+<desc id="desc">$ oxidepm hold worker --reason maintenance
+✓ Hold set for worker
+
+$ oxidepm status
+ID  NAME    STATUS  ↺   CPU  MEM  UPTIME  PID  MODE
+ 1  web     online  0  0.0%   0B      0s   39  cmd
+ 2  worker  online  0  0.0%   0B      0s   40  cmd
+ 3  digest  online  0  0.0%   0B      0s   38  cmd
+held     worker: maintenance
+
+$ oxidepm release worker
+✓ Hold cleared for worker
+
+$ oxidepm status
+ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
+ 1  web     online  0  0.0%  20.0M      2s   39  cmd
+ 2  worker  online  0  0.0%  19.3M      2s   40  cmd
+ 3  digest  online  0  0.0%  19.2M      2s   38  cmd</desc>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
 <rect width="856" height="369" rx="8" fill="#e9e9ea"/>
 <g class="playback">

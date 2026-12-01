@@ -1,5 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 641" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 641" role="img" aria-labelledby="title desc caption">
 <title id="title">OxidePM demo</title>
+<desc id="desc"> 1  web     online  0  0.0%  19.9M      8s   50  cmd
+ 2  worker  online  0  0.5%  19.4M      8s   51  cmd
+ 3  digest  online  0  0.0%  19.2M      8s   49  cmd
+
+$ touch worker.job
+$ oxidepm status
+ID  NAME    STATUS   ↺   CPU    MEM  UPTIME  PID  MODE
+ 1  web     online   0  0.0%  19.9M     12s   50  cmd
+ 2  worker  backoff  1  0.0%     0B      0s    -  cmd
+ 3  digest  online   0  0.0%  19.2M     12s   49  cmd
+
+$ oxidepm status
+ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
+ 1  web     online  0  0.0%  19.9M     16s   50  cmd
+ 2  worker  online  1  0.0%  19.3M      1s   83  cmd
+ 3  digest  online  0  0.0%  19.2M     16s   49  cmd
+
+$ oxidepm logs worker --lines 8
+│ [2026-12-01 02:13:41.887] Worker ready for the first job
+│ [2026-12-01 02:13:54.130] Job failed. Exiting with code 1.
+│ [2026-12-01 02:13:57.168] Worker restarted. Resuming the queue.
+
+$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3
+│ [2026-12-01 02:13:41.887] Listening on http://127.0.0.1:8080
+│ [2026-12-01 02:13:46.052] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -
+│ [2026-12-01 02:13:46.113] 127.0.0.1 - - [01/Dec/2026 02:13:46] "GET / HTTP/1.1" 200 -
+
+$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web
+✗ ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a pers
+on
+
+$ oxidepm audit --security --actor ai:demo-agent --op stop
+2026-12-01T02:14:10.323Z #3      ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not
+stop protected app(s): web. A protected app is read-only for anything but a person web</desc>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
 <rect width="856" height="641" rx="8" fill="#1a2733"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M      8s   50  cmd</text>

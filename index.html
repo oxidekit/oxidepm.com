@@ -72,7 +72,7 @@
     <div class="hm-hero-copy">
       <span class="hm-eyebrow">Process manager for Linux · written in Rust</span>
       <h1 id="hero-title" class="display hm-title">Your apps stay up. <span class="hm-title-2">Your AI agents stay in bounds.</span></h1>
-      <p class="hm-lede">OxidePM starts your apps, restarts them when they crash, keeps their logs and brings them back after a reboot. AI coding agents get their own connection with firm limits, and the risky calls wait for a person.</p>
+      <p class="hm-lede">OxidePM starts your apps, restarts them when they crash, keeps their logs and brings them back after a reboot. AI coding agents get their own connection with firm limits. Risky calls are refused, and in the 0.5.0 pre-release they can be sent to a person to approve.</p>
 
       <div class="hm-cta">
         <div class="install hm-install">
@@ -92,7 +92,7 @@
     </div>
 
     <div class="hm-visual" aria-label="Output from a real oxidepm session">
-      <div class="hm-window screen-window hm-shot hm-shot-status" data-pal="dark"><div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-window-title">oxidepm status</span></div><figure class="screen" data-screen="status-table" data-pal="dark"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm status, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 122" width="664" height="122" role="img" aria-labelledby="status-table-t status-table-d"><title id="status-table-t">Terminal: oxidepm status</title><desc id="status-table-d">$ oxidepm status
+      <div class="hm-window screen-window hm-shot hm-shot-status" data-pal="dark"><div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-window-title">oxidepm status</span></div><figure class="screen" data-screen="status-table" data-pal="dark"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm status, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 122" width="664" height="122" style="min-width:564px" role="img" aria-labelledby="status-table-t status-table-d"><title id="status-table-t">Terminal: oxidepm status</title><desc id="status-table-d">$ oxidepm status
 ID  NAME    STATUS    ↺   CPU    MEM  UPTIME  PID  MODE
  1  web     ● online  0  0.0%  19.8M      3s   41  cmd
  2  worker  ● online  1  0.0%     0B      0s  215  cmd
@@ -128,8 +128,8 @@ ID  NAME    STATUS    ↺   CPU    MEM  UPTIME  PID  MODE
 <text x="196" y="91" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.2M      3s</text>
 <text class="d" x="388" y="91" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">40</text>
 <text class="d" x="420" y="91" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
-</svg></div><figcaption><code>oxidepm status</code> · from oxidepm 0.5.0-rc.4, a pre-release · Recorded from a real run · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure></div>
-      <figure class="screen hm-shot hm-shot-crash" data-screen="crash-log" data-pal="dark"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm logs worker --lines 6, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 105" width="664" height="105" role="img" aria-labelledby="crash-log-t crash-log-d"><title id="crash-log-t">Terminal: oxidepm logs worker --lines 6</title><desc id="crash-log-d">$ oxidepm logs worker --lines 6
+</svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p><figcaption><code>oxidepm status</code> · from oxidepm 0.5.0-rc.4, a pre-release · Recorded from a real run · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure></div>
+      <figure class="screen hm-shot hm-shot-crash" data-screen="crash-log" data-pal="dark"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm logs worker --lines 6, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 105" width="664" height="105" style="min-width:564px" role="img" aria-labelledby="crash-log-t crash-log-d"><title id="crash-log-t">Terminal: oxidepm logs worker --lines 6</title><desc id="crash-log-d">$ oxidepm logs worker --lines 6
 │ [2026-12-01 02:11:54.459] Worker ready for the first job
 │ [2026-12-01 02:11:54.660] Job failed. Exiting with code 1.
 │ [2026-12-01 02:11:57.711] Worker restarted. Resuming the queue.</desc><rect class="sc-bg" width="664" height="105"/>
@@ -140,8 +140,8 @@ ID  NAME    STATUS    ↺   CPU    MEM  UPTIME  PID  MODE
 <text x="20" y="57" textLength="472" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:11:54.660] Job failed. Exiting with code 1.</text>
 <text class="d" x="12" y="74" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">│</text>
 <text x="20" y="74" textLength="512" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> [2026-12-01 02:11:57.711] Worker restarted. Resuming the queue.</text>
-</svg></div><figcaption><code>oxidepm logs worker --lines 6</code> · from oxidepm 0.5.0-rc.4, a pre-release · Recorded from a real run · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a></figcaption></figure>
-      <figure class="screen hm-shot hm-shot-deny" data-screen="denied-protected" data-pal="dark"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm stop web then oxidepm audit --security --actor ai:demo-agent --op stop, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 156" width="824" height="156" role="img" aria-labelledby="denied-protected-t denied-protected-d"><title id="denied-protected-t">Terminal: oxidepm stop web then oxidepm audit --security --actor ai:demo-agent --op stop</title><desc id="denied-protected-d">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web
+</svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p><figcaption><code>oxidepm logs worker --lines 6</code> · from oxidepm 0.5.0-rc.4, a pre-release · Recorded from a real run · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a></figcaption></figure>
+      <figure class="screen hm-shot hm-shot-deny" data-screen="denied-protected" data-pal="dark"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm stop web then oxidepm audit --security --actor ai:demo-agent --op stop, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 156" width="824" height="156" style="min-width:700px" role="img" aria-labelledby="denied-protected-t denied-protected-d"><title id="denied-protected-t">Terminal: oxidepm stop web then oxidepm audit --security --actor ai:demo-agent --op stop</title><desc id="denied-protected-d">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web
 ✗ ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a
 person
 
@@ -156,7 +156,7 @@ not stop protected app(s): web. A protected app is read-only for anything but a 
 <text class="d" x="12" y="108" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2026-12-01T02:12:01.056Z #3</text>
 <text class="k1" x="268" y="108" textLength="536" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may</text>
 <text class="k1" x="12" y="125" textLength="720" lengthAdjust="spacingAndGlyphs" xml:space="preserve">not stop protected app(s): web. A protected app is read-only for anything but a person web</text>
-</svg></div><figcaption><code>oxidepm stop web</code> then <code>oxidepm audit --security --actor ai:demo-agent --op stop</code> · from oxidepm 0.5.0-rc.4, a pre-release · Recorded from a real run · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a></figcaption></figure>
+</svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p><figcaption><code>oxidepm stop web</code> then <code>oxidepm audit --security --actor ai:demo-agent --op stop</code> · from oxidepm 0.5.0-rc.4, a pre-release · Recorded from a real run · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a></figcaption></figure>
     </div>
   </div>
 </section>
@@ -212,8 +212,8 @@ not stop protected app(s): web. A protected app is read-only for anything but a 
     <div class="hm-feature-copy">
       <span class="hm-tag">Safe by default</span>
       <h3>Agents get their own socket, with limits you set.</h3>
-      <p>The daemon decides who is asking from the connection a request arrives on, so an agent can't talk its way into more. On the agent socket it can read everything, and it may only stop or restart the apps you opened to it.</p>
-      <p class="muted">Mark an app as protected and only a person can change it. What agents ask for, allowed or not, goes into an audit log.</p>
+      <p>The daemon decides who is asking from the connection a request arrives on, so what an agent says about itself changes nothing. On the agent socket it can read status and logs, with secret values redacted, and it may only stop or restart the apps you opened to it.</p>
+      <p class="muted">Mark an app as protected and only a person can change it. What agents ask for, allowed or not, goes into an audit log. Run agents under a separate Linux user, or give them only the agent socket: a process running as the daemon's own user can reach the main socket.</p>
       <a class="hm-more" href="/security/">How the limits work</a>
     </div>
     <figure class="hm-diagram hm-lanes" aria-label="Two connections into the daemon: you on the main socket can do everything; an AI agent on the agent socket can read and restart apps opened to it, and is refused for protected apps, deletes and starts.">
@@ -242,9 +242,9 @@ not stop protected app(s): web. A protected app is read-only for anything but a 
   <article class="hm-feature">
     <div class="hm-feature-copy">
       <span class="hm-tag">Ask a person <em>new in 0.5.0</em></span>
-      <h3>AI can ask. Only a person decides.</h3>
-      <p>When an agent needs something it may not do, it files a request in the approval inbox. You read who asked and why, then approve or deny it at your terminal. Piped input can never confirm.</p>
-      <p class="muted">A request expires, can be used once, and every step is audited. In the 0.5.0 pre-release, with holds that keep an app from starting while you check something.</p>
+      <h3>An agent can ask. A person decides.</h3>
+      <p>An agent can file a request in the approval inbox for something it may not do on its own. You read who asked and why, then approve or deny it at your terminal. Piped input can never confirm.</p>
+      <p class="muted">An approval is single-use, covers only the recorded action and expires, and every step is audited. Agents should run under a separate Linux user, because a process running as the daemon's own user could pose as a person on the main socket. This is in the 0.5.0 pre-release, with holds that keep an app from starting while you check something.</p>
       <a class="hm-more" href="/docs/getting-started/upgrade/">Try the pre-release</a>
     </div>
     <figure class="hm-diagram hm-flow" aria-label="Approval flow in four steps: an agent files a request, it waits in the inbox, a person decides at a terminal, and the decision can be used once.">
@@ -254,7 +254,7 @@ not stop protected app(s): web. A protected app is read-only for anything but a 
         <li><span class="hm-step">3</span><b>You decide</b><span>at a real terminal: type <code>approve</code></span></li>
         <li><span class="hm-step">4</span><b>Used once</b><span>audited from request to use</span></li>
       </ol>
-      <figure class="screen hm-shot-approval" data-screen="approval-pending" data-pal="auto"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm approvals show &lt;id&gt;, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 207" width="664" height="207" role="img" aria-labelledby="approval-pending-t approval-pending-d"><title id="approval-pending-t">Terminal: oxidepm approvals show &lt;id&gt;</title><desc id="approval-pending-d">$ oxidepm approvals show apr_d373b6a9a585137c0b01742d21e7704b
+      <div class="hm-window screen-window hm-shot-approval" data-pal="dark"><div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-window-title">oxidepm approvals show &lt;id&gt;</span></div><figure class="screen" data-screen="approval-pending" data-pal="dark"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm approvals show &lt;id&gt;, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 207" width="664" height="207" style="min-width:564px" role="img" aria-labelledby="approval-pending-t approval-pending-d"><title id="approval-pending-t">Terminal: oxidepm approvals show &lt;id&gt;</title><desc id="approval-pending-d">$ oxidepm approvals show apr_d373b6a9a585137c0b01742d21e7704b
 Approval:    apr_d373b6a9a585137c0b01742d21e7704b
 State:       pending
 Requester:   ai:demo-agent (via agent)
@@ -274,7 +274,7 @@ Expires:     2026-12-01T02:22:05.103798285Z</desc><rect class="sc-bg" width="664
 <text x="12" y="142" textLength="376" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Purpose:     Publish the updated worker runbook</text>
 <text x="12" y="159" textLength="344" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Created:     2026-12-01T02:12:05.103798285Z</text>
 <text x="12" y="176" textLength="344" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Expires:     2026-12-01T02:22:05.103798285Z</text>
-</svg></div><figcaption><code>oxidepm approvals show &lt;id&gt;</code> · from oxidepm 0.5.0-rc.4, a pre-release · Recorded from a real run · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure>
+</svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p><figcaption><code>oxidepm approvals show &lt;id&gt;</code> · from oxidepm 0.5.0-rc.4, a pre-release · Recorded from a real run · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure></div>
     </figure>
   </article>
 
@@ -304,7 +304,7 @@ Expires:     2026-12-01T02:22:05.103798285Z</desc><rect class="sc-bg" width="664
     <span class="hm-eyebrow">The dashboard</span>
     <h2 id="ui-title" class="h-section hm-h2 hm-on-stage">Everything at a glance, right in your terminal.</h2>
     <div class="hm-ui-grid">
-      <div class="hm-window screen-window hm-shot-ui" data-pal="dark"><div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-window-title">oxidepm monit</span><span class="hm-window-tag">ui-tui adapter</span></div><figure class="screen" data-screen="tui-processes" data-pal="dark"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm monit, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 224" width="856" height="224" role="img" aria-labelledby="tui-processes-t tui-processes-d"><title id="tui-processes-t">Terminal: oxidepm monit</title><desc id="tui-processes-d"> OxidePM Monitor   Processes  Details  Logs                                           3 apps  3 running
+      <div class="hm-window screen-window hm-shot-ui" data-pal="dark"><div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-window-title">oxidepm monit</span><span class="hm-window-tag">ui-tui adapter</span></div><figure class="screen" data-screen="tui-processes" data-pal="dark"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm monit, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 224" width="856" height="224" style="min-width:728px" role="img" aria-labelledby="tui-processes-t tui-processes-d"><title id="tui-processes-t">Terminal: oxidepm monit</title><desc id="tui-processes-d"> OxidePM Monitor   Processes  Details  Logs                                           3 apps  3 running
  ──────────────────────────────────────────────────────────────────────────────────────────────────────
     ID  NAME    STATUS     ↺   CPU    MEM  UPTIME  PID  PORT  RUNTIME
  ▌   1  web     ● running  0  0.0%  20.2M      6s   39     -  cmd
@@ -350,7 +350,7 @@ Expires:     2026-12-01T02:22:05.103798285Z</desc><rect class="sc-bg" width="664
 <text class="d" x="20" y="193" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
 <text class="k3 b" x="20" y="210" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Stop 'web'? y/n</text>
 <text class="d" x="140" y="210" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   y confirms, any other key cancels</text>
-</svg></div><figcaption><code>oxidepm monit</code> · from oxidepm 0.5.0-rc.4, a pre-release · Recorded from a real run · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure></div>
+</svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p><figcaption><code>oxidepm monit</code> · from oxidepm 0.5.0-rc.4, a pre-release · Recorded from a real run · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure></div>
       <ul class="hm-ui-points">
         <li><b>Every app in one view</b><span>status, restarts, CPU, memory, uptime and port</span></li>
         <li><b>It asks before it stops</b><span>a stop waits for your y, and n cancels it</span></li>
@@ -367,18 +367,19 @@ Expires:     2026-12-01T02:22:05.103798285Z</desc><rect class="sc-bg" width="664
   <h2 id="action-title" class="h-section hm-h2">Short recordings of real sessions.</h2>
   <div class="hm-player" data-player>
     <div class="hm-player-tabs" role="tablist" aria-label="Recordings">
-      <button type="button" role="tab" id="tab-crash" aria-controls="player-screen" aria-selected="true" data-rec="crash-restart" data-secs="6"><b>A crash fixes itself</b><span>The worker fails, backs off and resumes its queue.</span></button>
-      <button type="button" role="tab" id="tab-agent" aria-controls="player-screen" aria-selected="false" data-rec="agent-denied" data-secs="5"><b>An agent is refused</b><span>It can read the logs, but not stop a protected app.</span></button>
+      <button type="button" role="tab" id="tab-crash" aria-controls="player-screen" aria-selected="true" data-rec="crash-restart" data-secs="6"><b>A crash fixes itself</b><span>The worker fails, backs off and resumes its queue. <em>0.5.0</em></span></button>
+      <button type="button" role="tab" id="tab-agent" aria-controls="player-screen" aria-selected="false" data-rec="agent-denied" data-secs="5"><b>An agent is refused</b><span>It can read the logs, but not stop a protected app. <em>0.5.0</em></span></button>
       <button type="button" role="tab" id="tab-hold" aria-controls="player-screen" aria-selected="false" data-rec="hold-release" data-secs="5"><b>Hold a start</b><span>Park the worker with a reason, then release it. <em>0.5.0</em></span></button>
       <button type="button" role="tab" id="tab-procfile" aria-controls="player-screen" aria-selected="false" data-rec="import-procfile" data-secs="4"><b>A Procfile becomes apps</b><span>One app per entry, grouped by project. <em>0.5.0</em></span></button>
       <button type="button" role="tab" id="tab-reap" aria-controls="player-screen" aria-selected="false" data-rec="reap-list" data-secs="4"><b>What a job left behind</b><span>Processes a failed job left behind. <em>0.5.0</em></span></button>
     </div>
     <figure class="hm-window hm-player-screen" id="player-screen" role="tabpanel" aria-live="polite">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-player-title>A crash fixes itself</span><button type="button" class="hm-replay" data-player-replay>Replay</button></div>
-      <img data-player-img="dark" src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="454" alt="Recording: a worker crashes, waits out its backoff and restarts" loading="lazy">
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="Recording, scrolls sideways on a narrow screen"><img data-player-img="dark" src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="454" alt="Recording: a worker crashes, waits out its backoff and restarts" loading="lazy"></div>
+      <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
   </div>
-  <p class="hm-player-foot">Recorded by a script against a real build in a fresh container. Items marked 0.5.0 are in the pre-release. <a href="/demos/">All 11 recordings</a></p>
+  <p class="hm-player-foot">Recorded by a script against a real build in a fresh container, with oxidepm 0.5.0-rc.4, a pre-release. They show the 0.5.0 output, and items marked 0.5.0 are not in 0.4.0, the current release. <a href="/demos/">All 11 recordings</a></p>
 </section>
 
 <section class="wrap section" aria-labelledby="core-title">

@@ -818,10 +818,15 @@ def main(argv=None):
     shutil.rmtree(OUT / "assets" / "rec", ignore_errors=True)
     for svg in sorted((SRC / "captures" / "rec").glob("*.svg")):
         write("assets/rec/" + svg.name, read(svg))
+    for cast in sorted((SRC / "captures" / "rec").glob("*.cast")):
+        write("assets/rec/" + cast.name, read(cast))
     # the manifest of the generated screens is served next to the pages that show them
     screens_dir = SRC / "captures" / "screens"
     manifest = screens.load_manifest(ROOT)
+    shutil.rmtree(OUT / "assets" / "screens", ignore_errors=True)
     write("assets/screens/manifest.json", read(screens_dir / "manifest.json"))
+    for cast in sorted(screens_dir.glob("*.cast")):
+        write("assets/screens/" + cast.name, read(cast))
 
     adapters = json.loads(read(SRC / "adapters.json"))
     counts = {
@@ -838,6 +843,7 @@ def main(argv=None):
         "count_later": str(counts["later"]),
         "count_text": "%d adapters" % counts["all"],
         "release_version": RELEASE_VERSION,
+        "recorded_version": manifest["binaries"]["version"].split()[-1],
         "install_command": INSTALL_COMMAND,
     }
 

@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 250" role="img" aria-labelledby="title caption">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 250" role="img" aria-labelledby="title desc caption">
 <title id="title">An agent&#x27;s request is denied</title>
+<desc id="desc">$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3
+│ [2026-12-01 02:14:45.061] Listening on http://127.0.0.1:8080
+│ [2026-12-01 02:14:45.207] 127.0.0.1 - - [01/Dec/2026 02:14:45] "GET / HTTP/1.1" 200 -
+
+$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web
+✗ ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a pers
+on
+
+$ oxidepm audit --security --actor ai:demo-agent --op stop
+2026-12-01T02:14:46.031Z #3      ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not
+stop protected app(s): web. A protected app is read-only for anything but a person web</desc>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
 <rect width="856" height="250" rx="8" fill="#e9e9ea"/>
 <g class="playback">
