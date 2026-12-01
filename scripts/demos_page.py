@@ -92,9 +92,8 @@ for name, title, blurb, bar, wide in RECS:
     w, h = re.search(r'viewBox="0 0 (\d+) (\d+)"', svg).groups()
     entry, binaries, cast = recording_facts(name)
     version = binaries["version"].split()[-1]
-    pre = screens.is_prerelease(version, build.RELEASE_VERSION)
     tag_html = f' <em>{screens.base(entry["since"])}</em>' if screens.is_new(entry["since"], build.RELEASE_VERSION) else ""
-    facts = (f'From oxidepm {html.escape(version)}{", a pre-release" if pre else ""}, '
+    facts = (f'From {html.escape(screens.build_label(version, build.RELEASE_VERSION))}, '
              f'commit <code>{entry["core_revision"][:7]}</code>, recorded {entry["captured_at"][:10]}.')
     transcript = html.escape(final_frame(cast), quote=False)
     src = f"/assets/rec/{name}-dark-animated.svg"
@@ -114,9 +113,17 @@ for name, title, blurb, bar, wide in RECS:
 
 RECORDED = MANIFEST["binaries"]["version"].split()[-1]
 versions = sorted({screens.binaries_of(MANIFEST, e)["version"].split()[-1] for e in MANIFEST["recordings"]})
-recorded_line = (f"All of them were recorded with oxidepm {RECORDED}"
-                 + (", a pre-release." if screens.is_prerelease(RECORDED, build.RELEASE_VERSION) else ".")
-                 if versions == [RECORDED] else "They were recorded with " + ", ".join(versions) + ".")
+if versions != [RECORDED]:
+    raise SystemExit("the recordings were made with more than one version: " + ", ".join(versions))
+RECORDED_COMMIT = MANIFEST["binaries"]["core_commit"][:7]
+if RECORDED == build.PRERELEASE_VERSION or not screens.is_prerelease(RECORDED, build.RELEASE_VERSION):
+    recorded_line = f"All of them were recorded with oxidepm {RECORDED}."
+    install_line = f"To try them, run <code>oxidepm update --version {RECORDED}</code>."
+else:
+    recorded_line = (f"All of them were recorded with a {RECORDED} development build (commit <code>{RECORDED_COMMIT}</code>), "
+                     "which is not released yet.")
+    install_line = (f"The newest pre-release you can install is {{{{prerelease_version}}}} "
+                    "(<code>oxidepm update --version {{prerelease_version}}</code>), and its output looks plainer.")
 
 page = f'''title: See OxidePM run: terminal recordings of real sessions
 description: Recordings of real OxidePM sessions on Linux: start apps, JSON status, crash and restart, Procfile import, holds, an AI agent refused, job cleanup, dashboards.
@@ -129,7 +136,7 @@ nav: demos
     <span class="hm-eyebrow">See it in action</span>
     <h1 id="demos-title" class="display hm-title">Real sessions, <span class="hm-title-2">recorded.</span></h1>
     <p class="hm-lede">Each recording was made by a <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> against a real OxidePM build in a fresh container. Select one to open it full size. The <a href="/assets/screens/manifest.json">manifest</a> lists each recording with the SHA-256 of its cast, the commit of the build and the time.</p>
-    <p class="hm-fine">{recorded_line} The current release is {{{{release_version}}}}, so what you see here is the output of the {screens.base(RECORDED)} pre-release, including the new status table. Releases before it print plainer output, and items marked {screens.base(RECORDED)} are not in {{{{release_version}}}}. To try them, run <code>oxidepm update --version {RECORDED}</code>.</p>
+    <p class="hm-fine">{recorded_line} The current release is {{{{release_version}}}}, so what you see here is newer than that release, including the new status table. Releases before it print plainer output, and items marked {screens.base(RECORDED)} are not in {{{{release_version}}}}. {install_line}</p>
   </div>
 </section>
 

@@ -52,7 +52,7 @@ class FragmentTests(unittest.TestCase):
 
     def test_carries_its_text_and_size(self):
         text = screens.screen_fragment("tiny", "auto", TINY, release="0.4.0")
-        for part in ('data-screen="tiny"', 'width="184"', 'height="88"', "<title ", "<desc ", "&lt;&amp;&gt;"):
+        for part in ('data-screen="tiny"', 'width="152"', 'height="67"', "<title ", "<desc ", "&lt;&amp;&gt;"):
             self.assertIn(part, text)
         self.assertNotIn("<style", text)
         self.assertNotIn("fill=", text)
@@ -86,8 +86,17 @@ class LabelTests(unittest.TestCase):
 
     def test_pre_release_binary_of_a_newer_screen(self):
         text = self.labels("0.4.0", "oxidepm 0.5.0-rc.4", "0.5.0")
-        self.assertIn("a pre-release", text)
+        self.assertIn("from a 0.5.0-rc.4 development build", text)
+        self.assertNotIn("a pre-release", text)
         self.assertIn("new in 0.5.0", text)
+
+    def test_published_pre_release_binary_is_called_a_pre_release(self):
+        screens.PUBLISHED_PRERELEASE = "0.5.0-rc.3"
+        try:
+            text = self.labels("0.4.0", "oxidepm 0.5.0-rc.3", "0.5.0")
+        finally:
+            screens.PUBLISHED_PRERELEASE = None
+        self.assertIn("from oxidepm 0.5.0-rc.3, a pre-release", text)
 
     def test_final_binary_of_the_released_version(self):
         text = self.labels("0.5.0", "oxidepm 0.5.0", "0.5.0")
@@ -96,7 +105,7 @@ class LabelTests(unittest.TestCase):
 
     def test_older_screen_from_a_pre_release_binary_has_no_badge(self):
         text = self.labels("0.4.0", "oxidepm 0.5.0-rc.4", "0.4.0")
-        self.assertIn("a pre-release", text)
+        self.assertIn("development build", text)
         self.assertNotIn("new in", text)
 
     def test_version_helpers(self):
@@ -170,10 +179,34 @@ class VerifyTests(unittest.TestCase):
             good = screens.screen_fragment("tiny", "auto", site.root, release="0.4.0")
             (out / "good.html").write_text(good)
             self.assertEqual(screens.verify(site.root, out, quiet=True), [])
-            (out / "bad.html").write_text(good.replace("<title ", "<ttl ").replace('width="184"', ""))
+            (out / "bad.html").write_text(good.replace("<title ", "<ttl ").replace('width="152"', ""))
             found = " ".join(screens.verify(site.root, out, quiet=True))
             self.assertIn("no title", found)
             self.assertIn("no width", found)
+
+
+class InstallCommandTests(unittest.TestCase):
+    def found(self, text):
+        import check
+        with Site() as site:
+            (site.root / "p.html").write_text(text)
+            return check.install_commands(site.root)
+
+    def test_named_versions_pass(self):
+        import build
+        for version in (build.RELEASE_VERSION, build.PRERELEASE_VERSION):
+            self.assertEqual(self.found(f"<code>oxidepm update --version {version}</code>"), [])
+
+    def test_an_unpublished_version_fails(self):
+        self.assertEqual(len(self.found("<code>oxidepm update --version 0.5.0-rc.4</code>")), 1)
+
+
+class TrimTests(unittest.TestCase):
+    def test_frame_ends_at_the_last_line_and_the_last_column(self):
+        with Site() as site:
+            text = screens.screen_fragment("tiny", "auto", site.root, release="0.4.0")
+        self.assertIn('height="67"', text)
+        self.assertIn('width="152"', text)
 
 
 class ContrastTests(unittest.TestCase):

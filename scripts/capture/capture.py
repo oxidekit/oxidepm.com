@@ -52,7 +52,7 @@ SCREENS = {
                            shown=["oxidepm status"], since="0.5.0", frame="last"),
     "crash-log": dict(title="The log of a worker that crashed and restarted", cols=80, rows=24,
                       shown=["oxidepm logs worker --lines 6"], since="0.4.0", frame="last"),
-    "denied-protected": dict(title="An agent's stop of a protected app is denied", cols=100, rows=24,
+    "denied-protected": dict(title="An agent's stop of a protected app is denied", cols=68, rows=30,
                              shown=["oxidepm stop web", "oxidepm audit --security --actor ai:demo-agent --op stop"],
                              since="0.4.0", frame="last"),
     "approval-pending": dict(title="An approval request waiting for a person", cols=80, rows=24,

@@ -75,11 +75,11 @@
         "oxidepm stop web",
         "oxidepm audit --security --actor ai:demo-agent --op stop"
       ],
-      "cols": 100,
-      "rows": 8,
+      "cols": 68,
+      "rows": 10,
       "since": "0.4.0",
       "frame": "last",
-      "captured_at": "2026-12-01T02:12:03Z",
+      "captured_at": "2026-12-01T02:53:04Z",
       "script": "scripts/capture/session.sh",
       "kind": "generated"
     },

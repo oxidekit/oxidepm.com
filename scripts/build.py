@@ -35,6 +35,9 @@ IMAGE_ALT = "OxidePM, a process manager written in Rust: the status table of fou
 TAGLINE = "OxidePM is an open-source process manager written in Rust, for Linux."
 REPO = "https://github.com/oxidekit/oxidepm"
 RELEASE_VERSION = "0.4.0"
+# the newest pre-release that is published: the only pre-release the pages tell readers to install
+PRERELEASE_VERSION = "0.5.0-rc.3"
+screens.PUBLISHED_PRERELEASE = PRERELEASE_VERSION
 INSTALL_COMMAND = f"curl -fsSL {SITE}/install.sh | sh"
 AI_CRAWLERS = [
     "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot",
@@ -706,6 +709,8 @@ def build_docs(site):
     nav, flat = load_docs()
     versions = {
         "release_version": RELEASE_VERSION,
+        "prerelease_version": PRERELEASE_VERSION,
+        "release_url_prerelease": REPO + "/releases/tag/v" + PRERELEASE_VERSION,
         "deb_version": RELEASE_VERSION.replace("-", "."),
         "release_url": REPO + "/releases/tag/v" + RELEASE_VERSION,
         "install_command": INSTALL_COMMAND,
@@ -843,6 +848,7 @@ def main(argv=None):
         "count_later": str(counts["later"]),
         "count_text": "%d adapters" % counts["all"],
         "release_version": RELEASE_VERSION,
+        "prerelease_version": PRERELEASE_VERSION,
         "recorded_version": manifest["binaries"]["version"].split()[-1],
         "install_command": INSTALL_COMMAND,
     }

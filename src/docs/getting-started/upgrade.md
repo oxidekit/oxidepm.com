@@ -5,7 +5,7 @@ oxidepm update                      # the latest release
 oxidepm update --version {{release_version}}    # a specific version
 ```
 
-To try the 0.5.0 pre-release, run `oxidepm update --version 0.5.0-rc.3`. A plain `oxidepm update` and the install script stay on the latest final release, {{release_version}}. See the [0.5.0-rc.3 release notes](https://github.com/oxidekit/oxidepm/releases/tag/v0.5.0-rc.3).
+To try the 0.5.0 pre-release, run `oxidepm update --version {{prerelease_version}}`. A plain `oxidepm update` and the install script stay on the latest final release, {{release_version}}. See the [{{prerelease_version}} release notes]({{release_url_prerelease}}).
 
 Starting with 0.4.0-rc.4, `oxidepm update` authenticates the release before downloading the archive.
 

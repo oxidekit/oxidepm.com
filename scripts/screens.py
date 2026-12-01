@@ -28,6 +28,8 @@ MIN_SCALE = 0.85
 RETIRED_CLASSES = ("hm-panel", "hm-apps", "hm-card-crash", "hm-card-deny", "hm-request")
 LEGACY_FILE = "scripts/screens-legacy.txt"
 WARNINGS = []
+# set by build.py: the newest pre-release that is published; a build of any other pre-release is a development build
+PUBLISHED_PRERELEASE = None
 
 TOKEN = re.compile(r"\{\{(screen|window):([a-z0-9-]+)((?:\|[a-z]+=[^|}]*)*)\}\}")
 
@@ -45,6 +47,17 @@ def parse_version(text):
 def base(text):
     """The release a version belongs to, without its pre-release part: "0.5.0"."""
     return ".".join(str(n) for n in parse_version(text)[0])
+
+
+def build_label(version, release):
+    """How a caption names the build a screen came from: "oxidepm 0.5.0-rc.3, a pre-release" for a published
+    pre-release, "a 0.5.0-rc.4 development build" for one that cannot be installed, "oxidepm 0.4.0" for a release."""
+    version = version.split()[-1]
+    if not is_prerelease(version, release):
+        return f"oxidepm {version}"
+    if PUBLISHED_PRERELEASE and version == PUBLISHED_PRERELEASE:
+        return f"oxidepm {version}, a pre-release"
+    return f"a {version} development build"
 
 
 def is_prerelease(version, release):
@@ -104,7 +117,32 @@ def load_snapshot(root, entry):
     used = trim(header, snapshots)[0]["height"]
     if used != rows:
         raise ValueError(f"{entry['id']}: the recording uses {used} rows, the manifest says {rows}")
-    return header, snapshot[:rows]
+    return header, fit(snapshot[:rows])
+
+
+def inked(cell):
+    """True when a cell shows something: a character, or a background that is not the default."""
+    char, style = cell
+    return bool(char.strip()) or style.bg is not None or style.reverse
+
+
+def fit(snapshot):
+    """The rows down to the last one that shows something, so the frame ends at the last line."""
+    used = 0
+    for row_num, row in enumerate(snapshot):
+        if any(inked(cell) for cell in row):
+            used = row_num + 1
+    return snapshot[:max(used, 1)]
+
+
+def used_columns(snapshot):
+    """How many columns the rows reach, so the frame is not wider than its content."""
+    reach = 0
+    for row in snapshot:
+        for col, cell in enumerate(row):
+            if inked(cell):
+                reach = max(reach, col + 1)
+    return max(reach, 1)
 
 
 def transcript(snapshot):
@@ -138,7 +176,7 @@ def rows_svg(snapshot, screen_id):
     out = []
     for row_num, row in enumerate(snapshot):
         col = 0
-        top = 10 + row_num * 17
+        top = 8 + row_num * 17
         while col < len(row):
             start = col
             style = row[start][1]
@@ -183,9 +221,7 @@ def caption_html(manifest, entry, release):
     version = binaries.get("version", "")
     commands = " then ".join(f"<code>{html.escape(c)}</code>" for c in entry["shown"])
     parts = [commands]
-    label = f"from {html.escape(version)}"
-    if is_prerelease(version, release):
-        label += ", a pre-release"
+    label = "from " + html.escape(build_label(version, release))
     parts.append(label)
     parts.append(html.escape("Recorded from a real run"))
     parts.append(f'<a href="{html.escape(SESSION_LINK, quote=True)}">script</a>')
@@ -205,7 +241,7 @@ def screen_fragment(screen_id, pal="auto", root=ROOT, manifest=None, release="0.
     entry = entry_of(manifest, screen_id)
     header, snapshot = load_snapshot(root, entry)
     uid = uid or screen_id
-    width, height = 24 + entry["cols"] * 8, 20 + len(snapshot) * 17
+    width, height = 24 + min(entry["cols"], used_columns(snapshot)) * 8, 16 + len(snapshot) * 17
     shown = " then ".join(entry["shown"])
     text = transcript(snapshot)
     label = html.escape(entry["shown"][0] if len(entry["shown"]) == 1 else shown, quote=True)
