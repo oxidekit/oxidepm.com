@@ -226,8 +226,9 @@ screen_approval_decided() {
     ready >/dev/null
     id=$(agent_request)
     prompt oxidepm approvals approve "$id"
-    # The daemon wants a terminal on the operator's side, so type the word at a real PTY.
-    printf 'approve\n' | script -q -f -e -c "oxidepm approvals approve $id" /dev/null
+    # The daemon wants a terminal on the operator's side, so the word is typed at a real
+    # PTY, a moment after the prompt has been drawn.
+    (sleep 1.5; printf 'approve\n') | script -q -f -e -c "oxidepm approvals approve $id" /dev/null
     printf '\n'
     sleep "$show_pause"
     show oxidepm approvals show "$id"

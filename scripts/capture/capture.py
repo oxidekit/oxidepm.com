@@ -57,7 +57,7 @@ SCREENS = {
                              since="0.4.0", frame="last"),
     "approval-pending": dict(title="An approval request waiting for a person", cols=80, rows=24,
                              shown=["oxidepm approvals show <id>"], since="0.5.0", frame="last"),
-    "approval-decided": dict(title="A person approves a request at the terminal", cols=80, rows=24,
+    "approval-decided": dict(title="A person approves a request at the terminal", cols=80, rows=34,
                              shown=["oxidepm approvals approve <id>", "oxidepm approvals show <id>"],
                              since="0.5.0", frame="last"),
     "hold-status": dict(title="A worker on hold", cols=80, rows=24,
