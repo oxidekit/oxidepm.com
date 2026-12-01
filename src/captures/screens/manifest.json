@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "generated_by": "scripts/capture/capture.py",
+  "binaries": {
+    "version": "oxidepm 0.5.0-rc.4",
+    "daemon_version": "oxidepmd 0.5.0-rc.4",
+    "core_commit": "20ac3b67c37df0022072de8f435bcca6f061ef68",
+    "core_branch": "cli-look",
+    "arch": "x86_64",
+    "sha256": {
+      "oxidepm": "7c98910955bf4cba92c3d00d741a11dcf77020795a1c2f5900a8882a3cedc6d0",
+      "oxidepmd": "b57bbbad3bf9e3890b21b8f2fa41e2c174cc907904d0708c44b5786ed5a31ada",
+      "oxidepm-sandbox": "171b2c309dba027c62d9a1aa0c38b2d2aebd535a8f726b2448fd121cfafa376d"
+    },
+    "tui_bundle_sha256": "fcad884e0413eae8aeb152aeb1cbc873b5b7eda5972a185adb2b450245b94f83",
+    "tui_adapter_commit": "bf036bb330b4a12f0a4c0780093233ffa50da083"
+  },
+  "image": {
+    "tag": "oxidepm-capture-base:cd43d50b",
+    "id": "sha256:9800726e6b856893471ae3dbc075b0bc8f485e551776fd6e21718f09dec15bd7",
+    "python": "3.14.4"
+  },
+  "screens": [
+    {
+      "id": "approval-decided",
+      "session": "screen-approval-decided",
+      "cast": "approval-decided.cast",
+      "shown": [
+        "oxidepm approvals approve <id>",
+        "oxidepm approvals show <id>"
+      ],
+      "cols": 80,
+      "rows": 27,
+      "since": "0.5.0",
+      "frame": "last",
+      "captured_at": "2026-12-01T02:13:21Z",
+      "script": "scripts/capture/session.sh",
+      "kind": "generated"
+    },
+    {
+      "id": "approval-pending",
+      "session": "screen-approval-pending",
+      "cast": "approval-pending.cast",
+      "shown": [
+        "oxidepm approvals show <id>"
+      ],
+      "cols": 80,
+      "rows": 11,
+      "since": "0.5.0",
+      "frame": "last",
+      "captured_at": "2026-12-01T02:12:06Z",
+      "script": "scripts/capture/session.sh",
+      "kind": "generated"
+    },
+    {
+      "id": "crash-log",
+      "session": "screen-crash-log",
+      "cast": "crash-log.cast",
+      "shown": [
+        "oxidepm logs worker --lines 6"
+      ],
+      "cols": 80,
+      "rows": 5,
+      "since": "0.4.0",
+      "frame": "last",
+      "captured_at": "2026-12-01T02:11:59Z",
+      "script": "scripts/capture/session.sh",
+      "kind": "generated"
+    },
+    {
+      "id": "denied-protected",
+      "session": "screen-denied-protected",
+      "cast": "denied-protected.cast",
+      "shown": [
+        "oxidepm stop web",
+        "oxidepm audit --security --actor ai:demo-agent --op stop"
+      ],
+      "cols": 100,
+      "rows": 8,
+      "since": "0.4.0",
+      "frame": "last",
+      "captured_at": "2026-12-01T02:12:03Z",
+      "script": "scripts/capture/session.sh",
+      "kind": "generated"
+    },
+    {
+      "id": "hold-status",
+      "session": "screen-hold-status",
+      "cast": "hold-status.cast",
+      "shown": [
+        "oxidepm hold worker --reason maintenance",
+        "oxidepm status"
+      ],
+      "cols": 80,
+      "rows": 10,
+      "since": "0.5.0",
+      "frame": "last",
+      "captured_at": "2026-12-01T02:12:13Z",
+      "script": "scripts/capture/session.sh",
+      "kind": "generated"
+    },
+    {
+      "id": "status-backoff",
+      "session": "screen-status-backoff",
+      "cast": "status-backoff.cast",
+      "shown": [
+        "oxidepm status"
+      ],
+      "cols": 80,
+      "rows": 6,
+      "since": "0.5.0",
+      "frame": "last",
+      "captured_at": "2026-12-01T02:11:52Z",
+      "script": "scripts/capture/session.sh",
+      "kind": "generated"
+    },
+    {
+      "id": "status-table",
+      "session": "screen-status-table",
+      "cast": "status-table.cast",
+      "shown": [
+        "oxidepm status"
+      ],
+      "cols": 80,
+      "rows": 6,
+      "since": "0.5.0",
+      "frame": "last",
+      "captured_at": "2026-12-01T02:11:45Z",
+      "script": "scripts/capture/session.sh",
+      "kind": "generated"
+    },
+    {
+      "id": "tui-narrow",
+      "session": "screen-tui-narrow",
+      "cast": "tui-narrow.cast",
+      "shown": [
+        "oxidepm monit"
+      ],
+      "cols": 64,
+      "rows": 22,
+      "since": "0.5.0",
+      "frame": {
+        "contains": "Stop 'web'?"
+      },
+      "captured_at": "2026-12-01T02:12:41Z",
+      "script": "scripts/capture/session.sh",
+      "kind": "generated"
+    },
+    {
+      "id": "tui-processes",
+      "session": "screen-tui-processes",
+      "cast": "tui-processes.cast",
+      "shown": [
+        "oxidepm monit"
+      ],
+      "cols": 104,
+      "rows": 36,
+      "since": "0.5.0",
+      "frame": {
+        "contains": "Stop 'web'?"
+      },
+      "captured_at": "2026-12-01T02:12:26Z",
+      "script": "scripts/capture/session.sh",
+      "kind": "generated"
+    }
+  ]
+}
