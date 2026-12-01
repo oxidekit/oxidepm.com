@@ -46,7 +46,7 @@ For details about PM2, see the [PM2 documentation](https://pm2.keymetrics.io/doc
 | Dashboard | `pm2 monit` | `oxidepm top` in the core, and `oxidepm monit` from the `ui-tui` adapter |
 | Notifications and metrics | Modules and a hosted service | The notifier and Prometheus exporter adapters |
 | AI agent limits | None that are built for it | Agent socket, tiers, protected apps and an audit log |
-| Licence | AGPL-3.0 | MIT or Apache-2.0 |
+| Licence | AGPL-3.0 | Apache-2.0 |
 
 ## Moving from PM2
 

@@ -608,7 +608,7 @@ def llms_files(nav, flat, adapters):
         "# OxidePM", "",
         "> %s It starts apps, restarts them when they crash, keeps their logs and brings them back "
         "after a reboot. The language runtimes, notifications, the web API, the terminal dashboard and "
-        "Prometheus metrics are adapters. Licensed MIT or Apache-2.0." % TAGLINE, "",
+        "Prometheus metrics are adapters. Licensed under the Apache License 2.0." % TAGLINE, "",
         "OxidePM runs on Linux (x86_64 and aarch64, glibc). OxidePM %s bundles all 13 release adapters, and the install script enables only the four runtimes. "
         "Source: %s." % (RELEASE_VERSION, REPO), "",
         "`oxidepm update` verifies the release signature before downloading the archive. "
