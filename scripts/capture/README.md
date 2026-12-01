@@ -103,8 +103,8 @@ python3 -m unittest discover -s scripts/capture
 
 ## Stills and the recordings page
 
-`scripts/capture/still.py` renders one frame of a cast as a still in both themes, for the
-product panels on the home page (the dashboard frame is
-`still.py src/captures/rec/tui.cast --contains "Stop 'web'?" --rows 13 --name tui-processes`).
+`scripts/capture/still.py` renders one frame of a cast as a still in both themes, for use outside
+the build. The site pages do not use it: the screens on the home page are drawn from the casts in
+`src/captures/screens/` by the build (see "Generated screens" in the top-level README).
 Recordings are trimmed to the rows they use. After recording again, run
 `python3 scripts/demos_page.py` to refresh `src/pages/demos.html`, then the site build.

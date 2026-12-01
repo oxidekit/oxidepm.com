@@ -28,6 +28,19 @@ python3 -m http.server 8000       # then open http://127.0.0.1:8000/
 
 Edit files in `src/`, run the build, and commit the sources together with the generated output. `src/captures/` holds sample terminal output that was recorded from a real build of OxidePM; the pages include it by name.
 
+## Generated screens
+
+Every terminal screen on the home page is drawn at build time from a recording of the real `oxidepm` binary. Nothing on those pages is typed by hand.
+
+- **Ask for one.** In a page source under `src/pages/`, write `{{screen:ID}}` for the screen alone or `{{window:ID}}` for the screen inside a window frame. Options follow after `|`: `{{screen:crash-log|pal=dark|class=hm-shot}}`. `pal=dark` always uses the dark colours (for the dark bands); `pal=auto` follows the theme of the page.
+- **What is drawn.** An inline SVG that holds its own text (selectable, with a plain transcript for readers that cannot see it), a visible caption with the commands shown, the version of the binary, a link to the recording script and a link to the manifest. The colours are the 16 terminal colours, set by CSS from the palettes in `scripts/capture/render.py`, so light and dark need no second image.
+- **Where it comes from.** `src/captures/screens/manifest.json` lists every screen with its binary version, commit and checksums; the recordings (asciicast files) are next to it. Both are written by `scripts/capture/capture.py`, never by hand. The build needs only these files, no Docker and no network. To record or add a screen, see `scripts/capture/README.md`.
+- **Labels.** A screen recorded with a pre-release binary says so in its caption. A screen whose content first shipped in a newer release than `RELEASE_VERSION` in `scripts/build.py` also gets the badge "new in X.Y.Z". When `RELEASE_VERSION` moves to that release and the screens are recorded again from the final binary, the labels go away without an edit.
+- **Check.** `python3 scripts/check.py` (the build runs the same checks) fails when a page uses a retired hand-built panel, a screen has no manifest entry or recording, a manifest entry has no commit, version or checksum, a built screen lacks its size, title or transcript, or a terminal panel in a page or docs source shows typed text instead of a recording. Sources that still have such a panel are listed in `scripts/screens-legacy.txt`; the build prints how many are left.
+- **Preview elsewhere.** `python3 scripts/build.py --out DIR` writes the site to another directory, for example to serve it locally without touching the committed output.
+
+Run the tests with `python3 -m unittest discover -s scripts`.
+
 ## Search, sharing and AI readers
 
 `build.py` writes, from the same sources as the pages:
