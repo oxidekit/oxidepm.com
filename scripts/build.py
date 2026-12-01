@@ -631,7 +631,9 @@ def llms_files(nav, flat, adapters):
         lines.append("")
     lines += [
         "## Optional", "",
-        "- [Home](%s/): what OxidePM is, with a sample status table" % SITE,
+        "- [Home](%s/): what OxidePM is, with recorded screens of the real tool" % SITE,
+        "- [Demos](%s/demos/): terminal recordings of real sessions, each listed in a manifest with the build commit" % SITE,
+        "- [Screen manifest](%s/assets/screens/manifest.json): the recorded screens and demos, with checksums" % SITE,
         "- [Adapters](%s/adapters/): the bundled adapters and their permissions" % SITE,
         "- [Security and AI safety](%s/security/): how agents and adapters are limited" % SITE,
         "- [Release signing](%s/security/#release-signing): public keys and how they rotate" % SITE,
