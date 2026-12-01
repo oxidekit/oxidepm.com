@@ -1,3 +1,52 @@
+# Record the screens
+
+Every terminal screen on the site comes from a real run of the OxidePM binaries
+in a fresh container. A screen is recorded once, stored as a cast and described in
+`src/captures/screens/manifest.json`. The site build draws it from the cast, so
+building the site needs neither Docker nor the binaries.
+
+Inputs, all local:
+
+- A directory with `oxidepm`, `oxidepmd` and `oxidepm-sandbox` built for the Docker
+  host's architecture (Linux only). Pass it with `--bin-dir`. Nothing here runs Cargo.
+- Where the binaries came from. Put `BUILD-INFO.json` next to them, or pass
+  `--build-info <file>`: `{"commit": "<40 hex>", "branch": "...", "tui_adapter_commit": "...|null"}`.
+  Without that file, pass `--revision` with the full 40-character commit, which has
+  to exist in the checkout given by `--core`. Anything else is refused.
+- For the dashboard screens, `--tui-bundle` with the `ui-tui` adapter archive built
+  against the same core commit. Without it the two dashboard screens are skipped.
+- A local base image. It is named after the hash of `scripts/capture/Dockerfile`
+  (`oxidepm-capture-base:<8 hex>`). Build it once, the only step that needs the network:
+
+```sh
+python3 scripts/capture/capture.py --prepare-image
+```
+
+Recording never builds the image. If it is missing the runner prints how to build
+it and exits with status 2. Every session container runs with `--network none`.
+
+```sh
+python3 scripts/capture/capture.py --bin-dir /path/to/bin --tui-bundle /path/to/ui-tui.tar.gz
+python3 scripts/capture/capture.py --bin-dir /path/to/bin --session screen-status-table
+```
+
+The runner records one container per session. For each screen it copies the cast to
+`src/captures/screens/<id>.cast` and merges one entry into `manifest.json`: the shown
+commands, terminal size, the rows used (blank rows below the content are dropped),
+the first release with that look, the frame that is the screen, and when it was recorded.
+The top of the manifest holds the versions, the commit, the SHA-256 of the three
+binaries, the adapter bundle, the image id and the Python version. Running again
+replaces only the screens it recorded; a screen from other binaries keeps its own
+`binaries` entry. The manifest is written only by this script.
+
+Screens use the terminal's 16 ANSI colours (no `COLORTERM`, no `NO_COLOR`), so the
+site palette can theme them. The casts are not edited after recording.
+
+To add a screen, add one entry to `SCREENS` in `capture.py` (size, shown commands,
+frame) and one `screen_<name>` function with a matching line in the `case` of
+`session.sh`. The session does its setup with all output sent to `/dev/null` and then
+prints only the commands it shows. The manifest row appears when it is recorded.
+
 # Record the terminal demos
 
 Run from the website checkout on Linux with Python 3.10 or later and a local
@@ -6,11 +55,11 @@ The demo containers have no external network access and each gets a fresh,
 temporary OxidePM home. The website build can run independently.
 
 ```sh
-python3 scripts/capture/capture.py --core ../oxidepm
+python3 scripts/capture/capture.py --bin-dir /path/to/bin
 ```
 
-The core checkout needs to contain the `hold` and `reap` commands. The runner
-builds the given checkout's current commit in its own Cargo target directory
+The binaries need to contain the `hold` and `reap` commands. Without `--bin-dir` the runner
+builds the given checkout's current commit (`--core ../oxidepm`) in its own Cargo target directory
 (`$CAPTURE_TARGET_DIR`, default `~/.cache/oxidepm-capture-target`). Pass `--revision` to choose another commit without
 switching the checkout. Cargo uses its local cache by default. Pass `--online`
 to allow it to download build dependencies. To reuse existing core binaries
