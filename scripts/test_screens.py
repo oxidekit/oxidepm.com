@@ -85,8 +85,8 @@ class LabelTests(unittest.TestCase):
             return screens.screen_fragment("tiny", "auto", site.root, release=release)
 
     def test_pre_release_binary_of_a_newer_screen(self):
-        text = self.labels("0.4.0", "oxidepm 0.5.0-rc.4", "0.5.0")
-        self.assertIn("from a 0.5.0-rc.4 development build", text)
+        text = self.labels("0.4.0", "oxidepm 0.5.0-rc.9", "0.5.0")
+        self.assertIn("from a 0.5.0-rc.9 development build", text)
         self.assertNotIn("a pre-release", text)
         self.assertIn("new in 0.5.0", text)
 
@@ -104,7 +104,7 @@ class LabelTests(unittest.TestCase):
         self.assertNotIn("new in", text)
 
     def test_older_screen_from_a_pre_release_binary_has_no_badge(self):
-        text = self.labels("0.4.0", "oxidepm 0.5.0-rc.4", "0.4.0")
+        text = self.labels("0.4.0", "oxidepm 0.5.0-rc.9", "0.4.0")
         self.assertIn("development build", text)
         self.assertNotIn("new in", text)
 
@@ -198,7 +198,7 @@ class InstallCommandTests(unittest.TestCase):
             self.assertEqual(self.found(f"<code>oxidepm update --version {version}</code>"), [])
 
     def test_an_unpublished_version_fails(self):
-        self.assertEqual(len(self.found("<code>oxidepm update --version 0.5.0-rc.4</code>")), 1)
+        self.assertEqual(len(self.found("<code>oxidepm update --version 0.5.0-rc.9</code>")), 1)
 
 
 class TrimTests(unittest.TestCase):

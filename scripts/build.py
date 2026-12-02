@@ -38,7 +38,7 @@ REPO = "https://github.com/oxidekit/oxidepm"
 ASSET_VERSIONS = {}
 RELEASE_VERSION = "0.4.0"
 # the newest pre-release that is published: the only pre-release the pages tell readers to install
-PRERELEASE_VERSION = "0.5.0-rc.3"
+PRERELEASE_VERSION = "0.5.0-rc.4"
 screens.PUBLISHED_PRERELEASE = PRERELEASE_VERSION
 INSTALL_COMMAND = f"curl -fsSL {SITE}/install.sh | sh"
 AI_CRAWLERS = [
@@ -414,7 +414,7 @@ def home_ld(description):
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux",
         "softwareVersion": RELEASE_VERSION,
-        "license": ["https://opensource.org/license/mit", "https://www.apache.org/licenses/LICENSE-2.0"],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "isBasedOn": {"@id": REPO + "#source"},
         "downloadUrl": REPO + "/releases",
         "image": IMAGE,
@@ -427,7 +427,7 @@ def home_ld(description):
         "name": "OxidePM source code",
         "codeRepository": REPO,
         "programmingLanguage": "Rust",
-        "license": ["https://opensource.org/license/mit", "https://www.apache.org/licenses/LICENSE-2.0"],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
     }
     site = {
         "@context": "https://schema.org",
