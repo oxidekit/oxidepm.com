@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT  # where the site is written; python3 scripts/build.py --out DIR writes it elsewhere
 SITE = "https://oxidepm.com"
-GENERATED_DIRS = ["docs", "adapters", "security"]
+GENERATED_DIRS = ["docs", "adapters", "security", "demos"]
 IMAGE = SITE + "/og-image.png"
 IMAGE_ALT = "OxidePM, a process manager written in Rust: the status table of four apps that are online."
 TAGLINE = "OxidePM is an open-source process manager written in Rust, for Linux."
@@ -284,7 +284,7 @@ def markdown(text, toc=None):
                 i += 1
             head, body_rows = rows[0], [r for r in rows[2:]]
             t = ['<div class="table-wrap"><table><thead><tr>']
-            t += ["<th>%s</th>" % inline(c) for c in head]
+            t += ['<th scope="col">%s</th>' % inline(c) for c in head]
             t.append("</tr></thead><tbody>")
             for r in body_rows:
                 t.append("<tr>" + "".join("<td>%s</td>" % inline(c) for c in r) + "</tr>")
@@ -796,7 +796,7 @@ def build_docs(site):
 
 def copy_static():
     """A site written outside the repository still needs the files that are not generated."""
-    for name in ("favicon.svg", "install.sh", "og-image.png", "CNAME", ".nojekyll"):
+    for name in ("favicon.svg", "install.sh", "og-image.png", ".nojekyll"):
         if (ROOT / name).is_file():
             shutil.copy2(ROOT / name, OUT / name)
     shutil.rmtree(OUT / "assets" / "fonts", ignore_errors=True)
@@ -806,10 +806,12 @@ def copy_static():
 def main(argv=None):
     global OUT
     argv = sys.argv[1:] if argv is None else argv
+    OUT = ROOT
     if argv[:1] == ["--out"] and len(argv) == 2:
         OUT = Path(argv[1]).resolve()
         OUT.mkdir(parents=True, exist_ok=True)
-        copy_static()
+        if OUT != ROOT:
+            copy_static()
     elif argv:
         raise SystemExit("usage: build.py [--out DIR]")
     for d in GENERATED_DIRS:

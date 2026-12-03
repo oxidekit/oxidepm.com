@@ -22,9 +22,20 @@ The generated site is committed at the repository root, so Pages can serve the r
 ## Build and preview
 
 ```sh
-python3 scripts/build.py          # writes the site into the repository root
-python3 -m http.server 8000       # then open http://127.0.0.1:8000/
+scripts/preview.sh --out "$HOME/.cache/oxidepm/site-preview" 8937
 ```
+
+Open http://127.0.0.1:8937/ and stop the server with Ctrl-C. The helper checks its output directory
+before building, checks the built site offline, and binds only to loopback. Use a dedicated directory
+outside the checkout. An empty directory or one created by the same preview helper can be reused.
+Use `PREVIEW_DIR` to set the output directory and omit the port to use 8937. The owner can inspect
+this local preview before publishing separately.
+
+To write the committed output, run `python3 scripts/build.py`. To build and check in a separate
+directory without serving anything, run `python3 scripts/build.py --out DIR` and
+`python3 scripts/check.py DIR`. The checker validates local links and fragments, loaded resources,
+page structure, accessibility basics, metadata, the sitemap, and file sizes. It also checks the
+recorded screens and the versions named in install commands.
 
 Edit files in `src/`, run the build, and commit the sources together with the generated output. `src/captures/` holds sample terminal output that was recorded from a real build of OxidePM; the pages include it by name.
 
