@@ -98,7 +98,7 @@ path: /
         <li><b>Logs one key away</b><span>switch to an app's log and scroll back</span></li>
       </ul>
     </div>
-    <p class="hm-stage-note">A frame from a real session, generated at build time. OxidePM has no web dashboard yet: the <code>ui-web</code> adapter serves a REST and WebSocket API.</p>
+    <p class="hm-stage-note"><a href="/ui/">Explore the UI gallery</a> for more terminal views and the status of the embedded browser dashboard.</p>
   </div>
 </section>
 
@@ -153,7 +153,7 @@ path: /
     <dl class="facts">
       <div><dt>Platforms</dt><dd>OxidePM runs on Linux (x86_64 and aarch64, glibc).</dd></div>
       <div><dt>Reload</dt><dd>There is no zero-downtime reload. A reload is a restart.</dd></div>
-      <div><dt>Web dashboard</dt><dd>Not yet. The <code>ui-web</code> adapter serves a REST and WebSocket API, and the dashboard is the terminal one in <code>ui-tui</code>.</dd></div>
+      <div><dt>Web dashboard</dt><dd>The signed <code>0.5.0-rc.4</code> web adapter serves REST and WebSocket APIs. The embedded dashboard is a <a href="/ui/#browser">development preview</a>.</dd></div>
       <div><dt>File watching</dt><dd>The <a href="/docs/commands/other-commands/#file-watching">watch adapter</a> restarts opted-in apps when their files change.</dd></div>
       <div><dt>Sandbox</dt><dd>It limits the damage a buggy adapter can do. It does not fully contain a hostile one. That is why every adapter is hash-checked and shows what it asks for before you enable it. <a href="/security/#adapters">Details</a>.</dd></div>
       <div><dt>Same user</dt><dd>Approvals and holds stop an agent that uses OxidePM. Code running as your own Linux user can do what you can. Run agents as another user or in a container.</dd></div>

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://oxidepm.com/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://oxidepm.com/adapters/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://oxidepm.com/demos/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://oxidepm.com/demos/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://oxidepm.com/docs/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://oxidepm.com/docs/adapter-protocol/errors/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://oxidepm.com/docs/adapter-protocol/events/</loc><lastmod>2026-10-30</lastmod></url>
@@ -49,4 +49,5 @@
   <url><loc>https://oxidepm.com/docs/getting-started/reboot/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://oxidepm.com/docs/getting-started/upgrade/</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://oxidepm.com/security/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://oxidepm.com/ui/</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>

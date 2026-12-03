@@ -23,7 +23,7 @@ import time
 import tty
 from uuid import uuid4
 
-from render import CAPTION, SESSION_LINK, Screen, frames, render_cast, trim
+from render import CAPTION, SESSION_LINK, Screen, frames, render_cast, transcript_text, trim
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -398,7 +398,8 @@ def merge_manifest(path, binaries, image, entries, recordings=()):
         stream.write(json.dumps(document, indent=2) + "\n")
     os.replace(stream.name, path)
     for gone in dropped:
-        (path.parent / gone["cast"]).unlink(missing_ok=True)
+        if gone.get("kind") != "derived":
+            (path.parent / gone["cast"]).unlink(missing_ok=True)
     return [e["id"] for e in dropped] + [e["id"] for e in dropped_shows]
 
 
@@ -418,6 +419,33 @@ def catalog_recordings(manifest_path, rec_dir, sessions):
     return merge_manifest(manifest_path, top, manifest["image"], [], entries)
 
 
+def derive_gallery_frame(manifest_path, rec_dir):
+    """Describe a logs frame from the verified TUI recording without recording anything."""
+    manifest = json.loads(manifest_path.read_text())
+    recording = next((entry for entry in manifest["recordings"] if entry["id"] == "tui"), None)
+    if recording is None:
+        raise RuntimeError("The manifest needs the TUI recording")
+    cast = rec_dir / "tui.cast"
+    binaries = recording.get("binaries", manifest["binaries"])
+    actual = recording_entry("tui", cast)
+    if actual["cast_sha256"] != recording["cast_sha256"] or not (
+            actual["core_revision"] == recording["core_revision"] == binaries["core_commit"]):
+        raise RuntimeError("The TUI cast does not match its manifest entry")
+    with cast.open(encoding="utf-8") as stream:
+        header = json.loads(next(stream))
+        snapshots = frames(header, (json.loads(line) for line in stream))
+    needle = "Logs - web"
+    snapshot = next((item for item in snapshots if needle in transcript_text(item[1])), None)
+    if not snapshot or "Listening on" not in transcript_text(snapshot[1]):
+        raise RuntimeError("The TUI cast has no usable web logs frame")
+
+    entry = {key: recording[key] for key in ("session", "cast", "cast_sha256", "since", "captured_at", "script")}
+    entry.update(id="tui-logs", shown=["oxidepm monit"], cols=header["width"],
+                 rows=trim(header, [snapshot])[0]["height"], frame={"contains": needle},
+                 kind="derived", tag="ui-tui adapter", binaries=binaries)
+    merge_manifest(manifest_path, manifest["binaries"], manifest["image"], [entry])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--core", type=Path, default=ROOT.parent / "oxidepm")
@@ -435,7 +463,12 @@ def main():
     parser.add_argument("--session", action="append", choices=SESSIONS, help="Repeat to select sessions")
     parser.add_argument("--catalog", action="store_true",
                         help="Add the casts already in --out to the manifest (no Docker, no binaries) and exit")
+    parser.add_argument("--frames-only", action="store_true",
+                        help="Derive gallery frames from existing casts; do not record new sessions")
     args = parser.parse_args()
+    if args.frames_only:
+        derive_gallery_frame(args.screens_out / "manifest.json", args.out)
+        return
     if args.prepare_image:
         prepare_image()
         return

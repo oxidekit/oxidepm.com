@@ -8,12 +8,14 @@ carries its text, so nothing is drawn by hand and nothing needs Docker or the bi
 Standard library only. The terminal emulator is the one in scripts/capture/render.py.
 """
 
+import hashlib
 import html
 import json
 import re
 import sys
 import unicodedata
 from pathlib import Path
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent / "capture"))
@@ -49,10 +51,12 @@ def base(text):
     return ".".join(str(n) for n in parse_version(text)[0])
 
 
-def build_label(version, release):
+def build_label(version, release, development_build=False):
     """How a caption names the build a screen came from: "oxidepm 0.5.0-rc.3, a pre-release" for a published
     pre-release, "a 0.5.0-rc.4 development build" for one that cannot be installed, "oxidepm 0.4.0" for a release."""
     version = version.split()[-1]
+    if development_build:
+        return f"a {version} development build"
     if not is_prerelease(version, release):
         return f"oxidepm {version}"
     if PUBLISHED_PRERELEASE and version == PUBLISHED_PRERELEASE:
@@ -105,6 +109,8 @@ def pick_frame(entry, snapshots):
 
 def load_snapshot(root, entry):
     path = Path(root) / "src" / "captures" / "screens" / entry["cast"]
+    if entry.get("kind") == "derived" and hashlib.sha256(path.read_bytes()).hexdigest() != entry.get("cast_sha256"):
+        raise ValueError(f"{entry['id']}: the cast has changed; refresh the derived frame")
     with path.open(encoding="utf-8") as stream:
         header = json.loads(next(stream))
         snapshots = frames(header, (json.loads(line) for line in stream))
@@ -221,9 +227,17 @@ def caption_html(manifest, entry, release):
     version = binaries.get("version", "")
     commands = " then ".join(f"<code>{html.escape(c)}</code>" for c in entry["shown"])
     parts = [commands]
-    label = "from " + html.escape(build_label(version, release))
+    label = "from " + html.escape(build_label(version, release, binaries.get("development_build", False)))
     parts.append(label)
-    parts.append(html.escape("Recorded from a real run"))
+    core = binaries.get("core_commit", "")
+    if re.fullmatch(r"[0-9a-f]{40}", core):
+        parts.append(f"core <code>{core[:8]}</code>")
+    adapter = binaries.get("tui_adapter_commit") if entry.get("tag") == "ui-tui adapter" else None
+    if adapter and re.fullmatch(r"[0-9a-f]{40}", adapter):
+        parts.append(f"<code>ui-tui</code> <code>{adapter[:8]}</code>")
+    parts.append("Recorded from a real run")
+    cast = html.escape(urljoin(MANIFEST_URL, entry["cast"]), quote=True)
+    parts.append(f'<a href="{cast}">cast</a>')
     parts.append(f'<a href="{html.escape(SESSION_LINK, quote=True)}">script</a>')
     parts.append(f'<a href="{MANIFEST_URL}">manifest</a>')
     text = " · ".join(parts)

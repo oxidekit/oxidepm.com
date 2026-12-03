@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT  # where the site is written; python3 scripts/build.py --out DIR writes it elsewhere
 SITE = "https://oxidepm.com"
-GENERATED_DIRS = ["docs", "adapters", "security", "demos"]
+GENERATED_DIRS = ["docs", "adapters", "security", "demos", "ui"]
 IMAGE = SITE + "/og-image.png"
 IMAGE_ALT = "OxidePM, a process manager written in Rust: the status table of four apps that are online."
 TAGLINE = "OxidePM is an open-source process manager written in Rust, for Linux."
@@ -47,7 +47,7 @@ AI_CRAWLERS = [
     "Applebot-Extended", "Amazonbot", "cohere-ai", "DuckAssistBot", "MistralAI-User", "Meta-ExternalAgent",
 ]
 
-NAV_LINKS = [("docs", "Docs", "/docs/"), ("demos", "Demos", "/demos/"), ("adapters", "Adapters", "/adapters/"), ("security", "Security", "/security/")]
+NAV_LINKS = [("docs", "Docs", "/docs/"), ("demos", "Demos", "/demos/"), ("ui", "UI", "/ui/"), ("adapters", "Adapters", "/adapters/"), ("security", "Security", "/security/")]
 
 
 def read(path):
@@ -719,6 +719,7 @@ def llms_files(nav, flat, adapters):
         "## Optional", "",
         "- [Home](%s/): what OxidePM is, with recorded screens of the real tool" % SITE,
         "- [Demos](%s/demos/): terminal recordings of real sessions, each listed in a manifest with the build commit" % SITE,
+        "- [UI gallery](%s/ui/): recorded terminal dashboard and status screens" % SITE,
         "- [Screen manifest](%s/assets/screens/manifest.json): the recorded screens and demos, with checksums" % SITE,
         "- [Adapters](%s/adapters/): the bundled adapters and their permissions" % SITE,
         "- [Security and AI safety](%s/security/): how agents and adapters are limited" % SITE,

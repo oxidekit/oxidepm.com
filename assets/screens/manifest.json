@@ -3,6 +3,7 @@
   "generated_by": "scripts/capture/capture.py",
   "binaries": {
     "version": "oxidepm 0.5.0-rc.4",
+    "development_build": true,
     "daemon_version": "oxidepmd 0.5.0-rc.4",
     "core_commit": "20ac3b67c37df0022072de8f435bcca6f061ef68",
     "core_branch": "cli-look",
@@ -128,6 +129,25 @@
       "captured_at": "2026-12-01T02:11:45Z",
       "script": "scripts/capture/session.sh",
       "kind": "generated"
+    },
+    {
+      "session": "tui",
+      "cast": "../rec/tui.cast",
+      "cast_sha256": "49339cd8332430a65a4b9e69d34f5d3a1ee4e261116f5551317748c5f3e597f5",
+      "since": "0.5.0",
+      "captured_at": "2026-12-01T02:15:03Z",
+      "script": "scripts/capture/session.sh",
+      "id": "tui-logs",
+      "shown": [
+        "oxidepm monit"
+      ],
+      "cols": 104,
+      "rows": 36,
+      "frame": {
+        "contains": "Logs - web"
+      },
+      "kind": "derived",
+      "tag": "ui-tui adapter"
     },
     {
       "id": "tui-narrow",

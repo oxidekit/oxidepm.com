@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OxidePM terminal dashboard and status views</title>
+<meta name="description" content="See recorded OxidePM terminal dashboard, log and status views, including a narrow terminal, and learn about the embedded web dashboard preview.">
+<link rel="canonical" href="https://oxidepm.com/ui/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OxidePM">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="OxidePM terminal dashboard and status views">
+<meta property="og:description" content="See recorded OxidePM terminal dashboard, log and status views, including a narrow terminal, and learn about the embedded web dashboard preview.">
+<meta property="og:url" content="https://oxidepm.com/ui/">
+<meta property="og:image" content="https://oxidepm.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OxidePM terminal dashboard and status views">
+<meta name="twitter:description" content="See recorded OxidePM terminal dashboard, log and status views, including a narrow terminal, and learn about the embedded web dashboard preview.">
+<meta name="twitter:image" content="https://oxidepm.com/og-image.png">
+<meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"UI"}]}</script>
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="/assets/site.css?v=eb19f9ba91">
+<script src="/assets/site.js?v=16b0ddb632" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="OxidePM home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.75" y="0.75" width="20.5" height="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="brand-dot" cx="15" cy="7" r="2.4"/></svg>
+      <span class="brand-word">oxide<span>pm</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/docs/">Docs</a>
+      <a href="/demos/">Demos</a>
+      <a href="/ui/" aria-current="page">UI</a>
+      <a href="/adapters/">Adapters</a>
+      <a href="/security/">Security</a>
+      <a href="https://github.com/oxidekit/oxidepm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+    </div>
+    <button type="button" class="btn btn-ghost btn-icon theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    </button>
+    <button type="button" class="btn btn-secondary menu-btn" data-menu-toggle aria-expanded="false" aria-controls="site-menu">Menu</button>
+  </nav>
+  <div id="site-menu" class="site-menu" hidden>
+    <a href="/docs/">Docs</a>
+    <a href="/demos/">Demos</a>
+    <a href="/ui/" aria-current="page">UI</a>
+    <a href="/adapters/">Adapters</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/oxidekit/oxidepm">GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="stage demo-hero" aria-labelledby="ui-gallery-title">
+  <div class="wrap">
+    <h1 id="ui-gallery-title" class="display hm-title">Terminal dashboard and status</h1>
+    <p class="hm-lede">See how <code>oxidepm monit</code> looks in two terminal sizes and what <code>oxidepm status</code> shows in your shell.</p>
+    <p class="hm-fine">The captions identify the recorded OxidePM build and, for the dashboard, the separate <code>ui-tui</code> bundle revision.</p>
+  </div>
+</section>
+
+<div class="wrap section ui-gallery">
+  <section aria-labelledby="ui-dashboard">
+    <h2 id="ui-dashboard" class="h-section hm-h2">The terminal dashboard</h2>
+    <p>In <code>oxidepm monit</code>, use the arrow keys to select an app and <kbd>L</kbd> to open its logs. <kbd>S</kbd> asks before stopping the selected app. The stop prompt appears in the process frame.</p>
+    <div class="ui-wide"><div class="hm-window screen-window is-auto" data-pal="auto"><div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-window-title">oxidepm monit</span><span class="hm-window-tag">ui-tui adapter</span></div><figure class="screen" data-screen="tui-processes" data-pal="auto"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm monit, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 220" width="848" height="220" style="min-width:721px" role="img" aria-labelledby="tui-processes-t tui-processes-d"><title id="tui-processes-t">Terminal: oxidepm monit</title><desc id="tui-processes-d"> OxidePM Monitor   Processes  Details  Logs                                           3 apps  3 running
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────
+    ID  NAME    STATUS     ↺   CPU    MEM  UPTIME  PID  PORT  RUNTIME
+ ▌   1  web     ● running  0  0.0%  20.2M      6s   39     -  cmd
+     2  worker  ● running  0  0.0%  19.2M      6s   40     -  cmd
+     3  digest  ● running  0  0.0%  19.3M      6s   38     -  cmd
+
+
+
+
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────
+ Stop 'web'? y/n   y confirms, any other key cancels</desc><rect class="sc-bg" width="848" height="220"/>
+<text class="k3 b" x="20" y="21" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM Monitor</text>
+<rect class="g4" x="156" y="8" width="88" height="17"/>
+<text class="kb b" x="156" y="21" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Processes</text>
+<text class="d" x="244" y="21" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Details  Logs</text>
+<text class="d" x="700" y="21" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3 apps  3 running</text>
+<text class="d" x="20" y="38" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text class="d" x="20" y="55" textLength="544" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   ID  NAME    STATUS     ↺   CPU    MEM  UPTIME  PID  PORT  RUNTIME</text>
+<rect class="sc-sel" x="20" y="59" width="8" height="17"/>
+<text class="k4 b" x="20" y="72" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">▌</text>
+<rect class="sc-sel" x="28" y="59" width="112" height="17"/>
+<text class="k15 b" x="28" y="72" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   1  web</text>
+<rect class="sc-sel" x="140" y="59" width="72" height="17"/>
+<text class="k2 b" x="140" y="72" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<rect class="sc-sel" x="212" y="59" width="624" height="17"/>
+<text class="k15 b" x="212" y="72" textLength="320" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0  0.0%  20.2M      6s   39     -  cmd</text>
+<text class="d" x="44" y="89" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2</text>
+<text class="b" x="76" y="89" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text class="k2" x="140" y="89" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text class="d" x="228" y="89" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="89" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.2M      6s</text>
+<text class="d" x="420" y="89" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 40</text>
+<text class="d" x="460" y="89" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text class="d" x="508" y="89" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text class="d" x="44" y="106" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3</text>
+<text class="b" x="76" y="106" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text class="k2" x="140" y="106" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text class="d" x="228" y="106" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="106" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.3M      6s</text>
+<text class="d" x="420" y="106" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 38</text>
+<text class="d" x="460" y="106" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text class="d" x="508" y="106" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text class="d" x="20" y="191" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text class="k3 b" x="20" y="208" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Stop 'web'? y/n</text>
+<text class="d" x="140" y="208" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   y confirms, any other key cancels</text>
+</svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p><figcaption><code>oxidepm monit</code> · from a 0.5.0-rc.4 development build · core <code>20ac3b67</code> · <code>ui-tui</code> <code>bf036bb3</code> · Recorded from a real run · <a href="/assets/screens/tui-processes.cast">cast</a> · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure></div></div>
+    <div class="ui-wide"><div class="hm-window screen-window is-auto" data-pal="auto"><div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-window-title">oxidepm monit</span><span class="hm-window-tag">ui-tui adapter</span></div><figure class="screen" data-screen="tui-logs" data-pal="auto"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm monit, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 628" width="848" height="628" style="min-width:721px" role="img" aria-labelledby="tui-logs-t tui-logs-d"><title id="tui-logs-t">Terminal: oxidepm monit</title><desc id="tui-logs-d"> OxidePM Monitor   Processes  Details  Logs                                           3 apps  3 running
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────
+  Logs - web
+  [2026-12-01 02:15:04.624] Listening on http://127.0.0.1:8080
+  [2026-12-01 02:15:04.808] 127.0.0.1 - - [01/Dec/2026 02:15:04] "GET / HTTP/1.1" 200 -
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ──────────────────────────────────────────────────────────────────────────────────────────────────────
+ ↑↓ PgUp PgDn scroll   End latest   tab switch   q quit</desc><rect class="sc-bg" width="848" height="628"/>
+<text class="k3 b" x="20" y="21" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM Monitor</text>
+<text class="d" x="156" y="21" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Processes  Details</text>
+<rect class="g4" x="316" y="8" width="48" height="17"/>
+<text class="kb b" x="316" y="21" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Logs</text>
+<text class="d" x="700" y="21" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3 apps  3 running</text>
+<text class="d" x="20" y="38" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text class="k4 b" x="20" y="55" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Logs</text>
+<text class="b" x="60" y="55" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> - web</text>
+<text class="d" x="28" y="72" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-01 02:15:04.624]</text>
+<text x="228" y="72" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Listening on http://127.0.0.1:8080</text>
+<text class="d" x="28" y="89" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-01 02:15:04.808]</text>
+<text x="228" y="89" textLength="480" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 127.0.0.1 - - [01/Dec/2026 02:15:04] "GET / HTTP/1.1" 200 -</text>
+<text class="d" x="20" y="599" textLength="816" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text class="k4 b" x="20" y="616" textLength="96" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↑↓ PgUp PgDn</text>
+<text class="d" x="116" y="616" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> scroll</text>
+<text class="k4 b" x="196" y="616" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">End</text>
+<text class="d" x="220" y="616" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> latest</text>
+<text class="k4 b" x="300" y="616" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">tab</text>
+<text class="d" x="324" y="616" textLength="56" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> switch</text>
+<text class="k4 b" x="404" y="616" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">q</text>
+<text class="d" x="412" y="616" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> quit</text>
+</svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p><figcaption><code>oxidepm monit</code> · from a 0.5.0-rc.4 development build · core <code>20ac3b67</code> · <code>ui-tui</code> <code>bf036bb3</code> · Recorded from a real run · <a href="/assets/rec/tui.cast">cast</a> · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure></div></div>
+  </section>
+
+  <section aria-labelledby="ui-narrow">
+    <h2 id="ui-narrow" class="h-section hm-h2">In a smaller terminal</h2>
+    <p>The same dashboard running in a 64-column terminal.</p>
+    <div class="ui-narrow"><div class="hm-window screen-window is-auto" data-pal="auto"><div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-window-title">oxidepm monit</span><span class="hm-window-tag">ui-tui adapter</span></div><figure class="screen" data-screen="tui-narrow" data-pal="auto"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm monit, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 528 390" width="528" height="390" style="min-width:449px" role="img" aria-labelledby="tui-narrow-t tui-narrow-d"><title id="tui-narrow-t">Terminal: oxidepm monit</title><desc id="tui-narrow-d"> OxidePM Monitor   Processes  Details  Logs   3 apps  3 running
+ ──────────────────────────────────────────────────────────────
+    ID  NAME    STATUS     ↺   CPU    MEM  UPTIME  PID  PORT
+ ▌   1  web     ● running  0  0.0%  20.2M      6s   39     -
+     2  worker  ● running  0  0.5%  19.2M      6s   41     -
+     3  digest  ● running  0  0.0%  19.2M      6s   40     -
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ──────────────────────────────────────────────────────────────
+ Stop 'web'? y/n   y confirms, any other key cancels</desc><rect class="sc-bg" width="528" height="390"/>
+<text class="k3 b" x="20" y="21" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">OxidePM Monitor</text>
+<rect class="g4" x="156" y="8" width="88" height="17"/>
+<text class="kb b" x="156" y="21" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Processes</text>
+<text class="d" x="244" y="21" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Details  Logs</text>
+<text class="d" x="380" y="21" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3 apps  3 running</text>
+<text class="d" x="20" y="38" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────</text>
+<text class="d" x="20" y="55" textLength="472" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   ID  NAME    STATUS     ↺   CPU    MEM  UPTIME  PID  PORT</text>
+<rect class="sc-sel" x="20" y="59" width="8" height="17"/>
+<text class="k4 b" x="20" y="72" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">▌</text>
+<rect class="sc-sel" x="28" y="59" width="112" height="17"/>
+<text class="k15 b" x="28" y="72" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   1  web</text>
+<rect class="sc-sel" x="140" y="59" width="72" height="17"/>
+<text class="k2 b" x="140" y="72" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<rect class="sc-sel" x="212" y="59" width="304" height="17"/>
+<text class="k15 b" x="212" y="72" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0  0.0%  20.2M      6s   39     -</text>
+<text class="d" x="44" y="89" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2</text>
+<text class="b" x="76" y="89" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text class="k2" x="140" y="89" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text class="d" x="228" y="89" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="89" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.5%  19.2M      6s</text>
+<text class="d" x="420" y="89" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 41</text>
+<text class="d" x="460" y="89" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text class="d" x="44" y="106" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3</text>
+<text class="b" x="76" y="106" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text class="k2" x="140" y="106" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● running</text>
+<text class="d" x="228" y="106" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="236" y="106" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.2M      6s</text>
+<text class="d" x="420" y="106" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 40</text>
+<text class="d" x="460" y="106" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   -</text>
+<text class="d" x="20" y="361" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────</text>
+<text class="k3 b" x="20" y="378" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Stop 'web'? y/n</text>
+<text class="d" x="140" y="378" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">   y confirms, any other key cancels</text>
+</svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p><figcaption><code>oxidepm monit</code> · from a 0.5.0-rc.4 development build · core <code>20ac3b67</code> · <code>ui-tui</code> <code>bf036bb3</code> · Recorded from a real run · <a href="/assets/screens/tui-narrow.cast">cast</a> · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure></div></div>
+  </section>
+
+  <section aria-labelledby="ui-status">
+    <h2 id="ui-status" class="h-section hm-h2">Status in your shell</h2>
+    <p>Compare the status table with a run where the worker was put on hold. For the live process view, <a href="/demos/#top">watch <code>oxidepm top</code></a>.</p>
+    <div class="ui-status">
+      <figure class="screen" data-screen="status-table" data-pal="auto"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm status, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 101" width="464" height="101" style="min-width:394px" role="img" aria-labelledby="status-table-t status-table-d"><title id="status-table-t">Terminal: oxidepm status</title><desc id="status-table-d">$ oxidepm status
+ID  NAME    STATUS    ↺   CPU    MEM  UPTIME  PID  MODE
+ 1  web     ● online  0  0.0%  19.8M      3s   41  cmd
+ 2  worker  ● online  1  0.0%     0B      0s  215  cmd
+ 3  digest  ● online  0  0.0%  19.2M      3s   40  cmd</desc><rect class="sc-bg" width="464" height="101"/>
+<text x="12" y="21" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text class="d" x="12" y="38" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID</text>
+<text class="d" x="44" y="38" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">NAME</text>
+<text class="d" x="108" y="38" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">STATUS</text>
+<text class="d" x="188" y="38" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↺</text>
+<text class="d" x="220" y="38" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">CPU</text>
+<text class="d" x="276" y="38" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">MEM</text>
+<text class="d" x="316" y="38" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">UPTIME</text>
+<text class="d" x="380" y="38" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PID</text>
+<text class="d" x="420" y="38" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">MODE</text>
+<text class="d" x="20" y="55" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1</text>
+<text class="b" x="44" y="55" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">web</text>
+<text class="k2" x="108" y="55" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text class="d" x="188" y="55" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="55" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.8M      3s</text>
+<text class="d" x="388" y="55" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">41</text>
+<text class="d" x="420" y="55" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text class="d" x="20" y="72" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2</text>
+<text class="b" x="44" y="72" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text class="k2" x="108" y="72" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text class="k3" x="188" y="72" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1</text>
+<text x="196" y="72" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%     0B      0s</text>
+<text class="d" x="380" y="72" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">215</text>
+<text class="d" x="420" y="72" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text class="d" x="20" y="89" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text class="b" x="44" y="89" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text class="k2" x="108" y="89" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text class="d" x="188" y="89" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="89" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.2M      3s</text>
+<text class="d" x="388" y="89" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">40</text>
+<text class="d" x="420" y="89" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+</svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p><figcaption><code>oxidepm status</code> · from a 0.5.0-rc.4 development build · core <code>20ac3b67</code> · Recorded from a real run · <a href="/assets/screens/status-table.cast">cast</a> · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure>
+      <figure class="screen" data-screen="hold-status" data-pal="auto"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm hold worker --reason maintenance then oxidepm status, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 169" width="448" height="169" style="min-width:381px" role="img" aria-labelledby="hold-status-t hold-status-d"><title id="hold-status-t">Terminal: oxidepm hold worker --reason maintenance then oxidepm status</title><desc id="hold-status-d">$ oxidepm hold worker --reason maintenance
+✓ Hold set for worker
+
+$ oxidepm status
+ID  NAME    STATUS    ↺   CPU  MEM  UPTIME  PID  MODE
+ 1  web     ● online  0  0.0%   0B      0s   38  cmd
+ 2  worker  ● online  0  0.0%   0B      0s   40  cmd
+ 3  digest  ● online  0  0.0%   0B      0s   39  cmd
+held     worker: maintenance</desc><rect class="sc-bg" width="448" height="169"/>
+<text x="12" y="21" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm hold worker --reason maintenance</text>
+<text class="k2" x="12" y="38" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
+<text x="20" y="38" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Hold set for worker</text>
+<text x="12" y="72" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
+<text class="d" x="12" y="89" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID</text>
+<text class="d" x="44" y="89" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">NAME</text>
+<text class="d" x="108" y="89" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">STATUS</text>
+<text class="d" x="188" y="89" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↺</text>
+<text class="d" x="220" y="89" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">CPU</text>
+<text class="d" x="260" y="89" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">MEM</text>
+<text class="d" x="300" y="89" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">UPTIME</text>
+<text class="d" x="364" y="89" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PID</text>
+<text class="d" x="404" y="89" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">MODE</text>
+<text class="d" x="20" y="106" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">1</text>
+<text class="b" x="44" y="106" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">web</text>
+<text class="k2" x="108" y="106" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text class="d" x="188" y="106" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="106" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%   0B      0s</text>
+<text class="d" x="372" y="106" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">38</text>
+<text class="d" x="404" y="106" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text class="d" x="20" y="123" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2</text>
+<text class="b" x="44" y="123" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text class="k2" x="108" y="123" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text class="d" x="188" y="123" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="123" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%   0B      0s</text>
+<text class="d" x="372" y="123" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">40</text>
+<text class="d" x="404" y="123" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text class="d" x="20" y="140" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
+<text class="b" x="44" y="140" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
+<text class="k2" x="108" y="140" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
+<text class="d" x="188" y="140" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
+<text x="196" y="140" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%   0B      0s</text>
+<text class="d" x="372" y="140" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">39</text>
+<text class="d" x="404" y="140" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
+<text class="k3" x="12" y="157" textLength="32" lengthAdjust="spacingAndGlyphs" xml:space="preserve">held</text>
+<text class="b" x="84" y="157" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
+<text x="132" y="157" textLength="104" lengthAdjust="spacingAndGlyphs" xml:space="preserve">: maintenance</text>
+</svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p><figcaption><code>oxidepm hold worker --reason maintenance</code> then <code>oxidepm status</code> · from a 0.5.0-rc.4 development build · core <code>20ac3b67</code> · Recorded from a real run · <a href="/assets/screens/hold-status.cast">cast</a> · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="browser" aria-labelledby="ui-browser">
+    <h2 id="ui-browser" class="h-section hm-h2">Browser dashboard</h2>
+    <p><strong>Development preview.</strong> The signed <code>0.5.0-rc.4</code> bundle of <code>ui-web</code> provides the REST and WebSocket APIs. The embedded browser dashboard is available in adapter development code. Approvals stay in the terminal. <a href="https://github.com/oxidekit/oxidepm-adapters/blob/eef11b73a96e824828338c95d9e23044a88c768e/ui-web/README.md#dashboard">Read the dashboard source documentation</a>.</p>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="OxidePM home">
+        <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.75" y="0.75" width="20.5" height="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="brand-dot" cx="15" cy="7" r="2.4"/></svg>
+        <span class="brand-word">oxide<span>pm</span></span>
+      </a>
+      <p>A process manager written in Rust, for Linux servers. Open source.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Source</h2>
+      <ul>
+        <li><a href="https://github.com/oxidekit/oxidepm">oxidepm</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/releases">Releases</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/issues">Issues</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/docs/getting-started/install/">Getting started</a></li>
+        <li><a href="/demos/">See it run</a></li>
+        <li><a href="/docs/configuration/config-file/">Configuration</a></li>
+        <li><a href="/docs/commands/overview/">Commands</a></li>
+        <li><a href="/docs/adapter-protocol/overview/">Adapter protocol</a></li>
+        <li><a href="/security/">Security and AI safety</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="/adapters/">Adapters</a></li>
+        <li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li>
+        <li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm#license">Apache-2.0</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/security/advisories/new">Report a vulnerability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="https://github.com/oxidekit/oxidepm/issues">GitHub issues</a></li>
+        <li><a href="mailto:nayiem@mono-labs.org">nayiem@mono-labs.org</a></li>
+        <li><a href="https://t.me/nayiem">Telegram @nayiem</a></li>
+        <li><a href="https://x.com/NayiemW">X @NayiemW</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>OxidePM is released under the Apache License 2.0.</span>
+    <span>This site has no tracking and sets no cookies.</span>
+  </div>
+</footer>
+
+<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -70,8 +70,9 @@ The runner records one container per session and writes the manifest entry as it
   dashboard frame before the terminal returns to the shell.
 
 The top of the manifest holds the versions, the commit, the SHA-256 of the three binaries,
-the adapter bundle, the image id and the Python version. The manifest is written only by this
-script and the casts are not edited after recording.
+the adapter bundle, the image id and the Python version. The capture script writes the manifest. The binaries entry can carry a
+`development_build` flag when the version label belongs to an untagged build. The casts
+are kept as recorded.
 
 Running again replaces only what it recorded. An entry made with other binaries of the same
 build (the same commit and SHA-256 values, for example with a different adapter bundle) keeps
@@ -91,6 +92,12 @@ python3 scripts/capture/capture.py --catalog
 
 It accepts a cast only if the commit in its header is the commit of the binaries in the manifest,
 and gives the entry those binaries. Otherwise it stops and says to record that session again.
+
+### Derive the gallery frame
+
+Run `python3 scripts/capture/capture.py --frames-only` to refresh the gallery's Logs view.
+This takes the matching frame from the manifest's verified TUI recording and writes only a
+screen entry, retaining that recording's binary and bundle provenance.
 
 ### Colours
 

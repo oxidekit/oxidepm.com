@@ -205,3 +205,14 @@
 .hm-window.is-auto { background: var(--sc-bg); }
 .hm-window.is-auto .hm-window-bar { color: var(--sc-fg); background: color-mix(in srgb, var(--sc-bg) 90%, var(--sc-fg)); border-bottom-color: color-mix(in srgb, var(--sc-fg) 12%, transparent); }
 .hm-window.is-auto .hm-window-dots i, .hm-window.is-auto .hm-window-tag { background: color-mix(in srgb, var(--sc-fg) 14%, transparent); }
+
+/* UI gallery */
+.ui-gallery { display: grid; gap: clamp(32px, 6vw, 72px); }
+.ui-gallery > section { min-width: 0; }
+.ui-gallery p { max-width: 64ch; }
+.ui-wide { max-width: 872px; margin: 18px 0 0; }
+.ui-narrow { max-width: 560px; margin: 18px 0 0; }
+.ui-status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+@media (max-width: 920px) {
+  .ui-status { grid-template-columns: minmax(0, 1fr); }
+}

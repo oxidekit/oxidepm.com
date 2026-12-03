@@ -1,5 +1,6 @@
 import hashlib
 import json
+import shutil
 from pathlib import Path
 from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
@@ -229,3 +230,27 @@ class GoldenTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DerivedFrameTests(unittest.TestCase):
+    def test_derives_logs_reproducibly_from_the_manifest_cast(self):
+        captures = capture.ROOT / "src/captures"
+        with TemporaryDirectory() as directory:
+            out = Path(directory)
+            manifest = out / "manifest.json"
+            cast = out / "tui.cast"
+            shutil.copyfile(captures / "screens/manifest.json", manifest)
+            shutil.copyfile(captures / "rec/tui.cast", cast)
+            capture.derive_gallery_frame(manifest, out)
+            first = manifest.read_bytes()
+            data = json.loads(first)
+            frame = next(entry for entry in data["screens"] if entry["id"] == "tui-logs")
+            self.assertEqual(frame["kind"], "derived")
+            self.assertEqual(frame["cast"], "../rec/tui.cast")
+            self.assertEqual(frame["cast_sha256"], capture.sha256_file(cast))
+            capture.derive_gallery_frame(manifest, out)
+            self.assertEqual(manifest.read_bytes(), first)
+            cast.write_bytes(cast.read_bytes() + b"\n")
+            with self.assertRaisesRegex(RuntimeError, "does not match"):
+                capture.derive_gallery_frame(manifest, out)
+            self.assertEqual(manifest.read_bytes(), first)

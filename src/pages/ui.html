@@ -1,0 +1,43 @@
+title: OxidePM terminal dashboard and status views
+description: See recorded OxidePM terminal dashboard, log and status views, including a narrow terminal, and learn about the embedded web dashboard preview.
+path: /ui/
+nav: ui
+---
+<main id="main">
+<section class="stage demo-hero" aria-labelledby="ui-gallery-title">
+  <div class="wrap">
+    <h1 id="ui-gallery-title" class="display hm-title">Terminal dashboard and status</h1>
+    <p class="hm-lede">See how <code>oxidepm monit</code> looks in two terminal sizes and what <code>oxidepm status</code> shows in your shell.</p>
+    <p class="hm-fine">The captions identify the recorded OxidePM build and, for the dashboard, the separate <code>ui-tui</code> bundle revision.</p>
+  </div>
+</section>
+
+<div class="wrap section ui-gallery">
+  <section aria-labelledby="ui-dashboard">
+    <h2 id="ui-dashboard" class="h-section hm-h2">The terminal dashboard</h2>
+    <p>In <code>oxidepm monit</code>, use the arrow keys to select an app and <kbd>L</kbd> to open its logs. <kbd>S</kbd> asks before stopping the selected app. The stop prompt appears in the process frame.</p>
+    <div class="ui-wide">{{window:tui-processes}}</div>
+    <div class="ui-wide">{{window:tui-logs}}</div>
+  </section>
+
+  <section aria-labelledby="ui-narrow">
+    <h2 id="ui-narrow" class="h-section hm-h2">In a smaller terminal</h2>
+    <p>The same dashboard running in a 64-column terminal.</p>
+    <div class="ui-narrow">{{window:tui-narrow}}</div>
+  </section>
+
+  <section aria-labelledby="ui-status">
+    <h2 id="ui-status" class="h-section hm-h2">Status in your shell</h2>
+    <p>Compare the status table with a run where the worker was put on hold. For the live process view, <a href="/demos/#top">watch <code>oxidepm top</code></a>.</p>
+    <div class="ui-status">
+      {{screen:status-table}}
+      {{screen:hold-status}}
+    </div>
+  </section>
+
+  <section id="browser" aria-labelledby="ui-browser">
+    <h2 id="ui-browser" class="h-section hm-h2">Browser dashboard</h2>
+    <p><strong>Development preview.</strong> The signed <code>0.5.0-rc.4</code> bundle of <code>ui-web</code> provides the REST and WebSocket APIs. The embedded browser dashboard is available in adapter development code. Approvals stay in the terminal. <a href="https://github.com/oxidekit/oxidepm-adapters/blob/eef11b73a96e824828338c95d9e23044a88c768e/ui-web/README.md#dashboard">Read the dashboard source documentation</a>.</p>
+  </section>
+</div>
+</main>
