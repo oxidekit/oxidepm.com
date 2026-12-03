@@ -39,7 +39,6 @@ ASSET_VERSIONS = {}
 RELEASE_VERSION = "0.4.0"
 # the newest pre-release that is published: the only pre-release the pages tell readers to install
 PRERELEASE_VERSION = "0.5.0-rc.4"
-screens.PUBLISHED_PRERELEASE = PRERELEASE_VERSION
 INSTALL_COMMAND = f"curl -fsSL {SITE}/install.sh | sh"
 AI_CRAWLERS = [
     "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot",
@@ -868,6 +867,7 @@ def main(argv=None):
         "install_command": INSTALL_COMMAND,
     }
 
+    screens.PUBLISHED_PRERELEASE = PRERELEASE_VERSION
     site = Site()
     for page_file in sorted((SRC / "pages").glob("*.html")):
         meta, body = split_front(read(page_file))
