@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
-<link rel="stylesheet" href="/assets/site.css?v=3514d6eb7e">
+<link rel="stylesheet" href="/assets/site.css?v=838bf1066b">
 <script src="/assets/site.js?v=16b0ddb632" defer></script>
 </head>
 <body>
@@ -117,6 +117,32 @@
       <p>You talk to the daemon from your shell over <code>daemon.sock</code>. The daemon also binds <code>agent.sock</code>, and every connection on it counts as an AI agent, whatever it claims. The daemon decides from the connection a request arrived on, not from what the client says about itself, and a claim can only make a request stricter, never looser.</p>
       <p class="muted">An agent that claims to be a person on <code>agent.sock</code> still gets agent limits. This binds an agent that goes through the agent socket or declares itself with <code>OXIDEPM_ACTOR=ai:name</code>. It does not stop a hostile process that runs as the same user and calls <code>oxidepm</code> without declaring anything: code that runs as you is you.</p>
       <p><a href="/docs/ai-safety/agent-connections/">Agent connections in the docs</a></p>
+      <figure class="d-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" class="d-svg" width="520" height="368" viewBox="0 0 520 368" role="img" aria-labelledby="diagram-security-who-is-asking-1-title diagram-security-who-is-asking-1-desc">
+  <title id="diagram-security-who-is-asking-1-title">The daemon checks who is asking</title>
+  <desc id="diagram-security-who-is-asking-1-desc">Human requests on the main socket can use all tiers. A connection on the agent socket always gets agent policy. Agents can read, and can stop, restart or reload individually named apps that allow AI control and are unprotected. Dangerous calls are refused by agent policy. Non-human changes require a pre-run audit record. Code running as the daemon's user can reach the main socket.</desc>
+  <defs>
+    <marker id="diagram-security-who-is-asking-1-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="d-arrow" d="M0 0L8 4L0 8Z" />
+    </marker>
+  </defs>
+  <rect class="d-box" x="20" y="12" width="228" height="74" rx="10" />
+  <rect class="d-box" x="272" y="12" width="228" height="74" rx="10" />
+  <text x="134" y="42" text-anchor="middle"><tspan class="d-code">daemon.sock</tspan><tspan class="d-detail" x="134" dy="26">Human: all tiers</tspan></text>
+  <text x="386" y="42" text-anchor="middle"><tspan class="d-code">agent.sock</tspan><tspan class="d-detail" x="386" dy="26">Always agent policy</tspan></text>
+  <path class="d-line" d="M134 86V126" marker-end="url(#diagram-security-who-is-asking-1-arrow)" />
+  <path class="d-line" d="M386 86V126" marker-end="url(#diagram-security-who-is-asking-1-arrow)" />
+  <rect class="d-box d-accent" x="20" y="127" width="480" height="136" rx="10" />
+  <text class="d-title" x="260" y="159" text-anchor="middle">Daemon policy</text>
+  <text class="d-detail" x="260" y="189" text-anchor="middle">Agent reads allowed</text>
+  <text class="d-detail" x="260" y="218" text-anchor="middle">Agent changes: opted-in, unprotected apps</text>
+  <text class="d-detail d-denied" x="260" y="246" text-anchor="middle">× Dangerous agent calls refused</text>
+  <path class="d-line" d="M260 263V296" marker-end="url(#diagram-security-who-is-asking-1-arrow)" />
+  <rect class="d-box" x="20" y="297" width="480" height="59" rx="10" />
+  <text class="d-detail" x="260" y="334" text-anchor="middle">Audit non-human changes before execution</text>
+</svg>
+        <figcaption>Code running as the daemon’s Linux user can reach the main socket. The agent policy applies to requests classified as agent requests.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -219,6 +245,29 @@ ai_control = true    # AI actors may stop, restart and reload it</code></pre>
       <li><span class="n">03</span><h3>A grant</h3><p>What an adapter may ask the daemon to do is limited by the grant you accepted, enforced by the daemon through the same policy, audit log and rate limits as everyone else.</p></li>
       <li><span class="n">04</span><h3>Sandbox</h3><p>Linux uses Landlock and seccomp where the kernel supports them. The consent screen shows which restrictions this machine can enforce.</p></li>
     </ol>
+    <figure class="d-figure d-security">
+      <svg xmlns="http://www.w3.org/2000/svg" class="d-svg" width="520" height="368" viewBox="0 0 520 368" role="img" aria-labelledby="diagram-security-adapters-sandbox-1-title diagram-security-adapters-sandbox-1-desc">
+  <title id="diagram-security-adapters-sandbox-1-title">Consent, grants and sandboxing for adapters</title>
+  <desc id="diagram-security-adapters-sandbox-1-desc">The daemon verifies the executable hash and requires consent to enable an adapter. The adapter runs as a separate process. Its grant constrains requests to the daemon. On Linux, Landlock and seccomp constrain the process where supported; some local sockets can remain reachable.</desc>
+  <defs>
+    <marker id="diagram-security-adapters-sandbox-1-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="d-arrow" d="M0 0L8 4L0 8Z" />
+    </marker>
+  </defs>
+  <rect class="d-box" x="20" y="12" width="480" height="74" rx="10" />
+  <text x="260" y="43" text-anchor="middle"><tspan class="d-title">Daemon</tspan><tspan class="d-detail" x="260" dy="26">Checks the hash and requires consent</tspan></text>
+  <path class="d-line" d="M260 86V126" marker-end="url(#diagram-security-adapters-sandbox-1-arrow)" />
+  <rect class="d-box d-accent" x="20" y="127" width="480" height="71" rx="10" />
+  <text x="260" y="158" text-anchor="middle"><tspan class="d-title">Adapter</tspan><tspan class="d-detail" x="260" dy="25">Separate process</tspan></text>
+  <path class="d-line" d="M134 198V245" marker-end="url(#diagram-security-adapters-sandbox-1-arrow)" />
+  <path class="d-line" d="M386 198V245" marker-end="url(#diagram-security-adapters-sandbox-1-arrow)" />
+  <rect class="d-box" x="20" y="246" width="228" height="110" rx="10" />
+  <rect class="d-box" x="272" y="246" width="228" height="110" rx="10" />
+  <text x="134" y="282" text-anchor="middle"><tspan class="d-title">Daemon grant</tspan><tspan class="d-detail" x="134" dy="28">Limits requests</tspan><tspan class="d-detail" x="134" dy="25">to the daemon</tspan></text>
+  <text x="386" y="282" text-anchor="middle"><tspan class="d-title">Linux sandbox</tspan><tspan class="d-detail" x="386" dy="28">Landlock + seccomp</tspan><tspan class="d-detail" x="386" dy="25">where supported</tspan></text>
+</svg>
+      <figcaption>The grant limits daemon requests. The sandbox restricts what the adapter process can do directly, and some local sockets can stay reachable.</figcaption>
+    </figure>
     <div class="blueprint two-col">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <div>

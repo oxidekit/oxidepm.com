@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="d-svg" width="520" height="368" viewBox="0 0 520 368" role="img" aria-labelledby="title desc">
+  <title id="title">The daemon checks who is asking</title>
+  <desc id="desc">Human requests on the main socket can use all tiers. A connection on the agent socket always gets agent policy. Agents can read, and can stop, restart or reload individually named apps that allow AI control and are unprotected. Dangerous calls are refused by agent policy. Non-human changes require a pre-run audit record. Code running as the daemon's user can reach the main socket.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="d-arrow" d="M0 0L8 4L0 8Z"/>
+    </marker>
+  </defs>
+  <rect class="d-box" x="20" y="12" width="228" height="74" rx="10"/>
+  <rect class="d-box" x="272" y="12" width="228" height="74" rx="10"/>
+  <text x="134" y="42" text-anchor="middle"><tspan class="d-code">daemon.sock</tspan><tspan class="d-detail" x="134" dy="26">Human: all tiers</tspan></text>
+  <text x="386" y="42" text-anchor="middle"><tspan class="d-code">agent.sock</tspan><tspan class="d-detail" x="386" dy="26">Always agent policy</tspan></text>
+  <path class="d-line" d="M134 86V126" marker-end="url(#arrow)"/>
+  <path class="d-line" d="M386 86V126" marker-end="url(#arrow)"/>
+  <rect class="d-box d-accent" x="20" y="127" width="480" height="136" rx="10"/>
+  <text class="d-title" x="260" y="159" text-anchor="middle">Daemon policy</text>
+  <text class="d-detail" x="260" y="189" text-anchor="middle">Agent reads allowed</text>
+  <text class="d-detail" x="260" y="218" text-anchor="middle">Agent changes: opted-in, unprotected apps</text>
+  <text class="d-detail d-denied" x="260" y="246" text-anchor="middle">× Dangerous agent calls refused</text>
+  <path class="d-line" d="M260 263V296" marker-end="url(#arrow)"/>
+  <rect class="d-box" x="20" y="297" width="480" height="59" rx="10"/>
+  <text class="d-detail" x="260" y="334" text-anchor="middle">Audit non-human changes before execution</text>
+</svg>

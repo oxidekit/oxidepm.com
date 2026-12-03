@@ -58,6 +58,10 @@ nav: security
       <p>You talk to the daemon from your shell over <code>daemon.sock</code>. The daemon also binds <code>agent.sock</code>, and every connection on it counts as an AI agent, whatever it claims. The daemon decides from the connection a request arrived on, not from what the client says about itself, and a claim can only make a request stricter, never looser.</p>
       <p class="muted">An agent that claims to be a person on <code>agent.sock</code> still gets agent limits. This binds an agent that goes through the agent socket or declares itself with <code>OXIDEPM_ACTOR=ai:name</code>. It does not stop a hostile process that runs as the same user and calls <code>oxidepm</code> without declaring anything: code that runs as you is you.</p>
       <p><a href="/docs/ai-safety/agent-connections/">Agent connections in the docs</a></p>
+      <figure class="d-figure">
+        {{diagram:who-is-asking}}
+        <figcaption>Code running as the daemon’s Linux user can reach the main socket. The agent policy applies to requests classified as agent requests.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -152,6 +156,10 @@ ai_control = true    # AI actors may stop, restart and reload it</code></pre>
       <li><span class="n">03</span><h3>A grant</h3><p>What an adapter may ask the daemon to do is limited by the grant you accepted, enforced by the daemon through the same policy, audit log and rate limits as everyone else.</p></li>
       <li><span class="n">04</span><h3>Sandbox</h3><p>Linux uses Landlock and seccomp where the kernel supports them. The consent screen shows which restrictions this machine can enforce.</p></li>
     </ol>
+    <figure class="d-figure d-security">
+      {{diagram:adapters-sandbox}}
+      <figcaption>The grant limits daemon requests. The sandbox restricts what the adapter process can do directly, and some local sockets can stay reachable.</figcaption>
+    </figure>
     <div class="blueprint two-col">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <div>

@@ -22,6 +22,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import screens  # noqa: E402
@@ -162,6 +163,88 @@ def screen_sources(text):
         if screen_id in entries:
             found.append(SRC / "captures" / "screens" / entries[screen_id]["cast"])
     return found
+
+
+DIAGRAM = re.compile(r"\{\{diagram:([a-z0-9-]+)\}\}")
+SVG_NS = "http://www.w3.org/2000/svg"
+SVG_TAGS = set("svg title desc defs marker path rect text tspan".split())
+SVG_ATTRS = set(
+    "aria-labelledby class d dy fill height id marker-end markerHeight markerWidth "
+    "orient refX refY role rx stroke text-anchor viewBox width x y".split()
+)
+
+
+def diagram_sources(body):
+    return [SRC / "diagrams" / (name + ".svg") for name in dict.fromkeys(DIAGRAM.findall(body))]
+
+
+def diagram_svg(path, prefix):
+    def fail(message):
+        raise SystemExit(f"{path.name}: {message}")
+
+    if not path.is_file():
+        fail("missing diagram")
+    text = read(path)
+    if re.search(r"<!DOCTYPE|<!ENTITY|<\?", text, re.I):
+        fail("unsupported XML declaration")
+    try:
+        svg = ElementTree.fromstring(text)
+    except ElementTree.ParseError as error:
+        fail(f"malformed SVG: {error}")
+
+    ns = f"{{{SVG_NS}}}"
+    if svg.tag != ns + "svg" or svg.get("role") != "img":
+        fail("expected a labelled SVG image")
+    width, height = (svg.get(axis, "") for axis in ("width", "height"))
+    if width != "520" or not re.fullmatch(r"[1-9][0-9]*", height) or svg.get("viewBox") != f"0 0 {width} {height}":
+        fail("expected explicit dimensions and a matching viewBox")
+
+    tags = {ns + tag for tag in SVG_TAGS}
+    ids = {}
+    for element in svg.iter():
+        if element.tag not in tags or element.attrib.keys() - SVG_ATTRS:
+            fail("unsupported SVG element or attribute")
+        for colour in (element.get("fill"), element.get("stroke")):
+            if colour and not re.fullmatch(r"(?:currentColor|none|var\(--[a-z0-9-]+\))", colour):
+                fail("use a site colour token")
+        ident = element.get("id")
+        if ident is not None:
+            if ident in ids or not re.fullmatch(r"[a-z][a-z0-9-]*", ident):
+                fail("invalid or duplicate SVG id")
+            ids[ident] = element
+
+    labels = []
+    for tag in ("title", "desc"):
+        elements = svg.findall(ns + tag)
+        if len(elements) != 1 or not (elements[0].text or "").strip() or not elements[0].get("id"):
+            fail(f"expected one <{tag}> with text and an id")
+        labels.append(elements[0].get("id"))
+    if svg.get("aria-labelledby", "").split() != labels:
+        fail("aria-labelledby must reference the title and description")
+
+    for element in svg.iter():
+        marker = element.get("marker-end")
+        if marker is not None:
+            ref = re.fullmatch(r"url\(#([a-z][a-z0-9-]*)\)", marker)
+            if not ref or ref[1] not in ids or ids[ref[1]].tag != ns + "marker":
+                fail("unknown SVG marker")
+            element.set("marker-end", f"url(#{prefix}-{ref[1]})")
+    for ident, element in ids.items():
+        element.set("id", f"{prefix}-{ident}")
+    svg.set("aria-labelledby", " ".join(f"{prefix}-{label}" for label in labels))
+    ElementTree.register_namespace("", SVG_NS)
+    return ElementTree.tostring(svg, encoding="unicode")
+
+
+def resolve_diagrams(body, page="page"):
+    instances = {}
+
+    def embed(match):
+        name = match[1]
+        instances[name] = instances.get(name, 0) + 1
+        return diagram_svg(SRC / "diagrams" / (name + ".svg"), f"diagram-{page}-{name}-{instances[name]}")
+
+    return DIAGRAM.sub(embed, body)
 
 
 def corners():
@@ -871,14 +954,13 @@ def main(argv=None):
     site = Site()
     for page_file in sorted((SRC / "pages").glob("*.html")):
         meta, body = split_front(read(page_file))
-        captures = captures_used(body) + screen_sources(body)
-        if "{{" in body:
-            body = fill(screens.resolve(resolve_captures(body), RELEASE_VERSION, ROOT, manifest), values)
         path = meta["path"]
-        sources = [page_file] + ([SRC / "adapters.json"] if path in ("/", "/adapters/") else [])
+        sources = [page_file, *captures_used(body), *screen_sources(body), *diagram_sources(body)]
+        if "{{" in body:
+            body = screens.resolve(resolve_captures(body), RELEASE_VERSION, ROOT, manifest)
+            body = resolve_diagrams(fill(body, values), page_file.stem)
         if path in ("/", "/adapters/"):
-            sources.append(Path(__file__))
-        sources += captures
+            sources.extend((SRC / "adapters.json", Path(__file__)))
         if path == "/":
             ld = home_ld(meta["description"])
         elif meta.get("robots") == "noindex":

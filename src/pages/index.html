@@ -46,112 +46,42 @@ path: /
   </ul>
 </section>
 
-<!-- Story: four things it does for you, each with a drawing of how it works. -->
-<section class="wrap section hm-story" aria-labelledby="story-title">
-  <span class="kicker">What it does for you</span>
-  <h2 id="story-title" class="h-section hm-h2">Set it up once. Share it safely.</h2>
+<section class="wrap section hm-work" aria-labelledby="how-title">
+  <h2 id="how-title" class="h-section hm-h2">How it works</h2>
 
-  <article class="hm-feature">
-    <div class="hm-feature-copy">
-      <span class="hm-tag">Supervise</span>
-      <h3>Crashes turn into restarts, not late-night pages.</h3>
-      <p>A crashed app waits half a second and starts again. Each crash in a row doubles the wait, up to a minute, so a broken app can't spin your CPU. A stable minute resets the wait.</p>
-      <p class="muted">An app that crashes more than 15 times in 10 minutes stops as <code>errored</code> and waits for you. Apps come back after a reboot with <code>save</code> and <code>startup</code>.</p>
-      <a class="hm-more" href="/docs/configuration/restarts/">Restarts and states</a>
-    </div>
-    <figure class="hm-diagram" aria-label="Timeline: the worker runs, crashes, waits 0.5 seconds, runs, crashes, waits 1 second, runs, crashes, waits 2 seconds, then runs for a stable minute and the wait resets.">
-      <svg viewBox="0 0 560 230" role="img" aria-hidden="true" class="hm-svg">
-        <title>Worker restarts with increasing delays</title>
-        <text x="0" y="22" class="s-label">worker</text>
-        <line x1="70" y1="60" x2="550" y2="60" class="s-axis"/>
-        <rect x="70" y="46" width="96" height="28" rx="4" class="s-run"/>
-        <rect x="174" y="46" width="22" height="28" rx="4" class="s-wait"/>
-        <rect x="204" y="46" width="78" height="28" rx="4" class="s-run"/>
-        <rect x="290" y="46" width="36" height="28" rx="4" class="s-wait"/>
-        <rect x="334" y="46" width="58" height="28" rx="4" class="s-run"/>
-        <rect x="400" y="46" width="52" height="28" rx="4" class="s-wait"/>
-        <rect x="460" y="46" width="90" height="28" rx="4" class="s-run"/>
-        <g class="s-crash"><path d="M170 34l-6-10h12z"/><path d="M286 34l-6-10h12z"/><path d="M396 34l-6-10h12z"/></g>
-        <text x="185" y="100" class="s-small" text-anchor="middle">0.5 s</text>
-        <text x="308" y="100" class="s-small" text-anchor="middle">1 s</text>
-        <text x="426" y="100" class="s-small" text-anchor="middle">2 s</text>
-        <text x="505" y="100" class="s-small" text-anchor="middle">stable</text>
-        <rect x="70" y="140" width="14" height="14" rx="3" class="s-run"/><text x="92" y="152" class="s-small">running</text>
-        <rect x="170" y="140" width="14" height="14" rx="3" class="s-wait"/><text x="192" y="152" class="s-small">waiting (doubles each crash, 60 s cap)</text>
-        <path d="M76 190l-6-10h12z" class="s-crash"/><text x="92" y="190" class="s-small">crash</text>
-        <text x="170" y="190" class="s-small">More than 15 in 10 min → errored, waits for a person</text>
-      </svg>
-      <figcaption>Default restart policy. Every value can be set per app.</figcaption>
-    </figure>
-  </article>
+  <div class="hm-diagrams">
+    <article>
+      <h3>One supervisor per app</h3>
+      <figure class="d-figure">
+        {{diagram:core-and-actors}}
+        <figcaption>The daemon keeps supervising after you close the terminal. <a href="/docs/configuration/restarts/">Restarts and states</a></figcaption>
+      </figure>
+    </article>
 
-  <article class="hm-feature hm-flip">
-    <div class="hm-feature-copy">
-      <span class="hm-tag">Safe by default</span>
-      <h3>Agents get their own socket, with limits you set.</h3>
-      <p>The daemon decides who is asking from the connection a request arrives on, so what an agent says about itself changes nothing. On the agent socket it can read status and logs, with secret values redacted, and it may only stop or restart the apps you opened to it.</p>
-      <p class="muted">Mark an app as protected and only a person can change it. What agents ask for, allowed or not, goes into an audit log. Run agents under a separate Linux user, or give them only the agent socket: a process running as the daemon's own user can reach the main socket.</p>
-      <a class="hm-more" href="/security/">How the limits work</a>
-    </div>
-    <figure class="hm-diagram hm-lanes" aria-label="Two connections into the daemon: you on the main socket can do everything; an AI agent on the agent socket can read and restart apps opened to it, and is refused for protected apps, deletes and starts.">
-      <div class="hm-lane">
-        <p class="hm-lane-who"><span class="hm-avatar you" aria-hidden="true">You</span>Main socket</p>
-        <ul class="hm-chips">
-          <li class="ok">start · stop · restart</li>
-          <li class="ok">delete · flush</li>
-          <li class="ok">protect apps</li>
-          <li class="ok">approve requests</li>
-        </ul>
-      </div>
-      <div class="hm-core" aria-hidden="true"><span>oxidepmd</span><small>checks every request · writes the audit log</small></div>
-      <div class="hm-lane">
-        <p class="hm-lane-who"><span class="hm-avatar ai" aria-hidden="true">AI</span>Agent socket</p>
-        <ul class="hm-chips">
-          <li class="ok">read status and logs</li>
-          <li class="ok">restart apps opened to it</li>
-          <li class="bad">change a protected app</li>
-          <li class="bad">start · delete · flush</li>
-        </ul>
-      </div>
-    </figure>
-  </article>
+    <article>
+      <h3>Requests pass through policy</h3>
+      <figure class="d-figure">
+        {{diagram:who-is-asking}}
+        <figcaption>Code running as the daemon’s Linux user can reach the main socket. Give agents access only to the agent socket through OS isolation. <a href="/docs/ai-safety/agent-connections/">Agent connections</a></figcaption>
+      </figure>
+    </article>
 
-  <article class="hm-feature">
-    <div class="hm-feature-copy">
-      <span class="hm-tag">Ask a person <em>new in 0.5.0</em></span>
-      <h3>An agent can ask. A person decides.</h3>
-      <p>An agent can file a request in the approval inbox for something it may not do on its own. You read who asked and why, then approve or deny it at your terminal. Piped input can never confirm.</p>
-      <p class="muted">An approval is single-use, covers only the recorded action and expires, and every step is audited. Agents should run under a separate Linux user, because a process running as the daemon's own user could pose as a person on the main socket. This is in the 0.5.0 pre-release, with holds that keep an app from starting while you check something.</p>
-      <a class="hm-more" href="/docs/getting-started/upgrade/">Try the pre-release</a>
-    </div>
-    <figure class="hm-diagram hm-flow" aria-label="Approval flow in four steps: an agent files a request, it waits in the inbox, a person decides at a terminal, and the decision can be used once.">
-      <ol>
-        <li><span class="hm-step">1</span><b>Agent asks</b><span>kind, subject and why</span></li>
-        <li><span class="hm-step">2</span><b>Waits in the inbox</b><span>pending · expires in 10 min</span></li>
-        <li><span class="hm-step">3</span><b>You decide</b><span>at a real terminal: type <code>approve</code></span></li>
-        <li><span class="hm-step">4</span><b>Used once</b><span>audited from request to use</span></li>
-      </ol>
-      {{window:approval-pending|pal=dark|class=hm-shot-approval}}
-    </figure>
-  </article>
+    <article>
+      <h3>Adapters run separately</h3>
+      <figure class="d-figure">
+        {{diagram:adapters-sandbox}}
+        <figcaption>Some local sockets may stay reachable. Install adapters you trust. <a href="/security/#adapters">Adapter security</a></figcaption>
+      </figure>
+    </article>
+  </div>
 
-  <article class="hm-feature hm-flip">
-    <div class="hm-feature-copy">
-      <span class="hm-tag">Adapters</span>
-      <h3>A small core. Add only what you need.</h3>
-      <p>Runtimes, the terminal dashboard, alerts, metrics and file watching are separate adapters. Each one is checked against its hash before it is installed, shows what it asks for, and runs only after you approve it.</p>
-      <p class="muted">Adapters run in a sandbox (Landlock and seccomp). If one crashes or hangs, the daemon drops it and your apps keep running. You can write your own in any language.</p>
-      <a class="hm-more" href="/adapters/">Browse the adapters</a>
+  <article class="hm-approval">
+    <div>
+      <h3>Ask a person to approve</h3>
+      <p>In <code>{{prerelease_version}}</code>, an agent can file certain requests in an approval inbox. You can approve or deny them at a terminal. Approval is single-use, expires and covers the recorded action.</p>
+      <p><a href="/docs/getting-started/upgrade/">Try the pre-release</a></p>
     </div>
-    <figure class="hm-diagram hm-hub" aria-label="The OxidePM core with the bundled adapters around it, grouped as runtimes, services and tools, inside a sandbox boundary.">
-      <div class="hm-hub-core"><b>oxidepmd</b><span>core daemon</span></div>
-      <div class="hm-hub-ring">
-        <div><p>Runtimes</p><ul><li>node</li><li>python</li><li>go</li><li>rust</li></ul></div>
-        <div><p>Services</p><ul><li>notifier</li><li>exporter-prometheus</li><li>watch</li><li>ui-web</li></ul></div>
-        <div><p>Tools</p><ul><li>ui-tui</li><li>check</li><li>init</li><li>git-start</li><li>deploy</li></ul></div>
-      </div>
-      <figcaption>Sandboxed · hash-checked · only the permissions you approve</figcaption>
-    </figure>
+    {{window:approval-pending|pal=dark|class=hm-shot-approval}}
   </article>
 </section>
 

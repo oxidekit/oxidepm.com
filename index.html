@@ -31,7 +31,7 @@
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
-<link rel="stylesheet" href="/assets/site.css?v=3514d6eb7e">
+<link rel="stylesheet" href="/assets/site.css?v=838bf1066b">
 <script src="/assets/site.js?v=16b0ddb632" defer></script>
 </head>
 <body>
@@ -174,92 +174,108 @@ otected app is read-only for anything but a person web</desc><rect class="sc-bg"
   </ul>
 </section>
 
-<!-- Story: four things it does for you, each with a drawing of how it works. -->
-<section class="wrap section hm-story" aria-labelledby="story-title">
-  <span class="kicker">What it does for you</span>
-  <h2 id="story-title" class="h-section hm-h2">Set it up once. Share it safely.</h2>
+<section class="wrap section hm-work" aria-labelledby="how-title">
+  <h2 id="how-title" class="h-section hm-h2">How it works</h2>
 
-  <article class="hm-feature">
-    <div class="hm-feature-copy">
-      <span class="hm-tag">Supervise</span>
-      <h3>Crashes turn into restarts, not late-night pages.</h3>
-      <p>A crashed app waits half a second and starts again. Each crash in a row doubles the wait, up to a minute, so a broken app can't spin your CPU. A stable minute resets the wait.</p>
-      <p class="muted">An app that crashes more than 15 times in 10 minutes stops as <code>errored</code> and waits for you. Apps come back after a reboot with <code>save</code> and <code>startup</code>.</p>
-      <a class="hm-more" href="/docs/configuration/restarts/">Restarts and states</a>
-    </div>
-    <figure class="hm-diagram" aria-label="Timeline: the worker runs, crashes, waits 0.5 seconds, runs, crashes, waits 1 second, runs, crashes, waits 2 seconds, then runs for a stable minute and the wait resets.">
-      <svg viewBox="0 0 560 230" role="img" aria-hidden="true" class="hm-svg">
-        <title>Worker restarts with increasing delays</title>
-        <text x="0" y="22" class="s-label">worker</text>
-        <line x1="70" y1="60" x2="550" y2="60" class="s-axis"/>
-        <rect x="70" y="46" width="96" height="28" rx="4" class="s-run"/>
-        <rect x="174" y="46" width="22" height="28" rx="4" class="s-wait"/>
-        <rect x="204" y="46" width="78" height="28" rx="4" class="s-run"/>
-        <rect x="290" y="46" width="36" height="28" rx="4" class="s-wait"/>
-        <rect x="334" y="46" width="58" height="28" rx="4" class="s-run"/>
-        <rect x="400" y="46" width="52" height="28" rx="4" class="s-wait"/>
-        <rect x="460" y="46" width="90" height="28" rx="4" class="s-run"/>
-        <g class="s-crash"><path d="M170 34l-6-10h12z"/><path d="M286 34l-6-10h12z"/><path d="M396 34l-6-10h12z"/></g>
-        <text x="185" y="100" class="s-small" text-anchor="middle">0.5 s</text>
-        <text x="308" y="100" class="s-small" text-anchor="middle">1 s</text>
-        <text x="426" y="100" class="s-small" text-anchor="middle">2 s</text>
-        <text x="505" y="100" class="s-small" text-anchor="middle">stable</text>
-        <rect x="70" y="140" width="14" height="14" rx="3" class="s-run"/><text x="92" y="152" class="s-small">running</text>
-        <rect x="170" y="140" width="14" height="14" rx="3" class="s-wait"/><text x="192" y="152" class="s-small">waiting (doubles each crash, 60 s cap)</text>
-        <path d="M76 190l-6-10h12z" class="s-crash"/><text x="92" y="190" class="s-small">crash</text>
-        <text x="170" y="190" class="s-small">More than 15 in 10 min → errored, waits for a person</text>
-      </svg>
-      <figcaption>Default restart policy. Every value can be set per app.</figcaption>
-    </figure>
-  </article>
+  <div class="hm-diagrams">
+    <article>
+      <h3>One supervisor per app</h3>
+      <figure class="d-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" class="d-svg" width="520" height="368" viewBox="0 0 520 368" role="img" aria-labelledby="diagram-index-core-and-actors-1-title diagram-index-core-and-actors-1-desc">
+  <title id="diagram-index-core-and-actors-1-title">How OxidePM supervises apps</title>
+  <desc id="diagram-index-core-and-actors-1-desc">The CLI sends requests over a Unix socket to oxidepmd. The daemon runs one supervisor per app. Each supervisor manages its app's process group and log files. Ordinary adapter calls use JSON-RPC over standard input and output.</desc>
+  <defs>
+    <marker id="diagram-index-core-and-actors-1-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="d-arrow" d="M0 0L8 4L0 8Z" />
+    </marker>
+  </defs>
+  <rect class="d-box" x="35" y="12" width="198" height="58" rx="10" />
+  <text class="d-title" x="134" y="49" text-anchor="middle">CLI</text>
+  <path class="d-line" d="M134 70V115" marker-end="url(#diagram-index-core-and-actors-1-arrow)" />
+  <text class="d-code" x="150" y="100">daemon.sock</text>
+  <rect class="d-box d-accent" x="35" y="116" width="198" height="70" rx="10" />
+  <text class="d-title" x="134" y="158" text-anchor="middle">oxidepmd</text>
+  <path class="d-line" d="M234 152H362" marker-end="url(#diagram-index-core-and-actors-1-arrow)" />
+  <text class="d-detail" x="298" y="140" text-anchor="middle">JSON-RPC</text>
+  <text class="d-detail" x="298" y="177" text-anchor="middle">stdin / stdout</text>
+  <rect class="d-box" x="363" y="116" width="137" height="70" rx="10" />
+  <text class="d-title" x="432" y="158" text-anchor="middle">Adapter</text>
+  <path class="d-line" d="M134 186V245" marker-end="url(#diagram-index-core-and-actors-1-arrow)" />
+  <path class="d-line" d="M134 214H386V245" marker-end="url(#diagram-index-core-and-actors-1-arrow)" />
+  <rect class="d-box" x="20" y="246" width="228" height="110" rx="10" />
+  <rect class="d-box" x="272" y="246" width="228" height="110" rx="10" />
+  <text x="134" y="282" text-anchor="middle"><tspan class="d-title">Web supervisor</tspan><tspan class="d-detail" x="134" dy="28">Web process group</tspan><tspan class="d-detail" x="134" dy="25">Web logs</tspan></text>
+  <text x="386" y="282" text-anchor="middle"><tspan class="d-title">Worker supervisor</tspan><tspan class="d-detail" x="386" dy="28">Worker process group</tspan><tspan class="d-detail" x="386" dy="25">Worker logs</tspan></text>
+</svg>
+        <figcaption>The daemon keeps supervising after you close the terminal. <a href="/docs/configuration/restarts/">Restarts and states</a></figcaption>
+      </figure>
+    </article>
 
-  <article class="hm-feature hm-flip">
-    <div class="hm-feature-copy">
-      <span class="hm-tag">Safe by default</span>
-      <h3>Agents get their own socket, with limits you set.</h3>
-      <p>The daemon decides who is asking from the connection a request arrives on, so what an agent says about itself changes nothing. On the agent socket it can read status and logs, with secret values redacted, and it may only stop or restart the apps you opened to it.</p>
-      <p class="muted">Mark an app as protected and only a person can change it. What agents ask for, allowed or not, goes into an audit log. Run agents under a separate Linux user, or give them only the agent socket: a process running as the daemon's own user can reach the main socket.</p>
-      <a class="hm-more" href="/security/">How the limits work</a>
-    </div>
-    <figure class="hm-diagram hm-lanes" aria-label="Two connections into the daemon: you on the main socket can do everything; an AI agent on the agent socket can read and restart apps opened to it, and is refused for protected apps, deletes and starts.">
-      <div class="hm-lane">
-        <p class="hm-lane-who"><span class="hm-avatar you" aria-hidden="true">You</span>Main socket</p>
-        <ul class="hm-chips">
-          <li class="ok">start · stop · restart</li>
-          <li class="ok">delete · flush</li>
-          <li class="ok">protect apps</li>
-          <li class="ok">approve requests</li>
-        </ul>
-      </div>
-      <div class="hm-core" aria-hidden="true"><span>oxidepmd</span><small>checks every request · writes the audit log</small></div>
-      <div class="hm-lane">
-        <p class="hm-lane-who"><span class="hm-avatar ai" aria-hidden="true">AI</span>Agent socket</p>
-        <ul class="hm-chips">
-          <li class="ok">read status and logs</li>
-          <li class="ok">restart apps opened to it</li>
-          <li class="bad">change a protected app</li>
-          <li class="bad">start · delete · flush</li>
-        </ul>
-      </div>
-    </figure>
-  </article>
+    <article>
+      <h3>Requests pass through policy</h3>
+      <figure class="d-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" class="d-svg" width="520" height="368" viewBox="0 0 520 368" role="img" aria-labelledby="diagram-index-who-is-asking-1-title diagram-index-who-is-asking-1-desc">
+  <title id="diagram-index-who-is-asking-1-title">The daemon checks who is asking</title>
+  <desc id="diagram-index-who-is-asking-1-desc">Human requests on the main socket can use all tiers. A connection on the agent socket always gets agent policy. Agents can read, and can stop, restart or reload individually named apps that allow AI control and are unprotected. Dangerous calls are refused by agent policy. Non-human changes require a pre-run audit record. Code running as the daemon's user can reach the main socket.</desc>
+  <defs>
+    <marker id="diagram-index-who-is-asking-1-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="d-arrow" d="M0 0L8 4L0 8Z" />
+    </marker>
+  </defs>
+  <rect class="d-box" x="20" y="12" width="228" height="74" rx="10" />
+  <rect class="d-box" x="272" y="12" width="228" height="74" rx="10" />
+  <text x="134" y="42" text-anchor="middle"><tspan class="d-code">daemon.sock</tspan><tspan class="d-detail" x="134" dy="26">Human: all tiers</tspan></text>
+  <text x="386" y="42" text-anchor="middle"><tspan class="d-code">agent.sock</tspan><tspan class="d-detail" x="386" dy="26">Always agent policy</tspan></text>
+  <path class="d-line" d="M134 86V126" marker-end="url(#diagram-index-who-is-asking-1-arrow)" />
+  <path class="d-line" d="M386 86V126" marker-end="url(#diagram-index-who-is-asking-1-arrow)" />
+  <rect class="d-box d-accent" x="20" y="127" width="480" height="136" rx="10" />
+  <text class="d-title" x="260" y="159" text-anchor="middle">Daemon policy</text>
+  <text class="d-detail" x="260" y="189" text-anchor="middle">Agent reads allowed</text>
+  <text class="d-detail" x="260" y="218" text-anchor="middle">Agent changes: opted-in, unprotected apps</text>
+  <text class="d-detail d-denied" x="260" y="246" text-anchor="middle">× Dangerous agent calls refused</text>
+  <path class="d-line" d="M260 263V296" marker-end="url(#diagram-index-who-is-asking-1-arrow)" />
+  <rect class="d-box" x="20" y="297" width="480" height="59" rx="10" />
+  <text class="d-detail" x="260" y="334" text-anchor="middle">Audit non-human changes before execution</text>
+</svg>
+        <figcaption>Code running as the daemon’s Linux user can reach the main socket. Give agents access only to the agent socket through OS isolation. <a href="/docs/ai-safety/agent-connections/">Agent connections</a></figcaption>
+      </figure>
+    </article>
 
-  <article class="hm-feature">
-    <div class="hm-feature-copy">
-      <span class="hm-tag">Ask a person <em>new in 0.5.0</em></span>
-      <h3>An agent can ask. A person decides.</h3>
-      <p>An agent can file a request in the approval inbox for something it may not do on its own. You read who asked and why, then approve or deny it at your terminal. Piped input can never confirm.</p>
-      <p class="muted">An approval is single-use, covers only the recorded action and expires, and every step is audited. Agents should run under a separate Linux user, because a process running as the daemon's own user could pose as a person on the main socket. This is in the 0.5.0 pre-release, with holds that keep an app from starting while you check something.</p>
-      <a class="hm-more" href="/docs/getting-started/upgrade/">Try the pre-release</a>
+    <article>
+      <h3>Adapters run separately</h3>
+      <figure class="d-figure">
+        <svg xmlns="http://www.w3.org/2000/svg" class="d-svg" width="520" height="368" viewBox="0 0 520 368" role="img" aria-labelledby="diagram-index-adapters-sandbox-1-title diagram-index-adapters-sandbox-1-desc">
+  <title id="diagram-index-adapters-sandbox-1-title">Consent, grants and sandboxing for adapters</title>
+  <desc id="diagram-index-adapters-sandbox-1-desc">The daemon verifies the executable hash and requires consent to enable an adapter. The adapter runs as a separate process. Its grant constrains requests to the daemon. On Linux, Landlock and seccomp constrain the process where supported; some local sockets can remain reachable.</desc>
+  <defs>
+    <marker id="diagram-index-adapters-sandbox-1-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="d-arrow" d="M0 0L8 4L0 8Z" />
+    </marker>
+  </defs>
+  <rect class="d-box" x="20" y="12" width="480" height="74" rx="10" />
+  <text x="260" y="43" text-anchor="middle"><tspan class="d-title">Daemon</tspan><tspan class="d-detail" x="260" dy="26">Checks the hash and requires consent</tspan></text>
+  <path class="d-line" d="M260 86V126" marker-end="url(#diagram-index-adapters-sandbox-1-arrow)" />
+  <rect class="d-box d-accent" x="20" y="127" width="480" height="71" rx="10" />
+  <text x="260" y="158" text-anchor="middle"><tspan class="d-title">Adapter</tspan><tspan class="d-detail" x="260" dy="25">Separate process</tspan></text>
+  <path class="d-line" d="M134 198V245" marker-end="url(#diagram-index-adapters-sandbox-1-arrow)" />
+  <path class="d-line" d="M386 198V245" marker-end="url(#diagram-index-adapters-sandbox-1-arrow)" />
+  <rect class="d-box" x="20" y="246" width="228" height="110" rx="10" />
+  <rect class="d-box" x="272" y="246" width="228" height="110" rx="10" />
+  <text x="134" y="282" text-anchor="middle"><tspan class="d-title">Daemon grant</tspan><tspan class="d-detail" x="134" dy="28">Limits requests</tspan><tspan class="d-detail" x="134" dy="25">to the daemon</tspan></text>
+  <text x="386" y="282" text-anchor="middle"><tspan class="d-title">Linux sandbox</tspan><tspan class="d-detail" x="386" dy="28">Landlock + seccomp</tspan><tspan class="d-detail" x="386" dy="25">where supported</tspan></text>
+</svg>
+        <figcaption>Some local sockets may stay reachable. Install adapters you trust. <a href="/security/#adapters">Adapter security</a></figcaption>
+      </figure>
+    </article>
+  </div>
+
+  <article class="hm-approval">
+    <div>
+      <h3>Ask a person to approve</h3>
+      <p>In <code>0.5.0-rc.4</code>, an agent can file certain requests in an approval inbox. You can approve or deny them at a terminal. Approval is single-use, expires and covers the recorded action.</p>
+      <p><a href="/docs/getting-started/upgrade/">Try the pre-release</a></p>
     </div>
-    <figure class="hm-diagram hm-flow" aria-label="Approval flow in four steps: an agent files a request, it waits in the inbox, a person decides at a terminal, and the decision can be used once.">
-      <ol>
-        <li><span class="hm-step">1</span><b>Agent asks</b><span>kind, subject and why</span></li>
-        <li><span class="hm-step">2</span><b>Waits in the inbox</b><span>pending · expires in 10 min</span></li>
-        <li><span class="hm-step">3</span><b>You decide</b><span>at a real terminal: type <code>approve</code></span></li>
-        <li><span class="hm-step">4</span><b>Used once</b><span>audited from request to use</span></li>
-      </ol>
-      <div class="hm-window screen-window hm-shot-approval" data-pal="dark"><div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-window-title">oxidepm approvals show &lt;id&gt;</span></div><figure class="screen" data-screen="approval-pending" data-pal="dark"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm approvals show &lt;id&gt;, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 186" width="512" height="186" style="min-width:435px" role="img" aria-labelledby="approval-pending-t approval-pending-d"><title id="approval-pending-t">Terminal: oxidepm approvals show &lt;id&gt;</title><desc id="approval-pending-d">$ oxidepm approvals show apr_d373b6a9a585137c0b01742d21e7704b
+    <div class="hm-window screen-window hm-shot-approval" data-pal="dark"><div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-window-title">oxidepm approvals show &lt;id&gt;</span></div><figure class="screen" data-screen="approval-pending" data-pal="dark"><div class="screen-scroll" tabindex="0" role="group" aria-label="oxidepm approvals show &lt;id&gt;, scrolls sideways on a narrow screen"><svg class="screen-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 186" width="512" height="186" style="min-width:435px" role="img" aria-labelledby="approval-pending-t approval-pending-d"><title id="approval-pending-t">Terminal: oxidepm approvals show &lt;id&gt;</title><desc id="approval-pending-d">$ oxidepm approvals show apr_d373b6a9a585137c0b01742d21e7704b
 Approval:    apr_d373b6a9a585137c0b01742d21e7704b
 State:       pending
 Requester:   ai:demo-agent (via agent)
@@ -280,26 +296,6 @@ Expires:     2026-12-01T02:22:05.103798285Z</desc><rect class="sc-bg" width="512
 <text x="12" y="157" textLength="344" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Created:     2026-12-01T02:12:05.103798285Z</text>
 <text x="12" y="174" textLength="344" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Expires:     2026-12-01T02:22:05.103798285Z</text>
 </svg></div><p class="screen-hint" aria-hidden="true">Scrolls sideways</p><figcaption><code>oxidepm approvals show &lt;id&gt;</code> · from oxidepm 0.5.0-rc.4, a pre-release · Recorded from a real run · <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> · <a href="/assets/screens/manifest.json">manifest</a> <em class="screen-new">new in 0.5.0</em></figcaption></figure></div>
-    </figure>
-  </article>
-
-  <article class="hm-feature hm-flip">
-    <div class="hm-feature-copy">
-      <span class="hm-tag">Adapters</span>
-      <h3>A small core. Add only what you need.</h3>
-      <p>Runtimes, the terminal dashboard, alerts, metrics and file watching are separate adapters. Each one is checked against its hash before it is installed, shows what it asks for, and runs only after you approve it.</p>
-      <p class="muted">Adapters run in a sandbox (Landlock and seccomp). If one crashes or hangs, the daemon drops it and your apps keep running. You can write your own in any language.</p>
-      <a class="hm-more" href="/adapters/">Browse the adapters</a>
-    </div>
-    <figure class="hm-diagram hm-hub" aria-label="The OxidePM core with the bundled adapters around it, grouped as runtimes, services and tools, inside a sandbox boundary.">
-      <div class="hm-hub-core"><b>oxidepmd</b><span>core daemon</span></div>
-      <div class="hm-hub-ring">
-        <div><p>Runtimes</p><ul><li>node</li><li>python</li><li>go</li><li>rust</li></ul></div>
-        <div><p>Services</p><ul><li>notifier</li><li>exporter-prometheus</li><li>watch</li><li>ui-web</li></ul></div>
-        <div><p>Tools</p><ul><li>ui-tui</li><li>check</li><li>init</li><li>git-start</li><li>deploy</li></ul></div>
-      </div>
-      <figcaption>Sandboxed · hash-checked · only the permissions you approve</figcaption>
-    </figure>
   </article>
 </section>
 

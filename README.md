@@ -52,6 +52,13 @@ Every terminal screen on the home page is drawn at build time from a recording o
 
 Run the tests with `python3 -m unittest discover -s scripts`.
 
+## How-it-works diagrams
+
+Keep diagram sources in `src/diagrams/` and include them with `{{diagram:name}}` inside a figure
+with a visible caption. Give the SVG explicit dimensions, a matching viewBox, a title and a
+description. Use the site colour tokens and label outcomes in text. The build checks the SVG
+markup and gives each diagram instance its own title, description and arrow IDs.
+
 ## Search, sharing and AI readers
 
 `build.py` writes, from the same sources as the pages:
