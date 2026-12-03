@@ -10,7 +10,7 @@
 ```term cap="status-daemon" label="Terminal output of oxidepm status --daemon"
 ```
 
-Here Landlock is at ABI 10 (which also restricts connecting to Unix sockets), seccomp is available, `ptrace_scope` is 1 and the launcher is installed. The import and enable screens say, line by line, what is enforced on this machine.
+Here Landlock is at ABI 10 (which also restricts connecting to Unix sockets), seccomp is available, `ptrace_scope` is 1 and the launcher is installed. This output is the daemon's capability report. Use adapter info for the enforcement observed by the adapter's self-test.
 
 ## What is enforced on each kernel
 
@@ -26,7 +26,7 @@ On top of that baseline, Landlock and seccomp enforce as much of the adapter's g
 | Landlock ABI 4 | 6.7+ | TCP bind port rules (`network.listen`). Outbound TCP connections are not filtered per host. |
 | Landlock ABI 5 | 6.10+ | Device `ioctl` restrictions. |
 | Landlock ABI 6 | 6.12+ | Abstract Unix socket scoping and signal scoping: blocks connecting to abstract `AF_UNIX` sockets or signalling processes outside the sandbox. |
-| Landlock ABI 9+ | 7.1+ | Pathname Unix socket connect rules: blocks connecting to pathname `AF_UNIX` sockets (such as the daemon socket, session bus, ssh-agent, or display server) unless explicitly allowed through `connect_env_socket`. |
+| Landlock ABI 9+ | Check `status --daemon` | Pathname Unix socket connect rules. Applied by the launcher on supporting kernels, with explicit allowances such as `connect_env_socket`. |
 
 ### seccomp
 
@@ -49,13 +49,13 @@ If the kernel has no Landlock or no seccomp, or the launcher is not installed, t
 
 ## What it does and does not do
 
-Adapters run as the same Linux user as `oxidepmd` and your apps. The sandbox is a policy layer to limit mistakes and reduce blast radius, not a hard isolation wall against hostile code running under the same user account.
+Adapters run as the same Linux user as `oxidepmd` and your apps. The sandbox reduces what a process can do directly when the launcher applies the restrictions.
 
-It keeps a buggy adapter out of the rest of the file system and stops it from starting programs it did not declare. It does not fully contain a hostile adapter. In particular:
+Install adapters you trust. Check the grant and the measured restrictions for each adapter.
 
 - Network access is not enforced per host. The manifest names the hosts, and the consent screen says `Not enforceable per host`.
-- It does not take back what you approved.
-- Local Unix sockets may stay reachable below Landlock ABI 9: the session bus, an ssh agent, or the display server. `adapter info` prints `AF_UNIX services reachable:` with the ones its self-test could connect to, and for official adapters requiring `network` enforcement below Landlock ABI 9, `adapter enable` and `adapter info` also print `unix sockets: not restricted on this kernel`. On a kernel with Landlock ABI 9 or later, which `status --daemon` shows as `restricts unix connect`, pathname socket connections are blocked unless granted.
+- A broad filesystem or spawn grant permits more access where those controls apply.
+- Local Unix sockets may stay reachable below Landlock ABI 9: the session bus, an ssh agent, or the display server. `adapter info` prints `AF_UNIX services reachable:` with the ones its self-test could connect to, and for official adapters requiring `network` enforcement below Landlock ABI 9, `adapter enable` and `adapter info` also print `unix sockets: not restricted on this kernel`. The `restricts unix connect` summary indicates that the daemon can use pathname socket rules. Check the adapter's enforcement record for what the launcher and the actual grant allowed.
 - Same-user boundaries still depend on host settings such as Yama `ptrace_scope` (shown by `oxidepm status --daemon`).
 
 That is why an adapter is also checked against a hash, why you see what it asks for first, and why the daemon enforces the host level on its own. Only install adapters you trust.

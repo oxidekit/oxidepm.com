@@ -25,11 +25,11 @@ daemon:  {"jsonrpc":"2.0","id":1,"result":{"response":{"type":"error","code":"E_
 - `lifecycle`: also stops, restarts and reloads apps.
 - `admin`: also starts apps and does the dangerous and global requests (`delete`, `flush`, `save`, `resurrect`).
 
-All only on apps that are not protected, and, if the grant's scope is `opted-in`, only on apps that list the adapter under `adapters`. `kill`, `set_policy` and revealing environment values are a person's, whatever the grant.
+Changes require an unprotected app. With an `opted-in` grant, changes also require the app to list the adapter under `adapters`. The host level can allow reads of protected apps and apps without that opt-in. `kill`, `set_policy` and revealing environment values are a person's, whatever the grant.
 
 ## Logs and size
 
-`logs` for an adapter are scrubbed of the app's environment values (those of 6 or more characters, an exact-match filter) and bounded: at most 10 000 lines and 1 MiB, the newest lines kept. An answer that would not fit in a frame is replaced by `E_REQUEST_TOO_LARGE`.
+`logs` returned to adapters and AI actors use a maximum of 10 000 lines and 1 MiB, keeping the newest lines. The daemon filters exact matches of known app environment values. In 0.5.0-rc.4 the filter covers qualifying value lines of at least six UTF-8 bytes. Output may still contain secrets the filter cannot match. An answer that would not fit in a frame returns `E_REQUEST_TOO_LARGE`.
 
 ## Rates
 

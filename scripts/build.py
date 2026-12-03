@@ -35,7 +35,7 @@ SITE = "https://oxidepm.com"
 GENERATED_DIRS = ["docs", "adapters", "security", "demos", "ui"]
 IMAGE = SITE + "/og-image.png"
 IMAGE_ALT = "OxidePM, a process manager written in Rust: the status table of four apps that are online."
-TAGLINE = "OxidePM is an open-source process manager written in Rust, for Linux."
+TAGLINE = "OxidePM is a Linux process manager written in Rust for people and AI agents."
 REPO = "https://github.com/oxidekit/oxidepm"
 ASSET_VERSIONS = {}
 RELEASE_VERSION = "0.4.0"
@@ -692,7 +692,7 @@ def llms_files(nav, flat, adapters):
         "> %s It starts apps, restarts them when they crash, keeps their logs and brings them back "
         "after a reboot. The language runtimes, notifications, the web API, the terminal dashboard and "
         "Prometheus metrics are adapters. Licensed under the Apache License 2.0." % TAGLINE, "",
-        "OxidePM runs on Linux (x86_64 and aarch64, glibc). OxidePM %s bundles all 13 release adapters, and the install script enables only the four runtimes. "
+        "OxidePM supports Linux only (x86_64 and aarch64, glibc). OxidePM %s bundles all 13 release adapters, and the install script enables only the four runtimes. "
         "Source: %s." % (RELEASE_VERSION, REPO), "",
         "`oxidepm update` verifies the release signature before downloading the archive. "
         "Restart the daemon after the upgrade and run `oxidepm adapter update --all` "
@@ -705,6 +705,10 @@ def llms_files(nav, flat, adapters):
         "`oxidepm adapter enable <name> --accept <fingerprint>` command after reviewing the grant. "
         "For a self-built adapter, import the archive with `oxidepm adapter import ./my-adapter.tar.gz --sha256 <digest> --enable`. "
         "Add `--allow-reserved-name` if it uses a reserved name. Building `ui-tui` from source requires Rust 1.88 or newer.", "",
+        "The agent socket applies daemon policy to agent requests. Code under the daemon's Linux UID "
+        "can reach the main socket and local state. The adapter grant limits requests to the daemon, "
+        "while Landlock and seccomp depend on the host. "
+        "[Audit scope](%s/security/#audit) · [Agent connections](%s/docs/ai-safety/agent-connections/)." % (SITE, SITE), "",
         "The adapter catalogue uses the release signing key and lists the archive hashes. "
         "[Catalogue verification](%s/security/#adapter-catalogue)" % SITE, "",
     ]

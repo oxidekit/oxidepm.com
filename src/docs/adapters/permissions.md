@@ -1,4 +1,4 @@
-An adapter declares what it needs in the `permissions` object of its manifest. Some of it the daemon enforces itself, some the operating system enforces, and some is only what you consent to.
+An adapter declares what it needs in its manifest. The accepted grant sets what it can request from the daemon. Its process restrictions depend on the launcher and kernel, and the consent screen also shows disclosures such as outbound host names.
 
 ## The fields
 
@@ -6,7 +6,7 @@ An adapter declares what it needs in the `permissions` object of its manifest. S
 host | object
 : `level` is `read`, `lifecycle` or `admin`. `scope` is `all` or `opted-in`. Optionally `max_in_flight`, up to 128.
 events | list | default: none
-: The event families a service receives: `lifecycle` and `adapter`. A tool receives no events.
+: The event families a service can receive. See [Events](/docs/adapter-protocol/events/) for version-specific families and the separate live log grant. A tool receives no events.
 env_pass | list | default: none
 : Names of environment variables the adapter receives from the daemon's environment. Nothing else is passed.
 connect_env_socket | list | default: none
@@ -25,13 +25,13 @@ requires_enforcement | list | default: none
 
 ## What the host level allows
 
-`read` makes safe requests: `status`, `show`, `describe`, `logs` and the daemon's status. `lifecycle` also stops, restarts and reloads apps. `admin` also starts apps and makes the dangerous and global requests: `delete`, `flush`, `save`, `resurrect`. Always only on apps that are not protected, and, with scope `opted-in`, only on apps that list the adapter under `adapters`. `kill`, changing policy markers and revealing environment values are a person's, whatever the grant.
+`read` makes safe requests: `status`, `show`, `describe`, `logs` and the daemon's status. `lifecycle` also stops, restarts and reloads apps. `admin` also starts apps and makes the dangerous and global requests: `delete`, `flush`, `save`, `resurrect`. Changes are allowed only on unprotected apps. With scope `opted-in`, changes also require the app to list the adapter under `adapters`. A host grant can allow reads of protected apps, including apps without that opt-in. `kill`, changing policy markers and revealing environment values are a person's, whatever the grant.
 
 ## Who enforces what
 
 | Layer | What it enforces |
 |---|---|
-| The daemon | The host level and scope, the markers, the audit log, the rate limits, the size and rate limits of the protocol, what is in an event, and the scrubbing of an app's secrets from logs. All of it holds whether or not the adapter cooperates. |
+| The daemon | The host level and scope, the markers, the audit log, the rate limits, the size and rate limits of the protocol, what is in an event, and literal environment-value filtering on bounded non-human log reads. The daemon applies these rules to requests it classifies as adapter requests. |
 | The operating system | Which files it can read and write, which programs it can start, and its system calls. On Linux, through Landlock and seccomp. See [The sandbox](/docs/adapters/sandbox/). |
 | You | What you accepted on the consent screen. The list of hosts an adapter says it connects to is shown, but it is not enforced per host. Local Unix sockets (a session bus, an ssh agent) may also stay reachable; see [The sandbox](/docs/adapters/sandbox/). |
 
@@ -41,4 +41,4 @@ An update that asks for more than the installed version, in any field, shows wha
 
 ## Environment values in events
 
-An event never carries an app's command, arguments, working directory, environment, hooks or log lines. `logs` that an adapter reads through the host API are scrubbed of the app's environment values (those of 6 or more characters, by exact match) and bounded at 10 000 lines and 1 MiB.
+Lifecycle events omit app commands, arguments, working directories, environments, hooks and log lines. Bounded host API log reads filter known literal environment values. See [Host API log reads](/docs/adapter-protocol/host-api/#logs-and-size). Live log delivery in 0.5.0-rc.4 requires a separate approved grant and explicit [app opt-in](/docs/adapter-protocol/events/#live-app-logs).

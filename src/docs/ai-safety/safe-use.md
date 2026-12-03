@@ -1,15 +1,13 @@
-This is a runbook for letting an AI assistant manage processes through OxidePM. The rule of thumb: **let the AI read freely, and require a person to confirm anything that stops, restarts, deletes or truncates.**
+Use this runbook to decide which process tasks to delegate. Review changes that stop, restart, delete or truncate before asking a tool to run them. The daemon separately enforces [permission tiers](/docs/ai-safety/permission-tiers/).
 
 ## Commands by risk
 
-**Safe, read-only:** `status`, `show`, `logs`, `env list`, `describe`, `ping`, `top` and `--version`.
-
-**Caution:**
+Start with read-only commands such as `status`, `show`, `describe` and `logs`. Review the operations below before letting a tool use them. This is a list of operating practices. For the daemon's classifications, see [Permission tiers](/docs/ai-safety/permission-tiers/).
 
 | Command | Notes |
 |---|---|
 | `start <target>` | Starts a process, or every app of a config file. Check the config first. An app that is already up is refused. |
-| `stop`, `restart`, `reload` | Brief downtime. A stopped app stays stopped. |
+| `stop`, `restart`, `reload` | These can interrupt service. `restart` can also start an app that was stopped. |
 | `save` | Refuses to replace a non-empty file with an empty list unless `--force`. |
 | `startup` | Generates an autostart script. |
 | `resurrect` | Starts everything the registry says should run. Verify the saved state first. |
@@ -47,14 +45,14 @@ Treat `all` as a higher-risk variant of every command that accepts it.
 1. Review a config an AI wrote before it is started. Confirm `mode`, `script` or `bin`, `cwd`, `env`, ports and the restart policy.
 2. Confirm before a destructive command: `kill`, `delete`, `flush`, or anything with `all`.
 3. Read the logs before you restart. `oxidepm logs <name>` first.
-4. Keep secrets out of prompts and configs. `status`, `show`, `describe` and `env list` do not show environment values, but command arguments, URLs, logs and config files are not scrubbed.
-5. Put the agent on `agent.sock` and set `OXIDEPM_ACTOR`, so the limits apply whatever it does. Mark the apps it may restart `ai_control`, and the ones it must not touch `protected`.
+4. Keep secrets out of prompts and configs. `status`, `show`, `describe` and `env list` mask environment values in app details. Non-human log reads filter known literal values. Arguments, URLs, application output and config files can still contain secrets.
+5. Set the agent's socket to `agent.sock` and give it a descriptive `OXIDEPM_ACTOR` label. To isolate untrusted code, use a separate Linux UID or isolate the agent's container so it can access only the agent socket. Mark apps it may restart `ai_control` and apps it may only read `protected`.
 6. Run `oxidepm describe <name>` after any config change.
 
 ## Commands that adapters provide
 
-`web`, `monit`, `notify`, `deploy` and the other commands that [adapters provide](/docs/commands/overview/#provided-by-adapters) are caution or dangerous requests, and they go through the same policy and audit log as every other command. A session command such as `monit`, which takes over a terminal, is refused for an AI actor unless its adapter says it may be driven by one.
+The daemon checks [adapter commands](/docs/commands/overview/#provided-by-adapters) against the adapter's declared verb tier and the actor policy. For a session verb, agents also need the adapter to opt in to AI driving and its host level to be no higher than `read`. The terminal dashboard's lifecycle grant is for human operation.
 
 ## The web API
 
-The `ui-web` adapter listens on `127.0.0.1` by default and requires an access key for its API, with an exception for `/api/health`. The default grant shows all apps and permits stops and restarts only for apps that list `ui-web` under `adapters`. Keep the access key private. The daemon applies policy to requests from `adapter:ui-web` and records them in the audit log.
+The `ui-web` adapter listens on `127.0.0.1` by default and requires an access key for its API, with an exception for `/api/health`. The default grant shows all apps and permits stops and restarts only for apps that list `ui-web` under `adapters`. Keep the access key private. The daemon applies the grant to requests from `adapter:ui-web` and [audits those requests](/docs/ai-safety/audit-log/). In 0.5.0-rc.4, decide core approval requests in the terminal with `oxidepm approvals`.

@@ -283,6 +283,10 @@ def check(out):
             if any(tracker in content.casefold() for tracker in TRACKERS):
                 problems.append(f"{rel}: resources: tracking code")
             urls = [(url, True) for url in css_urls(content)] if path.suffix == ".css" else []
+        elif path.suffix == ".md" or rel.name in {"llms.txt", "llms-full.txt"}:
+            # Markdown exports use site-root or canonical URLs for links back to the docs.
+            urls = [(url, False) for url in re.findall(r"\]\(([^)\s]+)\)", build.read(path))
+                    if url.startswith(("/", build.SITE + "/"))]
         elif path.suffix == ".svg":
             try:
                 svg = ElementTree.parse(path).getroot()

@@ -62,6 +62,10 @@ class SiteChecks(unittest.TestCase):
     def test_unresolved_token(self):
         self.check_finding('<p>{{missing}}</p>', "unfilled placeholder")
 
+    def test_export_link_resolves_its_fragment(self):
+        (self.out / "llms.txt").write_text("[Read](https://oxidepm.com/#absent)")
+        self.check_finding("", "llms.txt: links: missing fragment")
+
     def test_stale_route(self):
         stale = self.out / "stale"
         stale.mkdir()

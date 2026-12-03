@@ -16,7 +16,7 @@ The CLI sends `OXIDEPM_ACTOR` as its claim:
 OXIDEPM_ACTOR=ai:assistant oxidepm status
 ```
 
-Set it for every agent you run. `OXIDEPM_SOCKET` names the socket the CLI talks to. Pointing an agent at `agent.sock` gives it class `ai` whatever it claims, so it does not depend on the agent being honest about itself:
+Set it on cooperating tools to label their requests. `OXIDEPM_SOCKET` selects the socket the CLI uses. The daemon classifies every connection on `agent.sock` as `ai`:
 
 ```sh
 OXIDEPM_SOCKET=~/.oxidepm/agent.sock oxidepm status
@@ -24,7 +24,7 @@ OXIDEPM_SOCKET=~/.oxidepm/agent.sock oxidepm status
 
 ## The agent socket
 
-`agent.sock` is created in the data directory with mode 0600. `agent_socket = false` in `daemon.toml` turns it off. It is tighter than the main socket:
+Both sockets are created in the data directory with mode 0600. The daemon checks the Linux peer UID. `agent_socket = false` in `daemon.toml` turns off the agent socket. It is tighter than the main socket:
 
 - lines of at most 1 MiB,
 - at most 32 connections at once (the 33rd is closed),
@@ -35,15 +35,15 @@ If it cannot be bound (a path that is too long, a file in the way), the daemon s
 
 ## What the daemon records
 
-The daemon writes every request to its log with the actor, the class and the socket. Reads are at debug level. The lifecycle events of an app are credited to the actor of the request that caused them, or to `system:crash`, `system:limit`, `system:cron`, `system:health` and `system:resurrect` when the daemon acted on its own.
+The daemon's diagnostic log identifies the actor, class and channel of requests. Read diagnostics are at debug level. [Audit records](/docs/ai-safety/audit-log/) use separate files and rules. The lifecycle events of an app are credited to the actor of the request that caused them, or to `system:crash`, `system:limit`, `system:cron`, `system:health` and `system:resurrect` when the daemon acted on its own.
 
 ## What this gives and what it does not
 
-- It binds an AI that goes through the agent socket or that declares itself. It makes a confused or over-eager agent safe.
-- It does not stop a hostile or careless process that runs as the same user and calls `oxidepm` without declaring anything. That process reaches the main socket and is a person as far as the kernel can tell. Code that runs as you is you.
+- Agent policy applies to requests from the agent socket and to requests declared as AI.
+- A process running under the daemon's Linux UID can reach the main socket and local state. Run untrusted agents under a separate UID for an OS boundary.
 - A class decides what a request may do ([Permission tiers](/docs/ai-safety/permission-tiers/)). A refused request is answered `E_POLICY_DENIED` or `E_PROTECTED`, the message names the actor, the request and the apps, and nothing changes.
 
-To contain an agent that runs in a container, run it as the same user inside the container (for example rootless Podman with `--userns=keep-id`), bind-mount only `agent.sock` into it and set `OXIDEPM_SOCKET` to the mounted path. The container then cannot reach `daemon.sock`.
+To give a container access to OxidePM, bind-mount only `agent.sock` and point `OXIDEPM_SOCKET` at it. Use a UID mapping that can access the socket and keep the main socket and daemon data directory outside the container. Ensure the container has no other route to either.
 
 ## An adapter that starts the CLI
 

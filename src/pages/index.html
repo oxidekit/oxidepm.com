@@ -1,5 +1,5 @@
 title: OxidePM: a process manager written in Rust for Linux
-description: Open-source process manager written in Rust. Supervise processes on Linux, restart them on crash, keep logs, survive reboots. A PM2 alternative.
+description: A Linux process manager in Rust for people and AI agents. Supervise apps, keep their logs and control what agent requests can do.
 path: /
 ---
 <main id="main">
@@ -9,8 +9,8 @@ path: /
   <div class="wrap hm-hero-grid">
     <div class="hm-hero-copy">
       <span class="hm-eyebrow">Process manager for Linux · written in Rust</span>
-      <h1 id="hero-title" class="display hm-title">Your apps stay up. <span class="hm-title-2">Your AI agents stay in bounds.</span></h1>
-      <p class="hm-lede">OxidePM starts your apps, restarts them when they crash, keeps their logs and brings them back after a reboot. AI coding agents get their own connection with firm limits. Risky calls are refused, and in the 0.5.0 pre-release they can be sent to a person to approve.</p>
+      <h1 id="hero-title" class="display hm-title">Supervise your apps. <span class="hm-title-2">Set limits for AI agents.</span></h1>
+      <p class="hm-lede">OxidePM starts apps, restarts them after a crash and keeps their logs. The agent socket applies policy to requests from AI tools. In the signed pre-release, agents can also submit requests to a terminal approval inbox.</p>
 
       <div class="hm-cta">
         <div class="install hm-install">
@@ -152,11 +152,11 @@ path: /
     </div>
     <dl class="facts">
       <div><dt>Platforms</dt><dd>OxidePM runs on Linux (x86_64 and aarch64, glibc).</dd></div>
-      <div><dt>Reload</dt><dd>There is no zero-downtime reload. A reload is a restart.</dd></div>
+      <div><dt>Reload</dt><dd>In 0.4.0 and 0.5.0-rc.4, <code>reload</code> restarts the target. <a href="/docs/configuration/restarts/#reload">Reload behavior by version</a>.</dd></div>
       <div><dt>Web dashboard</dt><dd>The signed <code>0.5.0-rc.4</code> web adapter serves REST and WebSocket APIs. The embedded dashboard is a <a href="/ui/#browser">development preview</a>.</dd></div>
       <div><dt>File watching</dt><dd>The <a href="/docs/commands/other-commands/#file-watching">watch adapter</a> restarts opted-in apps when their files change.</dd></div>
       <div><dt>Sandbox</dt><dd>It limits the damage a buggy adapter can do. It does not fully contain a hostile one. That is why every adapter is hash-checked and shows what it asks for before you enable it. <a href="/security/#adapters">Details</a>.</dd></div>
-      <div><dt>Same user</dt><dd>Approvals and holds stop an agent that uses OxidePM. Code running as your own Linux user can do what you can. Run agents as another user or in a container.</dd></div>
+      <div><dt>Same user</dt><dd>Code running as the daemon’s Linux user can reach the main socket and local state. Run agents under a separate UID for isolation, or use a container with access limited to the agent socket. <a href="/docs/ai-safety/agent-connections/">Agent connections</a>.</dd></div>
     </dl>
   </div>
 </section>
@@ -165,7 +165,7 @@ path: /
   <div class="wrap hm-end-grid">
     <div>
       <h2 id="end-title" class="h-section hm-on-stage">Install it in one line.</h2>
-      <p class="hm-lede">One script for x86_64 and aarch64 Linux. It checks the download against the signed checksums, and verifies the signature when <code>minisign</code> is installed.</p>
+      <p class="hm-lede">One script for x86_64 and aarch64 Linux with glibc. It checks the download against the signed checksums, and verifies the signature when <code>minisign</code> is installed.</p>
     </div>
     <div class="hm-end-cta">
       <div class="install hm-install">

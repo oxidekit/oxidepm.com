@@ -39,6 +39,12 @@ A launch that fails during an automatic restart (the program is gone, a log file
 
 Here the app was started with `max_restarts = 3` and `restart_delay = 200`. The `↺` column counts restarts. Read the logs before you restart an errored app: the cause is usually there.
 
-## Reload is a restart
+<span id="reload-is-a-restart"></span>
 
-`oxidepm reload` is the same as `restart`: the process is stopped and started again. There is no zero-downtime reload.
+## Reload
+
+In 0.4.0 and 0.5.0-rc.4, `oxidepm reload` is a restart. The process is stopped and started again.
+
+### Development: rolling reload
+
+The development branch can replace cluster instances one at a time. It needs at least two running instances to begin. For traffic continuity, an external router must finish draining traffic after `drain_cmd` and route traffic back only when the replacement is ready. Configure a health check for readiness and use `ready_cmd` to return the replacement to the router. A failed drain or readiness check stops the roll. A single app, a named instance or a cluster with no running instances falls back to a restart, which can interrupt service. See the [development README and its reference-router test](https://github.com/oxidekit/oxidepm/blob/854b077656a0fdd84e3032e931709c7710cf6419/README.md#reload).

@@ -1,12 +1,14 @@
 # OxidePM
 
-> OxidePM is an open-source process manager written in Rust, for Linux. It starts apps, restarts them when they crash, keeps their logs and brings them back after a reboot. The language runtimes, notifications, the web API, the terminal dashboard and Prometheus metrics are adapters. Licensed under the Apache License 2.0.
+> OxidePM is a Linux process manager written in Rust for people and AI agents. It starts apps, restarts them when they crash, keeps their logs and brings them back after a reboot. The language runtimes, notifications, the web API, the terminal dashboard and Prometheus metrics are adapters. Licensed under the Apache License 2.0.
 
-OxidePM runs on Linux (x86_64 and aarch64, glibc). OxidePM 0.4.0 bundles all 13 release adapters, and the install script enables only the four runtimes. Source: https://github.com/oxidekit/oxidepm.
+OxidePM supports Linux only (x86_64 and aarch64, glibc). OxidePM 0.4.0 bundles all 13 release adapters, and the install script enables only the four runtimes. Source: https://github.com/oxidekit/oxidepm.
 
 `oxidepm update` verifies the release signature before downloading the archive. Restart the daemon after the upgrade and run `oxidepm adapter update --all` to refresh installed bundled adapters.
 
 Discover adapters with `oxidepm adapter search watch` or `oxidepm adapter list --available`. Run `oxidepm adapter info watch` for details, `oxidepm adapter import watch --enable` to install from the signed catalogue, and `oxidepm adapter update watch` to update it. For offline installation, run `oxidepm adapter import --bundled watch --enable`. Review its permissions and confirm the grant at the prompt. If approval is deferred, use the printed `oxidepm adapter enable <name> --accept <fingerprint>` command after reviewing the grant. For a self-built adapter, import the archive with `oxidepm adapter import ./my-adapter.tar.gz --sha256 <digest> --enable`. Add `--allow-reserved-name` if it uses a reserved name. Building `ui-tui` from source requires Rust 1.88 or newer.
+
+The agent socket applies daemon policy to agent requests. Code under the daemon's Linux UID can reach the main socket and local state. The adapter grant limits requests to the daemon, while Landlock and seccomp depend on the host. [Audit scope](https://oxidepm.com/security/#audit) · [Agent connections](https://oxidepm.com/docs/ai-safety/agent-connections/).
 
 The adapter catalogue uses the release signing key and lists the archive hashes. [Catalogue verification](https://oxidepm.com/security/#adapter-catalogue)
 
@@ -236,7 +238,7 @@ oxidepm delete api          # stop and remove it from the registry
 oxidepm kill                # stop the daemon and every app
 ```
 
-A selector is a name, an id, `all`, or `@tag`. A stopped app stays stopped and is not restarted by the daemon. `reload` is the same as `restart`: there is no zero-downtime reload.
+A selector is a name, an id, `all`, or `@tag`. A stopped app stays stopped and is not restarted by the daemon. In 0.4.0 and 0.5.0-rc.4, `reload` restarts the target. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload).
 
 ---
 
@@ -581,9 +583,15 @@ $ oxidepm logs mailer --lines 3
 
 Here the app was started with `max_restarts = 3` and `restart_delay = 200`. The `↺` column counts restarts. Read the logs before you restart an errored app: the cause is usually there.
 
-## Reload is a restart
+<span id="reload-is-a-restart"></span>
 
-`oxidepm reload` is the same as `restart`: the process is stopped and started again. There is no zero-downtime reload.
+## Reload
+
+In 0.4.0 and 0.5.0-rc.4, `oxidepm reload` is a restart. The process is stopped and started again.
+
+### Development: rolling reload
+
+The development branch can replace cluster instances one at a time. It needs at least two running instances to begin. For traffic continuity, an external router must finish draining traffic after `drain_cmd` and route traffic back only when the replacement is ready. Configure a health check for readiness and use `ready_cmd` to return the replacement to the router. A failed drain or readiness check stops the roll. A single app, a named instance or a cluster with no running instances falls back to a restart, which can interrupt service. See the [development README and its reference-router test](https://github.com/oxidekit/oxidepm/blob/854b077656a0fdd84e3032e931709c7710cf6419/README.md#reload).
 
 ---
 
@@ -980,7 +988,7 @@ Source: https://oxidepm.com/docs/commands/overview/
 | `start <target> --check` | Run preflight using the `check` adapter before starting a single file or project. |
 | `stop <selector>` | Stop apps. |
 | `restart <selector>` | Hard restart apps. Also starts an app that is at rest. |
-| `reload <selector>` | The same as `restart`. There is no zero-downtime reload. |
+| `reload <selector>` | Restarts the target in 0.4.0 and 0.5.0-rc.4. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload). |
 | `delete <selector>` | Stop apps and remove them from the registry. |
 | `status [--more\|--daemon]` | The status table. `--more` adds port, working directory and policy markers. `--daemon` shows the daemon itself. |
 | `show <name> [--reveal]` | One app in detail. `--reveal` also prints environment values and hook scripts. |
@@ -1134,7 +1142,7 @@ oxidepm delete api
 
 - `stop` stops the app. It stays stopped and is not restarted automatically. With several apps (`all`, a tag), dependents are stopped before their dependencies.
 - `restart` stops and starts the app again. It also starts an app that is at rest.
-- `reload` is the same as `restart`.
+- In 0.4.0 and 0.5.0-rc.4, `reload` restarts the target. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload).
 - `delete` stops the app and removes it from the registry and the database.
 
 *Terminal output of oxidepm restart*
@@ -1854,12 +1862,12 @@ What a manifest can ask for, and what the daemon enforces itself.
 
 Source: https://oxidepm.com/docs/adapters/permissions/
 
-An adapter declares what it needs in the `permissions` object of its manifest. Some of it the daemon enforces itself, some the operating system enforces, and some is only what you consent to.
+An adapter declares what it needs in its manifest. The accepted grant sets what it can request from the daemon. Its process restrictions depend on the launcher and kernel, and the consent screen also shows disclosures such as outbound host names.
 
 ## The fields
 
 - `host` (object): `level` is `read`, `lifecycle` or `admin`. `scope` is `all` or `opted-in`. Optionally `max_in_flight`, up to 128.
-- `events` (list, default: none): The event families a service receives: `lifecycle` and `adapter`. A tool receives no events.
+- `events` (list, default: none): The event families a service can receive. See [Events](/docs/adapter-protocol/events/) for version-specific families and the separate live log grant. A tool receives no events.
 - `env_pass` (list, default: none): Names of environment variables the adapter receives from the daemon's environment. Nothing else is passed.
 - `connect_env_socket` (list, default: none): Names from `env_pass` whose values are Unix sockets the adapter may connect to, such as an ssh agent. On each launch, a variable that is set must name a socket owned by the daemon's user and outside its data directory, or the adapter is not started. An unset variable adds nothing.
 - `network` (object): `mode` is `none` or `outbound`. `hosts` lists the hosts it says it uses, and `listen` the addresses it listens on.
@@ -1870,13 +1878,13 @@ An adapter declares what it needs in the `permissions` object of its manifest. S
 
 ## What the host level allows
 
-`read` makes safe requests: `status`, `show`, `describe`, `logs` and the daemon's status. `lifecycle` also stops, restarts and reloads apps. `admin` also starts apps and makes the dangerous and global requests: `delete`, `flush`, `save`, `resurrect`. Always only on apps that are not protected, and, with scope `opted-in`, only on apps that list the adapter under `adapters`. `kill`, changing policy markers and revealing environment values are a person's, whatever the grant.
+`read` makes safe requests: `status`, `show`, `describe`, `logs` and the daemon's status. `lifecycle` also stops, restarts and reloads apps. `admin` also starts apps and makes the dangerous and global requests: `delete`, `flush`, `save`, `resurrect`. Changes are allowed only on unprotected apps. With scope `opted-in`, changes also require the app to list the adapter under `adapters`. A host grant can allow reads of protected apps, including apps without that opt-in. `kill`, changing policy markers and revealing environment values are a person's, whatever the grant.
 
 ## Who enforces what
 
 | Layer | What it enforces |
 |---|---|
-| The daemon | The host level and scope, the markers, the audit log, the rate limits, the size and rate limits of the protocol, what is in an event, and the scrubbing of an app's secrets from logs. All of it holds whether or not the adapter cooperates. |
+| The daemon | The host level and scope, the markers, the audit log, the rate limits, the size and rate limits of the protocol, what is in an event, and literal environment-value filtering on bounded non-human log reads. The daemon applies these rules to requests it classifies as adapter requests. |
 | The operating system | Which files it can read and write, which programs it can start, and its system calls. On Linux, through Landlock and seccomp. See [The sandbox](https://oxidepm.com/docs/adapters/sandbox/). |
 | You | What you accepted on the consent screen. The list of hosts an adapter says it connects to is shown, but it is not enforced per host. Local Unix sockets (a session bus, an ssh agent) may also stay reachable; see [The sandbox](https://oxidepm.com/docs/adapters/sandbox/). |
 
@@ -1886,7 +1894,7 @@ An update that asks for more than the installed version, in any field, shows wha
 
 ## Environment values in events
 
-An event never carries an app's command, arguments, working directory, environment, hooks or log lines. `logs` that an adapter reads through the host API are scrubbed of the app's environment values (those of 6 or more characters, by exact match) and bounded at 10 000 lines and 1 MiB.
+Lifecycle events omit app commands, arguments, working directories, environments, hooks and log lines. Bounded host API log reads filter known literal environment values. See [Host API log reads](https://oxidepm.com/docs/adapter-protocol/host-api/#logs-and-size). Live log delivery in 0.5.0-rc.4 requires a separate approved grant and explicit [app opt-in](https://oxidepm.com/docs/adapter-protocol/events/#live-app-logs).
 
 ---
 
@@ -1914,7 +1922,7 @@ agent socket: bound
 sandbox:      landlock abi 10 (restricts unix connect), seccomp, ptrace_scope 1 (launcher installed)
 ```
 
-Here Landlock is at ABI 10 (which also restricts connecting to Unix sockets), seccomp is available, `ptrace_scope` is 1 and the launcher is installed. The import and enable screens say, line by line, what is enforced on this machine.
+Here Landlock is at ABI 10 (which also restricts connecting to Unix sockets), seccomp is available, `ptrace_scope` is 1 and the launcher is installed. This output is the daemon's capability report. Use adapter info for the enforcement observed by the adapter's self-test.
 
 ## What is enforced on each kernel
 
@@ -1930,7 +1938,7 @@ On top of that baseline, Landlock and seccomp enforce as much of the adapter's g
 | Landlock ABI 4 | 6.7+ | TCP bind port rules (`network.listen`). Outbound TCP connections are not filtered per host. |
 | Landlock ABI 5 | 6.10+ | Device `ioctl` restrictions. |
 | Landlock ABI 6 | 6.12+ | Abstract Unix socket scoping and signal scoping: blocks connecting to abstract `AF_UNIX` sockets or signalling processes outside the sandbox. |
-| Landlock ABI 9+ | 7.1+ | Pathname Unix socket connect rules: blocks connecting to pathname `AF_UNIX` sockets (such as the daemon socket, session bus, ssh-agent, or display server) unless explicitly allowed through `connect_env_socket`. |
+| Landlock ABI 9+ | Check `status --daemon` | Pathname Unix socket connect rules. Applied by the launcher on supporting kernels, with explicit allowances such as `connect_env_socket`. |
 
 ### seccomp
 
@@ -1953,13 +1961,13 @@ If the kernel has no Landlock or no seccomp, or the launcher is not installed, t
 
 ## What it does and does not do
 
-Adapters run as the same Linux user as `oxidepmd` and your apps. The sandbox is a policy layer to limit mistakes and reduce blast radius, not a hard isolation wall against hostile code running under the same user account.
+Adapters run as the same Linux user as `oxidepmd` and your apps. The sandbox reduces what a process can do directly when the launcher applies the restrictions.
 
-It keeps a buggy adapter out of the rest of the file system and stops it from starting programs it did not declare. It does not fully contain a hostile adapter. In particular:
+Install adapters you trust. Check the grant and the measured restrictions for each adapter.
 
 - Network access is not enforced per host. The manifest names the hosts, and the consent screen says `Not enforceable per host`.
-- It does not take back what you approved.
-- Local Unix sockets may stay reachable below Landlock ABI 9: the session bus, an ssh agent, or the display server. `adapter info` prints `AF_UNIX services reachable:` with the ones its self-test could connect to, and for official adapters requiring `network` enforcement below Landlock ABI 9, `adapter enable` and `adapter info` also print `unix sockets: not restricted on this kernel`. On a kernel with Landlock ABI 9 or later, which `status --daemon` shows as `restricts unix connect`, pathname socket connections are blocked unless granted.
+- A broad filesystem or spawn grant permits more access where those controls apply.
+- Local Unix sockets may stay reachable below Landlock ABI 9: the session bus, an ssh agent, or the display server. `adapter info` prints `AF_UNIX services reachable:` with the ones its self-test could connect to, and for official adapters requiring `network` enforcement below Landlock ABI 9, `adapter enable` and `adapter info` also print `unix sockets: not restricted on this kernel`. The `restricts unix connect` summary indicates that the daemon can use pathname socket rules. Check the adapter's enforcement record for what the launcher and the actual grant allowed.
 - Same-user boundaries still depend on host settings such as Yama `ptrace_scope` (shown by `oxidepm status --daemon`).
 
 That is why an adapter is also checked against a hash, why you see what it asks for first, and why the daemon enforces the host level on its own. Only install adapters you trust.
@@ -2163,7 +2171,7 @@ The CLI sends `OXIDEPM_ACTOR` as its claim:
 OXIDEPM_ACTOR=ai:assistant oxidepm status
 ```
 
-Set it for every agent you run. `OXIDEPM_SOCKET` names the socket the CLI talks to. Pointing an agent at `agent.sock` gives it class `ai` whatever it claims, so it does not depend on the agent being honest about itself:
+Set it on cooperating tools to label their requests. `OXIDEPM_SOCKET` selects the socket the CLI uses. The daemon classifies every connection on `agent.sock` as `ai`:
 
 ```sh
 OXIDEPM_SOCKET=~/.oxidepm/agent.sock oxidepm status
@@ -2171,7 +2179,7 @@ OXIDEPM_SOCKET=~/.oxidepm/agent.sock oxidepm status
 
 ## The agent socket
 
-`agent.sock` is created in the data directory with mode 0600. `agent_socket = false` in `daemon.toml` turns it off. It is tighter than the main socket:
+Both sockets are created in the data directory with mode 0600. The daemon checks the Linux peer UID. `agent_socket = false` in `daemon.toml` turns off the agent socket. It is tighter than the main socket:
 
 - lines of at most 1 MiB,
 - at most 32 connections at once (the 33rd is closed),
@@ -2182,15 +2190,15 @@ If it cannot be bound (a path that is too long, a file in the way), the daemon s
 
 ## What the daemon records
 
-The daemon writes every request to its log with the actor, the class and the socket. Reads are at debug level. The lifecycle events of an app are credited to the actor of the request that caused them, or to `system:crash`, `system:limit`, `system:cron`, `system:health` and `system:resurrect` when the daemon acted on its own.
+The daemon's diagnostic log identifies the actor, class and channel of requests. Read diagnostics are at debug level. [Audit records](https://oxidepm.com/docs/ai-safety/audit-log/) use separate files and rules. The lifecycle events of an app are credited to the actor of the request that caused them, or to `system:crash`, `system:limit`, `system:cron`, `system:health` and `system:resurrect` when the daemon acted on its own.
 
 ## What this gives and what it does not
 
-- It binds an AI that goes through the agent socket or that declares itself. It makes a confused or over-eager agent safe.
-- It does not stop a hostile or careless process that runs as the same user and calls `oxidepm` without declaring anything. That process reaches the main socket and is a person as far as the kernel can tell. Code that runs as you is you.
+- Agent policy applies to requests from the agent socket and to requests declared as AI.
+- A process running under the daemon's Linux UID can reach the main socket and local state. Run untrusted agents under a separate UID for an OS boundary.
 - A class decides what a request may do ([Permission tiers](https://oxidepm.com/docs/ai-safety/permission-tiers/)). A refused request is answered `E_POLICY_DENIED` or `E_PROTECTED`, the message names the actor, the request and the apps, and nothing changes.
 
-To contain an agent that runs in a container, run it as the same user inside the container (for example rootless Podman with `--userns=keep-id`), bind-mount only `agent.sock` into it and set `OXIDEPM_SOCKET` to the mounted path. The container then cannot reach `daemon.sock`.
+To give a container access to OxidePM, bind-mount only `agent.sock` and point `OXIDEPM_SOCKET` at it. Use a UID mapping that can access the socket and keep the main socket and daemon data directory outside the container. Ensure the container has no other route to either.
 
 ## An adapter that starts the CLI
 
@@ -2204,7 +2212,7 @@ Safe, caution and dangerous requests, and what an AI actor may ask for.
 
 Source: https://oxidepm.com/docs/ai-safety/permission-tiers/
 
-Every request has a tier. A person (class `human`, any label) may make every request. An `ai` actor, whether it declared itself or came in on `agent.sock`, is held to the tier.
+Daemon requests have a tier. Human actors can use all tiers. Requests classified as `ai` get the limits below. [Agent connections](https://oxidepm.com/docs/ai-safety/agent-connections/) describes the same-UID boundary.
 
 | Tier | Requests | An `ai` actor |
 |---|---|---|
@@ -2239,7 +2247,7 @@ The CLI prints the message. The code (`E_PROTECTED`, `E_POLICY_DENIED`) is in th
 
 ## Rate limits
 
-An `ai` actor can restart or reload the same app once every 10 seconds and five times in ten minutes (`E_RATE_LIMITED`), so a looping agent cannot keep an app down. More generally, a non-human actor is limited to 50 requests a second (a burst of 100), and requests that change something, or are refused for being dangerous, to 5 a minute (a burst of 10). An `ai` actor's allowance is shared by every `ai` actor on the same socket, so changing the label in the claim does not buy a new one.
+An `ai` actor can restart or reload the same app once every 10 seconds and five times in ten minutes (`E_RATE_LIMITED`). More generally, a non-human actor is limited to 50 requests a second (a burst of 100), and requests that change something, or are refused for being dangerous, to 5 a minute (a burst of 10). An `ai` actor's allowance is shared by every `ai` actor on the same socket, so changing the label in the claim does not buy a new one.
 
 ## What the markers do not limit
 
@@ -2247,7 +2255,7 @@ The markers limit requests, not the daemon's own work. A crash restart, a `resta
 
 ## Adapters
 
-An adapter is held to its [grant](https://oxidepm.com/docs/adapters/permissions/) on top of this: `read`, `lifecycle` or `admin`. `kill`, changing the markers and revealing environment values are a person's, whatever the grant.
+Adapter requests use their own [grant](https://oxidepm.com/docs/adapters/permissions/). The grant sets `read`, `lifecycle` or `admin` and a scope for changes. `kill`, changing the markers and revealing environment values require a human actor.
 
 ---
 
@@ -2260,9 +2268,9 @@ Source: https://oxidepm.com/docs/ai-safety/protected-apps/
 Two markers belong to an app. Both are off by default.
 
 - `ai_control` (boolean, default: false): AI actors may stop, restart and reload the app. Set with `oxidepm start --ai-control`, or `ai_control = true` in the config file.
-- `protected` (boolean, default: false): The app is read-only for every non-human actor, whatever `ai_control` says. Set with `--protected`, or `protected = true`.
+- `protected` (boolean, default: false): The daemon refuses non-human requests to change the app, regardless of `ai_control`. Set with `--protected`, or `protected = true`.
 
-A protected app can still be read: `status`, `show`, `describe` and `logs` work for an AI actor. A person is never limited by the markers.
+Agents can still use `status`, `show`, `describe` and `logs` for a protected app. Its normal supervision continues. The markers apply to daemon requests. Code under the daemon's Linux UID can reach the main socket or act outside OxidePM.
 
 *oxidepm.config.toml*
 
@@ -2319,20 +2327,20 @@ Most requests that change something can be rehearsed this way. See [Dry run](htt
 
 # Audit log
 
-What is written to the audit log, what is not, and how to read it.
+What the daemon records, when writes are required, and how to read the audit log.
 
 Source: https://oxidepm.com/docs/ai-safety/audit-log/
 
-Everything an AI or an adapter asks for is recorded, and so is every caution or dangerous request by anyone.
+The audit log covers requests by non-human actors, caution and dangerous requests by humans, and denials. Some repeated requests are aggregated and a write can fail.
 
 ## The files
 
 The log is two JSON-lines files in `~/.oxidepm/audit/` (the directory is mode 0700, the files 0600, created when the first line is written):
 
 - `audit.jsonl`: every recorded request.
-- `audit-security.jsonl`: the denials, the dangerous requests, and what a non-human actor changed. A chatty but permitted actor cannot rotate this file's evidence away.
+- `audit-security.jsonl`: a separate rotation for denials, dangerous requests and changes by non-human actors. Routine reads are excluded.
 
-Each request leaves a `decision` line (who asked, the operation and its tier, the selector and the apps it reached, `allow` or `deny` with the reason) and, if it ran, a `result` line (`ok`, the error code, how many apps changed or failed, the milliseconds). The two share a `req` number the daemon assigns. The id the client chose is kept as `client_req`. A start also records the program, the number of arguments and a digest of them. `seq` counts up across rotation, so a gap shows a lost line.
+An individually recorded request has a `decision` line (who asked, the operation and its tier, the selector and the apps it reached, `allow` or `deny` with the reason) and, if it ran, a `result` line (`ok`, the error code, how many apps changed or failed, the milliseconds). The two share a `req` number the daemon assigns. The id the client chose is kept as `client_req`. A start also records the program, the number of arguments and a digest of them. `seq` counts up across rotation, so a gap shows a lost line.
 
 *Lines of audit-security.jsonl*
 
@@ -2344,17 +2352,17 @@ Each request leaves a `decision` line (who asked, the operation and its tier, th
 
 ## What is recorded
 
-- Every request of a non-human actor. Repeated `ping`, `hello` and `status` are one line per actor and operation per minute, with a count. `show`, `describe` and `logs` are one line each, with the app, because they are how arguments and logs are read.
+- Requests of non-human actors. Repeated `ping`, `hello` and `status` are one line per actor and operation per minute, with a count. `show`, `describe` and `logs` are one line each, with the app, because they are how arguments and logs are read.
 - A person's caution and dangerous requests.
-- Every denial, whoever asked.
+- Denials. Over-limit refusals are counted by actor and minute.
 
 ## What is never written
 
-Environment values, hook and probe scripts, the arguments themselves, log lines, the app spec and adapter configuration. The record is a fixed set of fields with no place for them, and free text is cut to a fixed length.
+Request records omit environment values, hook and probe scripts, raw arguments, application log lines, the app spec and adapter configuration. Free-text fields such as notes and reasons are bounded. Keep secrets out of those fields.
 
 ## Written before it runs
 
-A non-human actor's caution or dangerous request is written to disk before it runs. If the log cannot be written (the directory is a file, the disk is full, the writer is stuck), the request is refused with `E_AUDIT_UNAVAILABLE` and nothing happens. A read still goes through, and the lost line is counted. A person is never held up: a stop works while the log is broken, which is how a full-disk incident is handled. The lines that could not be written are counted. `oxidepm status --daemon` shows `audit log: ok` or `degraded`, how many lines were lost, and what is wrong.
+A non-human actor's caution or dangerous request is written to disk before it runs. If the log cannot be written (the directory is a file, the disk is full, the writer is stuck), the request is refused with `E_AUDIT_UNAVAILABLE` and nothing happens. Reads and ordinary human stops can continue while audit is degraded, and lost lines are counted. In 0.5.0-rc.4, [approval decisions and claims](https://github.com/oxidekit/oxidepm/blob/v0.5.0-rc.4/docs/APPROVALS.md) require an acknowledged audit write before the daemon changes state. `oxidepm status --daemon` shows `audit log: ok` or `degraded`, how many lines were lost, and what is wrong.
 
 ## Read it
 
@@ -2380,11 +2388,11 @@ oxidepm audit --security               # the second file
 oxidepm --json audit                   # one JSON object per line
 ```
 
-`oxidepm audit` reads the files directly, so it works with the daemon down. A request that matches keeps its result line. Every string an actor could have written (labels, reasons, notes) is printed with control characters replaced, so a label cannot move the cursor or paint over the lines around it.
+`oxidepm audit` reads the files directly, so it works with the daemon down. A request that matches keeps its result line. The audit command replaces control characters when it displays actor-supplied text such as labels and reasons.
 
 ## Rotation and limits
 
-The files rotate at 10 MiB (5 MiB for the security file) and keep ten each. There is no tamper evidence beyond the file mode: a process with your rights can rewrite the files, as it can rewrite the database.
+The files rotate at 10 MiB (5 MiB for the security file) and keep ten each. File permissions restrict access. A process running as the daemon user can rewrite the files and the database.
 
 ---
 
@@ -2394,18 +2402,16 @@ A runbook: which commands are safe to let an agent run, and the mistakes agents 
 
 Source: https://oxidepm.com/docs/ai-safety/safe-use/
 
-This is a runbook for letting an AI assistant manage processes through OxidePM. The rule of thumb: **let the AI read freely, and require a person to confirm anything that stops, restarts, deletes or truncates.**
+Use this runbook to decide which process tasks to delegate. Review changes that stop, restart, delete or truncate before asking a tool to run them. The daemon separately enforces [permission tiers](https://oxidepm.com/docs/ai-safety/permission-tiers/).
 
 ## Commands by risk
 
-**Safe, read-only:** `status`, `show`, `logs`, `env list`, `describe`, `ping`, `top` and `--version`.
-
-**Caution:**
+Start with read-only commands such as `status`, `show`, `describe` and `logs`. Review the operations below before letting a tool use them. This is a list of operating practices. For the daemon's classifications, see [Permission tiers](https://oxidepm.com/docs/ai-safety/permission-tiers/).
 
 | Command | Notes |
 |---|---|
 | `start <target>` | Starts a process, or every app of a config file. Check the config first. An app that is already up is refused. |
-| `stop`, `restart`, `reload` | Brief downtime. A stopped app stays stopped. |
+| `stop`, `restart`, `reload` | These can interrupt service. `restart` can also start an app that was stopped. |
 | `save` | Refuses to replace a non-empty file with an empty list unless `--force`. |
 | `startup` | Generates an autostart script. |
 | `resurrect` | Starts everything the registry says should run. Verify the saved state first. |
@@ -2443,17 +2449,17 @@ Treat `all` as a higher-risk variant of every command that accepts it.
 1. Review a config an AI wrote before it is started. Confirm `mode`, `script` or `bin`, `cwd`, `env`, ports and the restart policy.
 2. Confirm before a destructive command: `kill`, `delete`, `flush`, or anything with `all`.
 3. Read the logs before you restart. `oxidepm logs <name>` first.
-4. Keep secrets out of prompts and configs. `status`, `show`, `describe` and `env list` do not show environment values, but command arguments, URLs, logs and config files are not scrubbed.
-5. Put the agent on `agent.sock` and set `OXIDEPM_ACTOR`, so the limits apply whatever it does. Mark the apps it may restart `ai_control`, and the ones it must not touch `protected`.
+4. Keep secrets out of prompts and configs. `status`, `show`, `describe` and `env list` mask environment values in app details. Non-human log reads filter known literal values. Arguments, URLs, application output and config files can still contain secrets.
+5. Set the agent's socket to `agent.sock` and give it a descriptive `OXIDEPM_ACTOR` label. To isolate untrusted code, use a separate Linux UID or isolate the agent's container so it can access only the agent socket. Mark apps it may restart `ai_control` and apps it may only read `protected`.
 6. Run `oxidepm describe <name>` after any config change.
 
 ## Commands that adapters provide
 
-`web`, `monit`, `notify`, `deploy` and the other commands that [adapters provide](https://oxidepm.com/docs/commands/overview/#provided-by-adapters) are caution or dangerous requests, and they go through the same policy and audit log as every other command. A session command such as `monit`, which takes over a terminal, is refused for an AI actor unless its adapter says it may be driven by one.
+The daemon checks [adapter commands](https://oxidepm.com/docs/commands/overview/#provided-by-adapters) against the adapter's declared verb tier and the actor policy. For a session verb, agents also need the adapter to opt in to AI driving and its host level to be no higher than `read`. The terminal dashboard's lifecycle grant is for human operation.
 
 ## The web API
 
-The `ui-web` adapter listens on `127.0.0.1` by default and requires an access key for its API, with an exception for `/api/health`. The default grant shows all apps and permits stops and restarts only for apps that list `ui-web` under `adapters`. Keep the access key private. The daemon applies policy to requests from `adapter:ui-web` and records them in the audit log.
+The `ui-web` adapter listens on `127.0.0.1` by default and requires an access key for its API, with an exception for `/api/health`. The default grant shows all apps and permits stops and restarts only for apps that list `ui-web` under `adapters`. Keep the access key private. The daemon applies the grant to requests from `adapter:ui-web` and [audits those requests](https://oxidepm.com/docs/ai-safety/audit-log/). In 0.5.0-rc.4, decide core approval requests in the terminal with `oxidepm approvals`.
 
 ---
 
@@ -2659,11 +2665,11 @@ daemon:  {"jsonrpc":"2.0","id":1,"result":{"response":{"type":"error","code":"E_
 - `lifecycle`: also stops, restarts and reloads apps.
 - `admin`: also starts apps and does the dangerous and global requests (`delete`, `flush`, `save`, `resurrect`).
 
-All only on apps that are not protected, and, if the grant's scope is `opted-in`, only on apps that list the adapter under `adapters`. `kill`, `set_policy` and revealing environment values are a person's, whatever the grant.
+Changes require an unprotected app. With an `opted-in` grant, changes also require the app to list the adapter under `adapters`. The host level can allow reads of protected apps and apps without that opt-in. `kill`, `set_policy` and revealing environment values are a person's, whatever the grant.
 
 ## Logs and size
 
-`logs` for an adapter are scrubbed of the app's environment values (those of 6 or more characters, an exact-match filter) and bounded: at most 10 000 lines and 1 MiB, the newest lines kept. An answer that would not fit in a frame is replaced by `E_REQUEST_TOO_LARGE`.
+`logs` returned to adapters and AI actors use a maximum of 10 000 lines and 1 MiB, keeping the newest lines. The daemon filters exact matches of known app environment values. In 0.5.0-rc.4 the filter covers qualifying value lines of at least six UTF-8 bytes. Output may still contain secrets the filter cannot match. An answer that would not fit in a frame returns `E_REQUEST_TOO_LARGE`.
 
 ## Rates
 
@@ -2683,11 +2689,11 @@ adapter: {"jsonrpc":"2.0","id":2,"method":"host.audit_note","params":{"text":"se
 
 # Events
 
-The lifecycle and adapter event families, and how delivery works.
+Lifecycle and adapter events, opt-in live logs, and delivery limits.
 
 Source: https://oxidepm.com/docs/adapter-protocol/events/
 
-Events go to a running `service` that listed the family in its manifest and was granted it. There are two families.
+Events go to a running `service` under its accepted grant. The lifecycle and adapter families are available in 0.4.0. The 0.5.0-rc.4 protocol also documents approval events and separately granted live app logs.
 
 ## lifecycle
 
@@ -2699,7 +2705,7 @@ Something happened to an app. `seq` is the daemon-wide sequence number of the ev
 
 `options` is the app's `adapters.<adapter name>` table for this adapter only, at most 4 KiB. No other adapter's options are ever sent.
 
-The event never carries the app's command, arguments, working directory, environment, hooks or log lines.
+Lifecycle events omit app commands, arguments, working directories, environment values, hooks and log lines. The receiver's own `options` are a separate app-config field.
 
 *An event*
 
@@ -2711,13 +2717,17 @@ daemon: {"jsonrpc":"2.0","method":"event","params":{"seq":17,"kind":"crashed","f
 
 Something happened to an adapter: `started`, `exited`, `killed` or `failed`. It has no `app`, has its own `seq` counter, and `data` holds `adapter`, `version` and, for `failed`, `reason` (a short name). An adapter is not told about itself.
 
+## Live app logs
+
+In 0.5.0-rc.4, a running service can receive new stdout and stderr from an app after the operator accepts its `log` grant and explicitly enables `log_stream` for that adapter in the app configuration. This opt-in is required even when the adapter's host scope is `all`. The daemon requires an audit record for the grant before delivery. The filter removes known literal environment values, so the output remains potentially sensitive. See [the tagged protocol for log and approval events](https://github.com/oxidekit/oxidepm/blob/v0.5.0-rc.4/docs/ADAPTER-PROTOCOL.md#live-app-logs).
+
 ## Delivery
 
-Delivery is best effort and never slows the daemon. Each service has a queue of 1024 events plus 256 critical ones (`crashed`, `errored`, `unhealthy`, `crash_loop` and `memory_limit`; `killed` and `failed` for the adapter family), at most 4 MiB. When it is full, the oldest normal event is dropped, or the oldest critical one when the critical part is full.
+Lifecycle and adapter event delivery is best effort. Each service has a queue of 1024 events plus 256 critical ones (`crashed`, `errored`, `unhealthy`, `crash_loop` and `memory_limit`; `killed` and `failed` for the adapter family), at most 4 MiB. When it is full, the oldest normal event is dropped, or the oldest critical one when the critical part is full.
 
 A service that is not running does not queue: its events are dropped. The drops are counted, and the next event delivered carries `dropped_before: n`. A gap in `seq` shows where. Events queued when the process ended are dropped, not sent to the next process. When the adapter is stopped on request, queued events are written, for up to a second, before `shutdown`.
 
-An event line is at most 16 KiB. If one would be longer, the daemon removes `options`, then `reason`, then the tags. If it still does not fit, it is dropped and counted.
+A lifecycle or adapter event line is at most 16 KiB. If one would be longer, the daemon removes `options`, then `reason`, then the tags. If it still does not fit, it is dropped and counted.
 
 ---
 
@@ -2906,57 +2916,32 @@ Source: https://oxidepm.com/docs/compare/oxidepm-and-pm2/
 
 ## In short
 
-PM2 and OxidePM do the same everyday job: they start your apps, restart them when they crash, keep their logs, show a status table and bring the apps back after a reboot. PM2 is written in JavaScript, runs on Node.js and has been used for a long time, especially for Node.js apps. OxidePM is a process manager written in Rust, for Linux, that is young and smaller on purpose, and it adds limits for letting AI agents work with it.
+PM2 manages Node.js applications and can also start other scripts or programs. OxidePM supervises apps on Linux (x86_64 and aarch64, glibc), with a Rust CLI and daemon, separate runtime adapters, and a daemon policy for agent requests. [PM2 source and command overview](https://github.com/Unitech/pm2)
 
-For details about PM2, see the [PM2 documentation](https://pm2.keymetrics.io/docs/usage/quick-start/).
+## Cluster and reload behavior
 
-## What each is for
+PM2's Node.js cluster mode lets workers share a listening port. It can replace workers during a reload, waits for listening or a configured readiness signal, and can fall back to a regular restart on timeout. Graceful shutdown depends on the app handling its shutdown signal and draining work. [PM2 cluster mode](https://pm2.keymetrics.io/docs/usage/cluster-mode/) · [PM2 graceful start and shutdown](https://pm2.keymetrics.io/docs/usage/signals-clean-restart/)
 
-- **PM2** is a process manager for Node.js, and it also runs scripts in other languages. It is a good fit when your stack is Node.js and you want clustering, zero-downtime reloads and a large ecosystem around it.
-- **OxidePM** is a process manager for Linux servers whatever the app is written in. It is a good fit when you want one small native daemon that supervises processes, strict config checking, scripting output, and limits on what an AI agent may do to your processes.
+In OxidePM 0.4.0 and 0.5.0-rc.4, `reload` restarts the selected apps. OxidePM cluster instances can each receive a separate port. The [reload guide](https://oxidepm.com/docs/configuration/restarts/#reload) covers the development branch's rolling reload, its external router and readiness requirements, and the restart fallback.
 
-## Where PM2 is the better choice
+## Configuration and operation
 
-- **Zero-downtime reload for Node.js.** PM2's cluster mode can reload workers one after another so that the app keeps answering. OxidePM has no zero-downtime reload: `reload` is the same as `restart`.
-- **Built-in file watching.** PM2 can restart an app when its files change. OxidePM provides file watching through the [`watch` adapter](https://oxidepm.com/docs/commands/other-commands/#file-watching) on Linux.
-- **Windows.** PM2 runs on Windows. OxidePM does not support Windows.
-- **Age and community.** PM2 has been in use for years. OxidePM is new.
-- **Deploy and hosted monitoring.** PM2 has its own deploy tooling and an optional hosted monitoring service. OxidePM provides SSH deployments through the [`deploy` adapter](https://oxidepm.com/docs/commands/other-commands/#deploy-and-diff).
-- **One shared port for a Node.js cluster.** PM2 cluster mode lets Node.js workers share one port. OxidePM clusters give instance `i` the port `port + i`, so you put a reverse proxy or load balancer in front.
+PM2 defines apps in an ecosystem file and supports settings such as `interpreter`, `watch` and `cron_restart`. In OxidePM, use a TOML, YAML or JSON [config file](https://oxidepm.com/docs/configuration/config-file/). File watching uses the [watch adapter](https://oxidepm.com/docs/commands/other-commands/#file-watching), and cron restarts use `restart_cron`. [PM2 ecosystem file](https://pm2.keymetrics.io/docs/usage/application-declaration/)
 
-## Where OxidePM is the better choice
-
-- **A native manager with no JavaScript runtime.** The OxidePM daemon and CLI are Rust programs. Running them does not need Node.js on the machine. You install the runtimes your apps need, and nothing else.
-- **Limits for AI agents.** The daemon decides who is asking from the connection a request arrives on. An agent on the agent socket may read everything, may only stop or restart apps you opened to it, and can never start, delete or flush. Apps can be marked `protected`, and what agents ask for is written to an audit log. See [Safe use with AI agents](https://oxidepm.com/docs/ai-safety/safe-use/).
-- **Rehearsals.** Most commands that change something take `--dry-run`, which answers with a plan and changes nothing.
-- **Strict configuration.** A config file with an unknown key, a bad cron expression or a dependency cycle is refused as a whole, with the line of the problem, before anything starts.
-- **A crash-loop breaker and a dependency wait that fails closed.** An app that restarts too often ends as `errored` until a person starts it, and an app that waits for `depends_on` fails if its dependencies never come up.
-- **A small core and checked adapters.** Notifications, metrics, the web API, the dashboard and the language runtimes are adapters: separate programs that are hash-checked, show what they ask for before you enable them and, on Linux, run under Landlock and seccomp.
-- **Machine-readable output.** `--json` on commands and stable `E_` error codes.
-
-## The real differences
+OxidePM app policy applies to requests classified as AI. Agents can ask for permitted reads and can stop, restart or reload named apps that opt in to AI control and are unprotected. A process under the daemon's Linux UID can reach the main socket and local state. See [Safe use with AI agents](https://oxidepm.com/docs/ai-safety/safe-use/) and [what the audit log covers](https://oxidepm.com/docs/ai-safety/audit-log/).
 
 | | PM2 | OxidePM |
 |---|---|---|
-| Written in | JavaScript, runs on Node.js | Rust, native programs |
-| Platforms | Linux, macOS and Windows | Linux (x86_64 and aarch64, glibc) |
-| Languages of the apps | Node.js first, other interpreters by script | Any program with `cmd`. Node.js, Python, Go and Rust through runtime adapters that a release carries |
-| Reload | Zero-downtime reload for cluster mode | `reload` is a restart |
-| Cluster | Node.js workers can share one port | Up to 256 instances, a port each |
-| Watch mode | Built in | `watch` adapter |
-| Config file | A JavaScript ecosystem file, or JSON | TOML, YAML or JSON, checked strictly |
-| Restart policy | Restart on crash, with options | `on-crash`, `always` or `never`, backoff that doubles up to a cap, and a crash-loop breaker |
-| Health checks | None built in. An app can signal readiness during a reload | HTTP, TCP or a script, with a choice of action |
-| Start order | No dependency option: start order is up to you | `depends_on`, which waits and fails closed |
-| Boot | `pm2 startup` and `pm2 save` | `oxidepm startup`, `save` and `resurrect` |
-| Dashboard | `pm2 monit` | `oxidepm top` in the core, and `oxidepm monit` from the `ui-tui` adapter |
-| Notifications and metrics | Modules and a hosted service | The notifier and Prometheus exporter adapters |
-| AI agent limits | None that are built for it | Agent socket, tiers, protected apps and an audit log |
+| Apps | Node.js apps and other scripts or executables via the ecosystem file | Executables via `cmd`. Bundled runtime adapters for Node.js, Python, Go and Rust |
+| Readiness | Node.js listen notification or `wait_ready` with an explicit application signal | HTTP, TCP or script health checks |
+| Restart scheduling | `cron_restart` | `restart_cron` |
+| Boot | `pm2 startup` and `pm2 save` | `oxidepm startup systemd`, `save` and `resurrect` |
+| Terminal monitor | `pm2 monit` | Core `oxidepm top` and `oxidepm monit` from the `ui-tui` adapter |
 | Licence | AGPL-3.0 | Apache-2.0 |
 
 ## Moving from PM2
 
-The commands map closely.
+Translate the app definitions from your ecosystem file into an [OxidePM config file](https://oxidepm.com/docs/configuration/config-file/). Use the [Node.js runtime adapter](https://oxidepm.com/docs/getting-started/install/#runtimes) for Node.js app modes.
 
 | PM2 | OxidePM |
 |---|---|
@@ -2965,17 +2950,27 @@ The commands map closely.
 | `pm2 list` | `oxidepm status` |
 | `pm2 logs api` | `oxidepm logs api -f` |
 | `pm2 restart api` | `oxidepm restart api` |
-| `pm2 reload api` | `oxidepm reload api`, which is a restart |
+| `pm2 reload api` | See [reload behavior by version](https://oxidepm.com/docs/configuration/restarts/#reload) |
 | `pm2 stop api`, `pm2 delete api` | `oxidepm stop api`, `oxidepm delete api` |
 | `pm2 save`, `pm2 resurrect` | `oxidepm save`, `oxidepm resurrect` |
 | `pm2 startup` | `oxidepm startup systemd` |
-| `pm2 monit` | `oxidepm monit` (needs the `ui-tui` adapter) |
+| `pm2 monit` | `oxidepm monit` with the `ui-tui` adapter |
 
-A PM2 ecosystem file is JavaScript, and OxidePM does not read it. Write the same apps as a [config file](https://oxidepm.com/docs/configuration/config-file/) in TOML, YAML or JSON. Apps that run on Node.js need the `runtime-node` adapter, which a release carries. [Install](https://oxidepm.com/docs/getting-started/install/#runtimes) shows how it is enabled.
+### Ecosystem file keys
 
-## Using both
+Write the equivalent OxidePM fields in `[[apps]]`. OxidePM accepts TOML, YAML or JSON app config and has no PM2 ecosystem importer. This map covers common fields. [PM2 field reference](https://pm2.keymetrics.io/docs/usage/application-declaration/) · [OxidePM app fields](https://oxidepm.com/docs/configuration/apps/)
 
-Nothing stops you from running both on one machine for different apps. Keep each app under one manager only.
+| PM2 | OxidePM |
+|---|---|
+| `name`, `cwd`, `env` | Same field names |
+| `args` | `args` as an array of strings |
+| `script` and `interpreter` | Choose an OxidePM `mode` and provide its `script` or configure a command |
+| `instances` | `instances` with an explicit count. Configure ports per instance for listeners |
+| `exec_mode: "cluster"` | Shared-listener semantics have no equivalent. Route to each instance's listener externally |
+| `watch` | Configure the watch adapter for the app |
+| `cron_restart` | `restart_cron` (UTC) |
+
+Keep each app under one supervisor when running both managers on a host.
 
 Next: [OxidePM and systemd](https://oxidepm.com/docs/compare/oxidepm-and-systemd/).
 
@@ -2989,51 +2984,31 @@ Source: https://oxidepm.com/docs/compare/oxidepm-and-systemd/
 
 ## In short
 
-systemd is the init system and service manager of most Linux distributions. OxidePM is a process manager written in Rust for the apps you run on a server. They are not rivals so much as two layers: `oxidepm startup systemd` writes a systemd unit so that the OxidePM daemon starts at boot, and the daemon then supervises your apps.
+systemd manages Linux units at the system and user levels. OxidePM runs a per-user daemon for app supervision on Linux (x86_64 and aarch64, glibc). You can use systemd to start the OxidePM daemon at boot and let OxidePM supervise selected apps. [systemd source and manuals](https://github.com/systemd/systemd) · [Set up OxidePM at boot](https://oxidepm.com/docs/getting-started/reboot/)
 
-systemd alone is often enough to supervise apps. A dedicated process manager can make app operations more convenient.
+## Services and isolation
 
-## What each is for
+systemd can order units, apply service cgroup resource controls, start services through socket activation and configure readiness and watchdog signals. Services that implement the notify protocol can tell systemd when startup or a reload completes. Unit options and service cooperation determine how a restart or reload affects traffic. [systemd service manual](https://www.freedesktop.org/software/systemd/man/systemd.service.html) · [Readiness notifications](https://www.freedesktop.org/software/systemd/man/sd_notify.html)
 
-- **systemd** starts the machine and the services that belong to it: the database, the web server, the system's own daemons. It orders them, isolates them, limits their resources and logs them. It is on almost every Linux server already, and a unit file for your own app is a normal way to run it.
-- **OxidePM** supervises the applications of a user or a team, started and stopped from a command line without root, described in one config file, with a status table, and with limits for AI agents.
-
-## Where systemd is the better choice
-
-- **It is already there.** There is no second daemon to install, update or monitor.
-- **System services and boot order.** `After=`, `Requires=` and targets order services across the whole machine, including mounts, networks and sockets. OxidePM's `depends_on` orders only the apps that OxidePM supervises.
-- **Isolation and resource control.** Each service runs in its own control group. Memory and CPU limits (`MemoryMax=`, `CPUQuota=`), filesystem and privilege hardening (`ProtectSystem=`, `NoNewPrivileges=` and more) and killing every process of a service are systemd features. OxidePM signals the app's process group, and a child that starts its own session or detaches itself is not in it.
-- **Socket activation and timers.** Starting a service on the first connection, and scheduled jobs, belong to systemd.
-- **Logs.** journald collects the output of every service, with the same tools for all of them.
-- **Restarts and rate limits.** `Restart=`, `RestartSec=` and `StartLimitBurst=` cover a crash and a crash loop, and the watchdog can restart a service that stops answering.
-
-## Where OxidePM is the better choice
-
-- **No root, and one command per app.** `oxidepm start app.js` runs as your user, and you do not write a unit file for every app or reload systemd after each change.
-- **A status table and a config file for a group of apps.** `oxidepm status` shows every app with its state, restarts, CPU, memory and uptime, and one TOML, YAML or JSON file describes the group.
-- **Health checks that act.** An app can be probed over HTTP, over TCP or with a script, and the daemon can restart it when the probe fails. systemd has no HTTP probe of its own.
-- **Backoff, a breaker and a dependency wait that fails closed.** Restart delays that double up to a cap, an app that ends as `errored` instead of looping, and `depends_on` that fails if the dependency never comes up.
-- **Limits for AI agents.** An agent on the agent socket is held to what you allow, `protected` apps cannot be changed by it, and the audit log records what it asked for. See [Safe use with AI agents](https://oxidepm.com/docs/ai-safety/safe-use/).
-- **Rehearsals and JSON.** `--dry-run` on most commands that change something, and `--json` for scripts.
-
-## The real differences
+OxidePM launches apps as its daemon user, signals an app's process group on stop and supports HTTP, TCP and script health checks. A child that leaves the process group falls outside normal group signalling. The app manager can restart an app when a memory or uptime limit is reached. These controls target apps in its registry. [Restarts and states](https://oxidepm.com/docs/configuration/restarts/)
 
 | | systemd | OxidePM |
 |---|---|---|
-| What it is | Init system and service manager, process 1 | A daemon you start per user, which supervises apps |
-| Needs root | For system services. User units exist as well | No |
-| How an app is described | A unit file | A config file, or flags to `oxidepm start` |
-| Stopping an app | Kills every process in the service's control group | Signals the app's process group |
-| Resource limits | Control groups, for memory, CPU and more | Memory and uptime limits that restart the app |
-| Logs | journald | Per-app files, rotated by size (10 MB and 5 files by default) |
-| Ordering | Across the whole system | Between the apps OxidePM supervises |
-| Health checks | A watchdog the service must feed | HTTP, TCP or script probes |
-| Boot | It is the boot | `oxidepm startup systemd` writes a unit for the daemon, and `resurrect` restores the apps |
-| AI agent limits | None that are built for it | Agent socket, tiers, protected apps and an audit log |
+| What you operate | System or user units | Apps in a per-user daemon's registry |
+| How an app is described | A service unit, with unit-level configuration | One config file for a group of apps, or flags to `oxidepm start` |
+| Stopping a service or app | Can signal a service's control group, depending on `KillMode=` | Signals the app's process group |
+| Resource controls | Unit cgroups can apply CPU and memory controls | App memory and uptime limits can trigger a restart |
+| Logs | Can route service output to the journal | Per-app files with size rotation |
+| Startup ordering | Unit ordering and dependency directives | `depends_on` for apps in the daemon's registry |
+| Health and readiness | Services can report readiness and send watchdog notifications | HTTP, TCP or script probes |
+
+## Agent access
+
+OxidePM adds an agent socket and checks the tier, the named app and its policy markers before applying a change. The policy covers requests classified as AI. A process under the daemon's Linux UID can reach the main socket and local state. To give an agent OS-level isolation, use a separate UID or a container limited to the agent socket. [Agent connections](https://oxidepm.com/docs/ai-safety/agent-connections/)
 
 ## Using them together
 
-The usual setup is both. systemd starts `oxidepmd` at boot through the unit that `oxidepm startup systemd` generates, so that the daemon comes back after a reboot, and OxidePM keeps the apps running. Keep the database and the system's own services as systemd units, and the apps you deploy and restart often under OxidePM. Keep each app under one manager only. See [Survive a reboot](https://oxidepm.com/docs/getting-started/reboot/).
+Run `oxidepm startup systemd` to generate the boot configuration for the OxidePM daemon. Follow the printed setup steps and save the apps that should return after a reboot. Keep apps that already have a systemd service under that service, and run each app under one supervisor. [Survive a reboot](https://oxidepm.com/docs/getting-started/reboot/)
 
 Next: [OxidePM and PM2](https://oxidepm.com/docs/compare/oxidepm-and-pm2/).
 

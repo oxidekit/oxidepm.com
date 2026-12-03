@@ -47,7 +47,7 @@ oxidepm delete api
 
 - `stop` stops the app. It stays stopped and is not restarted automatically. With several apps (`all`, a tag), dependents are stopped before their dependencies.
 - `restart` stops and starts the app again. It also starts an app that is at rest.
-- `reload` is the same as `restart`.
+- In 0.4.0 and 0.5.0-rc.4, `reload` restarts the target. See [Reload](/docs/configuration/restarts/#reload).
 - `delete` stops the app and removes it from the registry and the database.
 
 ```term label="Terminal output of oxidepm restart"

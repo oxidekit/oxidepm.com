@@ -103,4 +103,4 @@ oxidepm delete api          # stop and remove it from the registry
 oxidepm kill                # stop the daemon and every app
 ```
 
-A selector is a name, an id, `all`, or `@tag`. A stopped app stays stopped and is not restarted by the daemon. `reload` is the same as `restart`: there is no zero-downtime reload.
+A selector is a name, an id, `all`, or `@tag`. A stopped app stays stopped and is not restarted by the daemon. In 0.4.0 and 0.5.0-rc.4, `reload` restarts the target. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload).

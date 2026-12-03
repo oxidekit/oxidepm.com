@@ -1,12 +1,14 @@
 # OxidePM
 
-> OxidePM is an open-source process manager written in Rust, for Linux. It starts apps, restarts them when they crash, keeps their logs and brings them back after a reboot. The language runtimes, notifications, the web API, the terminal dashboard and Prometheus metrics are adapters. Licensed under the Apache License 2.0.
+> OxidePM is a Linux process manager written in Rust for people and AI agents. It starts apps, restarts them when they crash, keeps their logs and brings them back after a reboot. The language runtimes, notifications, the web API, the terminal dashboard and Prometheus metrics are adapters. Licensed under the Apache License 2.0.
 
-OxidePM runs on Linux (x86_64 and aarch64, glibc). OxidePM 0.4.0 bundles all 13 release adapters, and the install script enables only the four runtimes. Source: https://github.com/oxidekit/oxidepm.
+OxidePM supports Linux only (x86_64 and aarch64, glibc). OxidePM 0.4.0 bundles all 13 release adapters, and the install script enables only the four runtimes. Source: https://github.com/oxidekit/oxidepm.
 
 `oxidepm update` verifies the release signature before downloading the archive. Restart the daemon after the upgrade and run `oxidepm adapter update --all` to refresh installed bundled adapters.
 
 Discover adapters with `oxidepm adapter search watch` or `oxidepm adapter list --available`. Run `oxidepm adapter info watch` for details, `oxidepm adapter import watch --enable` to install from the signed catalogue, and `oxidepm adapter update watch` to update it. For offline installation, run `oxidepm adapter import --bundled watch --enable`. Review its permissions and confirm the grant at the prompt. If approval is deferred, use the printed `oxidepm adapter enable <name> --accept <fingerprint>` command after reviewing the grant. For a self-built adapter, import the archive with `oxidepm adapter import ./my-adapter.tar.gz --sha256 <digest> --enable`. Add `--allow-reserved-name` if it uses a reserved name. Building `ui-tui` from source requires Rust 1.88 or newer.
+
+The agent socket applies daemon policy to agent requests. Code under the daemon's Linux UID can reach the main socket and local state. The adapter grant limits requests to the daemon, while Landlock and seccomp depend on the host. [Audit scope](https://oxidepm.com/security/#audit) · [Agent connections](https://oxidepm.com/docs/ai-safety/agent-connections/).
 
 The adapter catalogue uses the release signing key and lists the archive hashes. [Catalogue verification](https://oxidepm.com/security/#adapter-catalogue)
 
@@ -56,7 +58,7 @@ The adapter catalogue uses the release signing key and lists the archive hashes.
 - [Agent connections](https://oxidepm.com/docs/ai-safety/agent-connections.md): How the daemon decides who is asking, and the agent socket.
 - [Permission tiers](https://oxidepm.com/docs/ai-safety/permission-tiers.md): Safe, caution and dangerous requests, and what an AI actor may ask for.
 - [Protected apps](https://oxidepm.com/docs/ai-safety/protected-apps.md): The protected and ai_control markers, and how to change them.
-- [Audit log](https://oxidepm.com/docs/ai-safety/audit-log.md): What is written to the audit log, what is not, and how to read it.
+- [Audit log](https://oxidepm.com/docs/ai-safety/audit-log.md): What the daemon records, when writes are required, and how to read the audit log.
 - [Safe use with AI agents](https://oxidepm.com/docs/ai-safety/safe-use.md): A runbook: which commands are safe to let an agent run, and the mistakes agents make.
 
 ## Adapter protocol
@@ -65,7 +67,7 @@ The adapter catalogue uses the release signing key and lists the archive hashes.
 - [Messages](https://oxidepm.com/docs/adapter-protocol/messages.md): Every method the daemon and an adapter may send.
 - [Handshake and lifecycle](https://oxidepm.com/docs/adapter-protocol/lifecycle.md): How an adapter starts, is checked and is stopped.
 - [The host API](https://oxidepm.com/docs/adapter-protocol/host-api.md): How an adapter asks the daemon to do something, and what the grant allows.
-- [Events](https://oxidepm.com/docs/adapter-protocol/events.md): The lifecycle and adapter event families, and how delivery works.
+- [Events](https://oxidepm.com/docs/adapter-protocol/events.md): Lifecycle and adapter events, opt-in live logs, and delivery limits.
 - [Limits and timeouts](https://oxidepm.com/docs/adapter-protocol/limits.md): The numbers the daemon enforces, and what happens when an adapter exceeds them.
 - [Errors](https://oxidepm.com/docs/adapter-protocol/errors.md): Error codes in the protocol, and what fails closed or open.
 - [Write an adapter](https://oxidepm.com/docs/adapter-protocol/write-an-adapter.md): The manifest file, the archive layout and a minimal adapter.

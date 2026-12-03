@@ -7,9 +7,9 @@ Source: https://oxidepm.com/docs/ai-safety/protected-apps/
 Two markers belong to an app. Both are off by default.
 
 - `ai_control` (boolean, default: false): AI actors may stop, restart and reload the app. Set with `oxidepm start --ai-control`, or `ai_control = true` in the config file.
-- `protected` (boolean, default: false): The app is read-only for every non-human actor, whatever `ai_control` says. Set with `--protected`, or `protected = true`.
+- `protected` (boolean, default: false): The daemon refuses non-human requests to change the app, regardless of `ai_control`. Set with `--protected`, or `protected = true`.
 
-A protected app can still be read: `status`, `show`, `describe` and `logs` work for an AI actor. A person is never limited by the markers.
+Agents can still use `status`, `show`, `describe` and `logs` for a protected app. Its normal supervision continues. The markers apply to daemon requests. Code under the daemon's Linux UID can reach the main socket or act outside OxidePM.
 
 *oxidepm.config.toml*
 
