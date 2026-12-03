@@ -35,7 +35,8 @@ SITE = "https://oxidepm.com"
 GENERATED_DIRS = ["docs", "adapters", "security", "demos", "ui"]
 IMAGE = SITE + "/og-image.png"
 IMAGE_ALT = "OxidePM, a process manager written in Rust: the status table of four apps that are online."
-TAGLINE = "OxidePM is a Linux process manager written in Rust for people and AI agents."
+TAGLINE = ("OxidePM is a process manager written in Rust for Linux, designed for humans and AI agents "
+           "to operate infrastructure together.")
 REPO = "https://github.com/oxidekit/oxidepm"
 ASSET_VERSIONS = {}
 RELEASE_VERSION = "0.4.0"
@@ -544,7 +545,7 @@ class Site:
     def __init__(self):
         self.layout = read(SRC / "partials" / "layout.html")
         self.header = read(SRC / "partials" / "header.html")
-        self.footer = read(SRC / "partials" / "footer.html")
+        self.footer = fill(read(SRC / "partials" / "footer.html"), {"tagline": esc(TAGLINE)})
         self.urls = []
 
     def page(self, path, title, description, body, nav="", noindex=False, out=None,

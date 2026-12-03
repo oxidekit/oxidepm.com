@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OxidePM: a process manager written in Rust for Linux</title>
-<meta name="description" content="A Linux process manager in Rust for people and AI agents. Supervise apps, keep their logs and control what agent requests can do.">
+<meta name="description" content="A process manager written in Rust for Linux, designed for humans and AI agents to operate infrastructure together. Supervise apps and limit agent requests.">
 <link rel="canonical" href="https://oxidepm.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="color-scheme" content="light dark">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="OxidePM">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="OxidePM: a process manager written in Rust for Linux">
-<meta property="og:description" content="A Linux process manager in Rust for people and AI agents. Supervise apps, keep their logs and control what agent requests can do.">
+<meta property="og:description" content="A process manager written in Rust for Linux, designed for humans and AI agents to operate infrastructure together. Supervise apps and limit agent requests.">
 <meta property="og:url" content="https://oxidepm.com/">
 <meta property="og:image" content="https://oxidepm.com/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -22,12 +22,12 @@
 <meta property="og:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OxidePM: a process manager written in Rust for Linux">
-<meta name="twitter:description" content="A Linux process manager in Rust for people and AI agents. Supervise apps, keep their logs and control what agent requests can do.">
+<meta name="twitter:description" content="A process manager written in Rust for Linux, designed for humans and AI agents to operate infrastructure together. Supervise apps and limit agent requests.">
 <meta name="twitter:image" content="https://oxidepm.com/og-image.png">
 <meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/","description":"A Linux process manager in Rust for people and AI agents. Supervise apps, keep their logs and control what agent requests can do.","applicationCategory":"DeveloperApplication","operatingSystem":"Linux","softwareVersion":"0.4.0","license":"https://www.apache.org/licenses/LICENSE-2.0","isBasedOn":{"@id":"https://github.com/oxidekit/oxidepm#source"},"downloadUrl":"https://github.com/oxidekit/oxidepm/releases","image":"https://oxidepm.com/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/","description":"A process manager written in Rust for Linux, designed for humans and AI agents to operate infrastructure together. Supervise apps and limit agent requests.","applicationCategory":"DeveloperApplication","operatingSystem":"Linux","softwareVersion":"0.4.0","license":"https://www.apache.org/licenses/LICENSE-2.0","isBasedOn":{"@id":"https://github.com/oxidekit/oxidepm#source"},"downloadUrl":"https://github.com/oxidekit/oxidepm/releases","image":"https://oxidepm.com/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","@id":"https://github.com/oxidekit/oxidepm#source","name":"OxidePM source code","codeRepository":"https://github.com/oxidekit/oxidepm","programmingLanguage":"Rust","license":"https://www.apache.org/licenses/LICENSE-2.0"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/","description":"OxidePM is a Linux process manager written in Rust for people and AI agents.","inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/","description":"OxidePM is a process manager written in Rust for Linux, designed for humans and AI agents to operate infrastructure together.","inLanguage":"en"}</script>
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
@@ -73,8 +73,8 @@
   <div class="wrap hm-hero-grid">
     <div class="hm-hero-copy">
       <span class="hm-eyebrow">Process manager for Linux · written in Rust</span>
-      <h1 id="hero-title" class="display hm-title">Supervise your apps. <span class="hm-title-2">Set limits for AI agents.</span></h1>
-      <p class="hm-lede">OxidePM starts apps, restarts them after a crash and keeps their logs. The agent socket applies policy to requests from AI tools. In the signed pre-release, agents can also submit requests to a terminal approval inbox.</p>
+      <h1 id="hero-title" class="display hm-title">Your apps stay up. <span class="hm-title-2">Your AI agents stay in bounds.</span></h1>
+      <p class="hm-lede">OxidePM is designed for humans and AI agents to operate infrastructure together. It supervises apps and keeps their logs. The agent socket applies policy to requests from AI tools.</p>
 
       <div class="hm-cta">
         <div class="install hm-install">
@@ -169,7 +169,7 @@ otected app is read-only for anything but a person web</desc><rect class="sc-bg"
 
 <section class="wrap hm-facts" aria-label="At a glance">
   <ul>
-    <li><b>Linux</b><span>x86_64 and aarch64, glibc</span></li>
+    <li><b>Linux only</b><span>x86_64 and aarch64, glibc</span></li>
     <li><b>Signed releases</b><span>Minisign; <code>oxidepm update</code> refuses unsigned ones</span></li>
     <li><b>13 adapters</b><span>runtimes, dashboard, alerts, metrics</span></li>
     <li><b>Open source</b><span>Apache-2.0</span></li>
@@ -455,7 +455,7 @@ Expires:     2026-12-01T02:22:05.103798285Z</desc><rect class="sc-bg" width="512
         <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.75" y="0.75" width="20.5" height="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="brand-dot" cx="15" cy="7" r="2.4"/></svg>
         <span class="brand-word">oxide<span>pm</span></span>
       </a>
-      <p>A process manager written in Rust, for Linux servers. Open source.</p>
+      <p>OxidePM is a process manager written in Rust for Linux, designed for humans and AI agents to operate infrastructure together.</p>
     </div>
     <div class="footer-col">
       <h2>Source</h2>

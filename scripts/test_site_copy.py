@@ -48,6 +48,14 @@ class SiteCopy(unittest.TestCase):
                 self.assertIn("/docs/ai-safety/agent-connections/", text)
         self.assertEqual(check.check(self.out), [])
 
+    def test_positioning_is_consistent_across_site_exports(self):
+        phrase = "for humans and AI agents to operate infrastructure together"
+        page = (self.out / "index.html").read_text()
+        self.assertIn(phrase, re.search(r'<meta name="description" content="([^"]+)"', page)[1])
+        self.assertIn(phrase, page[page.index("<footer"):])
+        for name in ("llms.txt", "llms-full.txt"):
+            self.assertIn(phrase, (self.out / name).read_text())
+
     def test_release_defaults_stay_on_the_intended_builds(self):
         page = (self.out / "index.html").read_text()
         self.assertIn("Installs 0.4.0", page)
