@@ -61,6 +61,94 @@
     });
   });
 
+  /* ---- recorded event sequence on the demos page ---- */
+  $$("[data-event-replay]").forEach(function (panel) {
+    var steps = $$("[data-event-step]", panel);
+    var controls = $("[data-event-controls]", panel);
+    var status = $("[data-event-status]", panel);
+    var buttons = {};
+    $$("[data-event-action]", controls).forEach(function (button) {
+      buttons[button.dataset.eventAction] = button;
+    });
+    var rate = Number(panel.dataset.rate);
+    var minimum = Number(panel.dataset.minStep);
+    var shown = 0;
+    var timer = null;
+    var deadline = 0;
+    var remaining = null;
+
+    function update() {
+      var ended = shown === steps.length;
+      var playing = timer !== null;
+      buttons.play.setAttribute("aria-disabled", String(playing || ended));
+      buttons.pause.setAttribute("aria-disabled", String(!playing));
+      buttons.step.setAttribute("aria-disabled", String(ended));
+      buttons.reset.setAttribute("aria-disabled", String(!shown));
+      var current = steps[shown - 1];
+      status.textContent = current
+        ? (ended ? "Replay complete. " : playing ? "Playing. " : "Paused. ")
+          + shown + " of " + steps.length + " · " + $("[data-event-label]", current).textContent
+        : "Ready to replay.";
+    }
+
+    function advance() {
+      if (shown) steps[shown - 1].removeAttribute("aria-current");
+      steps[shown].setAttribute("aria-current", "step");
+      shown += 1;
+    }
+
+    function schedule() {
+      if (shown === steps.length) return;
+      var offset = Number(steps[shown].dataset.eventStep);
+      var before = Number(steps[shown - 1].dataset.eventStep);
+      var delay = remaining === null ? Math.max(minimum, (offset - before) / rate) : remaining;
+      deadline = performance.now() + delay;
+      remaining = null;
+      timer = setTimeout(function () {
+        timer = null;
+        advance();
+        schedule();
+        update();
+      }, delay);
+    }
+
+    function pause() {
+      if (timer === null) return;
+      clearTimeout(timer);
+      timer = null;
+      remaining = Math.max(0, deadline - performance.now());
+    }
+
+    buttons.play.addEventListener("click", function () {
+      if (timer !== null || shown === steps.length) return;
+      if (!shown) advance();
+      schedule();
+      update();
+    });
+    buttons.pause.addEventListener("click", function () {
+      pause();
+      update();
+    });
+    buttons.step.addEventListener("click", function () {
+      if (shown === steps.length) return;
+      pause();
+      remaining = null;
+      advance();
+      update();
+    });
+    buttons.reset.addEventListener("click", function () {
+      pause();
+      remaining = null;
+      if (shown) steps[shown - 1].removeAttribute("aria-current");
+      shown = 0;
+      update();
+    });
+
+    update();
+    controls.hidden = false;
+    status.hidden = false;
+  });
+
   /* ---- recordings player on the home page: pick a recording, it loops while visible ---- */
   var player = $("[data-player]");
   if (player) {

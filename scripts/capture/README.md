@@ -120,7 +120,9 @@ to `RECS` in `scripts/demos_page.py`.
 Each cast and SVG carries the caption "Recorded from a real run" and a link to the session script.
 The SVGs include a `<desc>` with the text of the final frame. The hero trace
 (`src/captures/rec/hero-trace.json`) records worker snapshots, daemon log lines and the policy denial
-from the audit log. The recordings keep the run's timestamps and measurements, so values such as
+from the audit log. The Demos event replay checks the trace schema and uses only its
+ordered event kinds and elapsed times. The terminal recording remains available separately.
+The recordings keep the run's timestamps and measurements, so values such as
 PIDs and uptime can vary.
 
 Re-render a cast without Docker with:

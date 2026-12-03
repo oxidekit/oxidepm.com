@@ -25,6 +25,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import demos_page  # noqa: E402
 import screens  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -957,9 +958,15 @@ def main(argv=None):
         meta, body = split_front(read(page_file))
         path = meta["path"]
         sources = [page_file, *captures_used(body), *screen_sources(body), *diagram_sources(body)]
+        page_values = values
+        if "{{event_replay}}" in body:
+            trace = SRC / "captures" / "rec" / "hero-trace.json"
+            _, _, cast = demos_page.recording_facts("hero", manifest)
+            sources.extend((trace, cast, Path(demos_page.__file__)))
+            page_values = dict(values, event_replay=demos_page.replay_html(trace))
         if "{{" in body:
             body = screens.resolve(resolve_captures(body), RELEASE_VERSION, ROOT, manifest)
-            body = resolve_diagrams(fill(body, values), page_file.stem)
+            body = resolve_diagrams(fill(body, page_values), page_file.stem)
         if path in ("/", "/adapters/"):
             sources.extend((SRC / "adapters.json", Path(__file__)))
         if path == "/":

@@ -839,6 +839,19 @@ html * { font-variant-ligatures: none !important; font-feature-settings: "liga" 
 @media (max-width: 920px) {
   .ui-status { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Recorded events */
+.event-replay { max-width: 760px; padding: clamp(18px, 3vw, 30px); }
+.event-replay h2 { margin: 0; font-family: var(--font-heading); font-size: 28px; }
+.event-replay p { margin: 10px 0 0; }
+.event-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.event-buttons[hidden] { display: none; }
+.event-buttons button[aria-disabled="true"] { color: var(--ink-2); cursor: default; }
+.event-status { color: var(--ink-2); }
+.event-list { display: grid; gap: 4px; margin: 16px 0; padding: 0; list-style: none; }
+.event-list li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 8px; padding: 7px 10px; border-inline-start: 3px solid var(--color-divider); }
+.event-list li[aria-current="step"] { border-color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface)); }
+.event-list time { font-family: var(--font-mono); font-size: 0.84em; font-variant-numeric: tabular-nums; align-self: baseline; }
 /* screens: colours come from scripts/capture/render.py */
 .screen, .screen-window {
   --sc-bg: #e9e9ea; --sc-fg: #1d1f20; --sc-sel: #d4d4d7;

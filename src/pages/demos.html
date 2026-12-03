@@ -9,7 +9,7 @@ nav: demos
     <span class="hm-eyebrow">See it in action</span>
     <h1 id="demos-title" class="display hm-title">Real sessions, <span class="hm-title-2">recorded.</span></h1>
     <p class="hm-lede">Each recording was made by a <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> against a real OxidePM build in a fresh container. Select one to open it full size. The <a href="/assets/screens/manifest.json">manifest</a> lists each recording with the SHA-256 of its cast, the commit of the build and the time.</p>
-    <p class="hm-fine">All of them were recorded with {{prerelease_version}}, the newest pre-release (<code>oxidepm update --version {{prerelease_version}}</code>). The current stable release is {{release_version}}, which prints plainer output, and items marked 0.5.0 are not in it.</p>
+    <p class="hm-fine">The core version label is 0.5.0-rc.4, from a development build at <code>20ac3b67</code>. The current release is {{release_version}}. The signed pre-release is {{prerelease_version}} (<code>oxidepm update --version {{prerelease_version}}</code>).</p>
   </div>
 </section>
 
@@ -24,7 +24,7 @@ nav: demos
     <div class="demo-meta">
       <h2>The short tour <em>0.5.0</em></h2>
       <p>Start three apps, read their status, watch a worker crash and come back, then see an AI agent refused.</p>
-      <p class="demo-facts">Recorded with 0.5.0-rc.4 on 2026-12-01.</p>
+      <p class="demo-facts">From a 0.5.0-rc.4 development build, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
       <details class="demo-text"><summary>Read the final screen as text</summary><pre> 1  web     online  0  0.0%  19.9M      8s   50  cmd
  2  worker  online  0  0.5%  19.4M      8s   51  cmd
  3  digest  online  0  0.0%  19.2M      8s   49  cmd
@@ -61,6 +61,7 @@ $ oxidepm audit --security --actor ai:demo-agent --op stop
 stop protected app(s): web. A protected app is read-only for anything but a person web</pre></details>
     </div>
   </article>
+  {{event_replay}}
   <article class="demo-card" id="crash-restart">
     <figure class="hm-window demo-window" id="fig-crash-restart">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>oxidepm status</span><button type="button" class="hm-replay" data-replay="fig-crash-restart">Replay</button></div>
@@ -70,7 +71,7 @@ stop protected app(s): web. A protected app is read-only for anything but a pers
     <div class="demo-meta">
       <h2>A crash fixes itself <em>0.5.0</em></h2>
       <p>The worker fails on a job. OxidePM waits out the backoff, starts it again, and the log shows what happened.</p>
-      <p class="demo-facts">Recorded with 0.5.0-rc.4 on 2026-12-01.</p>
+      <p class="demo-facts">From a 0.5.0-rc.4 development build, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
       <details class="demo-text"><summary>Read the final screen as text</summary><pre>$ touch worker.job
 $ oxidepm status
 ID  NAME    STATUS   ↺   CPU  MEM  UPTIME  PID  MODE
@@ -99,7 +100,7 @@ $ oxidepm logs worker --lines 8
     <div class="demo-meta">
       <h2>An agent is refused <em>0.5.0</em></h2>
       <p>On its own socket an agent may read the logs, but its stop of a protected app is refused and audited.</p>
-      <p class="demo-facts">Recorded with 0.5.0-rc.4 on 2026-12-01.</p>
+      <p class="demo-facts">From a 0.5.0-rc.4 development build, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
       <details class="demo-text"><summary>Read the final screen as text</summary><pre>$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm logs web --lines 3
 │ [2026-12-01 02:14:45.061] Listening on http://127.0.0.1:8080
 │ [2026-12-01 02:14:45.207] 127.0.0.1 - - [01/Dec/2026 02:14:45] "GET / HTTP/1.1" 200 -
@@ -122,7 +123,7 @@ stop protected app(s): web. A protected app is read-only for anything but a pers
     <div class="demo-meta">
       <h2>Hold a start <em>0.5.0</em></h2>
       <p>A hold with a reason keeps the worker from being started until a person releases it.</p>
-      <p class="demo-facts">Recorded with 0.5.0-rc.4 on 2026-12-01.</p>
+      <p class="demo-facts">From a 0.5.0-rc.4 development build, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
       <details class="demo-text"><summary>Read the final screen as text</summary><pre>$ oxidepm hold worker --reason maintenance
 ✓ Hold set for worker
 
@@ -152,7 +153,7 @@ ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
     <div class="demo-meta">
       <h2>A Procfile becomes apps <em>0.5.0</em></h2>
       <p>Each Procfile entry becomes an app, grouped under one project, with PORT set.</p>
-      <p class="demo-facts">Recorded with 0.5.0-rc.4 on 2026-12-01.</p>
+      <p class="demo-facts">From a 0.5.0-rc.4 development build, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
       <details class="demo-text"><summary>Read the final screen as text</summary><pre>[apps.env]
 PORT = "3000"
 
@@ -198,7 +199,7 @@ PORT = "3200"</pre></details>
     <div class="demo-meta">
       <h2>What a job left behind <em>0.5.0</em></h2>
       <p>A batch job leaves a process behind. OxidePM finds it through the job&#x27;s recorded session, never by name.</p>
-      <p class="demo-facts">Recorded with 0.5.0-rc.4 on 2026-12-01.</p>
+      <p class="demo-facts">From a 0.5.0-rc.4 development build, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
       <details class="demo-text"><summary>Read the final screen as text</summary><pre>$ oxidepm start reap.toml
 ✓ Started batch (id: 1)
 
@@ -218,7 +219,7 @@ batch (id 1, group 38, session 38): PIDs [40]</pre></details>
     <div class="demo-meta">
       <h2>Status for people and scripts <em>0.5.0</em></h2>
       <p>The status table, then the same apps as JSON that a script or status bar can read.</p>
-      <p class="demo-facts">Recorded with 0.5.0-rc.4 on 2026-12-01.</p>
+      <p class="demo-facts">From a 0.5.0-rc.4 development build, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
       <details class="demo-text"><summary>Read the final screen as text</summary><pre>      "hold_until": null,
       "wait_reason": null,
       "health": {
@@ -264,7 +265,7 @@ batch (id 1, group 38, session 38): PIDs [40]</pre></details>
     <div class="demo-meta">
       <h2>First run <em>0.5.0</em></h2>
       <p>Check both programs and the daemon, start three apps from a config file, then ask the web app for a page.</p>
-      <p class="demo-facts">Recorded with 0.5.0-rc.4 on 2026-12-01.</p>
+      <p class="demo-facts">From a 0.5.0-rc.4 development build, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
       <details class="demo-text"><summary>Read the final screen as text</summary><pre>$ oxidepm --version
 oxidepm 0.5.0-rc.4
 
@@ -294,7 +295,7 @@ OxidePM demo is ready</pre></details>
     <div class="demo-meta">
       <h2>Live process view <em>0.5.0</em></h2>
       <p>The per-process view that refreshes every two seconds.</p>
-      <p class="demo-facts">Recorded with 0.5.0-rc.4 on 2026-12-01.</p>
+      <p class="demo-facts">From a 0.5.0-rc.4 development build, commit <code>20ac3b6</code>, recorded 2026-12-01.</p>
       <details class="demo-text"><summary>Read the final screen as text</summary><pre>oxidepm top — 3 processes (3 running)
 
 ID  NAME    STATUS    ↺   CPU    MEM  UPTIME  PID  MODE
@@ -314,7 +315,7 @@ Refreshing every 2s — Ctrl+C to exit</pre></details>
     <div class="demo-meta">
       <h2>The terminal dashboard <em>0.5.0</em></h2>
       <p>The ui-tui adapter: every app at a glance, a stop that asks first and is declined, then an app&#x27;s logs.</p>
-      <p class="demo-facts">Recorded with 0.5.0-rc.4 on 2026-12-01.</p>
+      <p class="demo-facts">From a 0.5.0-rc.4 development build, commit <code>20ac3b6</code>, recorded 2026-12-01. <code>ui-tui</code> bundle revision <code>bf036bb3</code>.</p>
       <details class="demo-text"><summary>Read the final screen as text</summary><pre> OxidePM Monitor   Processes  Details  Logs                                           3 apps  3 running
  ──────────────────────────────────────────────────────────────────────────────────────────────────────
   Logs - web
@@ -362,7 +363,7 @@ Refreshing every 2s — Ctrl+C to exit</pre></details>
     <div class="demo-meta">
       <h2>The dashboard in a small window <em>0.5.0</em></h2>
       <p>The same dashboard in a 64 by 22 terminal.</p>
-      <p class="demo-facts">Recorded with 0.5.0-rc.4 on 2026-12-01.</p>
+      <p class="demo-facts">From a 0.5.0-rc.4 development build, commit <code>20ac3b6</code>, recorded 2026-12-01. <code>ui-tui</code> bundle revision <code>bf036bb3</code>.</p>
       <details class="demo-text"><summary>Read the final screen as text</summary><pre> OxidePM Monitor   Processes  Details  Logs   3 apps  3 running
  ──────────────────────────────────────────────────────────────
   Logs - web
