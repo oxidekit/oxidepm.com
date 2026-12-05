@@ -95,6 +95,18 @@ class ProvenanceTests(unittest.TestCase):
 
 
 class ImageTests(unittest.TestCase):
+    def test_container_options_apply_to_recordings_and_the_python_probe(self):
+        labels = ["project=demo", "purpose=capture"]
+        name = "demo-capture-example"
+        options = ["--name", name, "--label", labels[0], "--label", labels[1]]
+        command = capture.docker_command(name, "base", Path("bin"), None, Path("out"),
+                                         "status", 104, 36, (1000, 1000), labels)
+        self.assertIn(" ".join(options), " ".join(command))
+        result = CompletedProcess([], 0, stdout="Python 3.14\n")
+        with patch("capture.subprocess.run", return_value=result) as docker:
+            self.assertEqual(capture.image_python("base", name, labels), "3.14")
+        self.assertIn(" ".join(options), " ".join(docker.call_args.args[0]))
+
     def test_tag_comes_from_the_dockerfile_hash(self):
         digest = hashlib.sha256((capture.HERE / "Dockerfile").read_bytes()).hexdigest()
         self.assertEqual(capture.image_tag(), f"oxidepm-capture-base:{digest[:8]}")

@@ -57,6 +57,8 @@ python3 scripts/capture/capture.py --bin-dir /path/to/bin --session hero --sessi
 `--session` selects one session and can be repeated. `--out` is where the demos are written
 (default `src/captures/rec/`) and `--screens-out` where the screens and the manifest go
 (default `src/captures/screens/`).
+Use `--container-prefix` to set the Docker container name prefix and `--label` to
+add a Docker label to each container. Repeat `--label` to add more than one.
 
 The runner records one container per session and writes the manifest entry as it goes.
 

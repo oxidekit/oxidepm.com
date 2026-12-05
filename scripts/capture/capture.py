@@ -119,8 +119,18 @@ def prepare_image():
     print(f"Prepared {tag}", flush=True)
 
 
-def image_python(tag):
-    output = subprocess.run(["docker", "run", "--rm", "--network", "none", tag, "python3", "--version"],
+def docker_run(name, labels):
+    command = ["docker", "run", "--rm"]
+    if name:
+        command += ["--name", name]
+    for label in labels:
+        command += ["--label", label]
+    return command
+
+
+def image_python(tag, name=None, labels=()):
+    command = docker_run(name, labels) + ["--network", "none", tag, "python3", "--version"]
+    output = subprocess.run(command,
                             stdout=subprocess.PIPE, text=True, check=True).stdout
     return output.strip().removeprefix("Python ")
 
@@ -181,12 +191,9 @@ def mount(source, destination, readonly=True):
     return ["--mount", f"type=bind,src={source},dst={destination}{suffix}"]
 
 
-def docker_command(name, image, binaries, bundle, output, session, width, height, owner):
+def docker_command(name, image, binaries, bundle, output, session, width, height, owner, labels=()):
     uid, gid = owner
-    command = [
-        "docker", "run", "--rm", "--init", "--name", name, "--interactive", "--tty",
-        "--network", "none",
-    ]
+    command = docker_run(name, labels) + ["--init", "--interactive", "--tty", "--network", "none"]
     command += mount(HERE, "/capture")
     command += mount(output, "/recordings", readonly=False)
     for binary in BINARIES:
@@ -461,6 +468,8 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "src/captures/rec")
     parser.add_argument("--screens-out", type=Path, default=ROOT / "src/captures/screens")
     parser.add_argument("--session", action="append", choices=SESSIONS, help="Repeat to select sessions")
+    parser.add_argument("--container-prefix", help="Prefix for Docker container names")
+    parser.add_argument("--label", action="append", default=[], help="Docker container label; repeat to add more")
     parser.add_argument("--catalog", action="store_true",
                         help="Add the casts already in --out to the manifest (no Docker, no binaries) and exit")
     parser.add_argument("--frames-only", action="store_true",
@@ -527,17 +536,18 @@ def main():
             }
             if session in TUI:
                 header["screen"] = "alternate"
-            name = f"oxidepm-capture-{uuid4().hex}"
+            name = f"{args.container_prefix or 'oxidepm-capture'}-{uuid4().hex}"
             cast = staging / f"{session}.cast"
             print(f"Recording {session}", flush=True)
-            command = docker_command(name, tag, binaries, bundle, staging, session, width, height, owner)
+            command = docker_command(name, tag, binaries, bundle, staging, session, width, height, owner, args.label)
             record(command, cast, header, name)
+            if image["python"] is None:
+                probe_name = f"{args.container_prefix}-{uuid4().hex}" if args.container_prefix else None
+                image["python"] = image_python(tag, probe_name, args.label)
             meta = read_meta(staging / f"{session}.meta")
             if session.startswith(SCREEN_PREFIX):
                 screen_id = session.removeprefix(SCREEN_PREFIX)
                 rows = screen_rows(SCREENS[screen_id], cast)
-                if image["python"] is None:
-                    image["python"] = image_python(tag)
                 top.update({key: meta.get(key) or top[key] for key in ("version", "daemon_version", "arch")})
                 captured_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
                 cast.replace(args.screens_out / f"{screen_id}.cast")
@@ -551,8 +561,6 @@ def main():
                 trace_metadata(staging, header)
             for asset in sorted(staging.iterdir()):
                 asset.replace(args.out / asset.name)
-            if image["python"] is None:
-                image["python"] = image_python(tag)
             top.update({key: meta.get(key) or top[key] for key in ("version", "daemon_version", "arch")})
             dropped = merge_manifest(args.screens_out / "manifest.json", top, dict(image), [],
                                      [recording_entry(session, args.out / f"{session}.cast")])
