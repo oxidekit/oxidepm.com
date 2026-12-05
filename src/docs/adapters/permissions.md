@@ -41,4 +41,4 @@ An update that asks for more than the installed version, in any field, shows wha
 
 ## Environment values in events
 
-Lifecycle events omit app commands, arguments, working directories, environments, hooks and log lines. Bounded host API log reads filter known literal environment values. See [Host API log reads](/docs/adapter-protocol/host-api/#logs-and-size). Live log delivery in 0.5.0-rc.4 requires a separate approved grant and explicit [app opt-in](/docs/adapter-protocol/events/#live-app-logs).
+Lifecycle events omit app commands, arguments, working directories, environments, hooks and log lines. Bounded host API log reads filter known literal environment values. See [Host API log reads](/docs/adapter-protocol/host-api/#logs-and-size). Live log delivery requires a separate approved grant and explicit [app opt-in](/docs/adapter-protocol/events/#live-app-logs).

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 369" role="img" aria-labelledby="title desc caption">
 <title id="title">Check the install and start the apps</title>
 <desc id="desc">$ oxidepm --version
-oxidepm 0.5.0-rc.4
+oxidepm 0.5.0
 
 $ oxidepmd --version
-oxidepmd 0.5.0-rc.4
+oxidepmd 0.5.0
 
 $ oxidepmd --check
 oxidepmd: state in /demo/oxidepm is usable
@@ -21,9 +21,9 @@ OxidePM demo is ready</desc>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
 <rect width="856" height="369" rx="8" fill="#1a2733"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm --version</text>
-<text x="12" y="40" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0-rc.4</text>
+<text x="12" y="40" fill="#e7e7ea" textLength="104" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepm 0.5.0</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --version</text>
-<text x="12" y="91" fill="#e7e7ea" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0-rc.4</text>
+<text x="12" y="91" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd 0.5.0</text>
 <text x="12" y="125" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepmd --check</text>
 <text x="12" y="142" fill="#e7e7ea" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">oxidepmd: state in /demo/oxidepm is usable</text>
 <text x="12" y="176" fill="#e7e7ea" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start oxidepm.config.toml</text>

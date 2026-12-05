@@ -1,8 +1,8 @@
-{"version": 2, "width": 80, "height": 24, "timestamp": 1796091130, "title": "A worker on hold", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68"}
-[0.752535, "o", "$ oxidepm hold worker --reason maintenance\r\n"]
-[0.757716, "o", "\u001b[32m✓\u001b[0m Hold set for worker\r\n"]
-[0.758217, "o", "\r\n"]
-[1.605978, "o", "$ oxidepm status\r\n"]
-[1.609911, "o", "\u001b[2mID\u001b[0m  \u001b[2mNAME\u001b[0m    \u001b[2mSTATUS\u001b[0m    \u001b[2m↺\u001b[0m   \u001b[2mCPU\u001b[0m  \u001b[2mMEM\u001b[0m  \u001b[2mUPTIME\u001b[0m  \u001b[2mPID\u001b[0m  \u001b[2mMODE\u001b[0m\r\n \u001b[2m1\u001b[0m  \u001b[1mweb\u001b[0m     \u001b[32m● online\u001b[0m  \u001b[2m0\u001b[0m  0.0%   0B      0s   \u001b[2m38\u001b[0m  \u001b[2mcmd\u001b[0m\r\n \u001b[2m2\u001b[0m  \u001b[1mworker\u001b[0m  \u001b[32m● online\u001b[0m  \u001b[2m0\u001b[0m  0.0%   0B      0s   \u001b[2m40\u001b[0m  \u001b[2mcmd\u001b[0m\r\n \u001b[2m3\u001b[0m  \u001b[1mdigest\u001b[0m  \u001b[32m● online\u001b[0m  \u001b[2m0\u001b[0m  0.0%   0B      0s   \u001b[2m39\u001b[0m  \u001b[2mcmd\u001b[0m\r\n"]
-[1.610507, "o", "\u001b[33mheld\u001b[0m     \u001b[1mworker\u001b[0m: maintenance\r\n"]
-[1.610934, "o", "\r\n"]
+{"version": 2, "width": 80, "height": 24, "timestamp": 1796496202, "title": "A worker on hold", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a"}
+[0.403355, "o", "$ oxidepm hold worker --reason maintenance\r\n"]
+[0.404509, "o", "\u001b[32m✓\u001b[0m Hold set for worker\r\n"]
+[0.404621, "o", "\r\n"]
+[1.24046, "o", "$ oxidepm status\r\n"]
+[1.241587, "o", "\u001b[2mID\u001b[0m  \u001b[2mNAME\u001b[0m    \u001b[2mSTATUS\u001b[0m    \u001b[2m↺\u001b[0m   \u001b[2mCPU\u001b[0m  \u001b[2mMEM\u001b[0m  \u001b[2mUPTIME\u001b[0m  \u001b[2mPID\u001b[0m  \u001b[2mMODE\u001b[0m\r\n \u001b[2m1\u001b[0m  \u001b[1mweb\u001b[0m     \u001b[32m● online\u001b[0m  \u001b[2m0\u001b[0m  0.0%   0B      0s   \u001b[2m38\u001b[0m  \u001b[2mcmd\u001b[0m\r\n \u001b[2m2\u001b[0m  \u001b[1mworker\u001b[0m  \u001b[32m● online\u001b[0m  \u001b[2m0\u001b[0m  0.0%   0B      0s   \u001b[2m40\u001b[0m  \u001b[2mcmd\u001b[0m\r\n \u001b[2m3\u001b[0m  \u001b[1mdigest\u001b[0m  \u001b[32m● online\u001b[0m  \u001b[2m0\u001b[0m  0.0%   0B      0s   \u001b[2m39\u001b[0m  \u001b[2mcmd\u001b[0m\r\n"]
+[1.241656, "o", "\u001b[33mheld\u001b[0m     \u001b[1mworker\u001b[0m: maintenance\r\n"]
+[1.241731, "o", "\r\n"]

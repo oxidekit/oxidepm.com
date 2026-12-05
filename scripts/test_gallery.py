@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build import ROOT, PRERELEASE_VERSION
+from build import ROOT
 
 
 class Gallery(unittest.TestCase):
@@ -30,8 +30,9 @@ class Gallery(unittest.TestCase):
         for cast in ("screens/tui-processes", "rec/tui", "screens/tui-narrow",
                      "screens/status-table", "screens/hold-status"):
             self.assertIn(f'href="/assets/{cast}.cast"', page)
-        for label in (f"{PRERELEASE_VERSION} development build", "new in 0.5.0",
-                      "20ac3b67", "bf036bb3", 'href="/demos/#top"', "Development preview",
-                      "Approvals stay in the terminal"):
+        for label in ("from oxidepm 0.5.0", "5cbb060e", "c251bfba", 'href="/demos/#top"',
+                      "serves the browser dashboard", "Approvals stay in the terminal"):
             self.assertIn(label, page)
+        for label in ("development build", "new in 0.5.0", "Development preview"):
+            self.assertNotIn(label, page)
         self.assertNotIn("<img", page)

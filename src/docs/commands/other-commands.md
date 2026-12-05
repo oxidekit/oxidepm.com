@@ -87,7 +87,7 @@ oxidepm web              # where it listens, and its access key (shown once)
 oxidepm web new-key      # replace the key
 ```
 
-The adapter serves a REST API and a WebSocket on `127.0.0.1:9615`. API endpoints other than `/api/health` require the `X-API-Key` header, even on loopback. The first start makes a random key in the adapter's `config.toml`. A browser WebSocket can send it through the `oxidepm-key.<key>` subprotocol alongside `oxidepm.v1`. The adapter validates `Host`. For writes and WebSocket upgrades, `Origin` must be absent or match the configured origin.
+The adapter serves a [browser dashboard](/ui/#browser), a REST API and a WebSocket on `127.0.0.1:9615` by default. API endpoints other than `/api/health` require the `X-API-Key` header, even on loopback. The first start makes a random key in the adapter's `config.toml`. A browser WebSocket can send it through the `oxidepm-key.<key>` subprotocol alongside `oxidepm.v1`. The adapter validates `Host`. For writes and WebSocket upgrades, `Origin` must be absent or match an allowed origin.
 
 With the default `lifecycle` grant, it shows every app and can restart or stop the ones that list `ui-web` under `adapters`. The daemon applies its policy to each request from `adapter:ui-web` and records it in the audit log. Use a TLS reverse proxy when exposing the service outside a trusted network.
 
@@ -109,7 +109,7 @@ With the default `lifecycle` grant, it shows every app and can restart or stop t
 
 Run `oxidepm adapter import --bundled ui-tui --enable` to add `oxidepm monit`. The terminal dashboard shows app state, CPU and memory, details and logs. It asks for `y` or `n` before stopping or restarting an app. The session needs a terminal for input and output and takes no arguments.
 
-The dashboard uses Ratatui 0.30. Building `ui-tui` from source requires Rust 1.88 or newer.
+The dashboard uses Ratatui 0.30. Building `ui-tui` from source requires Rust 1.94 or newer.
 
 ```sh
 oxidepm monit

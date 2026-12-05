@@ -18,18 +18,18 @@ class SiteCopy(unittest.TestCase):
         subprocess.run([sys.executable, build.ROOT / "scripts/build.py", "--out", cls.out],
                        check=True, capture_output=True, text=True)
 
-    def test_reload_descriptions_put_a_version_next_to_the_restart_claim(self):
+    def test_reload_descriptions_cover_rolling_reload(self):
         routes = ("index.html", "docs/commands/overview/index.html",
                   "docs/commands/start-stop-restart/index.html", "docs/getting-started/first-app/index.html",
                   "docs/configuration/restarts/index.html", "docs/compare/oxidepm-and-pm2/index.html")
         for route in routes:
             with self.subTest(route=route):
                 text = (self.out / route).read_text()
-                self.assertIn("0.4.0 and 0.5.0-rc.4", text)
+                self.assertIn("cluster instances one at a time", text)
                 self.assertNotRegex(text.lower(), r"zero[- ]downtime|uninterrupted service")
         notes = (self.out / "docs/configuration/restarts.md").read_text()
-        for detail in ("Development", "at least two running", "external router", "drain_cmd",
-                       "ready_cmd", "falls back to a restart"):
+        for detail in ("In 0.4.0", "In 0.5.0", "at least two running", "external router",
+                       "drain_cmd", "ready_cmd", "falls back to a restart"):
             self.assertIn(detail, notes)
 
     def test_security_summary_preserves_the_actual_boundary(self):
@@ -56,10 +56,14 @@ class SiteCopy(unittest.TestCase):
         for name in ("llms.txt", "llms-full.txt"):
             self.assertIn(phrase, (self.out / name).read_text())
 
-    def test_release_defaults_stay_on_the_intended_builds(self):
+    def test_release_defaults_to_the_current_final_version(self):
         page = (self.out / "index.html").read_text()
-        self.assertIn("Installs 0.4.0", page)
+        self.assertIn("Installs 0.5.0", page)
         self.assertIn("Linux (x86_64 and aarch64, glibc)", page)
+        self.assertIn("0.4.0 was the last macOS release", page)
+        for route in ("index.html", "demos/index.html", "docs/getting-started/upgrade/index.html", "llms-full.txt"):
+            with self.subTest(route=route):
+                self.assertNotIn("pre-release", (self.out / route).read_text())
         install_versions = set(re.findall(r"oxidepm update --version ([0-9.]+(?:-rc\.[0-9]+)?)",
                                           (self.out / "llms-full.txt").read_text()))
-        self.assertEqual(install_versions, {"0.4.0", "0.5.0-rc.4"})
+        self.assertEqual(install_versions, {"0.5.0"})

@@ -78,8 +78,7 @@ path: /
   <article class="hm-approval">
     <div>
       <h3>Ask a person to approve</h3>
-      <p>In <code>{{prerelease_version}}</code>, an agent can file certain requests in an approval inbox. You can approve or deny them at a terminal. Approval is single-use, expires and covers the recorded action.</p>
-      <p><a href="/docs/getting-started/upgrade/">Try the pre-release</a></p>
+      <p>Agents and adapters can file requests in the approval inbox. You can approve or deny them at a terminal. Approval is single-use, expires and covers the recorded action.</p>
     </div>
     {{window:approval-pending|pal=dark|class=hm-shot-approval}}
   </article>
@@ -98,7 +97,7 @@ path: /
         <li><b>Logs one key away</b><span>switch to an app's log and scroll back</span></li>
       </ul>
     </div>
-    <p class="hm-stage-note"><a href="/ui/">Explore the UI gallery</a> for more terminal views and the status of the embedded browser dashboard.</p>
+    <p class="hm-stage-note"><a href="/ui/">Explore the UI gallery</a> for more terminal views and browser dashboard instructions.</p>
   </div>
 </section>
 
@@ -108,19 +107,19 @@ path: /
   <h2 id="action-title" class="h-section hm-h2">Short recordings of real sessions.</h2>
   <div class="hm-player" data-player>
     <div class="hm-player-tabs" role="tablist" aria-label="Recordings">
-      <button type="button" role="tab" id="tab-crash" aria-controls="player-screen" aria-selected="true" data-rec="crash-restart" data-secs="6"><b>A crash fixes itself</b><span>The worker fails, backs off and resumes its queue. <em>0.5.0</em></span></button>
-      <button type="button" role="tab" id="tab-agent" aria-controls="player-screen" aria-selected="false" data-rec="agent-denied" data-secs="5"><b>An agent is refused</b><span>It can read the logs, but not stop a protected app. <em>0.5.0</em></span></button>
-      <button type="button" role="tab" id="tab-hold" aria-controls="player-screen" aria-selected="false" data-rec="hold-release" data-secs="5"><b>Hold a start</b><span>Park the worker with a reason, then release it. <em>0.5.0</em></span></button>
-      <button type="button" role="tab" id="tab-procfile" aria-controls="player-screen" aria-selected="false" data-rec="import-procfile" data-secs="4"><b>A Procfile becomes apps</b><span>One app per entry, grouped by project. <em>0.5.0</em></span></button>
-      <button type="button" role="tab" id="tab-reap" aria-controls="player-screen" aria-selected="false" data-rec="reap-list" data-secs="4"><b>What a job left behind</b><span>Processes a failed job left behind. <em>0.5.0</em></span></button>
+      <button type="button" role="tab" id="tab-crash" aria-controls="player-screen" aria-selected="true" data-rec="crash-restart" data-secs="6"><b>A crash fixes itself</b><span>The worker fails, backs off and resumes its queue.</span></button>
+      <button type="button" role="tab" id="tab-agent" aria-controls="player-screen" aria-selected="false" data-rec="agent-denied" data-secs="5"><b>An agent is refused</b><span>It can read the logs, but not stop a protected app.</span></button>
+      <button type="button" role="tab" id="tab-hold" aria-controls="player-screen" aria-selected="false" data-rec="hold-release" data-secs="5"><b>Hold a start</b><span>Park the worker with a reason, then release it.</span></button>
+      <button type="button" role="tab" id="tab-procfile" aria-controls="player-screen" aria-selected="false" data-rec="import-procfile" data-secs="4"><b>A Procfile becomes apps</b><span>One app per entry, grouped by project.</span></button>
+      <button type="button" role="tab" id="tab-reap" aria-controls="player-screen" aria-selected="false" data-rec="reap-list" data-secs="4"><b>What a job left behind</b><span>Processes a failed job left behind.</span></button>
     </div>
     <figure class="hm-window hm-player-screen" id="player-screen" role="tabpanel" aria-live="polite">
       <div class="hm-window-bar"><span class="hm-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-player-title>A crash fixes itself</span><button type="button" class="hm-replay" data-player-replay>Replay</button></div>
-      <div class="rec-scroll" tabindex="0" role="group" aria-label="Recording, scrolls sideways on a narrow screen"><img data-player-img="dark" src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="454" alt="Recording: a worker crashes, waits out its backoff and restarts" loading="lazy"></div>
+      <div class="rec-scroll" tabindex="0" role="group" aria-label="Recording, scrolls sideways on a narrow screen"><img data-player-img="dark" src="/assets/rec/crash-restart-dark-animated.svg" width="856" height="352" alt="Recording: a worker crashes, waits out its backoff and restarts" loading="lazy"></div>
       <p class="screen-hint" aria-hidden="true">Scrolls sideways</p>
     </figure>
   </div>
-  <p class="hm-player-foot">Recorded by a script against a real build in a fresh container, with {{recorded_version}}, the newest pre-release; install it to get the same output. Items marked 0.5.0 are not in {{release_version}}, the current release. <a href="/demos/">All 11 recordings</a></p>
+  <p class="hm-player-foot">Recorded with OxidePM {{recorded_version}} in fresh containers. <a href="/demos/">All 11 recordings</a></p>
 </section>
 
 <section class="wrap section" aria-labelledby="core-title">
@@ -147,13 +146,12 @@ path: /
   <span class="kicker">Limits</span>
   <div class="split">
     <div>
-      <h2 id="limits-title" class="h-section hm-h2" style="margin-bottom:16px">What it doesn't do.</h2>
-      <p class="muted" style="max-width:40ch;margin:0">You should know these before you install it.</p>
+      <h2 id="limits-title" class="h-section hm-h2" style="margin-bottom:16px">Before you install</h2>
     </div>
     <dl class="facts">
-      <div><dt>Platforms</dt><dd>OxidePM runs on Linux (x86_64 and aarch64, glibc).</dd></div>
-      <div><dt>Reload</dt><dd>In 0.4.0 and 0.5.0-rc.4, <code>reload</code> restarts the target. <a href="/docs/configuration/restarts/#reload">Reload behavior by version</a>.</dd></div>
-      <div><dt>Web dashboard</dt><dd>The signed <code>0.5.0-rc.4</code> web adapter serves REST and WebSocket APIs. The embedded dashboard is a <a href="/ui/#browser">development preview</a>.</dd></div>
+      <div><dt>Platforms</dt><dd>OxidePM runs on Linux (x86_64 and aarch64, glibc). 0.4.0 was the last macOS release.</dd></div>
+      <div><dt>Reload</dt><dd><code>reload</code> replaces cluster instances one at a time. Single apps fall back to a restart. <a href="/docs/configuration/restarts/#reload">Reload behavior by version</a>.</dd></div>
+      <div><dt>Web dashboard</dt><dd>The bundled <code>ui-web</code> adapter serves a <a href="/ui/#browser">browser dashboard</a>, a REST API and a WebSocket.</dd></div>
       <div><dt>File watching</dt><dd>The <a href="/docs/commands/other-commands/#file-watching">watch adapter</a> restarts opted-in apps when their files change.</dd></div>
       <div><dt>Sandbox</dt><dd>It limits the damage a buggy adapter can do. It does not fully contain a hostile one. That is why every adapter is hash-checked and shows what it asks for before you enable it. <a href="/security/#adapters">Details</a>.</dd></div>
       <div><dt>Same user</dt><dd>Code running as the daemon’s Linux user can reach the main socket and local state. Run agents under a separate UID for isolation, or use a container with access limited to the agent socket. <a href="/docs/ai-safety/agent-connections/">Agent connections</a>.</dd></div>

@@ -1,4 +1,4 @@
-{"version": 2, "width": 80, "height": 24, "timestamp": 1796091113, "title": "The log of a worker that crashed and restarted", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68"}
-[4.295573, "o", "$ oxidepm logs worker --lines 6\r\n"]
-[4.303811, "o", "\u001b[2m│\u001b[0m [2026-12-01 02:11:54.459] Worker ready for the first job\r\n\u001b[2m│\u001b[0m [2026-12-01 02:11:54.660] Job failed. Exiting with code 1.\r\n\u001b[2m│\u001b[0m [2026-12-01 02:11:57.711] Worker restarted. Resuming the queue.\r\n"]
-[4.30508, "o", "\r\n"]
+{"version": 2, "width": 80, "height": 24, "timestamp": 1796496190, "title": "The log of a worker that crashed and restarted", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a"}
+[3.548041, "o", "$ oxidepm logs worker --lines 6\r\n"]
+[3.550313, "o", "\u001b[2m│\u001b[0m [2026-12-05 18:43:10.679] Worker ready for the first job\r\n\u001b[2m│\u001b[0m [2026-12-05 18:43:10.779] Job failed. Exiting with code 1.\r\n\u001b[2m│\u001b[0m [2026-12-05 18:43:13.813] Worker restarted. Resuming the queue.\r\n"]
+[3.550581, "o", "\r\n"]

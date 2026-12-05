@@ -1,5 +1,7 @@
 `adapter import` verifies and installs an adapter. With `--enable`, it also asks you to approve the grant. Services start when enabled, and tools start when called.
 
+The recorded examples below show earlier adapter versions.
+
 ## List
 
 `oxidepm adapter list` shows installed adapters. `oxidepm adapter list --available` lists the offers from the [signed online catalogue](/security/#adapter-catalogue).
@@ -76,7 +78,7 @@ The update uses the bundle installed with the new release and follows the same v
 
 ## Import a self-built adapter
 
-An adapter archive is a gzip tarball containing `manifest.json` and the executable named in `exec`. To package a local build from the [adapter sources](https://github.com/oxidekit/oxidepm-adapters), keep the core checkout in `../oxidepm` so Cargo can find the shared crates. The `ui-tui` adapter needs Rust 1.88 or newer to build from source. To build and package `watch` for x86_64 Linux, run these commands from the adapters checkout.
+An adapter archive is a gzip tarball containing `manifest.json` and the executable named in `exec`. To package a local build from the [adapter sources](https://github.com/oxidekit/oxidepm-adapters), keep the core checkout in `../oxidepm` so Cargo can find the shared crates. Building the adapters requires Rust 1.94 or newer. To build and package `watch` for x86_64 Linux, run these commands from the adapters checkout.
 
 ```sh
 cargo build --release -p oxidepm-adapter-watch -p oxidepm-adapter-bundle

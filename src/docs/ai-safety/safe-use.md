@@ -55,4 +55,4 @@ The daemon checks [adapter commands](/docs/commands/overview/#provided-by-adapte
 
 ## The web API
 
-The `ui-web` adapter listens on `127.0.0.1` by default and requires an access key for its API, with an exception for `/api/health`. The default grant shows all apps and permits stops and restarts only for apps that list `ui-web` under `adapters`. Keep the access key private. The daemon applies the grant to requests from `adapter:ui-web` and [audits those requests](/docs/ai-safety/audit-log/). In 0.5.0-rc.4, decide core approval requests in the terminal with `oxidepm approvals`.
+The `ui-web` adapter listens on `127.0.0.1` by default and requires an access key for its API, with an exception for `/api/health`. The default grant shows all apps and permits stops and restarts only for apps that list `ui-web` under `adapters`. Keep the access key private. The daemon applies the grant to requests from `adapter:ui-web` and [audits those requests](/docs/ai-safety/audit-log/). Decide core approval requests in the terminal with `oxidepm approvals`.

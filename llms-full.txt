@@ -2,11 +2,11 @@
 
 > OxidePM is a process manager written in Rust for Linux, designed for humans and AI agents to operate infrastructure together. It starts apps, restarts them when they crash, keeps their logs and brings them back after a reboot. The language runtimes, notifications, the web API, the terminal dashboard and Prometheus metrics are adapters. Licensed under the Apache License 2.0.
 
-OxidePM supports Linux only (x86_64 and aarch64, glibc). OxidePM 0.4.0 bundles all 13 release adapters, and the install script enables only the four runtimes. Source: https://github.com/oxidekit/oxidepm.
+OxidePM supports Linux only (x86_64 and aarch64, glibc). OxidePM 0.5.0 bundles all 13 release adapters, and the install script enables only the four runtimes. Source: https://github.com/oxidekit/oxidepm.
 
 `oxidepm update` verifies the release signature before downloading the archive. Restart the daemon after the upgrade and run `oxidepm adapter update --all` to refresh installed bundled adapters.
 
-Discover adapters with `oxidepm adapter search watch` or `oxidepm adapter list --available`. Run `oxidepm adapter info watch` for details, `oxidepm adapter import watch --enable` to install from the signed catalogue, and `oxidepm adapter update watch` to update it. For offline installation, run `oxidepm adapter import --bundled watch --enable`. Review its permissions and confirm the grant at the prompt. If approval is deferred, use the printed `oxidepm adapter enable <name> --accept <fingerprint>` command after reviewing the grant. For a self-built adapter, import the archive with `oxidepm adapter import ./my-adapter.tar.gz --sha256 <digest> --enable`. Add `--allow-reserved-name` if it uses a reserved name. Building `ui-tui` from source requires Rust 1.88 or newer.
+Discover adapters with `oxidepm adapter search watch` or `oxidepm adapter list --available`. Run `oxidepm adapter info watch` for details, `oxidepm adapter import watch --enable` to install from the signed catalogue, and `oxidepm adapter update watch` to update it. For offline installation, run `oxidepm adapter import --bundled watch --enable`. Review its permissions and confirm the grant at the prompt. If approval is deferred, use the printed `oxidepm adapter enable <name> --accept <fingerprint>` command after reviewing the grant. For a self-built adapter, import the archive with `oxidepm adapter import ./my-adapter.tar.gz --sha256 <digest> --enable`. Add `--allow-reserved-name` if it uses a reserved name. Building `ui-tui` from source requires Rust 1.94 or newer.
 
 The agent socket applies daemon policy to agent requests. Code under the daemon's Linux UID can reach the main socket and local state. The adapter grant limits requests to the daemon, while Landlock and seccomp depend on the host. [Audit scope](https://oxidepm.com/security/#audit) · [Agent connections](https://oxidepm.com/docs/ai-safety/agent-connections/).
 
@@ -24,9 +24,9 @@ Source: https://oxidepm.com/docs/getting-started/install/
 
 ## Requirements
 
-- Linux only (x86_64 and aarch64, glibc).
+- Linux only (x86_64 and aarch64, glibc). 0.4.0 was the last macOS release.
 - Install the programs your apps need, such as Node.js, Python, Go or Rust.
-- Building OxidePM from source requires Rust 1.85 or newer. Building the `ui-tui` adapter from source requires Rust 1.88 or newer.
+- Building OxidePM or its adapters from source requires Rust 1.94 or newer.
 
 ## The install script
 
@@ -38,7 +38,7 @@ Install `minisign` before running the script to verify the release signature.
 curl -fsSL https://oxidepm.com/install.sh | sh
 ```
 
-The [install script](https://oxidepm.com/install.sh) uses `OXIDEPM_VERSION` to select a version or tag. It defaults to the latest published release.
+The [install script](https://oxidepm.com/install.sh) defaults to the latest release, 0.5.0. Set `OXIDEPM_VERSION` to select a version or tag.
 
 - Detects the platform with `uname` and downloads its archive and `checksums.txt` from GitHub.
 - When `minisign` is on `PATH`, verifies `checksums.txt.minisig` against the [release signing keys](https://oxidepm.com/security/#release-signing) and requires the trusted comment to match the release tag. Without `minisign`, the script reports that it skipped signature verification.
@@ -51,7 +51,7 @@ With `minisign` installed, the script allows a missing signature only when you e
 
 ## Other ways
 
-The [0.4.0 release](https://github.com/oxidekit/oxidepm/releases/tag/v0.4.0) has archives for these platforms:
+The [0.5.0 release](https://github.com/oxidekit/oxidepm/releases/tag/v0.5.0) has archives for these platforms:
 
 | Platform | Architecture | Archive |
 |---|---|---|
@@ -62,9 +62,9 @@ The [0.4.0 release](https://github.com/oxidekit/oxidepm/releases/tag/v0.4.0) has
 
 ```sh
 # x86_64
-sudo dpkg -i oxidepm_0.4.0_amd64.deb
+sudo dpkg -i oxidepm_0.5.0_amd64.deb
 # ARM64
-sudo dpkg -i oxidepm_0.4.0_arm64.deb
+sudo dpkg -i oxidepm_0.5.0_arm64.deb
 ```
 
 Run the runtime import below after installing manually.
@@ -73,7 +73,7 @@ For Arch Linux instructions, see the [OxidePM README](https://github.com/oxideki
 
 ## Verify a release download
 
-0.4.0-rc.4 is the first signed release. Download the exact archive or Debian package for your platform, `checksums.txt` and `checksums.txt.minisig` from the same release tag. The checksums also cover the standalone `oxidepm-adapter-<name>-<target>.tar.gz` archives published for each platform. Get the public key from the [release signing policy](https://oxidepm.com/security/#release-signing). For `v0.4.0`, use the current key below and require the command to succeed and print exactly `oxidepm release checksums tag=v0.4.0`.
+0.4.0-rc.4 is the first signed release. Download the exact archive or Debian package for your platform, `checksums.txt` and `checksums.txt.minisig` from the same release tag. The checksums also cover the standalone `oxidepm-adapter-<name>-<target>.tar.gz` archives published for each platform. Get the public key from the [release signing policy](https://oxidepm.com/security/#release-signing). For `v0.5.0`, use the current key below and require the command to succeed and print exactly `oxidepm release checksums tag=v0.5.0`.
 
 ```sh
 PUBLIC_KEY='RWQMeVEZKn2/BHzgJLldWbECE2BqKV4a0rmNXEzn5N0lxrSi/dDuFjHC'
@@ -115,7 +115,7 @@ For an offline install, run `oxidepm adapter import --bundled watch --enable`. R
 *Build*
 
 ```sh
-git clone --branch v0.4.0 https://github.com/oxidekit/oxidepm
+git clone --branch v0.5.0 https://github.com/oxidekit/oxidepm
 cd oxidepm
 cargo build --workspace --release
 ```
@@ -238,7 +238,7 @@ oxidepm delete api          # stop and remove it from the registry
 oxidepm kill                # stop the daemon and every app
 ```
 
-A selector is a name, an id, `all`, or `@tag`. A stopped app stays stopped and is not restarted by the daemon. In 0.4.0 and 0.5.0-rc.4, `reload` restarts the target. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload).
+A selector is a name, an id, `all`, or `@tag`. A stopped app stays stopped and is not restarted by the daemon. `reload` replaces cluster instances one at a time and falls back to a restart for single apps. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload).
 
 ---
 
@@ -309,10 +309,12 @@ Source: https://oxidepm.com/docs/getting-started/upgrade/
 
 ```sh
 oxidepm update                      # the latest release
-oxidepm update --version 0.4.0    # a specific version
+oxidepm update --version 0.5.0    # a specific version
 ```
 
-To try the 0.5.0 pre-release, run `oxidepm update --version 0.5.0-rc.4`. A plain `oxidepm update` and the install script stay on the latest final release, 0.4.0. See the [0.5.0-rc.4 release notes](https://github.com/oxidekit/oxidepm/releases/tag/v0.5.0-rc.4).
+`oxidepm update` and the install script default to [0.5.0](https://github.com/oxidekit/oxidepm/releases/tag/v0.5.0).
+
+OxidePM 0.5.0 requires Linux. 0.4.0 was the last macOS release. If pacman or dpkg owns your installation, upgrade through the package manager.
 
 Starting with 0.4.0-rc.4, `oxidepm update` authenticates the release before downloading the archive.
 
@@ -328,6 +330,8 @@ The update installs the release bundle with all 13 adapters alongside the execut
 ## Update bundled adapters
 
 Restart the daemon after `oxidepm update`, then run `oxidepm adapter update --all` to update the adapters you imported from the release bundle.
+
+This excerpt shows a `watch` update from an earlier release.
 
 *Excerpt from oxidepm adapter update --all*
 
@@ -587,11 +591,13 @@ Here the app was started with `max_restarts = 3` and `restart_delay = 200`. The 
 
 ## Reload
 
-In 0.4.0 and 0.5.0-rc.4, `oxidepm reload` is a restart. The process is stopped and started again.
+In 0.4.0, `oxidepm reload` stops and starts the target.
 
-### Development: rolling reload
+### Rolling reload
 
-The development branch can replace cluster instances one at a time. It needs at least two running instances to begin. For traffic continuity, an external router must finish draining traffic after `drain_cmd` and route traffic back only when the replacement is ready. Configure a health check for readiness and use `ready_cmd` to return the replacement to the router. A failed drain or readiness check stops the roll. A single app, a named instance or a cluster with no running instances falls back to a restart, which can interrupt service. See the [development README and its reference-router test](https://github.com/oxidekit/oxidepm/blob/854b077656a0fdd84e3032e931709c7710cf6419/README.md#reload).
+In 0.5.0, `oxidepm reload <cluster>` replaces cluster instances one at a time. It needs at least two running instances to begin. Configure `drain_cmd` to tell an external router to stop sending traffic to the old instance and wait for in-flight requests. Configure a health check for readiness and use `ready_cmd` to return the replacement to the router. A failed drain or readiness check stops the roll.
+
+A single app, a named instance or a cluster with no running instances falls back to a restart, which can interrupt service. A cluster with exactly one running instance returns a busy error. See the [reload example with a reference router](https://github.com/oxidekit/oxidepm/blob/v0.5.0/README.md#reload).
 
 ---
 
@@ -988,7 +994,7 @@ Source: https://oxidepm.com/docs/commands/overview/
 | `start <target> --check` | Run preflight using the `check` adapter before starting a single file or project. |
 | `stop <selector>` | Stop apps. |
 | `restart <selector>` | Hard restart apps. Also starts an app that is at rest. |
-| `reload <selector>` | Restarts the target in 0.4.0 and 0.5.0-rc.4. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload). |
+| `reload <selector>` | Replaces cluster instances one at a time and falls back to a restart for single apps. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload). |
 | `delete <selector>` | Stop apps and remove them from the registry. |
 | `status [--more\|--daemon]` | The status table. `--more` adds port, working directory and policy markers. `--daemon` shows the daemon itself. |
 | `show <name> [--reveal]` | One app in detail. `--reveal` also prints environment values and hook scripts. |
@@ -1142,7 +1148,7 @@ oxidepm delete api
 
 - `stop` stops the app. It stays stopped and is not restarted automatically. With several apps (`all`, a tag), dependents are stopped before their dependencies.
 - `restart` stops and starts the app again. It also starts an app that is at rest.
-- In 0.4.0 and 0.5.0-rc.4, `reload` restarts the target. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload).
+- `reload` replaces cluster instances one at a time and falls back to a restart for single apps. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload).
 - `delete` stops the app and removes it from the registry and the database.
 
 *Terminal output of oxidepm restart*
@@ -1565,7 +1571,7 @@ oxidepm web              # where it listens, and its access key (shown once)
 oxidepm web new-key      # replace the key
 ```
 
-The adapter serves a REST API and a WebSocket on `127.0.0.1:9615`. API endpoints other than `/api/health` require the `X-API-Key` header, even on loopback. The first start makes a random key in the adapter's `config.toml`. A browser WebSocket can send it through the `oxidepm-key.<key>` subprotocol alongside `oxidepm.v1`. The adapter validates `Host`. For writes and WebSocket upgrades, `Origin` must be absent or match the configured origin.
+The adapter serves a [browser dashboard](https://oxidepm.com/ui/#browser), a REST API and a WebSocket on `127.0.0.1:9615` by default. API endpoints other than `/api/health` require the `X-API-Key` header, even on loopback. The first start makes a random key in the adapter's `config.toml`. A browser WebSocket can send it through the `oxidepm-key.<key>` subprotocol alongside `oxidepm.v1`. The adapter validates `Host`. For writes and WebSocket upgrades, `Origin` must be absent or match an allowed origin.
 
 With the default `lifecycle` grant, it shows every app and can restart or stop the ones that list `ui-web` under `adapters`. The daemon applies its policy to each request from `adapter:ui-web` and records it in the audit log. Use a TLS reverse proxy when exposing the service outside a trusted network.
 
@@ -1587,7 +1593,7 @@ With the default `lifecycle` grant, it shows every app and can restart or stop t
 
 Run `oxidepm adapter import --bundled ui-tui --enable` to add `oxidepm monit`. The terminal dashboard shows app state, CPU and memory, details and logs. It asks for `y` or `n` before stopping or restarting an app. The session needs a terminal for input and output and takes no arguments.
 
-The dashboard uses Ratatui 0.30. Building `ui-tui` from source requires Rust 1.88 or newer.
+The dashboard uses Ratatui 0.30. Building `ui-tui` from source requires Rust 1.94 or newer.
 
 ```sh
 oxidepm monit
@@ -1653,6 +1659,8 @@ Install an adapter from the signed catalogue, the release bundle or an archive y
 Source: https://oxidepm.com/docs/adapters/import-and-enable/
 
 `adapter import` verifies and installs an adapter. With `--enable`, it also asks you to approve the grant. Services start when enabled, and tools start when called.
+
+The recorded examples below show earlier adapter versions.
 
 ## List
 
@@ -1766,7 +1774,7 @@ If you answer yes:
 
 ```text
 Enable watch with this grant? [y/N] yes
-✓ Enabled watch 0.4.0 (level lifecycle, scope opted-in)
+✓ Enabled watch 0.5.0 (level lifecycle, scope opted-in)
   Enforced by the OS on this machine: network, fs_write, fs_read, spawn
 ```
 
@@ -1787,7 +1795,7 @@ The update uses the bundle installed with the new release and follows the same v
 
 ## Import a self-built adapter
 
-An adapter archive is a gzip tarball containing `manifest.json` and the executable named in `exec`. To package a local build from the [adapter sources](https://github.com/oxidekit/oxidepm-adapters), keep the core checkout in `../oxidepm` so Cargo can find the shared crates. The `ui-tui` adapter needs Rust 1.88 or newer to build from source. To build and package `watch` for x86_64 Linux, run these commands from the adapters checkout.
+An adapter archive is a gzip tarball containing `manifest.json` and the executable named in `exec`. To package a local build from the [adapter sources](https://github.com/oxidekit/oxidepm-adapters), keep the core checkout in `../oxidepm` so Cargo can find the shared crates. Building the adapters requires Rust 1.94 or newer. To build and package `watch` for x86_64 Linux, run these commands from the adapters checkout.
 
 ```sh
 cargo build --release -p oxidepm-adapter-watch -p oxidepm-adapter-bundle
@@ -1796,10 +1804,10 @@ target/release/oxidepm-adapter-bundle --out target/watch-bundle \
   watch:target/release/oxidepm-watch
 ```
 
-Use the filename and digest from your build's `target/watch-bundle/SHA256SUMS`. This example uses an archive built from the 0.4.0 sources.
+Use the filename and digest from your build's `target/watch-bundle/SHA256SUMS`. This example uses an archive built from the 0.5.0 sources.
 
 ```sh
-oxidepm adapter import ./target/watch-bundle/watch-0.4.0.tar.gz --sha256 <digest> --allow-reserved-name --enable
+oxidepm adapter import ./target/watch-bundle/watch-0.5.0.tar.gz --sha256 <digest> --allow-reserved-name --enable
 ```
 
 The bundle builder requires a catalogue URL. A pinned import reads the file or HTTPS URL you pass it. Add `--allow-reserved-name` only if the adapter uses a reserved name, such as `watch` or `notifier`. A pinned archive appears as `pinned by you` with `No signature` in the preview.
@@ -1894,7 +1902,7 @@ An update that asks for more than the installed version, in any field, shows wha
 
 ## Environment values in events
 
-Lifecycle events omit app commands, arguments, working directories, environments, hooks and log lines. Bounded host API log reads filter known literal environment values. See [Host API log reads](https://oxidepm.com/docs/adapter-protocol/host-api/#logs-and-size). Live log delivery in 0.5.0-rc.4 requires a separate approved grant and explicit [app opt-in](https://oxidepm.com/docs/adapter-protocol/events/#live-app-logs).
+Lifecycle events omit app commands, arguments, working directories, environments, hooks and log lines. Bounded host API log reads filter known literal environment values. See [Host API log reads](https://oxidepm.com/docs/adapter-protocol/host-api/#logs-and-size). Live log delivery requires a separate approved grant and explicit [app opt-in](https://oxidepm.com/docs/adapter-protocol/events/#live-app-logs).
 
 ---
 
@@ -2362,7 +2370,7 @@ Request records omit environment values, hook and probe scripts, raw arguments, 
 
 ## Written before it runs
 
-A non-human actor's caution or dangerous request is written to disk before it runs. If the log cannot be written (the directory is a file, the disk is full, the writer is stuck), the request is refused with `E_AUDIT_UNAVAILABLE` and nothing happens. Reads and ordinary human stops can continue while audit is degraded, and lost lines are counted. In 0.5.0-rc.4, [approval decisions and claims](https://github.com/oxidekit/oxidepm/blob/v0.5.0-rc.4/docs/APPROVALS.md) require an acknowledged audit write before the daemon changes state. `oxidepm status --daemon` shows `audit log: ok` or `degraded`, how many lines were lost, and what is wrong.
+A non-human actor's caution or dangerous request is written to disk before it runs. If the log cannot be written (the directory is a file, the disk is full, the writer is stuck), the request is refused with `E_AUDIT_UNAVAILABLE` and nothing happens. Reads and ordinary human stops can continue while audit is degraded, and lost lines are counted. [Approval decisions and claims](https://github.com/oxidekit/oxidepm/blob/v0.5.0/docs/APPROVALS.md) require an acknowledged audit write before the daemon changes state. `oxidepm status --daemon` shows `audit log: ok` or `degraded`, how many lines were lost, and what is wrong.
 
 ## Read it
 
@@ -2459,7 +2467,7 @@ The daemon checks [adapter commands](https://oxidepm.com/docs/commands/overview/
 
 ## The web API
 
-The `ui-web` adapter listens on `127.0.0.1` by default and requires an access key for its API, with an exception for `/api/health`. The default grant shows all apps and permits stops and restarts only for apps that list `ui-web` under `adapters`. Keep the access key private. The daemon applies the grant to requests from `adapter:ui-web` and [audits those requests](https://oxidepm.com/docs/ai-safety/audit-log/). In 0.5.0-rc.4, decide core approval requests in the terminal with `oxidepm approvals`.
+The `ui-web` adapter listens on `127.0.0.1` by default and requires an access key for its API, with an exception for `/api/health`. The default grant shows all apps and permits stops and restarts only for apps that list `ui-web` under `adapters`. Keep the access key private. The daemon applies the grant to requests from `adapter:ui-web` and [audits those requests](https://oxidepm.com/docs/ai-safety/audit-log/). Decide core approval requests in the terminal with `oxidepm approvals`.
 
 ---
 
@@ -2576,8 +2584,8 @@ The daemon speaks first. The adapter stays silent until it receives `initialize`
 *initialize and its reply*
 
 ```text
-daemon:  {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocols":[1],"host":{"name":"oxidepmd","version":"0.4.0"},"adapter":{"name":"notifier","version":"0.4.0"},"kind":"service","grant":{"level":"read","scope":"all"},"paths":{"state":"/home/u/.oxidepm/adapters/state/notifier"},"limits":{"max_line":262144,"max_in_flight":32,"event_queue":1024}}}
-adapter: {"jsonrpc":"2.0","id":1,"result":{"protocol":1,"name":"notifier","version":"0.4.0"}}
+daemon:  {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocols":[1],"host":{"name":"oxidepmd","version":"0.5.0"},"adapter":{"name":"notifier","version":"0.5.0"},"kind":"service","grant":{"level":"read","scope":"all"},"paths":{"state":"/home/u/.oxidepm/adapters/state/notifier"},"limits":{"max_line":262144,"max_in_flight":32,"event_queue":1024}}}
+adapter: {"jsonrpc":"2.0","id":1,"result":{"protocol":1,"name":"notifier","version":"0.5.0"}}
 daemon:  {"jsonrpc":"2.0","method":"initialized","params":{}}
 ```
 
@@ -2669,7 +2677,7 @@ Changes require an unprotected app. With an `opted-in` grant, changes also requi
 
 ## Logs and size
 
-`logs` returned to adapters and AI actors use a maximum of 10 000 lines and 1 MiB, keeping the newest lines. The daemon filters exact matches of known app environment values. In 0.5.0-rc.4 the filter covers qualifying value lines of at least six UTF-8 bytes. Output may still contain secrets the filter cannot match. An answer that would not fit in a frame returns `E_REQUEST_TOO_LARGE`.
+`logs` returned to adapters and AI actors use a maximum of 10 000 lines and 1 MiB, keeping the newest lines. The daemon filters exact matches of known app environment values, including qualifying value lines of at least six UTF-8 bytes. Output may still contain secrets the filter cannot match. An answer that would not fit in a frame returns `E_REQUEST_TOO_LARGE`.
 
 ## Rates
 
@@ -2693,7 +2701,7 @@ Lifecycle and adapter events, opt-in live logs, and delivery limits.
 
 Source: https://oxidepm.com/docs/adapter-protocol/events/
 
-Events go to a running `service` under its accepted grant. The lifecycle and adapter families are available in 0.4.0. The 0.5.0-rc.4 protocol also documents approval events and separately granted live app logs.
+Events go to a running `service` under its accepted grant. The lifecycle and adapter families are available in 0.4.0. In 0.5.0, services can also receive approval events and separately granted live app logs.
 
 ## lifecycle
 
@@ -2719,7 +2727,7 @@ Something happened to an adapter: `started`, `exited`, `killed` or `failed`. It 
 
 ## Live app logs
 
-In 0.5.0-rc.4, a running service can receive new stdout and stderr from an app after the operator accepts its `log` grant and explicitly enables `log_stream` for that adapter in the app configuration. This opt-in is required even when the adapter's host scope is `all`. The daemon requires an audit record for the grant before delivery. The filter removes known literal environment values, so the output remains potentially sensitive. See [the tagged protocol for log and approval events](https://github.com/oxidekit/oxidepm/blob/v0.5.0-rc.4/docs/ADAPTER-PROTOCOL.md#live-app-logs).
+A running service can receive new stdout and stderr from an app after the operator accepts its `log` grant and explicitly enables `log_stream` for that adapter in the app configuration. This opt-in is required even when the adapter's host scope is `all`. The daemon requires an audit record for the grant before delivery. The filter removes known literal environment values, so the output remains potentially sensitive. See [the tagged protocol for log and approval events](https://github.com/oxidekit/oxidepm/blob/v0.5.0/docs/ADAPTER-PROTOCOL.md#live-app-logs).
 
 ## Delivery
 
@@ -2844,7 +2852,7 @@ notifier.tar.gz
 {
   "schema": 1,
   "name": "exporter-prometheus",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "kind": "service",
   "summary": "Prometheus metrics for the apps OxidePM manages.",
   "description": "Serves /metrics in the Prometheus text format on 127.0.0.1:9616. On each scrape it asks the daemon for the status of the apps (read access only) and never touches them. It listens on loopback unless its config.toml says otherwise, and any other address needs an access key in that file. If the daemon cannot be reached the answer is HTTP 503 and oxidepm_up 0.",
@@ -2922,7 +2930,7 @@ PM2 manages Node.js applications and can also start other scripts or programs. O
 
 PM2's Node.js cluster mode lets workers share a listening port. It can replace workers during a reload, waits for listening or a configured readiness signal, and can fall back to a regular restart on timeout. Graceful shutdown depends on the app handling its shutdown signal and draining work. [PM2 cluster mode](https://pm2.keymetrics.io/docs/usage/cluster-mode/) · [PM2 graceful start and shutdown](https://pm2.keymetrics.io/docs/usage/signals-clean-restart/)
 
-In OxidePM 0.4.0 and 0.5.0-rc.4, `reload` restarts the selected apps. OxidePM cluster instances can each receive a separate port. The [reload guide](https://oxidepm.com/docs/configuration/restarts/#reload) covers the development branch's rolling reload, its external router and readiness requirements, and the restart fallback.
+OxidePM 0.5.0 replaces cluster instances one at a time on `reload`. Each instance can receive a separate port. The [reload guide](https://oxidepm.com/docs/configuration/restarts/#reload) covers the external router, readiness and restart fallback.
 
 ## Configuration and operation
 

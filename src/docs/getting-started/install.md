@@ -1,8 +1,8 @@
 ## Requirements
 
-- Linux only (x86_64 and aarch64, glibc).
+- Linux only (x86_64 and aarch64, glibc). 0.4.0 was the last macOS release.
 - Install the programs your apps need, such as Node.js, Python, Go or Rust.
-- Building OxidePM from source requires Rust 1.85 or newer. Building the `ui-tui` adapter from source requires Rust 1.88 or newer.
+- Building OxidePM or its adapters from source requires Rust 1.94 or newer.
 
 ## The install script
 
@@ -12,7 +12,7 @@ Install `minisign` before running the script to verify the release signature.
 {{install_command}}
 ```
 
-The [install script](/install.sh) uses `OXIDEPM_VERSION` to select a version or tag. It defaults to the latest published release.
+The [install script](/install.sh) defaults to the latest release, {{release_version}}. Set `OXIDEPM_VERSION` to select a version or tag.
 
 - Detects the platform with `uname` and downloads its archive and `checksums.txt` from GitHub.
 - When `minisign` is on `PATH`, verifies `checksums.txt.minisig` against the [release signing keys](/security/#release-signing) and requires the trusted comment to match the release tag. Without `minisign`, the script reports that it skipped signature verification.

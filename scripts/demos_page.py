@@ -171,6 +171,7 @@ RECS = [
 def main():
     import build
 
+    screens.PUBLISHED_PRERELEASE = build.PRERELEASE_VERSION
     manifest = screens.load_manifest(site)
     cards = []
     for name, title, blurb, bar, wide in RECS:
@@ -208,10 +209,7 @@ def main():
         commit = manifest["binaries"]["core_commit"][:8]
         recorded_line = f"The core version label is {recorded}, from a development build at <code>{commit}</code>."
     else:
-        recorded_line = f"The core version label is {recorded}. The recording captions give the build revisions."
-    install_line = ("The current release is {{release_version}}. "
-                    "The signed pre-release is {{prerelease_version}} "
-                    "(<code>oxidepm update --version {{prerelease_version}}</code>).")
+        recorded_line = f"Recorded with OxidePM {recorded}. The captions give the build revisions."
 
     page = f'''title: See OxidePM run: terminal recordings of real sessions
 description: Recordings of real OxidePM sessions on Linux: start apps, JSON status, crash and restart, Procfile import, holds, an AI agent refused, job cleanup, dashboards.
@@ -224,7 +222,7 @@ nav: demos
     <span class="hm-eyebrow">See it in action</span>
     <h1 id="demos-title" class="display hm-title">Real sessions, <span class="hm-title-2">recorded.</span></h1>
     <p class="hm-lede">Each recording was made by a <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh">script</a> against a real OxidePM build in a fresh container. Select one to open it full size. The <a href="/assets/screens/manifest.json">manifest</a> lists each recording with the SHA-256 of its cast, the commit of the build and the time.</p>
-    <p class="hm-fine">{recorded_line} {install_line}</p>
+    <p class="hm-fine">{recorded_line}</p>
   </div>
 </section>
 

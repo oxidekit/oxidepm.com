@@ -39,7 +39,7 @@ class Replay(unittest.TestCase):
         expected = ["start", "online", "crash", "backoff", "restart", "recovered", "agent_denied"]
         self.assertEqual([kind for kind, _ in build.demos_page.replay_events(TRACE)], expected)
         self.assertEqual([offset for _, offset in build.demos_page.replay_events(TRACE)],
-                         [0, 4163, 12401, 12419, 15402, 16483, 32701])
+                         [0, 4109, 12274, 12294, 15276, 16335, 32462])
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "trace.json"
             data = json.loads(TRACE.read_text())
@@ -51,7 +51,7 @@ class Replay(unittest.TestCase):
             self.assertIn("&lt;b&gt;&amp; &quot;Started&quot;&lt;/b&gt;", page)
             self.assertNotIn("fixture-only-metadata", page)
             self.assertNotIn("untrusted caption", page)
-            self.assertNotIn("2026-12-01", page)
+            self.assertNotIn(data["events"][0]["observed_at"][:10], page)
 
     def test_build_includes_a_readable_sequence_next_to_the_recording(self):
         with tempfile.TemporaryDirectory() as directory:

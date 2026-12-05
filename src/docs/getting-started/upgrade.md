@@ -5,7 +5,9 @@ oxidepm update                      # the latest release
 oxidepm update --version {{release_version}}    # a specific version
 ```
 
-To try the 0.5.0 pre-release, run `oxidepm update --version {{prerelease_version}}`. A plain `oxidepm update` and the install script stay on the latest final release, {{release_version}}. See the [{{prerelease_version}} release notes]({{release_url_prerelease}}).
+`oxidepm update` and the install script default to [{{release_version}}]({{release_url}}).{{prerelease_upgrade}}
+
+OxidePM {{release_version}} requires Linux. 0.4.0 was the last macOS release. If pacman or dpkg owns your installation, upgrade through the package manager.
 
 Starting with 0.4.0-rc.4, `oxidepm update` authenticates the release before downloading the archive.
 
@@ -21,6 +23,8 @@ The update installs the release bundle with all 13 adapters alongside the execut
 ## Update bundled adapters
 
 Restart the daemon after `oxidepm update`, then run `oxidepm adapter update --all` to update the adapters you imported from the release bundle.
+
+This excerpt shows a `watch` update from an earlier release.
 
 ```term cap="adapter-update" wrap="yes" label="Excerpt from oxidepm adapter update --all"
 ```

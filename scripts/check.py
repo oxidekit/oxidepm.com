@@ -317,14 +317,16 @@ def check(out):
 
 def install_commands(out):
     """Check pinned install commands across generated HTML and text."""
-    allowed = {build.RELEASE_VERSION, build.PRERELEASE_VERSION}
+    allowed = [build.RELEASE_VERSION]
+    if build.PRERELEASE_VERSION:
+        allowed.append(build.PRERELEASE_VERSION)
     found = []
     for path in built_files(out):
         if path.suffix not in (".html", ".md", ".txt"):
             continue
         for version in re.findall(r"update --version\s+(?:<[^>]*>)*v?([0-9][0-9A-Za-z.-]*)", build.read(path)):
             if version not in allowed:
-                found.append(f"{path.relative_to(out)}: install: 'update --version {version}' names a version that is neither {build.RELEASE_VERSION} nor {build.PRERELEASE_VERSION}")
+                found.append(f"{path.relative_to(out)}: install: 'update --version {version}' names an unsupported version (allowed: {', '.join(allowed)})")
     return found
 
 

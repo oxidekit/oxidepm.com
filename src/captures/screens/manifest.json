@@ -2,19 +2,18 @@
   "schema": 1,
   "generated_by": "scripts/capture/capture.py",
   "binaries": {
-    "version": "oxidepm 0.5.0-rc.4",
-    "development_build": true,
-    "daemon_version": "oxidepmd 0.5.0-rc.4",
-    "core_commit": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-    "core_branch": "cli-look",
+    "version": "oxidepm 0.5.0",
+    "daemon_version": "oxidepmd 0.5.0",
+    "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+    "core_branch": "prod",
     "arch": "x86_64",
     "sha256": {
-      "oxidepm": "7c98910955bf4cba92c3d00d741a11dcf77020795a1c2f5900a8882a3cedc6d0",
-      "oxidepmd": "b57bbbad3bf9e3890b21b8f2fa41e2c174cc907904d0708c44b5786ed5a31ada",
-      "oxidepm-sandbox": "171b2c309dba027c62d9a1aa0c38b2d2aebd535a8f726b2448fd121cfafa376d"
+      "oxidepm": "e834788fc6481795d7a0163bc9d7019f036333f993b5ef3fba30fbc2a9de53d9",
+      "oxidepmd": "4e697235868b01d3e39711adc143ed8b3fda4cb765ac9f9dce835d8ff50fdcf4",
+      "oxidepm-sandbox": "c6ae152f519d3f0cb34cab899711ba60982fcc822ad3f939027672a1e3d48226"
     },
-    "tui_bundle_sha256": "fcad884e0413eae8aeb152aeb1cbc873b5b7eda5972a185adb2b450245b94f83",
-    "tui_adapter_commit": "bf036bb330b4a12f0a4c0780093233ffa50da083"
+    "tui_bundle_sha256": "b4181db7bdc985514802105bf516d4e07ca7f814880c357d64388cda38c0bd6a",
+    "tui_adapter_commit": "c251bfba74bf5cea967b3d061cf838e10ac8fcb7"
   },
   "image": {
     "tag": "oxidepm-capture-base:cd43d50b",
@@ -34,7 +33,7 @@
       "rows": 27,
       "since": "0.5.0",
       "frame": "last",
-      "captured_at": "2026-12-01T02:13:21Z",
+      "captured_at": "2026-12-05T18:43:22Z",
       "script": "scripts/capture/session.sh",
       "kind": "generated"
     },
@@ -49,7 +48,7 @@
       "rows": 11,
       "since": "0.5.0",
       "frame": "last",
-      "captured_at": "2026-12-01T02:12:06Z",
+      "captured_at": "2026-12-05T18:43:18Z",
       "script": "scripts/capture/session.sh",
       "kind": "generated"
     },
@@ -64,7 +63,7 @@
       "rows": 5,
       "since": "0.4.0",
       "frame": "last",
-      "captured_at": "2026-12-01T02:11:59Z",
+      "captured_at": "2026-12-05T18:43:14Z",
       "script": "scripts/capture/session.sh",
       "kind": "generated"
     },
@@ -80,7 +79,7 @@
       "rows": 10,
       "since": "0.4.0",
       "frame": "last",
-      "captured_at": "2026-12-01T02:53:04Z",
+      "captured_at": "2026-12-05T18:43:17Z",
       "script": "scripts/capture/session.sh",
       "kind": "generated"
     },
@@ -96,7 +95,7 @@
       "rows": 10,
       "since": "0.5.0",
       "frame": "last",
-      "captured_at": "2026-12-01T02:12:13Z",
+      "captured_at": "2026-12-05T18:43:24Z",
       "script": "scripts/capture/session.sh",
       "kind": "generated"
     },
@@ -111,7 +110,7 @@
       "rows": 6,
       "since": "0.5.0",
       "frame": "last",
-      "captured_at": "2026-12-01T02:11:52Z",
+      "captured_at": "2026-12-05T18:43:10Z",
       "script": "scripts/capture/session.sh",
       "kind": "generated"
     },
@@ -126,16 +125,16 @@
       "rows": 6,
       "since": "0.5.0",
       "frame": "last",
-      "captured_at": "2026-12-01T02:11:45Z",
+      "captured_at": "2026-12-05T18:43:08Z",
       "script": "scripts/capture/session.sh",
       "kind": "generated"
     },
     {
       "session": "tui",
       "cast": "../rec/tui.cast",
-      "cast_sha256": "49339cd8332430a65a4b9e69d34f5d3a1ee4e261116f5551317748c5f3e597f5",
+      "cast_sha256": "5fb0e0f4baa1019ab526ee3c64ceb1b51600e0994191886cf20d50d1b5257014",
       "since": "0.5.0",
-      "captured_at": "2026-12-01T02:15:03Z",
+      "captured_at": "2026-12-05T18:42:55Z",
       "script": "scripts/capture/session.sh",
       "id": "tui-logs",
       "shown": [
@@ -162,7 +161,7 @@
       "frame": {
         "contains": "Stop 'web'?"
       },
-      "captured_at": "2026-12-01T02:17:31Z",
+      "captured_at": "2026-12-05T18:43:31Z",
       "script": "scripts/capture/session.sh",
       "kind": "generated",
       "tag": "ui-tui adapter"
@@ -180,7 +179,7 @@
       "frame": {
         "contains": "Stop 'web'?"
       },
-      "captured_at": "2026-12-01T02:17:15Z",
+      "captured_at": "2026-12-05T18:43:28Z",
       "script": "scripts/capture/session.sh",
       "kind": "generated",
       "tag": "ui-tui adapter"
@@ -191,10 +190,10 @@
       "id": "agent-denied",
       "session": "agent-denied",
       "cast": "../rec/agent-denied.cast",
-      "cast_sha256": "bb3e58c6113ce050ef4eb6b0405d1f1d6153287256fa1cf712f68e8bb32ac4df",
+      "cast_sha256": "e9affc306b147290a78d36c8937d1f4450533e4f5218c82ee29a79f55ff36686",
       "since": "0.5.0",
-      "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-      "captured_at": "2026-12-01T02:14:44Z",
+      "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "captured_at": "2026-12-05T18:42:45Z",
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     },
@@ -202,10 +201,10 @@
       "id": "crash-restart",
       "session": "crash-restart",
       "cast": "../rec/crash-restart.cast",
-      "cast_sha256": "bb0c927e73b3d4c4b2eebfde985533918faa7faed3a44a14651d697ea0009c49",
+      "cast_sha256": "2e94ff3ecbe0760f3351535ad6c5111e950b40247613c1caf95d58a20780530e",
       "since": "0.5.0",
-      "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-      "captured_at": "2026-12-01T02:14:29Z",
+      "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "captured_at": "2026-12-05T18:42:34Z",
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     },
@@ -213,10 +212,10 @@
       "id": "hero",
       "session": "hero",
       "cast": "../rec/hero.cast",
-      "cast_sha256": "5b9a92ddbc072ffbbd2dccae60861645aac5199ad9d4eab9a580d2f63eba532c",
+      "cast_sha256": "8909eb349147972f011baea85892ee1b59d9aee25c79b0fb60d530f6bceb5dd5",
       "since": "0.5.0",
-      "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-      "captured_at": "2026-12-01T02:13:24Z",
+      "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "captured_at": "2026-12-05T18:41:37Z",
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     },
@@ -224,10 +223,10 @@
       "id": "hold-release",
       "session": "hold-release",
       "cast": "../rec/hold-release.cast",
-      "cast_sha256": "e63c6faa5b66722f9a295ce16b3e86148b3ac54f10cfb5072ce1aa30eb2d0f25",
+      "cast_sha256": "95474c8e8e1f1ba216838e0a362a5d3ee6d1da92753eb60b6448ef746e42e249",
       "since": "0.5.0",
-      "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-      "captured_at": "2026-12-01T02:14:38Z",
+      "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "captured_at": "2026-12-05T18:42:41Z",
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     },
@@ -235,10 +234,10 @@
       "id": "import-procfile",
       "session": "import-procfile",
       "cast": "../rec/import-procfile.cast",
-      "cast_sha256": "c172b21bb5afca89a368564be273f999740fc305f1dde1946ee82738ae05e816",
+      "cast_sha256": "98a16ba4c1187021789d9ed041ba55e3f63a8240f8959167f7e836c9bead5f7e",
       "since": "0.5.0",
-      "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-      "captured_at": "2026-12-01T02:14:35Z",
+      "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "captured_at": "2026-12-05T18:42:39Z",
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     },
@@ -246,10 +245,10 @@
       "id": "install-start",
       "session": "install-start",
       "cast": "../rec/install-start.cast",
-      "cast_sha256": "0653644eb48cf664c5805c9ff18eff4a10c25ba72cfae619ccf1606684a1d3e8",
+      "cast_sha256": "bc5797fd4b9181e83e3ce24d4298aa9513d9b0802f250a809885c0588848b592",
       "since": "0.5.0",
-      "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-      "captured_at": "2026-12-01T02:14:19Z",
+      "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "captured_at": "2026-12-05T18:42:27Z",
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     },
@@ -257,10 +256,10 @@
       "id": "reap-list",
       "session": "reap-list",
       "cast": "../rec/reap-list.cast",
-      "cast_sha256": "1f0c300295279bf0c56eec7005d0f68afa8074f05dec1825031cd70f6965ee11",
+      "cast_sha256": "7ea035454a30cecbac82d644397b6f7c43402b04c7130e5494a2dcf2db0c77cf",
       "since": "0.5.0",
-      "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-      "captured_at": "2026-12-01T02:14:50Z",
+      "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "captured_at": "2026-12-05T18:42:48Z",
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     },
@@ -268,10 +267,10 @@
       "id": "status",
       "session": "status",
       "cast": "../rec/status.cast",
-      "cast_sha256": "dd31befdeaf81bdbc9a7a633ef087e9e822668c0c581e19c829fb2a5d3f69ba2",
+      "cast_sha256": "d2f7bc1211adecb67e4288a8d2ede8cb2861736aa7792454e7e768849f1ce2aa",
       "since": "0.5.0",
-      "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-      "captured_at": "2026-12-01T02:14:26Z",
+      "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "captured_at": "2026-12-05T18:42:31Z",
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     },
@@ -279,10 +278,10 @@
       "id": "top",
       "session": "top",
       "cast": "../rec/top.cast",
-      "cast_sha256": "1ef6a895da89310c708c4a1cf638e1a5f1ead4be5fe91028e78546b6e0fd253e",
+      "cast_sha256": "310a57bcc66237c1cdd4e6f6ef66936b3260d8541b37046abc5aa17142e0b0c8",
       "since": "0.5.0",
-      "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-      "captured_at": "2026-12-01T02:14:57Z",
+      "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "captured_at": "2026-12-05T18:42:50Z",
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     },
@@ -290,10 +289,10 @@
       "id": "tui",
       "session": "tui",
       "cast": "../rec/tui.cast",
-      "cast_sha256": "49339cd8332430a65a4b9e69d34f5d3a1ee4e261116f5551317748c5f3e597f5",
+      "cast_sha256": "5fb0e0f4baa1019ab526ee3c64ceb1b51600e0994191886cf20d50d1b5257014",
       "since": "0.5.0",
-      "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-      "captured_at": "2026-12-01T02:15:03Z",
+      "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "captured_at": "2026-12-05T18:42:55Z",
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     },
@@ -301,10 +300,10 @@
       "id": "tui-narrow",
       "session": "tui-narrow",
       "cast": "../rec/tui-narrow.cast",
-      "cast_sha256": "7459a826b42a17082df041aac83c2e982d55091e153ef0044a534897835061f9",
+      "cast_sha256": "87e9240b157b2d70cc830269e48b4b1c637951d43cae49e3285c4a69b0441c8e",
       "since": "0.5.0",
-      "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68",
-      "captured_at": "2026-12-01T02:15:16Z",
+      "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "captured_at": "2026-12-05T18:43:00Z",
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     }

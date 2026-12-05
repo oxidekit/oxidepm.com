@@ -6,7 +6,7 @@ PM2 manages Node.js applications and can also start other scripts or programs. O
 
 PM2's Node.js cluster mode lets workers share a listening port. It can replace workers during a reload, waits for listening or a configured readiness signal, and can fall back to a regular restart on timeout. Graceful shutdown depends on the app handling its shutdown signal and draining work. [PM2 cluster mode](https://pm2.keymetrics.io/docs/usage/cluster-mode/) · [PM2 graceful start and shutdown](https://pm2.keymetrics.io/docs/usage/signals-clean-restart/)
 
-In OxidePM 0.4.0 and 0.5.0-rc.4, `reload` restarts the selected apps. OxidePM cluster instances can each receive a separate port. The [reload guide](/docs/configuration/restarts/#reload) covers the development branch's rolling reload, its external router and readiness requirements, and the restart fallback.
+OxidePM 0.5.0 replaces cluster instances one at a time on `reload`. Each instance can receive a separate port. The [reload guide](/docs/configuration/restarts/#reload) covers the external router, readiness and restart fallback.
 
 ## Configuration and operation
 

@@ -5,7 +5,7 @@ nav: security
 ---
 <main id="main" class="wrap page-top">
   <h1 class="display display-page" style="max-width:14ch">Security and AI safety</h1>
-  <p style="font-size:19px;line-height:1.55;max-width:58ch;margin:24px 0 0" class="muted">Find the keys used to verify OxidePM releases. The policy, audit and sandbox sections describe 0.4.0 and 0.5.0-rc.4 on Linux (x86_64 and aarch64, glibc).</p>
+  <p style="font-size:19px;line-height:1.55;max-width:58ch;margin:24px 0 0" class="muted">Find the keys used to verify OxidePM releases. The policy, audit and sandbox sections describe OxidePM {{release_version}} on Linux (x86_64 and aarch64, glibc).</p>
 
 
   <nav class="sec-nav" aria-label="On this page">
@@ -113,7 +113,7 @@ ai_control = true    # AI actors may stop, restart and reload it</code></pre>
         <h2 id="h-prot" class="h-block" style="margin-bottom:16px">Protected apps and dry runs</h2>
         <p class="max-52">Mark an app <code>protected</code> and an AI actor can’t stop, restart or reload it, whatever <code>ai_control</code> says. It can still read status and logs. A human actor can change the markers with <code>oxidepm policy set</code> while the app runs. Crash recovery still runs.</p>
         <p class="max-52 muted">Most commands that change something accept <code>--dry-run</code>. The daemon runs the policy as for the real request and answers with a plan. The <code>init</code>, <code>git-start</code>, <code>deploy</code> and <code>diff</code> commands use their adapters to preview changes through a running daemon. See <a href="/docs/commands/dry-run/">Dry runs</a> for which commands accept the flag.</p>
-        <p class="max-52">The <a href="https://github.com/oxidekit/oxidepm/blob/v0.5.0-rc.4/docs/APPROVALS.md">0.5.0-rc.4 approval inbox</a> accepts scoped, single-use requests that expire. The default daemon checks a main-socket human actor and a terminal before it accepts a decision. These checks establish properties of the local connection and terminal. Keep untrusted code outside the daemon’s Linux UID.</p>
+        <p class="max-52">The <a href="https://github.com/oxidekit/oxidepm/blob/v0.5.0/docs/APPROVALS.md">approval inbox</a> accepts scoped, single-use requests that expire. The default daemon checks a main-socket human actor and a terminal before it accepts a decision. These checks establish properties of the local connection and terminal. Keep untrusted code outside the daemon’s Linux UID.</p>
       </div>
       <figure class="blueprint term">
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>

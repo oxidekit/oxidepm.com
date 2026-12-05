@@ -1,7 +1,7 @@
-{"version": 2, "width": 104, "height": 36, "timestamp": 1796091290, "title": "List recorded job survivors", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "20ac3b67c37df0022072de8f435bcca6f061ef68"}
-[3.667664, "o", "$ oxidepm start reap.toml\r\n"]
-[3.683542, "o", "\u001b[32m✓\u001b[0m Started batch (id: 1)\r\n\r\nStarted 1 apps\r\n"]
-[3.685208, "o", "\r\n"]
-[4.829626, "o", "$ oxidepm reap --list batch\r\n"]
-[4.834405, "o", "Reaper method: pgid/session scan\r\nbatch (id 1, group 38, session 38): PIDs [40]\r\n"]
-[4.834939, "o", "\r\n"]
+{"version": 2, "width": 104, "height": 36, "timestamp": 1796496168, "title": "List recorded job survivors", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a"}
+[0.274844, "o", "$ oxidepm start reap.toml\r\n"]
+[0.281436, "o", "\u001b[32m✓\u001b[0m Started batch (id: 1)\r\n\r\nStarted 1 apps\r\n"]
+[0.281684, "o", "\r\n"]
+[1.361215, "o", "$ oxidepm reap --list batch\r\n"]
+[1.362131, "o", "Reaper method: pgid/session scan\r\nbatch (id 1, group 39, session 39): PIDs [41]\r\n"]
+[1.362279, "o", "\r\n"]

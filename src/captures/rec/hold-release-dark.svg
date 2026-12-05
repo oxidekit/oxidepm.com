@@ -5,9 +5,9 @@
 
 $ oxidepm status
 ID  NAME    STATUS  ↺   CPU  MEM  UPTIME  PID  MODE
- 1  web     online  0  0.0%   0B      0s   39  cmd
+ 1  web     online  0  0.0%   0B      0s   38  cmd
  2  worker  online  0  0.0%   0B      0s   40  cmd
- 3  digest  online  0  0.0%   0B      0s   38  cmd
+ 3  digest  online  0  0.0%   0B      0s   39  cmd
 held     worker: maintenance
 
 $ oxidepm release worker
@@ -15,9 +15,9 @@ $ oxidepm release worker
 
 $ oxidepm status
 ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
- 1  web     online  0  0.0%  20.0M      2s   39  cmd
- 2  worker  online  0  0.0%  19.3M      2s   40  cmd
- 3  digest  online  0  0.0%  19.2M      2s   38  cmd</desc>
+ 1  web     online  0  0.0%  19.9M      2s   38  cmd
+ 2  worker  online  0  0.0%  19.5M      2s   40  cmd
+ 3  digest  online  0  0.0%  19.4M      2s   39  cmd</desc>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
 <rect width="856" height="369" rx="8" fill="#1a2733"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="336" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm hold worker --reason maintenance</text>
@@ -25,17 +25,17 @@ ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
 <text x="20" y="40" fill="#e7e7ea" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Hold set for worker</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
 <text x="12" y="91" fill="#e7e7ea" textLength="408" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU  MEM  UPTIME  PID  MODE</text>
-<text x="12" y="108" fill="#e7e7ea" textLength="400" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%   0B      0s   39  cmd</text>
+<text x="12" y="108" fill="#e7e7ea" textLength="400" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%   0B      0s   38  cmd</text>
 <text x="12" y="125" fill="#e7e7ea" textLength="400" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.0%   0B      0s   40  cmd</text>
-<text x="12" y="142" fill="#e7e7ea" textLength="400" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%   0B      0s   38  cmd</text>
+<text x="12" y="142" fill="#e7e7ea" textLength="400" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%   0B      0s   39  cmd</text>
 <text x="12" y="159" fill="#e7e7ea" textLength="224" lengthAdjust="spacingAndGlyphs" xml:space="preserve">held     worker: maintenance</text>
 <text x="12" y="193" fill="#e7e7ea" textLength="192" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm release worker</text>
 <text x="12" y="210" fill="#91d2ad" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
 <text x="20" y="210" fill="#e7e7ea" textLength="192" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Hold cleared for worker</text>
 <text x="12" y="244" fill="#e7e7ea" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm status</text>
 <text x="12" y="261" fill="#e7e7ea" textLength="424" lengthAdjust="spacingAndGlyphs" xml:space="preserve">ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE</text>
-<text x="12" y="278" fill="#e7e7ea" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  20.0M      2s   39  cmd</text>
-<text x="12" y="295" fill="#e7e7ea" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.0%  19.3M      2s   40  cmd</text>
-<text x="12" y="312" fill="#e7e7ea" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.2M      2s   38  cmd</text>
+<text x="12" y="278" fill="#e7e7ea" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 1  web     online  0  0.0%  19.9M      2s   38  cmd</text>
+<text x="12" y="295" fill="#e7e7ea" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 2  worker  online  0  0.0%  19.5M      2s   40  cmd</text>
+<text x="12" y="312" fill="#e7e7ea" textLength="416" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 3  digest  online  0  0.0%  19.4M      2s   39  cmd</text>
 <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="356" fill="#e7e7ea">Recorded from a real run · Session script</text></a>
 </svg>

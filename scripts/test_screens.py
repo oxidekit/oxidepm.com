@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import screens  # noqa: E402
@@ -194,11 +195,16 @@ class InstallCommandTests(unittest.TestCase):
 
     def test_named_versions_pass(self):
         import build
-        for version in (build.RELEASE_VERSION, build.PRERELEASE_VERSION):
-            self.assertEqual(self.found(f"<code>oxidepm update --version {version}</code>"), [])
+        self.assertEqual(self.found(f"<code>oxidepm update --version {build.RELEASE_VERSION}</code>"), [])
+        with patch.object(build, "PRERELEASE_VERSION", "0.6.0-rc.1"):
+            self.assertEqual(self.found("<code>oxidepm update --version 0.6.0-rc.1</code>"), [])
 
     def test_an_unpublished_version_fails(self):
-        self.assertEqual(len(self.found("<code>oxidepm update --version 0.5.0-rc.9</code>")), 1)
+        import build
+        with patch.object(build, "PRERELEASE_VERSION", None):
+            found = self.found("<code>oxidepm update --version 0.6.0-rc.1</code>")
+        self.assertEqual(len(found), 1)
+        self.assertIn(f"(allowed: {build.RELEASE_VERSION})", found[0])
 
 
 class TrimTests(unittest.TestCase):

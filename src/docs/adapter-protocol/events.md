@@ -1,4 +1,4 @@
-Events go to a running `service` under its accepted grant. The lifecycle and adapter families are available in 0.4.0. The 0.5.0-rc.4 protocol also documents approval events and separately granted live app logs.
+Events go to a running `service` under its accepted grant. The lifecycle and adapter families are available in 0.4.0. In 0.5.0, services can also receive approval events and separately granted live app logs.
 
 ## lifecycle
 
@@ -22,7 +22,7 @@ Something happened to an adapter: `started`, `exited`, `killed` or `failed`. It 
 
 ## Live app logs
 
-In 0.5.0-rc.4, a running service can receive new stdout and stderr from an app after the operator accepts its `log` grant and explicitly enables `log_stream` for that adapter in the app configuration. This opt-in is required even when the adapter's host scope is `all`. The daemon requires an audit record for the grant before delivery. The filter removes known literal environment values, so the output remains potentially sensitive. See [the tagged protocol for log and approval events](https://github.com/oxidekit/oxidepm/blob/v0.5.0-rc.4/docs/ADAPTER-PROTOCOL.md#live-app-logs).
+A running service can receive new stdout and stderr from an app after the operator accepts its `log` grant and explicitly enables `log_stream` for that adapter in the app configuration. This opt-in is required even when the adapter's host scope is `all`. The daemon requires an audit record for the grant before delivery. The filter removes known literal environment values, so the output remains potentially sensitive. See [the tagged protocol for log and approval events](https://github.com/oxidekit/oxidepm/blob/v0.5.0/docs/ADAPTER-PROTOCOL.md#live-app-logs).
 
 ## Delivery
 

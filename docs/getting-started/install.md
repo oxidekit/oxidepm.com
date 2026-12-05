@@ -6,9 +6,9 @@ Source: https://oxidepm.com/docs/getting-started/install/
 
 ## Requirements
 
-- Linux only (x86_64 and aarch64, glibc).
+- Linux only (x86_64 and aarch64, glibc). 0.4.0 was the last macOS release.
 - Install the programs your apps need, such as Node.js, Python, Go or Rust.
-- Building OxidePM from source requires Rust 1.85 or newer. Building the `ui-tui` adapter from source requires Rust 1.88 or newer.
+- Building OxidePM or its adapters from source requires Rust 1.94 or newer.
 
 ## The install script
 
@@ -20,7 +20,7 @@ Install `minisign` before running the script to verify the release signature.
 curl -fsSL https://oxidepm.com/install.sh | sh
 ```
 
-The [install script](https://oxidepm.com/install.sh) uses `OXIDEPM_VERSION` to select a version or tag. It defaults to the latest published release.
+The [install script](https://oxidepm.com/install.sh) defaults to the latest release, 0.5.0. Set `OXIDEPM_VERSION` to select a version or tag.
 
 - Detects the platform with `uname` and downloads its archive and `checksums.txt` from GitHub.
 - When `minisign` is on `PATH`, verifies `checksums.txt.minisig` against the [release signing keys](https://oxidepm.com/security/#release-signing) and requires the trusted comment to match the release tag. Without `minisign`, the script reports that it skipped signature verification.
@@ -33,7 +33,7 @@ With `minisign` installed, the script allows a missing signature only when you e
 
 ## Other ways
 
-The [0.4.0 release](https://github.com/oxidekit/oxidepm/releases/tag/v0.4.0) has archives for these platforms:
+The [0.5.0 release](https://github.com/oxidekit/oxidepm/releases/tag/v0.5.0) has archives for these platforms:
 
 | Platform | Architecture | Archive |
 |---|---|---|
@@ -44,9 +44,9 @@ The [0.4.0 release](https://github.com/oxidekit/oxidepm/releases/tag/v0.4.0) has
 
 ```sh
 # x86_64
-sudo dpkg -i oxidepm_0.4.0_amd64.deb
+sudo dpkg -i oxidepm_0.5.0_amd64.deb
 # ARM64
-sudo dpkg -i oxidepm_0.4.0_arm64.deb
+sudo dpkg -i oxidepm_0.5.0_arm64.deb
 ```
 
 Run the runtime import below after installing manually.
@@ -55,7 +55,7 @@ For Arch Linux instructions, see the [OxidePM README](https://github.com/oxideki
 
 ## Verify a release download
 
-0.4.0-rc.4 is the first signed release. Download the exact archive or Debian package for your platform, `checksums.txt` and `checksums.txt.minisig` from the same release tag. The checksums also cover the standalone `oxidepm-adapter-<name>-<target>.tar.gz` archives published for each platform. Get the public key from the [release signing policy](https://oxidepm.com/security/#release-signing). For `v0.4.0`, use the current key below and require the command to succeed and print exactly `oxidepm release checksums tag=v0.4.0`.
+0.4.0-rc.4 is the first signed release. Download the exact archive or Debian package for your platform, `checksums.txt` and `checksums.txt.minisig` from the same release tag. The checksums also cover the standalone `oxidepm-adapter-<name>-<target>.tar.gz` archives published for each platform. Get the public key from the [release signing policy](https://oxidepm.com/security/#release-signing). For `v0.5.0`, use the current key below and require the command to succeed and print exactly `oxidepm release checksums tag=v0.5.0`.
 
 ```sh
 PUBLIC_KEY='RWQMeVEZKn2/BHzgJLldWbECE2BqKV4a0rmNXEzn5N0lxrSi/dDuFjHC'
@@ -97,7 +97,7 @@ For an offline install, run `oxidepm adapter import --bundled watch --enable`. R
 *Build*
 
 ```sh
-git clone --branch v0.4.0 https://github.com/oxidekit/oxidepm
+git clone --branch v0.5.0 https://github.com/oxidekit/oxidepm
 cd oxidepm
 cargo build --workspace --release
 ```

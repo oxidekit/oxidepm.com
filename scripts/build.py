@@ -39,9 +39,9 @@ TAGLINE = ("OxidePM is a process manager written in Rust for Linux, designed for
            "to operate infrastructure together.")
 REPO = "https://github.com/oxidekit/oxidepm"
 ASSET_VERSIONS = {}
-RELEASE_VERSION = "0.4.0"
-# the newest pre-release that is published: the only pre-release the pages tell readers to install
-PRERELEASE_VERSION = "0.5.0-rc.4"
+RELEASE_VERSION = "0.5.0"
+# Set this only when a newer pre-release is published.
+PRERELEASE_VERSION = None
 INSTALL_COMMAND = f"curl -fsSL {SITE}/install.sh | sh"
 AI_CRAWLERS = [
     "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot",
@@ -705,7 +705,7 @@ def llms_files(nav, flat, adapters):
         "Review its permissions and confirm the grant at the prompt. If approval is deferred, use the printed "
         "`oxidepm adapter enable <name> --accept <fingerprint>` command after reviewing the grant. "
         "For a self-built adapter, import the archive with `oxidepm adapter import ./my-adapter.tar.gz --sha256 <digest> --enable`. "
-        "Add `--allow-reserved-name` if it uses a reserved name. Building `ui-tui` from source requires Rust 1.88 or newer.", "",
+        "Add `--allow-reserved-name` if it uses a reserved name. Building `ui-tui` from source requires Rust 1.94 or newer.", "",
         "The agent socket applies daemon policy to agent requests. Code under the daemon's Linux UID "
         "can reach the main socket and local state. The adapter grant limits requests to the daemon, "
         "while Landlock and seccomp depend on the host. "
@@ -802,10 +802,15 @@ def docs_shell(nav, current_path, label, inner, toc_html):
 
 def build_docs(site):
     nav, flat = load_docs()
+    prerelease_upgrade = ""
+    if PRERELEASE_VERSION:
+        prerelease_upgrade = (
+            f"\n\nTo try the [signed pre-release]({REPO}/releases/tag/v{PRERELEASE_VERSION}), "
+            f"run `oxidepm update --version {PRERELEASE_VERSION}`."
+        )
     versions = {
         "release_version": RELEASE_VERSION,
-        "prerelease_version": PRERELEASE_VERSION,
-        "release_url_prerelease": REPO + "/releases/tag/v" + PRERELEASE_VERSION,
+        "prerelease_upgrade": prerelease_upgrade,
         "deb_version": RELEASE_VERSION.replace("-", "."),
         "release_url": REPO + "/releases/tag/v" + RELEASE_VERSION,
         "install_command": INSTALL_COMMAND,
@@ -952,7 +957,6 @@ def main(argv=None):
         "count_later": str(counts["later"]),
         "count_text": "%d adapters" % counts["all"],
         "release_version": RELEASE_VERSION,
-        "prerelease_version": PRERELEASE_VERSION,
         "recorded_version": manifest["binaries"]["version"].split()[-1],
         "install_command": INSTALL_COMMAND,
     }

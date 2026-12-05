@@ -12,7 +12,7 @@ Source: https://oxidepm.com/docs/commands/overview/
 | `start <target> --check` | Run preflight using the `check` adapter before starting a single file or project. |
 | `stop <selector>` | Stop apps. |
 | `restart <selector>` | Hard restart apps. Also starts an app that is at rest. |
-| `reload <selector>` | Restarts the target in 0.4.0 and 0.5.0-rc.4. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload). |
+| `reload <selector>` | Replaces cluster instances one at a time and falls back to a restart for single apps. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload). |
 | `delete <selector>` | Stop apps and remove them from the registry. |
 | `status [--more\|--daemon]` | The status table. `--more` adds port, working directory and policy markers. `--daemon` shows the daemon itself. |
 | `show <name> [--reveal]` | One app in detail. `--reveal` also prints environment values and hook scripts. |
