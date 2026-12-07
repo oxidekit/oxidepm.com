@@ -1,0 +1,27 @@
+[[apps]]
+name = "db"
+mode = "cmd"
+script = "sleep"
+args = ["100000"]
+protected = true
+
+[[apps]]
+name = "api"
+mode = "cmd"
+script = "python3"
+args = ["-m", "http.server", "18080", "--bind", "127.0.0.1"]
+depends_on = ["db"]
+ai_control = true
+
+[apps.health_check]
+http_url = "http://127.0.0.1:18080/"
+start_period_secs = 2
+interval_secs = 2
+
+[[apps]]
+name = "web"
+mode = "cmd"
+script = "sleep"
+args = ["100000"]
+depends_on = ["api"]
+ai_control = true

@@ -1,0 +1,6 @@
+[[apps]]
+name = "api"
+mode = "cmd"
+script = "sleep"
+args = ["100000"]
+depends_on = ["db"]

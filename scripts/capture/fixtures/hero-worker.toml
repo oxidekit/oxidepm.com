@@ -1,0 +1,7 @@
+[[apps]]
+name = "worker"
+mode = "cmd"
+binary = "/usr/bin/python3"
+args = ["/capture/fixtures/app.py", "worker"]
+restart = "on-crash"
+restart_delay = 200

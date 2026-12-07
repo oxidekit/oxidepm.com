@@ -1,0 +1,13 @@
+[[apps]]
+name = "a"
+mode = "cmd"
+script = "sleep"
+args = ["10"]
+depends_on = ["b"]
+
+[[apps]]
+name = "b"
+mode = "cmd"
+script = "sleep"
+args = ["10"]
+depends_on = ["a"]

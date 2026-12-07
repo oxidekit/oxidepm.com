@@ -138,14 +138,30 @@ def colorize(line):
         t = re.sub(r"(?<= )(online)(?= )", r'<span class="t-hi">\1</span>', t)
         t = re.sub(r"(?<= )(errored|unhealthy)(?= )", r'<span class="t-ox">\1</span>', t)
         t = re.sub(r"(?<= )(stopped|starting|waiting|backoff|stopping|building)(?= )", r'<span class="t-dim">\1</span>', t)
+    else:
+        t = re.sub(r"^(\s*\d+\s+\S+\s+)(online)(?=\s|$)", r'\1<span class="t-hi">\2</span>', t)
+        t = re.sub(r"^(\s*\d+\s+\S+\s+)(errored|unhealthy)(?=\s|$)", r'\1<span class="t-ox">\2</span>', t)
+        t = re.sub(r"^(\s*\d+\s+\S+\s+)(stopped|starting|waiting|backoff|stopping|building)(?=\s|$)", r'\1<span class="t-dim">\2</span>', t)
     return t
 
 
-def capture(name):
+def capture_manifest_ids():
+    manifest = screens.load_manifest(ROOT)
+    return {entry.get("id") for entry in manifest.get("captures", [])}
+
+
+def read_capture(name):
+    cap_id = f"cap:{name}"
+    if cap_id not in capture_manifest_ids():
+        raise SystemExit("capture missing from manifest: %s" % cap_id)
     path = SRC / "captures" / (name + ".txt")
     if not path.exists():
         raise SystemExit("missing capture: %s" % name)
-    return "\n".join(colorize(l) for l in read(path).rstrip("\n").split("\n"))
+    return read(path)
+
+
+def capture(name):
+    return "\n".join(colorize(l) for l in read_capture(name).rstrip("\n").split("\n"))
 
 
 def resolve_captures(text):
@@ -154,7 +170,7 @@ def resolve_captures(text):
 
 def captures_used(text):
     """The capture files that a source shows: one per {{cap:..}} placeholder and one per cap
-    option of a terminal block."""
+    option of a terminal block, plus the manifest when any capture is used."""
     names = re.findall(r"\{\{cap:([a-z0-9-]+)\}\}", text)
     for line in text.split("\n"):
         m = re.match(r"^```(\S*)\s*(.*)$", line)
@@ -162,7 +178,10 @@ def captures_used(text):
             opts = dict(re.findall(r'(\w+)="([^"]*)"', m.group(2)))
             if opts.get("cap"):
                 names.append(opts["cap"])
-    return [SRC / "captures" / (name + ".txt") for name in dict.fromkeys(names)]
+    used = [SRC / "captures" / (name + ".txt") for name in dict.fromkeys(names)]
+    if used:
+        used.append(SRC / "captures" / "screens" / "manifest.json")
+    return used
 
 
 def screen_sources(text):
@@ -647,7 +666,7 @@ def md_export(text):
             opts = dict(re.findall(r'(\w+)="([^"]*)"', rest))
             if lang == "term":
                 if "cap" in opts:
-                    body = read(SRC / "captures" / (opts["cap"] + ".txt")).rstrip("\n").split("\n")
+                    body = read_capture(opts["cap"]).rstrip("\n").split("\n")
                 body = [strip_term(l) for l in body]
                 if opts.get("label"):
                     out += ["*%s*" % opts["label"], ""]

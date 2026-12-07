@@ -142,23 +142,78 @@ class VerifyTests(unittest.TestCase):
             site.write("src/pages/index.html", '<figure class="hm-panel hm-panel-apps"></figure>')
             self.assertTrue(any("hm-panel" in m for m in self.messages(site)))
 
-    def test_a_typed_docs_panel_fails_unless_listed(self):
+    def test_a_typed_docs_panel_fails_and_legacy_list_must_be_empty(self):
         with Site() as site:
             site.write("src/docs/a.md", '```term\n$ oxidepm x\nout\n```\n')
             self.assertTrue(any("a.md" in m for m in self.messages(site)))
             site.write("scripts/screens-legacy.txt", "src/docs/a.md\n")
-            self.assertEqual(self.messages(site), [])
+            self.assertTrue(any("screens-legacy.txt" in m for m in self.messages(site)))
 
     def test_a_marked_up_prompt_counts_and_a_recorded_block_does_not(self):
         with Site() as site:
+            site.write("src/captures/x.txt", "$ oxidepm y\n")
+            site.manifest(lambda d: d.setdefault("captures", []).append({
+                "id": "cap:x", "kind": "text-capture", "file": "../x.txt",
+                "version": "oxidepm 0.5.0", "core_commit": "a" * 40,
+                "shown": ["oxidepm y"], "captured_at": "2026-12-07T00:00:00Z",
+                "script": "scripts/capture/session.sh",
+            }))
             site.write("src/docs/a.md", '```term\n{hi:$} oxidepm x\n```\n```term cap="x"\n$ oxidepm y\n```\n')
             self.assertEqual(len([m for m in self.messages(site) if "a.md" in m]), 1)
 
     def test_protocol_json_is_not_a_terminal_panel(self):
         with Site() as site:
+            site.write("src/captures/x.txt", "$ oxidepm y\n")
+            site.manifest(lambda d: d.setdefault("captures", []).append({
+                "id": "cap:x", "kind": "text-capture", "file": "../x.txt",
+                "version": "oxidepm 0.5.0", "core_commit": "a" * 40,
+                "shown": ["oxidepm y"], "captured_at": "2026-12-07T00:00:00Z",
+                "script": "scripts/capture/session.sh",
+            }))
             site.write("src/docs/a.md", '```term\n{hi:daemon:} {"jsonrpc":"2.0"}\n```\n')
             site.write("src/pages/a.html", '<pre class="term-body">{\n  "a": 1\n}</pre><pre class="term-body">{{cap:x}}</pre>')
             self.assertEqual(self.messages(site), [])
+
+    def test_missing_text_capture_manifest_entry_or_file_fails(self):
+        with Site() as site:
+            site.write("src/captures/orphan.txt", "$ oxidepm status\n")
+            site.write("src/pages/a.html", '<pre class="term-body">{{cap:orphan}}</pre>')
+            site.write("src/docs/a.md", '```term cap="orphan"\n```\n')
+            found = self.messages(site)
+            self.assertTrue(any("a.html" in m and "cap:orphan" in m for m in found))
+            self.assertTrue(any("a.md" in m and "cap:orphan" in m for m in found))
+            site.manifest(lambda d: d.setdefault("captures", []).append({
+                "id": "cap:orphan", "kind": "text-capture", "file": "../orphan.txt",
+                "version": "oxidepm 0.5.0", "core_commit": "a" * 40,
+                "shown": ["oxidepm status"], "captured_at": "2026-12-07T00:00:00Z",
+                "script": "scripts/capture/session.sh",
+            }))
+            self.assertEqual(self.messages(site), [])
+            (site.root / "src" / "captures" / "orphan.txt").unlink()
+            self.assertTrue(any("orphan" in m for m in self.messages(site)))
+
+    def test_every_cap_in_site_sources_has_a_manifest_entry(self):
+        import build
+        manifest = screens.load_manifest(screens.ROOT)
+        cap_ids = {entry.get("id") for entry in manifest.get("captures", [])}
+        used = set()
+        for path in screens.page_sources(screens.ROOT):
+            text = path.read_text(encoding="utf-8")
+            for cap_path in build.captures_used(text):
+                if cap_path.suffix == ".txt":
+                    used.add(cap_path.stem)
+        self.assertTrue(used)
+        for name in sorted(used):
+            self.assertIn(f"cap:{name}", cap_ids, f"missing manifest entry for cap:{name}")
+            self.assertTrue((screens.ROOT / "src" / "captures" / f"{name}.txt").is_file())
+
+    def test_build_capture_refuses_unlisted_capture(self):
+        import build
+        with Site() as site:
+            site.write("src/captures/unlisted.txt", "$ oxidepm status\n")
+            with patch.object(build, "ROOT", site.root), patch.object(build, "SRC", site.root / "src"):
+                with self.assertRaises(SystemExit):
+                    build.capture("unlisted")
 
     def test_literal_text_in_a_page_panel_fails(self):
         with Site() as site:

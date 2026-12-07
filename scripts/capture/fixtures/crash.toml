@@ -1,0 +1,7 @@
+[[apps]]
+name = "mailer"
+mode = "cmd"
+script = "/usr/bin/python3"
+args = ["/capture/fixtures/app.py", "mailer"]
+max_restarts = 3
+restart_delay = 200

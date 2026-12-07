@@ -1,0 +1,61 @@
+# Docs and security text captures recorded from the released OxidePM binary.
+# Format: name | actor | command
+# Commands separated by "; " run in sequence into the same capture file.
+# Actor "human" runs with "$ ", "agent" runs on agent.sock as ai:assistant with "agent$ ",
+# and "daemon" reads a file produced by the daemon.
+#
+# Fixture states:
+#   empty: fresh daemon, no apps or adapters installed
+#   bundle: release adapter bundle installed under /usr/local/share/oxidepm/adapters
+#   docs-stack: docs.config.toml with db (protected), api (depends_on db, health check, ai_control),
+#               web (depends_on api, ai_control)
+#   crash-stack: crash.toml with mailer (max_restarts = 3, restart_delay = 200, exits 1)
+#   hero-stack: docs-stack plus worker that crashed and recovered
+
+# empty daemon (no adapters, no apps)
+status-daemon | human | oxidepm status --daemon
+adapter-list | human | oxidepm adapter list
+notify-missing | human | oxidepm notify status
+runtime-missing | human | oxidepm start /demo/app.js
+show-missing | human | oxidepm show /missing-page
+config-bad-key | human | oxidepm start bad.toml
+
+# bundled adapters (watch, notifier, exporter-prometheus)
+adapter-import | human | oxidepm adapter import --bundled watch
+adapter-enable | human | oxidepm adapter enable watch
+adapter-info | human | oxidepm adapter info watch
+adapter-update | human | oxidepm adapter update --all
+adapter-list-installed | human | oxidepm adapter list
+notify-status | human | oxidepm notify status
+
+# docs-stack lifecycle, starting/waiting state, dependencies, policy, dry runs, env, restart
+start-config | human | oxidepm start docs.config.toml
+status-starting | human | oxidepm status
+status-docs | human | oxidepm status
+status-more | human | oxidepm status --more
+status-json | human | oxidepm --json status
+env-list | human | oxidepm env list api
+restart-web | human | oxidepm restart web
+restart-dry | human | oxidepm restart db --dry-run
+stop-all-dry | human | oxidepm stop all --dry-run
+
+# agent socket requests, audit log, and policy set
+agent-denied | agent | oxidepm stop web --dry-run; oxidepm restart db; oxidepm delete api
+agent-all | agent | oxidepm stop all
+policy-set | human | oxidepm policy set web --protected
+policy-set-dry | human | oxidepm policy set web --protected=false --dry-run
+audit | human | oxidepm audit --tail 7
+audit-json | daemon | audit-security.jsonl
+
+# refused dependency starts (db stopped, and circular depends_on)
+deps-refused | human | oxidepm start api-only.toml; oxidepm start cycle.toml
+
+# hero-stack (db, api, web, worker online with worker restarts)
+status-hero | human | oxidepm status
+
+# exporter-prometheus metrics (docs-stack running + mailer errored)
+exporter-metrics | human | curl -s 127.0.0.1:9616/metrics
+
+# crash-loop fixture (mailer with max_restarts = 3, restart_delay = 200)
+start-crash | human | oxidepm start crash.toml
+crash-loop | human | oxidepm status; oxidepm logs mailer --lines 3

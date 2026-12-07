@@ -13,6 +13,10 @@ There are two kinds of output, both described in the manifest:
 - **Demos** are the recordings on the demos page and in the home player. Each is stored as
   `src/captures/rec/<name>.cast` with light and dark SVGs next to it. They are listed under
   `recordings`, with `"kind": "recording"`.
+- **Text captures** are plain-text command transcripts embedded in the docs and security
+  pages (`{{cap:name}}` and ```` ```term cap="name" ````). The `docs-captures` session
+  records all commands listed in `scripts/capture/captures.txt` into `src/captures/<name>.txt`
+  with `NO_COLOR=1` and adds them under `captures`, with `"kind": "text-capture"`.
 
 ## What you need
 
@@ -52,6 +56,7 @@ exits with status 2.
 python3 scripts/capture/capture.py --bin-dir /path/to/bin --tui-bundle /path/to/ui-tui.tar.gz
 python3 scripts/capture/capture.py --bin-dir /path/to/bin --session screen-status-table
 python3 scripts/capture/capture.py --bin-dir /path/to/bin --session hero --session top
+python3 scripts/capture/capture.py --bin-dir /path/to/bin --adapters-dir /path/to/adapters --session docs-captures
 ```
 
 `--session` selects one session and can be repeated. `--out` is where the demos are written

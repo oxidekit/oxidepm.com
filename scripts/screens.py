@@ -34,6 +34,7 @@ WARNINGS = []
 PUBLISHED_PRERELEASE = None
 
 TOKEN = re.compile(r"\{\{(screen|window):([a-z0-9-]+)((?:\|[a-z]+=[^|}]*)*)\}\}")
+CAP_TOKEN = re.compile(r"\{\{cap:([a-z0-9-]+)\}\}")
 
 
 # ---------------------------------------------------------------- versions
@@ -424,9 +425,13 @@ def verify(root=ROOT, out_dir=None, quiet=False):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {"screens": []}
     legacy = legacy_list(root)
     legacy_panels = 0
+    cap_entries = {entry.get("id"): entry for entry in manifest.get("captures", [])}
 
     def rel(path):
         return path.relative_to(root).as_posix() if root in path.parents else str(path)
+
+    if legacy:
+        messages.append(f"{LEGACY_FILE}: must be empty (still lists {', '.join(sorted(legacy))})")
 
     # e. every manifest entry names its binaries
     for entry in manifest.get("screens", []):
@@ -440,13 +445,29 @@ def verify(root=ROOT, out_dir=None, quiet=False):
         if not isinstance(sha, dict) or not sha or not all(str(v).strip() for v in sha.values()):
             messages.append(f"{label}: sha256 is empty")
 
+    for entry in manifest.get("captures", []):
+        binaries = binaries_of(manifest, entry)
+        label = f"manifest entry {entry.get('id')!r}"
+        if not str(entry.get("core_commit") or binaries.get("core_commit") or "").strip():
+            messages.append(f"{label}: core_commit is empty")
+        if not str(entry.get("version") or binaries.get("version") or "").strip():
+            messages.append(f"{label}: version is empty")
+        sha = binaries.get("sha256")
+        if not isinstance(sha, dict) or not sha or not all(str(v).strip() for v in sha.values()):
+            messages.append(f"{label}: sha256 is empty")
+        cap_file = manifest_path.parent / entry.get("file", "")
+        if not entry.get("file") or not cap_file.is_file():
+            messages.append(f"{label}: capture file is missing")
+        elif entry.get("sha256") and hashlib.sha256(cap_file.read_bytes()).hexdigest() != entry["sha256"]:
+            messages.append(f"{label}: capture file sha256 does not match manifest")
+
     for path in page_sources(root):
         text = path.read_text(encoding="utf-8")
         name = rel(path)
         # a. retired panels
         for token in retired_in(text):
             messages.append(f"{name}: uses the retired panel class {token}")
-        # d. screens exist
+        # d. screens and text captures exist in the manifest
         for match in TOKEN.finditer(text):
             screen_id = match[2]
             entry = next((e for e in manifest.get("screens", []) if e.get("id") == screen_id), None)
@@ -454,6 +475,13 @@ def verify(root=ROOT, out_dir=None, quiet=False):
                 messages.append(f"{name}: {{{{{match[1]}:{screen_id}}}}} has no entry in the screens manifest")
             elif not (manifest_path.parent / entry.get("cast", "")).is_file():
                 messages.append(f"{name}: screen {screen_id} has no recording")
+        for match in CAP_TOKEN.finditer(text):
+            cap_name = match[1]
+            cap_id = f"cap:{cap_name}"
+            if cap_id not in cap_entries:
+                messages.append(f"{name}: {{{{cap:{cap_name}}}}} has no entry ({cap_id}) in the screens manifest")
+            elif not (root / "src" / "captures" / f"{cap_name}.txt").is_file():
+                messages.append(f"{name}: capture {cap_name} has no text file")
         if path.suffix == ".html":
             # b. terminal panels in pages hold placeholders only
             for body in re.findall(r'<pre class="term-body[^"]*"[^>]*>(.*?)</pre>', text, re.S):
@@ -463,16 +491,22 @@ def verify(root=ROOT, out_dir=None, quiet=False):
                 if re.fullmatch(r"(?:\{\{(?:cap|screen):[^}]+\}\}\s*)+", stripped):
                     continue
                 legacy_panels += 1
-                if name not in legacy:
-                    messages.append(f"{name}: a terminal panel holds typed text, not a recorded screen")
+                messages.append(f"{name}: a terminal panel holds typed text, not a recorded screen")
         else:
-            # c. docs panels with a typed command and typed output
+            # c. docs panels with a typed command and typed output, and d. cap= manifest check
             for start, body, opts in term_blocks(text):
-                if opts.get("cap") or not typed_terminal(body):
+                cap_name = opts.get("cap")
+                if cap_name:
+                    cap_id = f"cap:{cap_name}"
+                    if cap_id not in cap_entries:
+                        messages.append(f"{name}:{start}: cap={cap_name!r} has no entry ({cap_id}) in the screens manifest")
+                    elif not (root / "src" / "captures" / f"{cap_name}.txt").is_file():
+                        messages.append(f"{name}:{start}: capture {cap_name} has no text file")
+                    continue
+                if not typed_terminal(body):
                     continue
                 legacy_panels += 1
-                if name not in legacy:
-                    messages.append(f"{name}:{start}: a terminal block with a typed command and typed output")
+                messages.append(f"{name}:{start}: a terminal block with a typed command and typed output")
 
     # f. built figures
     for path in built_pages(out_dir):

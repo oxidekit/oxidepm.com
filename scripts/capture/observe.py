@@ -42,21 +42,28 @@ def observe(event, source, value):
 
 def status(name, state, restarts, event):
     def matches(app):
-        return app.get("state") == state and app["restarts"] == restarts
+        if app.get("state") != state:
+            return False
+        return restarts is None or app["restarts"] == restarts
 
-    app = wait_for(lambda: app_status(name), matches, f"{name} {state} with {restarts} restarts")
+    wanted = f"{name} {state}" if restarts is None else f"{name} {state} with {restarts} restarts"
+    app = wait_for(lambda: app_status(name), matches, wanted)
     if event == "backoff" and app["last_exit"]["code"] != 1:
         raise SystemExit(f"Expected the worker to exit with code 1: {app}")
     if event:
         observe(event, "oxidepm status --json", app)
 
 
-def web():
+def http_get(url):
     try:
-        with urlopen("http://127.0.0.1:8080/", timeout=1) as response:
+        with urlopen(url, timeout=1) as response:
             return response.read().decode("utf-8")
     except (URLError, TimeoutError):
         return ""
+
+
+def web():
+    return http_get("http://127.0.0.1:8080/")
 
 
 def denial():
@@ -106,9 +113,13 @@ def main():
     action, *args = sys.argv[1:]
     if action == "status":
         name, state, restarts, *event = args
-        status(name, state, int(restarts), next(iter(event), ""))
+        count = None if restarts == "any" else int(restarts)
+        status(name, state, count, next(iter(event), ""))
     elif action == "web":
         print(wait_for(web, bool, "the fixture HTTP server"), end="")
+    elif action == "metrics":
+        wait_for(lambda: http_get("http://127.0.0.1:9616/metrics"),
+                 lambda body: "oxidepm_up 1" in body, "the Prometheus exporter")
     elif action == "denial":
         denial()
     elif action == "trace":
@@ -116,13 +127,18 @@ def main():
     elif action == "survivors":
         survivors()
     elif action == "fingerprint":
-        print(cli("adapter", "info", "ui-tui")["fingerprint"])
+        adapter = args[0] if args else "ui-tui"
+        print(cli("adapter", "info", adapter)["fingerprint"])
     elif action == "hold":
         hold(*args)
     elif action == "worker-log":
         path = HOME / "logs" / "worker-out.log"
         wait_for(lambda: path.read_text() if path.exists() else "",
                  lambda output: "Worker restarted." in output, "the worker's restart log")
+    elif action == "mailer-log":
+        path = HOME / "logs" / "mailer-out.log"
+        wait_for(lambda: path.read_text() if path.exists() else "",
+                 lambda output: output.count("cannot reach smtp") >= 3, "the mailer's crash log")
     else:
         raise SystemExit(f"Unknown observation: {action}")
 

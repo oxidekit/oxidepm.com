@@ -41,7 +41,9 @@ SESSIONS = {
     "top": "OxidePM live process monitor",
     "tui": "OxidePM terminal dashboard",
     "tui-narrow": "OxidePM terminal dashboard on a narrow terminal",
+    "docs-captures": "Docs and security text captures",
 }
+DOCS_CAPTURES = "docs-captures"
 # Screens are single terminal views for the site. Each one is recorded by the session
 # "screen-<id>" and described here: terminal size, the commands it shows, the first
 # release with its content or look, and which frame is the screen.
@@ -191,7 +193,7 @@ def mount(source, destination, readonly=True):
     return ["--mount", f"type=bind,src={source},dst={destination}{suffix}"]
 
 
-def docker_command(name, image, binaries, bundle, output, session, width, height, owner, labels=()):
+def docker_command(name, image, binaries, bundle, output, session, width, height, owner, labels=(), adapters=None):
     uid, gid = owner
     command = docker_run(name, labels) + ["--init", "--interactive", "--tty", "--network", "none"]
     command += mount(HERE, "/capture")
@@ -200,6 +202,8 @@ def docker_command(name, image, binaries, bundle, output, session, width, height
         command += mount(binaries / binary, f"/input-{binary}")
     if session in TUI:
         command += mount(bundle, "/demo-bundle.tar.gz")
+    if session == DOCS_CAPTURES and adapters is not None:
+        command += mount(adapters, "/input-adapters")
     command += [image, "sh", "/capture/session.sh", "setup", str(uid), str(gid),
                 session, str(width), str(height)]
     return command
@@ -388,7 +392,38 @@ def merge_entries(old_entries, old_top, binaries, entries):
     return merged, dropped
 
 
-def merge_manifest(path, binaries, image, entries, recordings=()):
+def load_captures_spec(path=HERE / "captures.txt"):
+    """Parse name | actor | command entries from scripts/capture/captures.txt."""
+    specs = []
+    for line_no, raw in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [part.strip() for part in line.split("|")]
+        if len(parts) != 3 or not all(parts):
+            raise ValueError(f"{path}:{line_no}: expected 'name | actor | command'")
+        name, actor, command = parts
+        shown = [item.strip() for item in command.split(";") if item.strip()]
+        specs.append({"name": name, "actor": actor, "shown": shown})
+    return specs
+
+
+def text_capture_entry(name, path, shown, binaries, captured_at):
+    """The manifest entry of one plain-text docs or security capture."""
+    return {
+        "id": f"cap:{name}",
+        "kind": "text-capture",
+        "file": f"../{name}.txt",
+        "sha256": sha256_file(path),
+        "version": binaries["version"],
+        "core_commit": binaries["core_commit"],
+        "shown": list(shown),
+        "captured_at": captured_at,
+        "script": SESSION_SCRIPT,
+    }
+
+
+def merge_manifest(path, binaries, image, entries, recordings=(), captures=()):
     """Replace only the entries just recorded; every other entry keeps its own binaries. Returns the
     ids dropped because they came from a different build; a dropped screen's cast is deleted."""
     check_binaries(binaries)
@@ -396,10 +431,13 @@ def merge_manifest(path, binaries, image, entries, recordings=()):
     old_top = manifest.get("binaries")
     merged, dropped = merge_entries(manifest.get("screens", []), old_top, binaries, entries)
     shows, dropped_shows = merge_entries(manifest.get("recordings", []), old_top, binaries, recordings)
+    caps, dropped_caps = merge_entries(manifest.get("captures", []), old_top, binaries, captures)
     document = {"schema": 1, "generated_by": "scripts/capture/capture.py", "binaries": binaries,
                 "image": image, "screens": merged}
     if shows:
         document["recordings"] = shows
+    if caps:
+        document["captures"] = caps
     with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=".manifest-",
                             suffix=".tmp", delete=False) as stream:
         stream.write(json.dumps(document, indent=2) + "\n")
@@ -407,7 +445,7 @@ def merge_manifest(path, binaries, image, entries, recordings=()):
     for gone in dropped:
         if gone.get("kind") != "derived":
             (path.parent / gone["cast"]).unlink(missing_ok=True)
-    return [e["id"] for e in dropped] + [e["id"] for e in dropped_shows]
+    return [e["id"] for e in dropped] + [e["id"] for e in dropped_shows] + [e["id"] for e in dropped_caps]
 
 
 def catalog_recordings(manifest_path, rec_dir, sessions):
@@ -465,8 +503,11 @@ def main():
                         help="Build the base image, the one step that needs the network, and exit")
     parser.add_argument("--tui-bundle", type=Path, help="Local ui-tui adapter archive for this architecture")
     parser.add_argument("--tui-adapter-commit", help="Commit of the adapter the bundle was built from")
+    parser.add_argument("--adapters-dir", type=Path,
+                        help="Directory containing the release adapter bundle (for docs-captures)")
     parser.add_argument("--out", type=Path, default=ROOT / "src/captures/rec")
     parser.add_argument("--screens-out", type=Path, default=ROOT / "src/captures/screens")
+    parser.add_argument("--captures-out", type=Path, default=ROOT / "src/captures")
     parser.add_argument("--session", action="append", choices=SESSIONS, help="Repeat to select sessions")
     parser.add_argument("--container-prefix", help="Prefix for Docker container names")
     parser.add_argument("--label", action="append", default=[], help="Docker container label; repeat to add more")
@@ -483,16 +524,23 @@ def main():
         return
     if args.catalog:
         names = args.session or [name for name in SESSIONS if not name.startswith(SCREEN_PREFIX)
+                                 and name != DOCS_CAPTURES
                                  and (args.out / f"{name}.cast").is_file()]
         for gone in catalog_recordings(args.screens_out / "manifest.json", args.out, names):
             print(f"{gone} came from other binaries and is now missing: record it again", flush=True)
         print(f"Catalogued {len(names)} recordings", flush=True)
         return
-    sessions = args.session or [name for name in SESSIONS if args.tui_bundle or name not in TUI]
+    sessions = args.session or [name for name in SESSIONS
+                                if (args.tui_bundle or name not in TUI)
+                                and (args.adapters_dir or name != DOCS_CAPTURES)]
     if TUI.intersection(sessions) and not args.tui_bundle:
         if args.session:
             parser.error("TUI sessions require --tui-bundle")
+    if DOCS_CAPTURES in sessions and not args.adapters_dir:
+        if args.session:
+            parser.error("docs-captures requires --adapters-dir")
     bundle = args.tui_bundle.resolve(strict=True) if args.tui_bundle else None
+    adapters_dir = args.adapters_dir.resolve(strict=True) if args.adapters_dir else None
     if args.bin_dir:
         binaries = args.bin_dir.resolve(strict=True)
         origin = provenance(args.core, binaries, args.build_info, args.revision, args.tui_adapter_commit)
@@ -508,12 +556,13 @@ def main():
     if base_id is None:
         print(NO_IMAGE, file=sys.stderr)
         raise SystemExit(2)
-    sessions = [name for name in sessions if bundle or name not in TUI]
+    sessions = [name for name in sessions if (bundle or name not in TUI) and (adapters_dir or name != DOCS_CAPTURES)]
     skipped = [name for name in (args.session or SESSIONS) if name not in sessions]
     if skipped:
-        print(f"Skipping {', '.join(skipped)}: no --tui-bundle", flush=True)
+        print(f"Skipping {', '.join(skipped)}: missing adapter bundle", flush=True)
     args.out.mkdir(parents=True, exist_ok=True)
     args.screens_out.mkdir(parents=True, exist_ok=True)
+    args.captures_out.mkdir(parents=True, exist_ok=True)
     image = {"tag": tag, "id": base_id, "python": None}
     top = {"version": None, "daemon_version": None, "core_commit": revision,
            "core_branch": origin["branch"], "arch": None,
@@ -539,12 +588,31 @@ def main():
             name = f"{args.container_prefix or 'oxidepm-capture'}-{uuid4().hex}"
             cast = staging / f"{session}.cast"
             print(f"Recording {session}", flush=True)
-            command = docker_command(name, tag, binaries, bundle, staging, session, width, height, owner, args.label)
+            command = docker_command(name, tag, binaries, bundle, staging, session, width, height, owner,
+                                     args.label, adapters=adapters_dir)
             record(command, cast, header, name)
             if image["python"] is None:
                 probe_name = f"{args.container_prefix}-{uuid4().hex}" if args.container_prefix else None
                 image["python"] = image_python(tag, probe_name, args.label)
             meta = read_meta(staging / f"{session}.meta")
+            if session == DOCS_CAPTURES:
+                top.update({key: meta.get(key) or top[key] for key in ("version", "daemon_version", "arch")})
+                captured_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                specs = load_captures_spec()
+                produced = staging / "captures"
+                cap_entries = []
+                for spec in specs:
+                    src_txt = produced / f"{spec['name']}.txt"
+                    if not src_txt.is_file():
+                        raise RuntimeError(f"docs-captures did not produce {spec['name']}.txt")
+                    dst_txt = args.captures_out / f"{spec['name']}.txt"
+                    src_txt.replace(dst_txt)
+                    cap_entries.append(text_capture_entry(spec["name"], dst_txt, spec["shown"], top, captured_at))
+                cast.unlink(missing_ok=True)
+                dropped = merge_manifest(args.screens_out / "manifest.json", top, dict(image), [], [], cap_entries)
+                for gone in dropped:
+                    print(f"{gone} came from other binaries and is now missing: record it again", flush=True)
+                continue
             if session.startswith(SCREEN_PREFIX):
                 screen_id = session.removeprefix(SCREEN_PREFIX)
                 rows = screen_rows(SCREENS[screen_id], cast)

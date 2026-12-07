@@ -1,0 +1,5 @@
+[[apps]]
+name = "api"
+mode = "cmd"
+script = "sleep"
+restart_mode = "always"

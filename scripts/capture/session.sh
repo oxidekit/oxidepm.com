@@ -9,6 +9,11 @@ if [ "$1" = setup ]; then
     for binary in oxidepm oxidepmd oxidepm-sandbox; do
         install -m 0755 "/input-$binary" "/usr/local/bin/$binary"
     done
+    if [ -d /input-adapters ]; then
+        install -d -m 0755 /usr/local/share/oxidepm/adapters
+        cp /input-adapters/* /usr/local/share/oxidepm/adapters/
+        chmod 0644 /usr/local/share/oxidepm/adapters/*
+    fi
     exec setpriv --reuid "$uid" --regid "$gid" --clear-groups sh "$0" "$@"
 fi
 
@@ -241,6 +246,147 @@ screen_hold_status() {
     show oxidepm status
 }
 
+cap_human() {
+    out=$1
+    shift
+    {
+        prompt "$@"
+        "$@" 2>&1
+    } >>"$out"
+}
+
+cap_human_fail() {
+    out=$1
+    shift
+    {
+        prompt "$@"
+        if "$@" 2>&1; then
+            printf 'Command unexpectedly succeeded: %s\n' "$*" >&2
+            return 1
+        fi
+    } >>"$out"
+}
+
+cap_agent() {
+    out=$1
+    shift
+    {
+        printf 'agent$'
+        printf ' %s' "$@"
+        printf '\n'
+        OXIDEPM_SOCKET="$OXIDEPM_HOME/agent.sock" OXIDEPM_ACTOR=ai:assistant "$@" 2>&1
+    } >>"$out"
+}
+
+cap_agent_fail() {
+    out=$1
+    shift
+    {
+        printf 'agent$'
+        printf ' %s' "$@"
+        printf '\n'
+        if OXIDEPM_SOCKET="$OXIDEPM_HOME/agent.sock" OXIDEPM_ACTOR=ai:assistant "$@" 2>&1; then
+            printf 'Agent command unexpectedly succeeded: %s\n' "$*" >&2
+            return 1
+        fi
+    } >>"$out"
+}
+
+docs_captures() {
+    export NO_COLOR=1
+    cap_dir=/recordings/captures
+    mkdir -p "$cap_dir"
+    cp /capture/fixtures/docs.config.toml /capture/fixtures/crash.toml \
+        /capture/fixtures/bad.toml /capture/fixtures/api-only.toml \
+        /capture/fixtures/cycle.toml /capture/fixtures/hero-worker.toml .
+    : >/demo/app.js
+
+    # Phase A: empty daemon (no apps, no adapters)
+    cap_human "$cap_dir/status-daemon.txt" oxidepm status --daemon
+    cap_human "$cap_dir/adapter-list.txt" oxidepm adapter list
+    cap_human_fail "$cap_dir/notify-missing.txt" oxidepm notify status
+    cap_human_fail "$cap_dir/runtime-missing.txt" oxidepm start /demo/app.js
+    cap_human_fail "$cap_dir/show-missing.txt" oxidepm show /missing-page
+    cap_human_fail "$cap_dir/config-bad-key.txt" oxidepm start bad.toml
+
+    # Phase B: bundled adapters (watch, notifier)
+    cap_human "$cap_dir/adapter-import.txt" oxidepm adapter import --bundled watch
+    {
+        prompt oxidepm adapter enable watch
+        python3 /capture/fixtures/pty_run.py "Enable watch with this grant? [y/N]" "$(printf 'n\n')" \
+            oxidepm adapter enable watch
+    } >"$cap_dir/adapter-enable.txt"
+    oxidepm adapter enable watch --accept "$(observe fingerprint watch)" >/dev/null
+    cap_human "$cap_dir/adapter-info.txt" oxidepm adapter info watch
+    cap_human "$cap_dir/adapter-update.txt" oxidepm adapter update --all
+    oxidepm adapter import --bundled notifier >/dev/null
+    oxidepm adapter enable notifier --accept "$(observe fingerprint notifier)" >/dev/null
+    cap_human "$cap_dir/adapter-list-installed.txt" oxidepm adapter list
+    cap_human "$cap_dir/notify-status.txt" oxidepm notify status
+    oxidepm adapter disable watch >/dev/null
+    oxidepm adapter disable notifier >/dev/null
+
+    # Phase C: docs-stack lifecycle, starting/waiting, status, env, restart, dry runs
+    cap_human "$cap_dir/start-config.txt" oxidepm start docs.config.toml
+    observe status db running 0
+    observe status api starting 0
+    observe status web waiting 0
+    cap_human "$cap_dir/status-starting.txt" oxidepm status
+    observe status api running 0
+    observe status web running 0
+    cap_human "$cap_dir/status-docs.txt" oxidepm status
+    cap_human "$cap_dir/status-more.txt" oxidepm status --more
+    cap_human "$cap_dir/status-json.txt" oxidepm --json status
+    cap_human "$cap_dir/env-list.txt" oxidepm env list api
+    cap_human "$cap_dir/restart-web.txt" oxidepm restart web
+    observe status web running any
+    cap_human "$cap_dir/restart-dry.txt" oxidepm restart db --dry-run
+    cap_human "$cap_dir/stop-all-dry.txt" oxidepm stop all --dry-run
+
+    # Phase D: agent socket requests, audit log, and policy set
+    [ -S "$OXIDEPM_HOME/agent.sock" ]
+    cap_agent "$cap_dir/agent-denied.txt" oxidepm stop web --dry-run
+    printf '\n' >>"$cap_dir/agent-denied.txt"
+    cap_agent_fail "$cap_dir/agent-denied.txt" oxidepm restart db
+    printf '\n' >>"$cap_dir/agent-denied.txt"
+    cap_agent_fail "$cap_dir/agent-denied.txt" oxidepm delete api
+    cap_agent_fail "$cap_dir/agent-all.txt" oxidepm stop all
+    tail -n 3 "$OXIDEPM_HOME/audit/audit-security.jsonl" >"$cap_dir/audit-json.txt"
+    cap_human "$cap_dir/policy-set.txt" oxidepm policy set web --protected
+    cap_human "$cap_dir/audit.txt" oxidepm audit --tail 7
+    cap_human "$cap_dir/policy-set-dry.txt" oxidepm policy set web --protected=false --dry-run
+
+    # Phase E: hero-stack and exporter-prometheus metrics
+    oxidepm start hero-worker.toml >/dev/null
+    observe status worker running 0
+    touch worker.job
+    observe status worker running 1
+    cap_human "$cap_dir/status-hero.txt" oxidepm status
+    oxidepm adapter import --bundled exporter-prometheus >/dev/null
+    oxidepm adapter enable exporter-prometheus --accept "$(observe fingerprint exporter-prometheus)" >/dev/null
+    observe metrics
+    cap_human "$cap_dir/exporter-metrics.txt" curl -s 127.0.0.1:9616/metrics
+    oxidepm adapter disable exporter-prometheus >/dev/null
+
+    # Phase F: refused dependency starts
+    oxidepm delete api >/dev/null
+    oxidepm delete web >/dev/null
+    oxidepm delete worker >/dev/null
+    oxidepm stop db >/dev/null
+    observe status db stopped any
+    cap_human_fail "$cap_dir/deps-refused.txt" oxidepm start api-only.toml
+    printf '\n' >>"$cap_dir/deps-refused.txt"
+    cap_human_fail "$cap_dir/deps-refused.txt" oxidepm start cycle.toml
+
+    # Phase G: crash loop
+    oxidepm delete all >/dev/null
+    cap_human "$cap_dir/start-crash.txt" oxidepm start crash.toml
+    observe status mailer errored 3
+    observe mailer-log
+    cap_human "$cap_dir/crash-loop.txt" oxidepm status
+    cap_human "$cap_dir/crash-loop.txt" oxidepm logs mailer --lines 3
+}
+
 daemon
 record_versions
 case "$session" in
@@ -266,6 +412,7 @@ case "$session" in
     screen-approval-pending) screen_approval_pending ;;
     screen-approval-decided) screen_approval_decided ;;
     screen-hold-status) screen_hold_status ;;
+    docs-captures) docs_captures ;;
     top) ready; printf '$ oxidepm top\n'; timeout -s INT 4 oxidepm top || [ "$?" -eq 124 ] ;;
     *) printf 'Unknown session %s\n' "$session" >&2; exit 2 ;;
 esac

@@ -49,5 +49,10 @@ def batch():
     sys.exit(1)
 
 
+def mailer():
+    print("cannot reach smtp", flush=True)
+    sys.exit(1)
+
+
 if __name__ == "__main__":
-    {"web": web, "worker": worker, "digest": digest, "batch": batch}[sys.argv[1]]()
+    {"web": web, "worker": worker, "digest": digest, "batch": batch, "mailer": mailer}[sys.argv[1]]()
