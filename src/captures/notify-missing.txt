@@ -1,0 +1,9 @@
+$ oxidepm notify status
+error: unrecognized subcommand 'notify'
+
+Usage: oxidepm [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+
+'notify' is provided by the adapter 'notifier', which is not installed.
+Install it with: oxidepm adapter import notifier   (see: oxidepm adapter list --available)

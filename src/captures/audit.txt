@@ -1,8 +1,8 @@
 $ oxidepm audit --tail 7
-2026-11-26T07:30:29.793Z #7      ai:assistant stop [caution] allow web (dry run)
-2026-11-26T07:30:29.796Z #8      result r104 ok changed=0 failed=0 0ms
-2026-11-26T07:30:29.797Z #9      ai:assistant restart [caution] DENIED E_PROTECTED: ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person db
-2026-11-26T07:30:29.799Z #10     ai:assistant delete [dangerous] DENIED E_POLICY_DENIED: ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it api
-2026-11-26T07:30:29.801Z #11     ai:assistant stop [caution] DENIED E_POLICY_DENIED: ai:assistant may not use 'all' or a tag with 'stop': name the apps all
-2026-11-26T07:30:29.803Z #12     human:cli set_policy [dangerous] allow web
-2026-11-26T07:30:29.803Z #13     result r108 ok changed=1 failed=0 0ms
+2026-12-07T02:09:39.079Z #33     ai:assistant stop [caution] allow web (dry run)
+2026-12-07T02:09:39.083Z #34     result r78 ok changed=0 failed=0 0ms
+2026-12-07T02:09:39.084Z #35     ai:assistant restart [caution] DENIED E_PROTECTED: ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person db
+2026-12-07T02:09:39.085Z #36     ai:assistant delete [dangerous] DENIED E_POLICY_DENIED: ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it api
+2026-12-07T02:09:39.086Z #37     ai:assistant stop [caution] DENIED E_POLICY_DENIED: ai:assistant may not use 'all' or a tag with 'stop': name the apps all
+2026-12-07T02:09:39.088Z #38     human:cli set_policy [dangerous] allow web
+2026-12-07T02:09:39.089Z #39     result r82 ok changed=1 failed=0 0ms

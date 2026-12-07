@@ -1,2 +1,2 @@
 $ oxidepm adapter update --all
-✓ Updated watch 0.4.0-rc.8 to 0.4.0 (it passed its probation)
+✓ watch is up to date: 0.5.0 is installed and the newest release is 0.5.0

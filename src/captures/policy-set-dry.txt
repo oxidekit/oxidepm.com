@@ -1,0 +1,3 @@
+$ oxidepm policy set web --protected=false --dry-run
+ℹ Dry run of 'set_policy': this is what would happen. Nothing was changed.
+  set_policy  web  protected true -> false, ai_control true -> true

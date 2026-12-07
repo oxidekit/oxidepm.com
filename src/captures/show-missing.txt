@@ -1,0 +1,3 @@
+$ oxidepm show /missing-page
+✗ App not found: /missing-page
+Error: App not found: /missing-page

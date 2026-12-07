@@ -1,8 +1,5 @@
 $ oxidepm status --more
-╭────┬──────┬──────┬─────────┬───┬────────┬──────┬─────────────────────┬────────┬────────────╮
-│ id │ name │ mode │ pid     │ ↺ │ status │ port │ cwd                 │ uptime │ policy     │
-├────┼──────┼──────┼─────────┼───┼────────┼──────┼─────────────────────┼────────┼────────────┤
-│  1 │ db   │ cmd  │ 3400065 │ 0 │ online │ -    │ …/shopfront/current │ 5s     │ protected  │
-│  2 │ api  │ cmd  │ 3400066 │ 0 │ online │ -    │ …/shopfront/current │ 5s     │ ai-control │
-│  3 │ web  │ cmd  │ 3404361 │ 0 │ online │ -    │ …/shopfront/current │ 0s     │ ai-control │
-╰────┴──────┴──────┴─────────┴───┴────────┴──────┴─────────────────────┴────────┴────────────╯
+ID  NAME  STATUS  ↺  UPTIME  PID  MODE  PORT  POLICY      CWD
+ 1  db    online  0      2s  124  cmd      -  protected   /demo/project
+ 2  api   online  0      2s  125  cmd      -  ai-control  /demo/project
+ 3  web   online  0      0s  255  cmd      -  ai-control  /demo/project

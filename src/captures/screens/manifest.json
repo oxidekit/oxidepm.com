@@ -307,5 +307,427 @@
       "script": "scripts/capture/session.sh",
       "kind": "recording"
     }
+  ],
+  "captures": [
+    {
+      "id": "cap:adapter-enable",
+      "kind": "text-capture",
+      "file": "../adapter-enable.txt",
+      "sha256": "4326e99faecf90f7a13a833a94c184b0f715915b2bdda8dde3d9ac51cf8d5dfb",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm adapter enable watch"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:adapter-import",
+      "kind": "text-capture",
+      "file": "../adapter-import.txt",
+      "sha256": "a8ff8f41354e2d95c02f46448f455aeaf1894b8a469e8a61d2874208bf020855",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm adapter import --bundled watch"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:adapter-info",
+      "kind": "text-capture",
+      "file": "../adapter-info.txt",
+      "sha256": "0a8dfa79239c34fd0fcf3e76b1698196870d6c4f8203c1cbe2bf1b49095f2650",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm adapter info watch"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:adapter-list",
+      "kind": "text-capture",
+      "file": "../adapter-list.txt",
+      "sha256": "aff620f272e785669cec9012b14de50facc04ac90709be7edd353a078e8936df",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm adapter list"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:adapter-list-installed",
+      "kind": "text-capture",
+      "file": "../adapter-list-installed.txt",
+      "sha256": "6dff712b129a97725911fb073db917f14971b8550a727a3afe2948436da26985",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm adapter list"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:adapter-update",
+      "kind": "text-capture",
+      "file": "../adapter-update.txt",
+      "sha256": "04d9a8c07bbb3081ef6545218a1e72c88966c3b1176721a412a731f8177a990f",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm adapter update --all"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:agent-all",
+      "kind": "text-capture",
+      "file": "../agent-all.txt",
+      "sha256": "09f06c960c0d6ba11993ad177c35e26927b0c3e2048775492797d4016a1f01ce",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm stop all"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:agent-denied",
+      "kind": "text-capture",
+      "file": "../agent-denied.txt",
+      "sha256": "3da46a3b82c9ec0465ae6bc0023e25117e859940b323a1b9cad663ab62a0cbdc",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm stop web --dry-run",
+        "oxidepm restart db",
+        "oxidepm delete api"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:audit",
+      "kind": "text-capture",
+      "file": "../audit.txt",
+      "sha256": "b827617ccb6f833d5a46ffed3e33b33ce120f162f5483f7396f50ab0007cbb01",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm audit --tail 7"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:audit-json",
+      "kind": "text-capture",
+      "file": "../audit-json.txt",
+      "sha256": "178fc7f4984ed3e5e0e9395f99c28496c1dc746ae418e1b239a6190cf1f5de5b",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "audit-security.jsonl"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:config-bad-key",
+      "kind": "text-capture",
+      "file": "../config-bad-key.txt",
+      "sha256": "cad2eab908639e4650b7ac0fe2ab9ce5dee48631004e90e3e60d6965a80626ba",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm start bad.toml"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:crash-loop",
+      "kind": "text-capture",
+      "file": "../crash-loop.txt",
+      "sha256": "3473e9ea2182796d85313278f0097b2de95209d473161a7527cbdaf422493c32",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm status",
+        "oxidepm logs mailer --lines 3"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:deps-refused",
+      "kind": "text-capture",
+      "file": "../deps-refused.txt",
+      "sha256": "9f50a189e2cefcad6cccfc691de657c3c06c757dfbd78398d7f21d03543c8339",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm start api-only.toml",
+        "oxidepm start cycle.toml"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:env-list",
+      "kind": "text-capture",
+      "file": "../env-list.txt",
+      "sha256": "a94d6cb4948b32a73e217fbc5f30f4578b3bf09927ec59533bd029810be3c725",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm env list api"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:exporter-metrics",
+      "kind": "text-capture",
+      "file": "../exporter-metrics.txt",
+      "sha256": "7098e3f7987db7de23bb9d68be92999ba64bedd56a7b696524a44938eec68488",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "curl -s 127.0.0.1:9616/metrics"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:notify-missing",
+      "kind": "text-capture",
+      "file": "../notify-missing.txt",
+      "sha256": "a23acf847029477f8f164fad4763ea3ec8db8fae87f22bfee95d78cbfe7acbdf",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm notify status"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:notify-status",
+      "kind": "text-capture",
+      "file": "../notify-status.txt",
+      "sha256": "e4814fa1ba7ea481a8d6953427b11f09922621c0a0bb43e4f5cbac7ef5630f01",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm notify status"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:policy-set",
+      "kind": "text-capture",
+      "file": "../policy-set.txt",
+      "sha256": "ddd43d63b60855021751d298ec641c624d9b7129ca3c4c2eea83d33ec639abbc",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm policy set web --protected"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:policy-set-dry",
+      "kind": "text-capture",
+      "file": "../policy-set-dry.txt",
+      "sha256": "7dd31778a1711f0f337a4d843a6cdb13e7d5a85dc522b0fd607be67f1e57a50b",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm policy set web --protected=false --dry-run"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:restart-dry",
+      "kind": "text-capture",
+      "file": "../restart-dry.txt",
+      "sha256": "c61679dd4a1a380214f05a2224174ddde1424fa0ac705c423aa09213d683fa90",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm restart db --dry-run"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:restart-web",
+      "kind": "text-capture",
+      "file": "../restart-web.txt",
+      "sha256": "405031dd862e4cc19f697031a3fa9ee310fce949c65cd0d222a43919c2ff0d6b",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm restart web"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:runtime-missing",
+      "kind": "text-capture",
+      "file": "../runtime-missing.txt",
+      "sha256": "43b9dee69750760a4d069d1a8914bc557bedb051cabffd383f318dd3d4dee801",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm start /demo/app.js"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:show-missing",
+      "kind": "text-capture",
+      "file": "../show-missing.txt",
+      "sha256": "15edbc13b914c14a54e7f31d7e65195a20cafce1053010edbcbe2be133140fcb",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm show /missing-page"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:start-config",
+      "kind": "text-capture",
+      "file": "../start-config.txt",
+      "sha256": "2cc9716a644a628b47dfcf19a2f679be753a36f0d745bb2c842f0131a46e6b82",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm start docs.config.toml"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:start-crash",
+      "kind": "text-capture",
+      "file": "../start-crash.txt",
+      "sha256": "1f8d2702cbc83539be942f732b382b52124b41f87af50e51bca9fc6a2deeef28",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm start crash.toml"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:status-daemon",
+      "kind": "text-capture",
+      "file": "../status-daemon.txt",
+      "sha256": "3578a171e1b2c352b7c7c0a8fb08769319b203dd415e6dec28578536d4fa468c",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm status --daemon"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:status-docs",
+      "kind": "text-capture",
+      "file": "../status-docs.txt",
+      "sha256": "a578bfa1248859ef98bf24b5f584ae65a9378b69ba9b51bda2afd5f32e71de64",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm status"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:status-hero",
+      "kind": "text-capture",
+      "file": "../status-hero.txt",
+      "sha256": "18d76fe17dab1535721105b133ae7ea13d2e7dc9f29b01ad9ddb15a8a6603b81",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm status"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:status-json",
+      "kind": "text-capture",
+      "file": "../status-json.txt",
+      "sha256": "b4c9d318e607595aadd18752da1ca6c7a8e263604c6c5372bb3590a8a1bba6b0",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm --json status"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:status-more",
+      "kind": "text-capture",
+      "file": "../status-more.txt",
+      "sha256": "2be094f5fde5b3f339af91bd3253e6dfcbf21cfe5c4d682b18db153b00d8a887",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm status --more"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:status-starting",
+      "kind": "text-capture",
+      "file": "../status-starting.txt",
+      "sha256": "e9d5d660af65689cbbbe0b37b1ebca84c15edacc027fc7343c3030614c39bb93",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm status"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    },
+    {
+      "id": "cap:stop-all-dry",
+      "kind": "text-capture",
+      "file": "../stop-all-dry.txt",
+      "sha256": "4260dfae1e860eb36c0494d8d54490e9e9d1489a39711e6b74e3d6b178e70c12",
+      "version": "oxidepm 0.5.0",
+      "core_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "shown": [
+        "oxidepm stop all --dry-run"
+      ],
+      "captured_at": "2026-12-07T02:09:41Z",
+      "script": "scripts/capture/session.sh"
+    }
   ]
 }

@@ -1,0 +1,8 @@
+$ oxidepm start api-only.toml
+✗ Failed to start api: dependency 'db' is stopped; start it first
+
+Started: 0, Failed: 1
+Error: 1 of 1 apps failed to start (started: none; failed: api)
+
+$ oxidepm start cycle.toml
+Error: Config error: depends_on cycle: a -> b -> a
