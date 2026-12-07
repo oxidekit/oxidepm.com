@@ -10,27 +10,24 @@ Source: https://oxidepm.com/docs/commands/status/
 
 ```text
 $ oxidepm status
-╭────┬──────┬──────┬─────────┬───┬────────┬──────┬───────┬────────╮
-│ id │ name │ mode │ pid     │ ↺ │ status │ cpu  │ mem   │ uptime │
-├────┼──────┼──────┼─────────┼───┼────────┼──────┼───────┼────────┤
-│  1 │ db   │ cmd  │ 3400065 │ 0 │ online │ 0.0% │ 2.3M  │ 5s     │
-│  2 │ api  │ cmd  │ 3400066 │ 0 │ online │ 0.0% │ 22.0M │ 5s     │
-│  3 │ web  │ cmd  │ 3404361 │ 0 │ online │ 0.0% │ 0B    │ 0s     │
-╰────┴──────┴──────┴─────────┴───┴────────┴──────┴───────┴────────╯
+ID  NAME  STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
+ 1  db    online  0  0.0%   7.7M      2s  124  cmd
+ 2  api   online  0  0.0%  21.6M      2s  125  cmd
+ 3  web   online  0  0.0%     0B      0s  255  cmd
 ```
 
 The columns are:
 
 | Column | Meaning |
 |---|---|
-| `id` | The app's id. |
-| `name` | The name. |
-| `mode` | The runtime. |
-| `pid` | The process id, or `-` when it is not running. |
+| `ID` | The app's id. |
+| `NAME` | The name. |
+| `STATUS` | One of the [states](https://oxidepm.com/docs/configuration/restarts/). The table calls a running app `online`. |
 | `↺` | Restarts. |
-| `status` | One of the [states](https://oxidepm.com/docs/configuration/restarts/). The table calls a running app `online`. |
-| `cpu`, `mem` | Sampled from the app's first process. |
-| `uptime` | Time since the launch. |
+| `CPU`, `MEM` | Sampled from the app's first process. |
+| `UPTIME` | Time since the launch. |
+| `PID` | The process id, or `-` when it is not running. |
+| `MODE` | The runtime. |
 
 ## status --more
 
@@ -38,16 +35,13 @@ The columns are:
 
 ```text
 $ oxidepm status --more
-╭────┬──────┬──────┬─────────┬───┬────────┬──────┬─────────────────────┬────────┬────────────╮
-│ id │ name │ mode │ pid     │ ↺ │ status │ port │ cwd                 │ uptime │ policy     │
-├────┼──────┼──────┼─────────┼───┼────────┼──────┼─────────────────────┼────────┼────────────┤
-│  1 │ db   │ cmd  │ 3400065 │ 0 │ online │ -    │ …/shopfront/current │ 5s     │ protected  │
-│  2 │ api  │ cmd  │ 3400066 │ 0 │ online │ -    │ …/shopfront/current │ 5s     │ ai-control │
-│  3 │ web  │ cmd  │ 3404361 │ 0 │ online │ -    │ …/shopfront/current │ 0s     │ ai-control │
-╰────┴──────┴──────┴─────────┴───┴────────┴──────┴─────────────────────┴────────┴────────────╯
+ID  NAME  STATUS  ↺  UPTIME  PID  MODE  PORT  POLICY      CWD
+ 1  db    online  0      2s  124  cmd      -  protected   /demo/project
+ 2  api   online  0      2s  125  cmd      -  ai-control  /demo/project
+ 3  web   online  0      0s  255  cmd      -  ai-control  /demo/project
 ```
 
-`--more` swaps `cpu` and `mem` for `port` and `cwd` and adds `policy`, which is `-`, `protected`, `ai-control`, or both. The working directory is shortened from the left.
+`--more` drops `CPU` and `MEM` and adds `PORT`, `POLICY` (`-`, `protected`, `ai-control`, or both) and `CWD`. The working directory is shortened from the left.
 
 ## status --daemon
 
@@ -57,7 +51,7 @@ $ oxidepm status --more
 $ oxidepm status --daemon
 audit log:    ok
 agent socket: bound
-sandbox:      landlock abi 10 (restricts unix connect), seccomp, ptrace_scope 1 (launcher installed)
+sandbox:      landlock abi 11 (restricts unix connect), seccomp, ptrace_scope 1 (launcher installed)
 ```
 
 `--daemon` shows how the daemon itself is: whether the audit log is `ok` or `degraded`, whether the agent socket is bound, what the [sandbox](https://oxidepm.com/docs/adapters/sandbox/) can enforce on this machine, the state of each enabled adapter, and warnings, for example about an app whose runtime adapter is not enabled.

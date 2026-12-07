@@ -50,9 +50,7 @@ oxidepm delete api
 - `reload` replaces cluster instances one at a time and falls back to a restart for single apps. See [Reload](/docs/configuration/restarts/#reload).
 - `delete` stops the app and removes it from the registry and the database.
 
-```term label="Terminal output of oxidepm restart"
-{hi:$} oxidepm restart web
-{hi:✓} Restarted 1 process(es)
+```term cap="restart-web" label="Terminal output of oxidepm restart"
 ```
 
 A `start` of an app that is not at rest is refused with `E_APP_EXISTS` and changes nothing. These commands take [`--dry-run`](/docs/commands/dry-run/), except `start --check`.

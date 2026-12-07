@@ -38,15 +38,7 @@ The checks run when the app is started:
 
 If a dependency has a health check, it is `online` only once its first probe has passed. Until then it is `starting`, and the apps that wait for it keep waiting.
 
-```term label="Terminal output of refused starts"
-{hi:$} oxidepm start api-only.toml
-{ox:✗} Failed to start api: dependency 'db' is stopped; start it first
-
-Started: 0, Failed: 1
-{ox:Error:} 1 of 1 apps failed to start (started: none; failed: api)
-
-{hi:$} oxidepm start cycle.toml
-{ox:Error:} Config error: depends_on cycle: a -> b -> a
+```term cap="deps-refused" label="Terminal output of refused starts"
 ```
 
 ## The wait fails closed

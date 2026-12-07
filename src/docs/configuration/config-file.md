@@ -55,13 +55,7 @@ A config file is checked when it is loaded, and nothing is started if it fails. 
 - the legacy app keys `watch`, `ignore` and `ignore_patterns`, which moved to the `watch` adapter,
 - a dependency on an app that is not in the file or the registry, or a dependency cycle.
 
-```term label="Terminal output of oxidepm start with a config file that has an unknown key"
-{hi:$} oxidepm start bad.toml
-{ox:Error:} Config error: bad.toml: TOML parse error at line 5, column 1
-  |
-5 | restart_mode = "always"
-  | ^^^^^^^^^^^^
-unknown field `restart_mode`, expected one of `name`, `mode`, `runtime`, `script`, `bin`, `cwd`, `args`, `env`, `env_file`, `restart_delay`, `max_restarts`, `max_restart_delay`, `stable_uptime`, `crash_window`, `kill_timeout`, `no_autorestart`, `instances`, `port`, `port_range`, `health_check`, `max_memory_mb`, `hooks`, `tags`, `max_uptime_secs`, `restart`, `binary`, `depends_on`, `depends_timeout`, `depends_fail_open`, `restart_cron`, `log_max_size`, `log_max_files`, `log_compress`, `adapters`, `protected`, `ai_control`
+```term cap="config-bad-key" wrap="yes" label="Terminal output of oxidepm start with a config file that has an unknown key"
 ```
 
 ## The daemon keeps its own copy

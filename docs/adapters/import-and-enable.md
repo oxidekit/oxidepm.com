@@ -6,20 +6,21 @@ Source: https://oxidepm.com/docs/adapters/import-and-enable/
 
 `adapter import` verifies and installs an adapter. With `--enable`, it also asks you to approve the grant. Services start when enabled, and tools start when called.
 
-The recorded examples below show earlier adapter versions.
-
 ## List
 
-`oxidepm adapter list` shows installed adapters. `oxidepm adapter list --available` lists the offers from the [signed online catalogue](https://oxidepm.com/security/#adapter-catalogue).
+`oxidepm adapter list` shows installed adapters. `oxidepm adapter list --available` and `oxidepm adapter search <word>` query the [signed online catalogue](https://oxidepm.com/security/#adapter-catalogue).
 
-*Terminal output of oxidepm adapter search watch*
+```sh
+oxidepm adapter search watch
+```
+
+*Terminal output of oxidepm adapter list*
 
 ```text
-$ oxidepm adapter search watch
-NAME   KIND     VERSION   SUMMARY
-watch  service  0.4.0     Restart an app when its files change.
-
-Index https://raw.githubusercontent.com/oxidekit/oxidepm/catalogue/index.json (sequence 3), signed by key 04BF7D2A1951790C (official)
+$ oxidepm adapter list
+NAME      KIND     VERSION    STATE            TRUST
+notifier  service  0.5.0      ready            bundled with this release
+watch     service  0.5.0      ready            bundled with this release
 ```
 
 ## Import from the catalogue
@@ -49,24 +50,24 @@ Review the permissions and confirm the grant at the terminal prompt. To review b
 
 ```text
 $ oxidepm adapter import --bundled watch
-Adapter   watch 0.4.0 (service)   Restart an app when its files change.
+Adapter   watch 0.5.0 (service)   Restart an app when its files change.
           Watches the directories an app lists under adapters.watch (paths, ignore, debounce_ms) and restarts that app, and only that app, after a trailing debounce window. It has no network, spawns no programs and writes nothing.
 Source    bundle /usr/local/share/oxidepm/adapters
-Trust     bundled with this release. Archive sha256 bd98b2e85e29528fde6e1b26e541b1c74197e58e0dd23b7751eb623bb61a0154 verified. Program sha256 134b3ed3a3f39847d5e86f368d8e51d9f8c8be18d0e2b67824a69fcb7187f0df
+Trust     bundled with this release. Archive sha256 4c8477f8995814e573e4ec916263caa08f2b24ff8cd4ab8874f5480b7cf3396b verified. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54. Bundle signature verified with key 04BF7D2A1951790C
 Needs     host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
           network   none.                                                                   Enforced on this machine: yes (seccomp)
-          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-          programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+          programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
           memory    64 MiB.
 Adds      no commands
-Next      oxidepm adapter enable watch --accept 1f417029ecd44400
+Next      oxidepm adapter enable watch --accept 324986f0482839e5
 Again, what it needs:
   host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
   network   none.                                                                   Enforced on this machine: yes (seccomp)
-  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-  programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+  programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
   memory    64 MiB.
-✓ Installed watch 0.4.0 (disabled, nothing runs). Enable it with: oxidepm adapter enable watch --accept 1f417029ecd44400
+✓ Installed watch 0.5.0 (disabled, nothing runs). Enable it with: oxidepm adapter enable watch --accept 324986f0482839e5
 ```
 
 `Needs` lists the permissions. `Again, what it needs` repeats the list after the description. `[BROAD]` marks permissions such as access to all files the current user can read. `Enforced on this machine` shows what the operating system can enforce. `Trust` identifies the source of the archive.
@@ -85,22 +86,22 @@ On a terminal, `oxidepm adapter enable watch` shows the permissions and asks for
 
 ```text
 $ oxidepm adapter enable watch
-Adapter   watch 0.4.0 (service)   Restart an app when its files change.
+Adapter   watch 0.5.0 (service)   Restart an app when its files change.
           Watches the directories an app lists under adapters.watch (paths, ignore, debounce_ms) and restarts that app, and only that app, after a trailing debounce window. It has no network, spawns no programs and writes nothing.
-Source    bundled installed 2026-11-26T07:30:32Z
-Trust     bundled with this release. Program sha256 134b3ed3a3f39847d5e86f368d8e51d9f8c8be18d0e2b67824a69fcb7187f0df
+Source    bundled installed 2026-12-07T02:09:36Z
+Trust     bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
 Needs     host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
           network   none.                                                                   Enforced on this machine: yes (seccomp)
-          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-          programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+          programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
           memory    64 MiB.
 Adds      no commands
-Next      oxidepm adapter enable watch --accept 1f417029ecd44400
+Next      oxidepm adapter enable watch --accept 324986f0482839e5
 Again, what it needs:
   host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
   network   none.                                                                   Enforced on this machine: yes (seccomp)
-  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-  programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+  programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
   memory    64 MiB.
 Enable watch with this grant? [y/N]
 ```
@@ -128,13 +129,13 @@ You can enable with less than the adapter asks for. `--level read` or `--level l
 
 ## Update bundled adapters
 
-After `oxidepm update`, restart the daemon and run `oxidepm adapter update --all` to refresh the adapters you imported from the release bundle. Use `oxidepm adapter update <name>` to update just one.
+After `oxidepm update`, restart the daemon and run `oxidepm adapter update --all` to refresh the adapters you imported from the release bundle. Use `oxidepm adapter update <name>` to update just one. When installed adapters already match the release bundle, the command reports that they are up to date.
 
-*Excerpt from oxidepm adapter update --all*
+*Terminal output of oxidepm adapter update --all*
 
 ```text
 $ oxidepm adapter update --all
-✓ Updated watch 0.4.0-rc.8 to 0.4.0 (it passed its probation)
+✓ watch is up to date: 0.5.0 is installed and the newest release is 0.5.0
 ```
 
 The update uses the bundle installed with the new release and follows the same verification and consent checks as import. If it needs a broader grant, review the permissions and run `oxidepm adapter update <name> --accept <fingerprint>` with the fingerprint from the preview. See [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/#update-bundled-adapters) for when the updater prints the reminder.
@@ -164,31 +165,31 @@ The bundle builder requires a catalogue URL. A pinned import reads the file or H
 
 ```text
 $ oxidepm adapter info watch
-watch 0.4.0 (service)  Restart an app when its files change.
+watch 0.5.0 (service)  Restart an app when its files change.
 State:    ready
 Source:   bundled
-Trust:    bundled with this release. Program sha256 134b3ed3a3f39847d5e86f368d8e51d9f8c8be18d0e2b67824a69fcb7187f0df
-Installed 2026-11-26T07:30:32Z
+Trust:    bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
+Installed 2026-12-07T02:09:36Z
 Grant:    level lifecycle, scope opted-in
 Enforced: network, fs_write, fs_read, spawn
 Health:   0 crash(es), 0 protocol strike(s)
 
-Adapter   watch 0.4.0 (service)   Restart an app when its files change.
+Adapter   watch 0.5.0 (service)   Restart an app when its files change.
           Watches the directories an app lists under adapters.watch (paths, ignore, debounce_ms) and restarts that app, and only that app, after a trailing debounce window. It has no network, spawns no programs and writes nothing.
 Source    bundled
-Trust     bundled with this release. Program sha256 134b3ed3a3f39847d5e86f368d8e51d9f8c8be18d0e2b67824a69fcb7187f0df
+Trust     bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
 Needs     host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
           network   none.                                                                   Enforced on this machine: yes (seccomp)
-          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-          programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+          programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
           memory    64 MiB.
 Adds      no commands
-Next      fingerprint 1f417029ecd44400
+Next      fingerprint 324986f0482839e5
 Again, what it needs:
   host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
   network   none.                                                                   Enforced on this machine: yes (seccomp)
-  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-  programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+  programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
   memory    64 MiB.
 ```
 

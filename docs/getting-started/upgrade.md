@@ -30,13 +30,13 @@ The update installs the release bundle with all 13 adapters alongside the execut
 
 Restart the daemon after `oxidepm update`, then run `oxidepm adapter update --all` to update the adapters you imported from the release bundle.
 
-This excerpt shows a `watch` update from an earlier release.
+When an installed bundled adapter already matches the current release, the command reports that it is up to date.
 
-*Excerpt from oxidepm adapter update --all*
+*Terminal output of oxidepm adapter update --all*
 
 ```text
 $ oxidepm adapter update --all
-✓ Updated watch 0.4.0-rc.8 to 0.4.0 (it passed its probation)
+✓ watch is up to date: 0.5.0 is installed and the newest release is 0.5.0
 ```
 
 `oxidepm update` lists the bundled adapters you imported that have a newer version in the new release, and suggests `oxidepm adapter update --all`.

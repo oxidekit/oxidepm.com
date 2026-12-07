@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
 <link rel="alternate" type="text/markdown" href="https://oxidepm.com/docs/commands/json-output.md">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://oxidepm.com/docs/"},{"@type":"ListItem","position":3,"name":"Commands","item":"https://oxidepm.com/docs/commands/overview/"},{"@type":"ListItem","position":4,"name":"JSON output"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"oxidepm --json: machine-readable output","description":"Use the --json flag to get status, logs and plans as JSON for scripts and tools.","url":"https://oxidepm.com/docs/commands/json-output/","mainEntityOfPage":"https://oxidepm.com/docs/commands/json-output/","inLanguage":"en","dateModified":"2026-10-30","articleSection":"Commands","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"oxidepm --json: machine-readable output","description":"Use the --json flag to get status, logs and plans as JSON for scripts and tools.","url":"https://oxidepm.com/docs/commands/json-output/","mainEntityOfPage":"https://oxidepm.com/docs/commands/json-output/","inLanguage":"en","dateModified":"2026-12-06","articleSection":"Commands","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
@@ -70,20 +70,81 @@
 
 <div class="docs"><aside class="docs-side" aria-label="Documentation" data-docs-nav><label class="sr-only" for="docs-filter">Filter the docs</label><input id="docs-filter" class="input" type="search" placeholder="Filter pages" data-docs-filter><div class="docs-group" data-group="Getting started"><h2>Getting started</h2><ul><li><a href="/docs/getting-started/install/">Install</a></li><li><a href="/docs/getting-started/first-app/">Your first app</a></li><li><a href="/docs/getting-started/reboot/">Survive a reboot</a></li><li><a href="/docs/getting-started/upgrade/">Upgrade</a></li></ul></div><div class="docs-group" data-group="Configuration"><h2>Configuration</h2><ul><li><a href="/docs/configuration/config-file/">The config file</a></li><li><a href="/docs/configuration/apps/">Apps</a></li><li><a href="/docs/configuration/restarts/">Restarts and states</a></li><li><a href="/docs/configuration/dependencies/">Dependencies</a></li><li><a href="/docs/configuration/health-checks/">Health checks</a></li><li><a href="/docs/configuration/limits-and-cron/">Limits and cron</a></li><li><a href="/docs/configuration/clusters/">Clusters</a></li><li><a href="/docs/configuration/log-files/">Log files</a></li><li><a href="/docs/configuration/environment-and-hooks/">Environment and hooks</a></li><li><a href="/docs/configuration/daemon-settings/">Daemon settings</a></li></ul></div><div class="docs-group" data-group="Commands"><h2>Commands</h2><ul><li><a href="/docs/commands/overview/">Overview</a></li><li><a href="/docs/commands/start-stop-restart/">start, stop, restart</a></li><li><a href="/docs/commands/status/">status and show</a></li><li><a href="/docs/commands/logs/">logs and flush</a></li><li><a href="/docs/commands/save-and-resurrect/">save and resurrect</a></li><li><a href="/docs/commands/dry-run/">Dry run</a></li><li><a href="/docs/commands/json-output/" aria-current="page">JSON output</a></li><li><a href="/docs/commands/error-codes/">Error codes</a></li><li><a href="/docs/commands/other-commands/">Other commands</a></li></ul></div><div class="docs-group" data-group="Adapters"><h2>Adapters</h2><ul><li><a href="/docs/adapters/how-adapters-work/">How adapters work</a></li><li><a href="/docs/adapters/import-and-enable/">Import and enable</a></li><li><a href="/docs/adapters/permissions/">Permissions</a></li><li><a href="/docs/adapters/sandbox/">The sandbox</a></li><li><a href="/docs/adapters/notifier/">The notifier</a></li><li><a href="/docs/adapters/exporter-prometheus/">The Prometheus exporter</a></li></ul></div><div class="docs-group" data-group="AI safety"><h2>AI safety</h2><ul><li><a href="/docs/ai-safety/agent-connections/">Agent connections</a></li><li><a href="/docs/ai-safety/permission-tiers/">Permission tiers</a></li><li><a href="/docs/ai-safety/protected-apps/">Protected apps</a></li><li><a href="/docs/ai-safety/audit-log/">Audit log</a></li><li><a href="/docs/ai-safety/safe-use/">Safe use with AI agents</a></li></ul></div><div class="docs-group" data-group="Adapter protocol"><h2>Adapter protocol</h2><ul><li><a href="/docs/adapter-protocol/overview/">Overview</a></li><li><a href="/docs/adapter-protocol/messages/">Messages</a></li><li><a href="/docs/adapter-protocol/lifecycle/">Handshake and lifecycle</a></li><li><a href="/docs/adapter-protocol/host-api/">The host API</a></li><li><a href="/docs/adapter-protocol/events/">Events</a></li><li><a href="/docs/adapter-protocol/limits/">Limits and timeouts</a></li><li><a href="/docs/adapter-protocol/errors/">Errors</a></li><li><a href="/docs/adapter-protocol/write-an-adapter/">Write an adapter</a></li></ul></div><div class="docs-group" data-group="Compare"><h2>Compare</h2><ul><li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li><li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li></ul></div><p class="docs-empty" data-docs-none hidden>No page matches &ldquo;<span data-docs-query></span>&rdquo;.</p></aside><div class="docs-mobile"><button type="button" class="btn btn-secondary" data-docs-toggle aria-expanded="false" aria-controls="docs-nav"><span>Docs: Commands / JSON output</span><span data-docs-toggle-label>Menu</span></button><nav id="docs-nav" aria-label="Documentation" hidden data-docs-nav><label class="sr-only" for="docs-filter-m">Filter the docs</label><input id="docs-filter-m" class="input" type="search" placeholder="Filter pages" data-docs-filter><div class="docs-group" data-group="Getting started"><h2>Getting started</h2><ul><li><a href="/docs/getting-started/install/">Install</a></li><li><a href="/docs/getting-started/first-app/">Your first app</a></li><li><a href="/docs/getting-started/reboot/">Survive a reboot</a></li><li><a href="/docs/getting-started/upgrade/">Upgrade</a></li></ul></div><div class="docs-group" data-group="Configuration"><h2>Configuration</h2><ul><li><a href="/docs/configuration/config-file/">The config file</a></li><li><a href="/docs/configuration/apps/">Apps</a></li><li><a href="/docs/configuration/restarts/">Restarts and states</a></li><li><a href="/docs/configuration/dependencies/">Dependencies</a></li><li><a href="/docs/configuration/health-checks/">Health checks</a></li><li><a href="/docs/configuration/limits-and-cron/">Limits and cron</a></li><li><a href="/docs/configuration/clusters/">Clusters</a></li><li><a href="/docs/configuration/log-files/">Log files</a></li><li><a href="/docs/configuration/environment-and-hooks/">Environment and hooks</a></li><li><a href="/docs/configuration/daemon-settings/">Daemon settings</a></li></ul></div><div class="docs-group" data-group="Commands"><h2>Commands</h2><ul><li><a href="/docs/commands/overview/">Overview</a></li><li><a href="/docs/commands/start-stop-restart/">start, stop, restart</a></li><li><a href="/docs/commands/status/">status and show</a></li><li><a href="/docs/commands/logs/">logs and flush</a></li><li><a href="/docs/commands/save-and-resurrect/">save and resurrect</a></li><li><a href="/docs/commands/dry-run/">Dry run</a></li><li><a href="/docs/commands/json-output/" aria-current="page">JSON output</a></li><li><a href="/docs/commands/error-codes/">Error codes</a></li><li><a href="/docs/commands/other-commands/">Other commands</a></li></ul></div><div class="docs-group" data-group="Adapters"><h2>Adapters</h2><ul><li><a href="/docs/adapters/how-adapters-work/">How adapters work</a></li><li><a href="/docs/adapters/import-and-enable/">Import and enable</a></li><li><a href="/docs/adapters/permissions/">Permissions</a></li><li><a href="/docs/adapters/sandbox/">The sandbox</a></li><li><a href="/docs/adapters/notifier/">The notifier</a></li><li><a href="/docs/adapters/exporter-prometheus/">The Prometheus exporter</a></li></ul></div><div class="docs-group" data-group="AI safety"><h2>AI safety</h2><ul><li><a href="/docs/ai-safety/agent-connections/">Agent connections</a></li><li><a href="/docs/ai-safety/permission-tiers/">Permission tiers</a></li><li><a href="/docs/ai-safety/protected-apps/">Protected apps</a></li><li><a href="/docs/ai-safety/audit-log/">Audit log</a></li><li><a href="/docs/ai-safety/safe-use/">Safe use with AI agents</a></li></ul></div><div class="docs-group" data-group="Adapter protocol"><h2>Adapter protocol</h2><ul><li><a href="/docs/adapter-protocol/overview/">Overview</a></li><li><a href="/docs/adapter-protocol/messages/">Messages</a></li><li><a href="/docs/adapter-protocol/lifecycle/">Handshake and lifecycle</a></li><li><a href="/docs/adapter-protocol/host-api/">The host API</a></li><li><a href="/docs/adapter-protocol/events/">Events</a></li><li><a href="/docs/adapter-protocol/limits/">Limits and timeouts</a></li><li><a href="/docs/adapter-protocol/errors/">Errors</a></li><li><a href="/docs/adapter-protocol/write-an-adapter/">Write an adapter</a></li></ul></div><div class="docs-group" data-group="Compare"><h2>Compare</h2><ul><li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li><li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li></ul></div><p class="docs-empty" data-docs-none hidden>No page matches &ldquo;<span data-docs-query></span>&rdquo;.</p></nav></div><noscript><nav class="docs-mobile-static" aria-label="Documentation"><div class="docs-group" data-group="Getting started"><h2>Getting started</h2><ul><li><a href="/docs/getting-started/install/">Install</a></li><li><a href="/docs/getting-started/first-app/">Your first app</a></li><li><a href="/docs/getting-started/reboot/">Survive a reboot</a></li><li><a href="/docs/getting-started/upgrade/">Upgrade</a></li></ul></div><div class="docs-group" data-group="Configuration"><h2>Configuration</h2><ul><li><a href="/docs/configuration/config-file/">The config file</a></li><li><a href="/docs/configuration/apps/">Apps</a></li><li><a href="/docs/configuration/restarts/">Restarts and states</a></li><li><a href="/docs/configuration/dependencies/">Dependencies</a></li><li><a href="/docs/configuration/health-checks/">Health checks</a></li><li><a href="/docs/configuration/limits-and-cron/">Limits and cron</a></li><li><a href="/docs/configuration/clusters/">Clusters</a></li><li><a href="/docs/configuration/log-files/">Log files</a></li><li><a href="/docs/configuration/environment-and-hooks/">Environment and hooks</a></li><li><a href="/docs/configuration/daemon-settings/">Daemon settings</a></li></ul></div><div class="docs-group" data-group="Commands"><h2>Commands</h2><ul><li><a href="/docs/commands/overview/">Overview</a></li><li><a href="/docs/commands/start-stop-restart/">start, stop, restart</a></li><li><a href="/docs/commands/status/">status and show</a></li><li><a href="/docs/commands/logs/">logs and flush</a></li><li><a href="/docs/commands/save-and-resurrect/">save and resurrect</a></li><li><a href="/docs/commands/dry-run/">Dry run</a></li><li><a href="/docs/commands/json-output/" aria-current="page">JSON output</a></li><li><a href="/docs/commands/error-codes/">Error codes</a></li><li><a href="/docs/commands/other-commands/">Other commands</a></li></ul></div><div class="docs-group" data-group="Adapters"><h2>Adapters</h2><ul><li><a href="/docs/adapters/how-adapters-work/">How adapters work</a></li><li><a href="/docs/adapters/import-and-enable/">Import and enable</a></li><li><a href="/docs/adapters/permissions/">Permissions</a></li><li><a href="/docs/adapters/sandbox/">The sandbox</a></li><li><a href="/docs/adapters/notifier/">The notifier</a></li><li><a href="/docs/adapters/exporter-prometheus/">The Prometheus exporter</a></li></ul></div><div class="docs-group" data-group="AI safety"><h2>AI safety</h2><ul><li><a href="/docs/ai-safety/agent-connections/">Agent connections</a></li><li><a href="/docs/ai-safety/permission-tiers/">Permission tiers</a></li><li><a href="/docs/ai-safety/protected-apps/">Protected apps</a></li><li><a href="/docs/ai-safety/audit-log/">Audit log</a></li><li><a href="/docs/ai-safety/safe-use/">Safe use with AI agents</a></li></ul></div><div class="docs-group" data-group="Adapter protocol"><h2>Adapter protocol</h2><ul><li><a href="/docs/adapter-protocol/overview/">Overview</a></li><li><a href="/docs/adapter-protocol/messages/">Messages</a></li><li><a href="/docs/adapter-protocol/lifecycle/">Handshake and lifecycle</a></li><li><a href="/docs/adapter-protocol/host-api/">The host API</a></li><li><a href="/docs/adapter-protocol/events/">Events</a></li><li><a href="/docs/adapter-protocol/limits/">Limits and timeouts</a></li><li><a href="/docs/adapter-protocol/errors/">Errors</a></li><li><a href="/docs/adapter-protocol/write-an-adapter/">Write an adapter</a></li></ul></div><div class="docs-group" data-group="Compare"><h2>Compare</h2><ul><li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li><li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li></ul></div><p class="docs-empty" data-docs-none hidden>No page matches &ldquo;<span data-docs-query></span>&rdquo;.</p></nav></noscript><main id="main" class="docs-main"><article class="docs-article"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs/">Docs</a></li><li aria-hidden="true">/</li><li><a href="/docs/commands/overview/">Commands</a></li><li aria-hidden="true">/</li><li aria-current="page">JSON output</li></ol></nav><h1>JSON output</h1><p class="docs-lede">The --json flag, and what it prints.</p><div class="prose"><p>Most commands take <code>--json</code> and print JSON instead of a table.</p>
 <figure class="blueprint term" role="img" aria-label="Terminal output of oxidepm --json status"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre class="term-body"><span class="t-hi">$</span> oxidepm --json status
-[
-  {
-    &quot;id&quot;: 1,
-    &quot;name&quot;: &quot;mailer&quot;,
-    &quot;mode&quot;: &quot;cmd&quot;,
-    &quot;pid&quot;: null,
-    &quot;restarts&quot;: 3,
-    &quot;status&quot;: &quot;errored&quot;,
-    &quot;cpu_percent&quot;: 0.0,
-    &quot;memory_bytes&quot;: 0,
-    &quot;uptime_secs&quot;: 0
-  }
-]</pre></figure>
-<p>A running app has <code>&quot;status&quot;: &quot;running&quot;</code>: the table calls it <code>online</code>. <code>tags</code> is present when the app has any.</p>
+{
+  &quot;schema&quot;: 1,
+  &quot;apps&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;db&quot;,
+      &quot;state&quot;: &quot;running&quot;,
+      &quot;desired&quot;: &quot;running&quot;,
+      &quot;pid&quot;: 124,
+      &quot;tree&quot;: {
+        &quot;process_count&quot;: 1,
+        &quot;cpu_percent&quot;: 0.0,
+        &quot;memory_bytes&quot;: 7655424
+      },
+      &quot;seconds_since_output&quot;: 2,
+      &quot;restarts&quot;: 0,
+      &quot;hold_reason&quot;: null,
+      &quot;hold_until&quot;: null,
+      &quot;wait_reason&quot;: null,
+      &quot;health&quot;: {
+        &quot;healthy&quot;: true,
+        &quot;last_check_at&quot;: null,
+        &quot;failures&quot;: 0
+      },
+      &quot;last_exit&quot;: null
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;name&quot;: &quot;api&quot;,
+      &quot;state&quot;: &quot;running&quot;,
+      &quot;desired&quot;: &quot;running&quot;,
+      &quot;pid&quot;: 125,
+      &quot;tree&quot;: {
+        &quot;process_count&quot;: 1,
+        &quot;cpu_percent&quot;: 0.0,
+        &quot;memory_bytes&quot;: 21360640
+      },
+      &quot;seconds_since_output&quot;: 0,
+      &quot;restarts&quot;: 0,
+      &quot;hold_reason&quot;: null,
+      &quot;hold_until&quot;: null,
+      &quot;wait_reason&quot;: null,
+      &quot;health&quot;: {
+        &quot;healthy&quot;: true,
+        &quot;last_check_at&quot;: &quot;2026-12-07T02:09:38.979Z&quot;,
+        &quot;failures&quot;: 0
+      },
+      &quot;last_exit&quot;: null
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;name&quot;: &quot;web&quot;,
+      &quot;state&quot;: &quot;running&quot;,
+      &quot;desired&quot;: &quot;running&quot;,
+      &quot;pid&quot;: 255,
+      &quot;tree&quot;: {
+        &quot;process_count&quot;: 0,
+        &quot;cpu_percent&quot;: 0.0,
+        &quot;memory_bytes&quot;: 0
+      },
+      &quot;seconds_since_output&quot;: 0,
+      &quot;restarts&quot;: 0,
+      &quot;hold_reason&quot;: null,
+      &quot;hold_until&quot;: null,
+      &quot;wait_reason&quot;: null,
+      &quot;health&quot;: {
+        &quot;healthy&quot;: true,
+        &quot;last_check_at&quot;: null,
+        &quot;failures&quot;: 0
+      },
+      &quot;last_exit&quot;: null
+    }
+  ]
+}</pre></figure>
+<p>The response carries a <code>schema</code> version and an <code>apps</code> list. A running app has <code>&quot;state&quot;: &quot;running&quot;</code>: the table calls it <code>online</code>.</p>
 <h2 id="other-output">Other output</h2>
 <ul><li><code>oxidepm --json show &lt;name&gt;</code> prints the same fields plus the command, working directory, arguments, <code>last_exit_code</code>, <code>healthy</code> and the two policy markers.</li><li><code>oxidepm --json &lt;command&gt; --dry-run</code> prints the plan: <code>op</code>, a <code>decision</code>, an <code>items</code> list with one entry per app (<code>id</code>, <code>name</code>, <code>action</code>, <code>detail</code>, <code>order</code>) and <code>warnings</code>.</li><li><code>oxidepm --json audit</code> prints one audit record per line.</li></ul>
 <p>An error is printed as text, with a non-zero exit code, in <code>--json</code> mode too. The stable <code>E_</code> code of an error is on the daemon&#x27;s socket, in the audit log and in the adapter protocol; see <a href="/docs/commands/error-codes/">Error codes</a>.</p></div><p class="small-note"><a href="/docs/commands/json-output.md" type="text/markdown">This page as Markdown</a></p><div class="pager"><a href="/docs/commands/dry-run/" rel="prev"><small>Previous</small><span>Dry run</span></a><a href="/docs/commands/error-codes/" rel="next"><small>Next</small><span>Error codes</span></a></div></article></main><nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#other-output">Other output</a></li></ul></nav></div>

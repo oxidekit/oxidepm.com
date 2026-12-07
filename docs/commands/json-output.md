@@ -10,22 +10,83 @@ Most commands take `--json` and print JSON instead of a table.
 
 ```text
 $ oxidepm --json status
-[
-  {
-    "id": 1,
-    "name": "mailer",
-    "mode": "cmd",
-    "pid": null,
-    "restarts": 3,
-    "status": "errored",
-    "cpu_percent": 0.0,
-    "memory_bytes": 0,
-    "uptime_secs": 0
-  }
-]
+{
+  "schema": 1,
+  "apps": [
+    {
+      "id": 1,
+      "name": "db",
+      "state": "running",
+      "desired": "running",
+      "pid": 124,
+      "tree": {
+        "process_count": 1,
+        "cpu_percent": 0.0,
+        "memory_bytes": 7655424
+      },
+      "seconds_since_output": 2,
+      "restarts": 0,
+      "hold_reason": null,
+      "hold_until": null,
+      "wait_reason": null,
+      "health": {
+        "healthy": true,
+        "last_check_at": null,
+        "failures": 0
+      },
+      "last_exit": null
+    },
+    {
+      "id": 2,
+      "name": "api",
+      "state": "running",
+      "desired": "running",
+      "pid": 125,
+      "tree": {
+        "process_count": 1,
+        "cpu_percent": 0.0,
+        "memory_bytes": 21360640
+      },
+      "seconds_since_output": 0,
+      "restarts": 0,
+      "hold_reason": null,
+      "hold_until": null,
+      "wait_reason": null,
+      "health": {
+        "healthy": true,
+        "last_check_at": "2026-12-07T02:09:38.979Z",
+        "failures": 0
+      },
+      "last_exit": null
+    },
+    {
+      "id": 3,
+      "name": "web",
+      "state": "running",
+      "desired": "running",
+      "pid": 255,
+      "tree": {
+        "process_count": 0,
+        "cpu_percent": 0.0,
+        "memory_bytes": 0
+      },
+      "seconds_since_output": 0,
+      "restarts": 0,
+      "hold_reason": null,
+      "hold_until": null,
+      "wait_reason": null,
+      "health": {
+        "healthy": true,
+        "last_check_at": null,
+        "failures": 0
+      },
+      "last_exit": null
+    }
+  ]
+}
 ```
 
-A running app has `"status": "running"`: the table calls it `online`. `tags` is present when the app has any.
+The response carries a `schema` version and an `apps` list. A running app has `"state": "running"`: the table calls it `online`.
 
 ## Other output
 

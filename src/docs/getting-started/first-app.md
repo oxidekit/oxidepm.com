@@ -54,7 +54,7 @@ An app that waits for its dependencies shows as `waiting`, and the start returns
 ```term cap="status-starting" label="Terminal output of oxidepm status while apps are starting"
 ```
 
-The columns are `id`, `name`, `mode` (the runtime), `pid`, `↺` (restarts), `status`, `cpu`, `mem` and `uptime`. `online` is the status the table shows for an app that is running; `--json` calls it `running`. [All statuses](/docs/configuration/restarts/).
+The columns are `ID`, `NAME`, `STATUS`, `↺` (restarts), `CPU`, `MEM`, `UPTIME`, `PID` and `MODE` (the runtime). `online` is the status the table shows for an app that is running; `--json` calls it `running`. [All statuses](/docs/configuration/restarts/).
 
 `oxidepm status --more` adds the port, the working directory and the policy markers. `oxidepm show <name>` prints one app in detail. `oxidepm status --json` prints the table as JSON.
 

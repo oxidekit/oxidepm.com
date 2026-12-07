@@ -206,16 +206,14 @@ An app that waits for its dependencies shows as `waiting`, and the start returns
 
 ```text
 $ oxidepm status
-╭────┬──────┬──────┬─────────┬───┬──────────┬──────┬─────┬────────╮
-│ id │ name │ mode │ pid     │ ↺ │ status   │ cpu  │ mem │ uptime │
-├────┼──────┼──────┼─────────┼───┼──────────┼──────┼─────┼────────┤
-│  1 │ db   │ cmd  │ 3400065 │ 0 │ online   │ 0.0% │ 0B  │ 0s     │
-│  2 │ api  │ cmd  │ 3400066 │ 0 │ starting │ 0.0% │ 0B  │ 0s     │
-│  3 │ web  │ cmd  │ -       │ 0 │ waiting  │ 0.0% │ 0B  │ 0s     │
-╰────┴──────┴──────┴─────────┴───┴──────────┴──────┴─────┴────────╯
+ID  NAME  STATUS    ↺   CPU  MEM  UPTIME  PID  MODE
+ 1  db    online    0  0.0%   0B      0s  124  cmd
+ 2  api   starting  0  0.0%   0B      0s  125  cmd
+ 3  web   waiting   0  0.0%   0B      0s    -  cmd
+waiting  web: Waiting for dependency 'api'
 ```
 
-The columns are `id`, `name`, `mode` (the runtime), `pid`, `↺` (restarts), `status`, `cpu`, `mem` and `uptime`. `online` is the status the table shows for an app that is running; `--json` calls it `running`. [All statuses](https://oxidepm.com/docs/configuration/restarts/).
+The columns are `ID`, `NAME`, `STATUS`, `↺` (restarts), `CPU`, `MEM`, `UPTIME`, `PID` and `MODE` (the runtime). `online` is the status the table shows for an app that is running; `--json` calls it `running`. [All statuses](https://oxidepm.com/docs/configuration/restarts/).
 
 `oxidepm status --more` adds the port, the working directory and the policy markers. `oxidepm show <name>` prints one app in detail. `oxidepm status --json` prints the table as JSON.
 
@@ -331,13 +329,13 @@ The update installs the release bundle with all 13 adapters alongside the execut
 
 Restart the daemon after `oxidepm update`, then run `oxidepm adapter update --all` to update the adapters you imported from the release bundle.
 
-This excerpt shows a `watch` update from an earlier release.
+When an installed bundled adapter already matches the current release, the command reports that it is up to date.
 
-*Excerpt from oxidepm adapter update --all*
+*Terminal output of oxidepm adapter update --all*
 
 ```text
 $ oxidepm adapter update --all
-✓ Updated watch 0.4.0-rc.8 to 0.4.0 (it passed its probation)
+✓ watch is up to date: 0.5.0 is installed and the newest release is 0.5.0
 ```
 
 `oxidepm update` lists the bundled adapters you imported that have a newer version in the new release, and suggests `oxidepm adapter update --all`.
@@ -442,7 +440,7 @@ Error: Config error: bad.toml: TOML parse error at line 5, column 1
   |
 5 | restart_mode = "always"
   | ^^^^^^^^^^^^
-unknown field `restart_mode`, expected one of `name`, `mode`, `runtime`, `script`, `bin`, `cwd`, `args`, `env`, `env_file`, `restart_delay`, `max_restarts`, `max_restart_delay`, `stable_uptime`, `crash_window`, `kill_timeout`, `no_autorestart`, `instances`, `port`, `port_range`, `health_check`, `max_memory_mb`, `hooks`, `tags`, `max_uptime_secs`, `restart`, `binary`, `depends_on`, `depends_timeout`, `depends_fail_open`, `restart_cron`, `log_max_size`, `log_max_files`, `log_compress`, `adapters`, `protected`, `ai_control`
+unknown field `restart_mode`, expected one of `name`, `mode`, `runtime`, `script`, `bin`, `cwd`, `args`, `env`, `env_file`, `restart_delay`, `max_restarts`, `max_restart_delay`, `stable_uptime`, `crash_window`, `kill_timeout`, `reap_on_exit`, `no_autorestart`, `instances`, `reload`, `port`, `port_range`, `health_check`, `max_memory_mb`, `hooks`, `tags`, `max_uptime_secs`, `restart`, `binary`, `depends_on`, `depends_timeout`, `depends_fail_open`, `restart_cron`, `log_max_size`, `log_max_files`, `log_compress`, `adapters`, `protected`, `ai_control`
 ```
 
 ## The daemon keeps its own copy
@@ -574,15 +572,12 @@ A launch that fails during an automatic restart (the program is gone, a log file
 
 ```text
 $ oxidepm status
-╭────┬────────┬──────┬─────┬───┬─────────┬──────┬─────┬────────╮
-│ id │ name   │ mode │ pid │ ↺ │ status  │ cpu  │ mem │ uptime │
-├────┼────────┼──────┼─────┼───┼─────────┼──────┼─────┼────────┤
-│  1 │ mailer │ cmd  │ -   │ 3 │ errored │ 0.0% │ 0B  │ 0s     │
-╰────┴────────┴──────┴─────┴───┴─────────┴──────┴─────┴────────╯
+ID  NAME    STATUS   ↺   CPU  MEM  UPTIME  PID  MODE
+ 5  mailer  errored  3  0.0%   0B      0s    -  cmd
 $ oxidepm logs mailer --lines 3
-[2026-11-26 07:30:30.816] cannot reach smtp
-[2026-11-26 07:30:31.219] cannot reach smtp
-[2026-11-26 07:30:32.021] cannot reach smtp
+[2026-12-07 02:09:39.896] cannot reach smtp
+[2026-12-07 02:09:40.324] cannot reach smtp
+[2026-12-07 02:09:41.151] cannot reach smtp
 ```
 
 Here the app was started with `max_restarts = 3` and `restart_delay = 200`. The `↺` column counts restarts. Read the logs before you restart an errored app: the cause is usually there.
@@ -1064,7 +1059,7 @@ On Linux, the install script runs `oxidepm adapter import --bundled --tag runtim
 *Terminal output of oxidepm start when the runtime adapter is not enabled*
 
 ```text
-$ oxidepm start /srv/app/app.js
+$ oxidepm start /demo/app.js
 ✗ runtime 'node' is provided by the adapter 'runtime-node', which is not enabled. Run: oxidepm adapter import runtime-node --enable
 Error: runtime 'node' is provided by the adapter 'runtime-node', which is not enabled. Run: oxidepm adapter import runtime-node --enable
 ```
@@ -1174,27 +1169,24 @@ Source: https://oxidepm.com/docs/commands/status/
 
 ```text
 $ oxidepm status
-╭────┬──────┬──────┬─────────┬───┬────────┬──────┬───────┬────────╮
-│ id │ name │ mode │ pid     │ ↺ │ status │ cpu  │ mem   │ uptime │
-├────┼──────┼──────┼─────────┼───┼────────┼──────┼───────┼────────┤
-│  1 │ db   │ cmd  │ 3400065 │ 0 │ online │ 0.0% │ 2.3M  │ 5s     │
-│  2 │ api  │ cmd  │ 3400066 │ 0 │ online │ 0.0% │ 22.0M │ 5s     │
-│  3 │ web  │ cmd  │ 3404361 │ 0 │ online │ 0.0% │ 0B    │ 0s     │
-╰────┴──────┴──────┴─────────┴───┴────────┴──────┴───────┴────────╯
+ID  NAME  STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
+ 1  db    online  0  0.0%   7.7M      2s  124  cmd
+ 2  api   online  0  0.0%  21.6M      2s  125  cmd
+ 3  web   online  0  0.0%     0B      0s  255  cmd
 ```
 
 The columns are:
 
 | Column | Meaning |
 |---|---|
-| `id` | The app's id. |
-| `name` | The name. |
-| `mode` | The runtime. |
-| `pid` | The process id, or `-` when it is not running. |
+| `ID` | The app's id. |
+| `NAME` | The name. |
+| `STATUS` | One of the [states](https://oxidepm.com/docs/configuration/restarts/). The table calls a running app `online`. |
 | `↺` | Restarts. |
-| `status` | One of the [states](https://oxidepm.com/docs/configuration/restarts/). The table calls a running app `online`. |
-| `cpu`, `mem` | Sampled from the app's first process. |
-| `uptime` | Time since the launch. |
+| `CPU`, `MEM` | Sampled from the app's first process. |
+| `UPTIME` | Time since the launch. |
+| `PID` | The process id, or `-` when it is not running. |
+| `MODE` | The runtime. |
 
 ## status --more
 
@@ -1202,16 +1194,13 @@ The columns are:
 
 ```text
 $ oxidepm status --more
-╭────┬──────┬──────┬─────────┬───┬────────┬──────┬─────────────────────┬────────┬────────────╮
-│ id │ name │ mode │ pid     │ ↺ │ status │ port │ cwd                 │ uptime │ policy     │
-├────┼──────┼──────┼─────────┼───┼────────┼──────┼─────────────────────┼────────┼────────────┤
-│  1 │ db   │ cmd  │ 3400065 │ 0 │ online │ -    │ …/shopfront/current │ 5s     │ protected  │
-│  2 │ api  │ cmd  │ 3400066 │ 0 │ online │ -    │ …/shopfront/current │ 5s     │ ai-control │
-│  3 │ web  │ cmd  │ 3404361 │ 0 │ online │ -    │ …/shopfront/current │ 0s     │ ai-control │
-╰────┴──────┴──────┴─────────┴───┴────────┴──────┴─────────────────────┴────────┴────────────╯
+ID  NAME  STATUS  ↺  UPTIME  PID  MODE  PORT  POLICY      CWD
+ 1  db    online  0      2s  124  cmd      -  protected   /demo/project
+ 2  api   online  0      2s  125  cmd      -  ai-control  /demo/project
+ 3  web   online  0      0s  255  cmd      -  ai-control  /demo/project
 ```
 
-`--more` swaps `cpu` and `mem` for `port` and `cwd` and adds `policy`, which is `-`, `protected`, `ai-control`, or both. The working directory is shortened from the left.
+`--more` drops `CPU` and `MEM` and adds `PORT`, `POLICY` (`-`, `protected`, `ai-control`, or both) and `CWD`. The working directory is shortened from the left.
 
 ## status --daemon
 
@@ -1221,7 +1210,7 @@ $ oxidepm status --more
 $ oxidepm status --daemon
 audit log:    ok
 agent socket: bound
-sandbox:      landlock abi 10 (restricts unix connect), seccomp, ptrace_scope 1 (launcher installed)
+sandbox:      landlock abi 11 (restricts unix connect), seccomp, ptrace_scope 1 (launcher installed)
 ```
 
 `--daemon` shows how the daemon itself is: whether the audit log is `ok` or `degraded`, whether the agent socket is bound, what the [sandbox](https://oxidepm.com/docs/adapters/sandbox/) can enforce on this machine, the state of each enabled adapter, and warnings, for example about an app whose runtime adapter is not enabled.
@@ -1266,15 +1255,12 @@ oxidepm logs api --grep "timeout|refused"
 
 ```text
 $ oxidepm status
-╭────┬────────┬──────┬─────┬───┬─────────┬──────┬─────┬────────╮
-│ id │ name   │ mode │ pid │ ↺ │ status  │ cpu  │ mem │ uptime │
-├────┼────────┼──────┼─────┼───┼─────────┼──────┼─────┼────────┤
-│  1 │ mailer │ cmd  │ -   │ 3 │ errored │ 0.0% │ 0B  │ 0s     │
-╰────┴────────┴──────┴─────┴───┴─────────┴──────┴─────┴────────╯
+ID  NAME    STATUS   ↺   CPU  MEM  UPTIME  PID  MODE
+ 5  mailer  errored  3  0.0%   0B      0s    -  cmd
 $ oxidepm logs mailer --lines 3
-[2026-11-26 07:30:30.816] cannot reach smtp
-[2026-11-26 07:30:31.219] cannot reach smtp
-[2026-11-26 07:30:32.021] cannot reach smtp
+[2026-12-07 02:09:39.896] cannot reach smtp
+[2026-12-07 02:09:40.324] cannot reach smtp
+[2026-12-07 02:09:41.151] cannot reach smtp
 ```
 
 ## flush
@@ -1372,22 +1358,83 @@ Most commands take `--json` and print JSON instead of a table.
 
 ```text
 $ oxidepm --json status
-[
-  {
-    "id": 1,
-    "name": "mailer",
-    "mode": "cmd",
-    "pid": null,
-    "restarts": 3,
-    "status": "errored",
-    "cpu_percent": 0.0,
-    "memory_bytes": 0,
-    "uptime_secs": 0
-  }
-]
+{
+  "schema": 1,
+  "apps": [
+    {
+      "id": 1,
+      "name": "db",
+      "state": "running",
+      "desired": "running",
+      "pid": 124,
+      "tree": {
+        "process_count": 1,
+        "cpu_percent": 0.0,
+        "memory_bytes": 7655424
+      },
+      "seconds_since_output": 2,
+      "restarts": 0,
+      "hold_reason": null,
+      "hold_until": null,
+      "wait_reason": null,
+      "health": {
+        "healthy": true,
+        "last_check_at": null,
+        "failures": 0
+      },
+      "last_exit": null
+    },
+    {
+      "id": 2,
+      "name": "api",
+      "state": "running",
+      "desired": "running",
+      "pid": 125,
+      "tree": {
+        "process_count": 1,
+        "cpu_percent": 0.0,
+        "memory_bytes": 21360640
+      },
+      "seconds_since_output": 0,
+      "restarts": 0,
+      "hold_reason": null,
+      "hold_until": null,
+      "wait_reason": null,
+      "health": {
+        "healthy": true,
+        "last_check_at": "2026-12-07T02:09:38.979Z",
+        "failures": 0
+      },
+      "last_exit": null
+    },
+    {
+      "id": 3,
+      "name": "web",
+      "state": "running",
+      "desired": "running",
+      "pid": 255,
+      "tree": {
+        "process_count": 0,
+        "cpu_percent": 0.0,
+        "memory_bytes": 0
+      },
+      "seconds_since_output": 0,
+      "restarts": 0,
+      "hold_reason": null,
+      "hold_until": null,
+      "wait_reason": null,
+      "health": {
+        "healthy": true,
+        "last_check_at": null,
+        "failures": 0
+      },
+      "last_exit": null
+    }
+  ]
+}
 ```
 
-A running app has `"status": "running"`: the table calls it `online`. `tags` is present when the app has any.
+The response carries a `schema` version and an `apps` list. A running app has `"state": "running"`: the table calls it `online`.
 
 ## Other output
 
@@ -1660,20 +1707,21 @@ Source: https://oxidepm.com/docs/adapters/import-and-enable/
 
 `adapter import` verifies and installs an adapter. With `--enable`, it also asks you to approve the grant. Services start when enabled, and tools start when called.
 
-The recorded examples below show earlier adapter versions.
-
 ## List
 
-`oxidepm adapter list` shows installed adapters. `oxidepm adapter list --available` lists the offers from the [signed online catalogue](https://oxidepm.com/security/#adapter-catalogue).
+`oxidepm adapter list` shows installed adapters. `oxidepm adapter list --available` and `oxidepm adapter search <word>` query the [signed online catalogue](https://oxidepm.com/security/#adapter-catalogue).
 
-*Terminal output of oxidepm adapter search watch*
+```sh
+oxidepm adapter search watch
+```
+
+*Terminal output of oxidepm adapter list*
 
 ```text
-$ oxidepm adapter search watch
-NAME   KIND     VERSION   SUMMARY
-watch  service  0.4.0     Restart an app when its files change.
-
-Index https://raw.githubusercontent.com/oxidekit/oxidepm/catalogue/index.json (sequence 3), signed by key 04BF7D2A1951790C (official)
+$ oxidepm adapter list
+NAME      KIND     VERSION    STATE            TRUST
+notifier  service  0.5.0      ready            bundled with this release
+watch     service  0.5.0      ready            bundled with this release
 ```
 
 ## Import from the catalogue
@@ -1703,24 +1751,24 @@ Review the permissions and confirm the grant at the terminal prompt. To review b
 
 ```text
 $ oxidepm adapter import --bundled watch
-Adapter   watch 0.4.0 (service)   Restart an app when its files change.
+Adapter   watch 0.5.0 (service)   Restart an app when its files change.
           Watches the directories an app lists under adapters.watch (paths, ignore, debounce_ms) and restarts that app, and only that app, after a trailing debounce window. It has no network, spawns no programs and writes nothing.
 Source    bundle /usr/local/share/oxidepm/adapters
-Trust     bundled with this release. Archive sha256 bd98b2e85e29528fde6e1b26e541b1c74197e58e0dd23b7751eb623bb61a0154 verified. Program sha256 134b3ed3a3f39847d5e86f368d8e51d9f8c8be18d0e2b67824a69fcb7187f0df
+Trust     bundled with this release. Archive sha256 4c8477f8995814e573e4ec916263caa08f2b24ff8cd4ab8874f5480b7cf3396b verified. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54. Bundle signature verified with key 04BF7D2A1951790C
 Needs     host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
           network   none.                                                                   Enforced on this machine: yes (seccomp)
-          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-          programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+          programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
           memory    64 MiB.
 Adds      no commands
-Next      oxidepm adapter enable watch --accept 1f417029ecd44400
+Next      oxidepm adapter enable watch --accept 324986f0482839e5
 Again, what it needs:
   host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
   network   none.                                                                   Enforced on this machine: yes (seccomp)
-  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-  programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+  programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
   memory    64 MiB.
-✓ Installed watch 0.4.0 (disabled, nothing runs). Enable it with: oxidepm adapter enable watch --accept 1f417029ecd44400
+✓ Installed watch 0.5.0 (disabled, nothing runs). Enable it with: oxidepm adapter enable watch --accept 324986f0482839e5
 ```
 
 `Needs` lists the permissions. `Again, what it needs` repeats the list after the description. `[BROAD]` marks permissions such as access to all files the current user can read. `Enforced on this machine` shows what the operating system can enforce. `Trust` identifies the source of the archive.
@@ -1739,22 +1787,22 @@ On a terminal, `oxidepm adapter enable watch` shows the permissions and asks for
 
 ```text
 $ oxidepm adapter enable watch
-Adapter   watch 0.4.0 (service)   Restart an app when its files change.
+Adapter   watch 0.5.0 (service)   Restart an app when its files change.
           Watches the directories an app lists under adapters.watch (paths, ignore, debounce_ms) and restarts that app, and only that app, after a trailing debounce window. It has no network, spawns no programs and writes nothing.
-Source    bundled installed 2026-11-26T07:30:32Z
-Trust     bundled with this release. Program sha256 134b3ed3a3f39847d5e86f368d8e51d9f8c8be18d0e2b67824a69fcb7187f0df
+Source    bundled installed 2026-12-07T02:09:36Z
+Trust     bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
 Needs     host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
           network   none.                                                                   Enforced on this machine: yes (seccomp)
-          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-          programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+          programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
           memory    64 MiB.
 Adds      no commands
-Next      oxidepm adapter enable watch --accept 1f417029ecd44400
+Next      oxidepm adapter enable watch --accept 324986f0482839e5
 Again, what it needs:
   host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
   network   none.                                                                   Enforced on this machine: yes (seccomp)
-  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-  programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+  programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
   memory    64 MiB.
 Enable watch with this grant? [y/N]
 ```
@@ -1782,13 +1830,13 @@ You can enable with less than the adapter asks for. `--level read` or `--level l
 
 ## Update bundled adapters
 
-After `oxidepm update`, restart the daemon and run `oxidepm adapter update --all` to refresh the adapters you imported from the release bundle. Use `oxidepm adapter update <name>` to update just one.
+After `oxidepm update`, restart the daemon and run `oxidepm adapter update --all` to refresh the adapters you imported from the release bundle. Use `oxidepm adapter update <name>` to update just one. When installed adapters already match the release bundle, the command reports that they are up to date.
 
-*Excerpt from oxidepm adapter update --all*
+*Terminal output of oxidepm adapter update --all*
 
 ```text
 $ oxidepm adapter update --all
-✓ Updated watch 0.4.0-rc.8 to 0.4.0 (it passed its probation)
+✓ watch is up to date: 0.5.0 is installed and the newest release is 0.5.0
 ```
 
 The update uses the bundle installed with the new release and follows the same verification and consent checks as import. If it needs a broader grant, review the permissions and run `oxidepm adapter update <name> --accept <fingerprint>` with the fingerprint from the preview. See [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/#update-bundled-adapters) for when the updater prints the reminder.
@@ -1818,31 +1866,31 @@ The bundle builder requires a catalogue URL. A pinned import reads the file or H
 
 ```text
 $ oxidepm adapter info watch
-watch 0.4.0 (service)  Restart an app when its files change.
+watch 0.5.0 (service)  Restart an app when its files change.
 State:    ready
 Source:   bundled
-Trust:    bundled with this release. Program sha256 134b3ed3a3f39847d5e86f368d8e51d9f8c8be18d0e2b67824a69fcb7187f0df
-Installed 2026-11-26T07:30:32Z
+Trust:    bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
+Installed 2026-12-07T02:09:36Z
 Grant:    level lifecycle, scope opted-in
 Enforced: network, fs_write, fs_read, spawn
 Health:   0 crash(es), 0 protocol strike(s)
 
-Adapter   watch 0.4.0 (service)   Restart an app when its files change.
+Adapter   watch 0.5.0 (service)   Restart an app when its files change.
           Watches the directories an app lists under adapters.watch (paths, ignore, debounce_ms) and restarts that app, and only that app, after a trailing debounce window. It has no network, spawns no programs and writes nothing.
 Source    bundled
-Trust     bundled with this release. Program sha256 134b3ed3a3f39847d5e86f368d8e51d9f8c8be18d0e2b67824a69fcb7187f0df
+Trust     bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
 Needs     host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
           network   none.                                                                   Enforced on this machine: yes (seccomp)
-          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-          programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+          files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+          programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
           memory    64 MiB.
 Adds      no commands
-Next      fingerprint 1f417029ecd44400
+Next      fingerprint 324986f0482839e5
 Again, what it needs:
   host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
   network   none.                                                                   Enforced on this machine: yes (seccomp)
-  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 10)
-  programs  none.                                                                   Enforced on this machine: yes (Landlock 10)
+  files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
+  programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
   memory    64 MiB.
 ```
 
@@ -1927,10 +1975,10 @@ Source: https://oxidepm.com/docs/adapters/sandbox/
 $ oxidepm status --daemon
 audit log:    ok
 agent socket: bound
-sandbox:      landlock abi 10 (restricts unix connect), seccomp, ptrace_scope 1 (launcher installed)
+sandbox:      landlock abi 11 (restricts unix connect), seccomp, ptrace_scope 1 (launcher installed)
 ```
 
-Here Landlock is at ABI 10 (which also restricts connecting to Unix sockets), seccomp is available, `ptrace_scope` is 1 and the launcher is installed. This output is the daemon's capability report. Use adapter info for the enforcement observed by the adapter's self-test.
+Here Landlock is at ABI 11 (which also restricts connecting to Unix sockets), seccomp is available, `ptrace_scope` is 1 and the launcher is installed. This output is the daemon's capability report. Use adapter info for the enforcement observed by the adapter's self-test.
 
 ## What is enforced on each kernel
 
@@ -2064,7 +2112,7 @@ oxidepm notify remove CHANNEL
 ```text
 $ oxidepm notify status
 Notification configuration
-Config file: /home/deploy/.oxidepm/adapters/state/notifier/config.toml
+Config file: /demo/oxidepm/adapters/state/notifier/config.toml
 Configuration: ok
 Telegram: not configured
 Discord: not configured
@@ -2126,13 +2174,36 @@ oxidepm_processes_total 4
 # HELP oxidepm_process_up Whether the process is running (1) or not (0)
 # TYPE oxidepm_process_up gauge
 oxidepm_process_up{name="db",id="1",mode="cmd"} 1
-oxidepm_process_up{name="worker",id="4",mode="cmd"} 0
+oxidepm_process_up{name="api",id="2",mode="cmd"} 1
+oxidepm_process_up{name="web",id="3",mode="cmd"} 1
+oxidepm_process_up{name="worker",id="4",mode="cmd"} 1
+# HELP oxidepm_process_uptime_seconds Process uptime in seconds
+# TYPE oxidepm_process_uptime_seconds gauge
+oxidepm_process_uptime_seconds{name="db",id="1",mode="cmd"} 2
+oxidepm_process_uptime_seconds{name="api",id="2",mode="cmd"} 2
+oxidepm_process_uptime_seconds{name="web",id="3",mode="cmd"} 0
+oxidepm_process_uptime_seconds{name="worker",id="4",mode="cmd"} 0
 # HELP oxidepm_process_restarts_total Total number of process restarts
 # TYPE oxidepm_process_restarts_total counter
-oxidepm_process_restarts_total{name="worker",id="4",mode="cmd"} 3
+oxidepm_process_restarts_total{name="db",id="1",mode="cmd"} 0
+oxidepm_process_restarts_total{name="api",id="2",mode="cmd"} 0
+oxidepm_process_restarts_total{name="web",id="3",mode="cmd"} 1
+oxidepm_process_restarts_total{name="worker",id="4",mode="cmd"} 1
+# HELP oxidepm_process_memory_bytes Process memory usage in bytes
+# TYPE oxidepm_process_memory_bytes gauge
+oxidepm_process_memory_bytes{name="db",id="1",mode="cmd"} 8032256
+oxidepm_process_memory_bytes{name="api",id="2",mode="cmd"} 22654976
+oxidepm_process_memory_bytes{name="web",id="3",mode="cmd"} 0
+oxidepm_process_memory_bytes{name="worker",id="4",mode="cmd"} 0
+# HELP oxidepm_process_cpu_percent Process CPU usage percentage
+# TYPE oxidepm_process_cpu_percent gauge
+oxidepm_process_cpu_percent{name="db",id="1",mode="cmd"} 0.00
+oxidepm_process_cpu_percent{name="api",id="2",mode="cmd"} 0.00
+oxidepm_process_cpu_percent{name="web",id="3",mode="cmd"} 0.00
+oxidepm_process_cpu_percent{name="worker",id="4",mode="cmd"} 0.00
 ```
 
-That is a part of the real output. The other families are `oxidepm_process_uptime_seconds`, `oxidepm_process_memory_bytes` and `oxidepm_process_cpu_percent`, each per app with the labels `name`, `id` and `mode`. Label values are escaped.
+Each per-app metric carries the labels `name`, `id` and `mode`, with label values escaped.
 
 If the daemon cannot be asked (it is stopped, busy, or refused the request), the answer is HTTP 503 with only `oxidepm_up 0`, never an empty list that looks healthy.
 
@@ -2353,9 +2424,9 @@ An individually recorded request has a `decision` line (who asked, the operation
 *Lines of audit-security.jsonl*
 
 ```text
-{"v":1,"seq":5,"ts":"2026-11-26T07:30:29.797Z","phase":"decision","req":"r105","client_req":"33f34c-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":3404620,"uid":1001},"op":"restart","tier":"caution","selector":"db","decision":"deny","deny":{"code":"E_PROTECTED","why":"ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person"},"dry_run":false}
-{"v":1,"seq":6,"ts":"2026-11-26T07:30:29.799Z","phase":"decision","req":"r106","client_req":"33f36e-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":3404654,"uid":1001},"op":"delete","tier":"dangerous","selector":"api","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it"},"dry_run":false}
-{"v":1,"seq":7,"ts":"2026-11-26T07:30:29.801Z","phase":"decision","req":"r107","client_req":"33f391-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":3404689,"uid":1001},"op":"stop","tier":"caution","selector":"all","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not use 'all' or a tag with 'stop': name the apps"},"dry_run":false}
+{"v":1,"seq":27,"prev":"2720ccd96536a2015efbf1556de41b0a","ts":"2026-12-07T02:09:39.084Z","phase":"decision","req":"r79","client_req":"123-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":291,"uid":1001},"op":"restart","tier":"caution","selector":"db","decision":"deny","deny":{"code":"E_PROTECTED","why":"ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person"},"dry_run":false}
+{"v":1,"seq":28,"prev":"ebbc52b607c930a671565d9688a63ad0","ts":"2026-12-07T02:09:39.085Z","phase":"decision","req":"r80","client_req":"126-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":294,"uid":1001},"op":"delete","tier":"dangerous","selector":"api","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it"},"dry_run":false}
+{"v":1,"seq":29,"prev":"a7de8fbcb73fbd0b04caeebb0867f758","ts":"2026-12-07T02:09:39.086Z","phase":"decision","req":"r81","client_req":"129-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":297,"uid":1001},"op":"stop","tier":"caution","selector":"all","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not use 'all' or a tag with 'stop': name the apps"},"dry_run":false}
 ```
 
 ## What is recorded
@@ -2378,13 +2449,13 @@ A non-human actor's caution or dangerous request is written to disk before it ru
 
 ```text
 $ oxidepm audit --tail 7
-2026-11-26T07:30:29.793Z #7      ai:assistant stop [caution] allow web (dry run)
-2026-11-26T07:30:29.796Z #8      result r104 ok changed=0 failed=0 0ms
-2026-11-26T07:30:29.797Z #9      ai:assistant restart [caution] DENIED E_PROTECTED: ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person db
-2026-11-26T07:30:29.799Z #10     ai:assistant delete [dangerous] DENIED E_POLICY_DENIED: ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it api
-2026-11-26T07:30:29.801Z #11     ai:assistant stop [caution] DENIED E_POLICY_DENIED: ai:assistant may not use 'all' or a tag with 'stop': name the apps all
-2026-11-26T07:30:29.803Z #12     human:cli set_policy [dangerous] allow web
-2026-11-26T07:30:29.803Z #13     result r108 ok changed=1 failed=0 0ms
+2026-12-07T02:09:39.079Z #33     ai:assistant stop [caution] allow web (dry run)
+2026-12-07T02:09:39.083Z #34     result r78 ok changed=0 failed=0 0ms
+2026-12-07T02:09:39.084Z #35     ai:assistant restart [caution] DENIED E_PROTECTED: ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person db
+2026-12-07T02:09:39.085Z #36     ai:assistant delete [dangerous] DENIED E_POLICY_DENIED: ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it api
+2026-12-07T02:09:39.086Z #37     ai:assistant stop [caution] DENIED E_POLICY_DENIED: ai:assistant may not use 'all' or a tag with 'stop': name the apps all
+2026-12-07T02:09:39.088Z #38     human:cli set_policy [dangerous] allow web
+2026-12-07T02:09:39.089Z #39     result r82 ok changed=1 failed=0 0ms
 ```
 
 ```sh

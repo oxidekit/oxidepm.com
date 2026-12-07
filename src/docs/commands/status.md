@@ -7,21 +7,21 @@ The columns are:
 
 | Column | Meaning |
 |---|---|
-| `id` | The app's id. |
-| `name` | The name. |
-| `mode` | The runtime. |
-| `pid` | The process id, or `-` when it is not running. |
+| `ID` | The app's id. |
+| `NAME` | The name. |
+| `STATUS` | One of the [states](/docs/configuration/restarts/). The table calls a running app `online`. |
 | `↺` | Restarts. |
-| `status` | One of the [states](/docs/configuration/restarts/). The table calls a running app `online`. |
-| `cpu`, `mem` | Sampled from the app's first process. |
-| `uptime` | Time since the launch. |
+| `CPU`, `MEM` | Sampled from the app's first process. |
+| `UPTIME` | Time since the launch. |
+| `PID` | The process id, or `-` when it is not running. |
+| `MODE` | The runtime. |
 
 ## status --more
 
 ```term cap="status-more" label="Terminal output of oxidepm status --more"
 ```
 
-`--more` swaps `cpu` and `mem` for `port` and `cwd` and adds `policy`, which is `-`, `protected`, `ai-control`, or both. The working directory is shortened from the left.
+`--more` drops `CPU` and `MEM` and adds `PORT`, `POLICY` (`-`, `protected`, `ai-control`, or both) and `CWD`. The working directory is shortened from the left.
 
 ## status --daemon
 

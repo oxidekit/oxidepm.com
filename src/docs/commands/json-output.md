@@ -1,23 +1,9 @@
 Most commands take `--json` and print JSON instead of a table.
 
-```term label="Terminal output of oxidepm --json status"
-{hi:$} oxidepm --json status
-[
-  {
-    "id": 1,
-    "name": "mailer",
-    "mode": "cmd",
-    "pid": null,
-    "restarts": 3,
-    "status": "errored",
-    "cpu_percent": 0.0,
-    "memory_bytes": 0,
-    "uptime_secs": 0
-  }
-]
+```term cap="status-json" label="Terminal output of oxidepm --json status"
 ```
 
-A running app has `"status": "running"`: the table calls it `online`. `tags` is present when the app has any.
+The response carries a `schema` version and an `apps` list. A running app has `"state": "running"`: the table calls it `online`.
 
 ## Other output
 

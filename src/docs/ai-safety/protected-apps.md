@@ -44,10 +44,7 @@ oxidepm policy set @backend --ai-control=false
 
 `oxidepm --dry-run policy set web --protected=false` shows the change and makes none:
 
-```term label="Terminal output of oxidepm policy set with --dry-run"
-{hi:$} oxidepm policy set web --protected=false --dry-run
-{dim:ℹ} Dry run of 'set_policy': this is what would happen. Nothing was changed.
-  set_policy  web  protected true -> false, ai_control true -> true
+```term cap="policy-set-dry" label="Terminal output of oxidepm policy set with --dry-run"
 ```
 
 Most requests that change something can be rehearsed this way. See [Dry run](/docs/commands/dry-run/) for the ones that cannot.

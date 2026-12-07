@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
 <link rel="alternate" type="text/markdown" href="https://oxidepm.com/docs/adapters/exporter-prometheus.md">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://oxidepm.com/docs/"},{"@type":"ListItem","position":3,"name":"Adapters","item":"https://oxidepm.com/docs/adapters/how-adapters-work/"},{"@type":"ListItem","position":4,"name":"The Prometheus exporter"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Prometheus metrics for processes: OxidePM exporter","description":"Serve the status of your supervised apps as Prometheus metrics on /metrics with the OxidePM exporter adapter.","url":"https://oxidepm.com/docs/adapters/exporter-prometheus/","mainEntityOfPage":"https://oxidepm.com/docs/adapters/exporter-prometheus/","inLanguage":"en","dateModified":"2026-11-25","articleSection":"Adapters","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Prometheus metrics for processes: OxidePM exporter","description":"Serve the status of your supervised apps as Prometheus metrics on /metrics with the OxidePM exporter adapter.","url":"https://oxidepm.com/docs/adapters/exporter-prometheus/","mainEntityOfPage":"https://oxidepm.com/docs/adapters/exporter-prometheus/","inLanguage":"en","dateModified":"2026-12-06","articleSection":"Adapters","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
@@ -75,7 +75,7 @@
 <p>To install offline, use the release bundle.</p>
 <figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>oxidepm adapter import --bundled exporter-prometheus --enable</code></pre></figure>
 <p>Review the permissions at the prompt. If approval is deferred, use the printed <code>oxidepm adapter enable exporter-prometheus --accept &lt;fingerprint&gt;</code> command. The manifest asks for read access to status, to listen on <code>127.0.0.1:9616</code>, to read its own state directory, and for outbound network without naming any host. The consent screen marks outbound network <code>[BROAD]</code>. The exporter serves the Prometheus text format on <code>/metrics</code>. For a self-built archive, see <a href="/docs/adapters/import-and-enable/#import-a-self-built-adapter">Import a self-built adapter</a>.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>prometheus.yml</span><button type="button" class="btn btn-ghost" data-copy="code-59" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-59">scrape_configs:
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>prometheus.yml</span><button type="button" class="btn btn-ghost" data-copy="code-60" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-60">scrape_configs:
   - job_name: oxidepm
     static_configs:
       - targets: [&quot;127.0.0.1:9616&quot;]</code></pre></figure>
@@ -90,15 +90,38 @@ oxidepm_processes_total 4
 # HELP oxidepm_process_up Whether the process is running (1) or not (0)
 # TYPE oxidepm_process_up gauge
 oxidepm_process_up{name=&quot;db&quot;,id=&quot;1&quot;,mode=&quot;cmd&quot;} 1
-oxidepm_process_up{name=&quot;worker&quot;,id=&quot;4&quot;,mode=&quot;cmd&quot;} 0
+oxidepm_process_up{name=&quot;api&quot;,id=&quot;2&quot;,mode=&quot;cmd&quot;} 1
+oxidepm_process_up{name=&quot;web&quot;,id=&quot;3&quot;,mode=&quot;cmd&quot;} 1
+oxidepm_process_up{name=&quot;worker&quot;,id=&quot;4&quot;,mode=&quot;cmd&quot;} 1
+# HELP oxidepm_process_uptime_seconds Process uptime in seconds
+# TYPE oxidepm_process_uptime_seconds gauge
+oxidepm_process_uptime_seconds{name=&quot;db&quot;,id=&quot;1&quot;,mode=&quot;cmd&quot;} 2
+oxidepm_process_uptime_seconds{name=&quot;api&quot;,id=&quot;2&quot;,mode=&quot;cmd&quot;} 2
+oxidepm_process_uptime_seconds{name=&quot;web&quot;,id=&quot;3&quot;,mode=&quot;cmd&quot;} 0
+oxidepm_process_uptime_seconds{name=&quot;worker&quot;,id=&quot;4&quot;,mode=&quot;cmd&quot;} 0
 # HELP oxidepm_process_restarts_total Total number of process restarts
 # TYPE oxidepm_process_restarts_total counter
-oxidepm_process_restarts_total{name=&quot;worker&quot;,id=&quot;4&quot;,mode=&quot;cmd&quot;} 3</pre></figure>
-<p>That is a part of the real output. The other families are <code>oxidepm_process_uptime_seconds</code>, <code>oxidepm_process_memory_bytes</code> and <code>oxidepm_process_cpu_percent</code>, each per app with the labels <code>name</code>, <code>id</code> and <code>mode</code>. Label values are escaped.</p>
+oxidepm_process_restarts_total{name=&quot;db&quot;,id=&quot;1&quot;,mode=&quot;cmd&quot;} 0
+oxidepm_process_restarts_total{name=&quot;api&quot;,id=&quot;2&quot;,mode=&quot;cmd&quot;} 0
+oxidepm_process_restarts_total{name=&quot;web&quot;,id=&quot;3&quot;,mode=&quot;cmd&quot;} 1
+oxidepm_process_restarts_total{name=&quot;worker&quot;,id=&quot;4&quot;,mode=&quot;cmd&quot;} 1
+# HELP oxidepm_process_memory_bytes Process memory usage in bytes
+# TYPE oxidepm_process_memory_bytes gauge
+oxidepm_process_memory_bytes{name=&quot;db&quot;,id=&quot;1&quot;,mode=&quot;cmd&quot;} 8032256
+oxidepm_process_memory_bytes{name=&quot;api&quot;,id=&quot;2&quot;,mode=&quot;cmd&quot;} 22654976
+oxidepm_process_memory_bytes{name=&quot;web&quot;,id=&quot;3&quot;,mode=&quot;cmd&quot;} 0
+oxidepm_process_memory_bytes{name=&quot;worker&quot;,id=&quot;4&quot;,mode=&quot;cmd&quot;} 0
+# HELP oxidepm_process_cpu_percent Process CPU usage percentage
+# TYPE oxidepm_process_cpu_percent gauge
+oxidepm_process_cpu_percent{name=&quot;db&quot;,id=&quot;1&quot;,mode=&quot;cmd&quot;} 0.00
+oxidepm_process_cpu_percent{name=&quot;api&quot;,id=&quot;2&quot;,mode=&quot;cmd&quot;} 0.00
+oxidepm_process_cpu_percent{name=&quot;web&quot;,id=&quot;3&quot;,mode=&quot;cmd&quot;} 0.00
+oxidepm_process_cpu_percent{name=&quot;worker&quot;,id=&quot;4&quot;,mode=&quot;cmd&quot;} 0.00</pre></figure>
+<p>Each per-app metric carries the labels <code>name</code>, <code>id</code> and <code>mode</code>, with label values escaped.</p>
 <p>If the daemon cannot be asked (it is stopped, busy, or refused the request), the answer is HTTP 503 with only <code>oxidepm_up 0</code>, never an empty list that looks healthy.</p>
 <h2 id="configuration">Configuration</h2>
 <p>An optional <code>config.toml</code> in the adapter&#x27;s state directory, read when the adapter starts. Disable and enable it again after a change.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>config.toml</span><button type="button" class="btn btn-ghost" data-copy="code-60" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-60">listen = &quot;127.0.0.1:9616&quot;       # an IP address and a port; the default
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>config.toml</span><button type="button" class="btn btn-ghost" data-copy="code-61" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-61">listen = &quot;127.0.0.1:9616&quot;       # an IP address and a port; the default
 key = &quot;at least 16 characters&quot;  # required for any address that is not loopback</code></pre></figure>
 <ul><li>An address that is not loopback (<code>0.0.0.0</code> included) without a <code>key</code> is refused: the adapter listens nowhere, and <code>adapter info</code> shows why.</li><li>With a key, every request needs <code>Authorization: Bearer &lt;key&gt;</code>, and so does a loopback bind that has a key.</li><li>Without a key (loopback only), the <code>Host</code> header must be <code>localhost</code> or a loopback address with the port that is bound, so a web page whose name was re-pointed at <code>127.0.0.1</code> cannot read the metrics.</li><li>There is no TLS. Put a proxy in front of it for anything but a trusted network.</li><li>The sandbox lets the adapter bind the ports its manifest lists, which is 9616 as shipped. Another port needs a build whose manifest lists it, and a new consent at <code>enable</code>.</li></ul></div><p class="small-note"><a href="/docs/adapters/exporter-prometheus.md" type="text/markdown">This page as Markdown</a></p><div class="pager"><a href="/docs/adapters/notifier/" rel="prev"><small>Previous</small><span>The notifier</span></a><a href="/docs/ai-safety/agent-connections/" rel="next"><small>Next</small><span>Agent connections</span></a></div></article></main><nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#install-it">Install it</a></li><li><a href="#what-it-exports">What it exports</a></li><li><a href="#configuration">Configuration</a></li></ul></nav></div>
 <footer class="site-footer">

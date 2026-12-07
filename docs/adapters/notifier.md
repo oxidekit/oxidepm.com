@@ -80,7 +80,7 @@ oxidepm notify remove CHANNEL
 ```text
 $ oxidepm notify status
 Notification configuration
-Config file: /home/deploy/.oxidepm/adapters/state/notifier/config.toml
+Config file: /demo/oxidepm/adapters/state/notifier/config.toml
 Configuration: ok
 Telegram: not configured
 Discord: not configured

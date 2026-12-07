@@ -79,9 +79,9 @@ oxidepm update --version 0.5.0    # a specific version</code></pre></figure>
 <p>The update installs the release bundle with all 13 adapters alongside the executables.</p>
 <h2 id="update-bundled-adapters">Update bundled adapters</h2>
 <p>Restart the daemon after <code>oxidepm update</code>, then run <code>oxidepm adapter update --all</code> to update the adapters you imported from the release bundle.</p>
-<p>This excerpt shows a <code>watch</code> update from an earlier release.</p>
-<figure class="blueprint term" role="img" aria-label="Excerpt from oxidepm adapter update --all"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre class="term-body wrap"><span class="t-hi">$</span> oxidepm adapter update --all
-<span class="t-hi">✓</span> Updated watch 0.4.0-rc.8 to 0.4.0 (it passed its probation)</pre></figure>
+<p>When an installed bundled adapter already matches the current release, the command reports that it is up to date.</p>
+<figure class="blueprint term" role="img" aria-label="Terminal output of oxidepm adapter update --all"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre class="term-body wrap"><span class="t-hi">$</span> oxidepm adapter update --all
+<span class="t-hi">✓</span> watch is up to date: 0.5.0 is installed and the newest release is 0.5.0</pre></figure>
 <p><code>oxidepm update</code> lists the bundled adapters you imported that have a newer version in the new release, and suggests <code>oxidepm adapter update --all</code>.</p>
 <p>To update one adapter, run <code>oxidepm adapter update &lt;name&gt;</code>. If an update needs a broader grant, review the permissions and update that adapter with <code>--accept &lt;fingerprint&gt;</code>. See <a href="/docs/adapters/import-and-enable/#update-bundled-adapters">Update bundled adapters</a>.</p>
 <p>To add runtimes for the first time, run <code>oxidepm adapter import --bundled --tag runtime --enable --yes</code> to import and enable all four. See <a href="/docs/adapters/import-and-enable/#import-from-the-release">Import from the release</a> for the other adapters.</p>

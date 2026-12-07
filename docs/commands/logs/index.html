@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
 <link rel="alternate" type="text/markdown" href="https://oxidepm.com/docs/commands/logs.md">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://oxidepm.com/docs/"},{"@type":"ListItem","position":3,"name":"Commands","item":"https://oxidepm.com/docs/commands/overview/"},{"@type":"ListItem","position":4,"name":"logs and flush"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"oxidepm logs: read, follow and filter process logs","description":"Read, follow, filter and truncate the logs of a supervised app with oxidepm logs and flush.","url":"https://oxidepm.com/docs/commands/logs/","mainEntityOfPage":"https://oxidepm.com/docs/commands/logs/","inLanguage":"en","dateModified":"2026-11-26","articleSection":"Commands","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"oxidepm logs: read, follow and filter process logs","description":"Read, follow, filter and truncate the logs of a supervised app with oxidepm logs and flush.","url":"https://oxidepm.com/docs/commands/logs/","mainEntityOfPage":"https://oxidepm.com/docs/commands/logs/","inLanguage":"en","dateModified":"2026-12-06","articleSection":"Commands","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
@@ -75,16 +75,13 @@ oxidepm logs api --lines 100
 oxidepm logs api --err                # only stderr
 oxidepm logs api --grep &quot;timeout|refused&quot;</code></pre></figure>
 <div class="table-wrap"><table><thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>-f, --follow</code></td><td>Follow the output.</td></tr><tr><td><code>--lines &lt;n&gt;</code></td><td>How many lines to show. 15 by default.</td></tr><tr><td><code>--out</code>, <code>--err</code></td><td>Only stdout, or only stderr.</td></tr><tr><td><code>--grep &lt;regex&gt;</code></td><td>Only lines that match the pattern.</td></tr></tbody></table></div>
-<figure class="blueprint term" role="img" aria-label="Terminal output of oxidepm status and oxidepm logs for an errored app"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre class="term-body tight"><span class="t-hi">$</span> oxidepm status
-╭────┬────────┬──────┬─────┬───┬─────────┬──────┬─────┬────────╮
-│ id │ name   │ mode │ pid │ ↺ │ status  │ cpu  │ mem │ uptime │
-├────┼────────┼──────┼─────┼───┼─────────┼──────┼─────┼────────┤
-│  1 │ mailer │ cmd  │ -   │ 3 │ <span class="t-ox">errored</span> │ 0.0% │ 0B  │ 0s     │
-╰────┴────────┴──────┴─────┴───┴─────────┴──────┴─────┴────────╯
+<figure class="blueprint term" role="img" aria-label="Terminal output of oxidepm status and oxidepm logs for an errored app"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre class="term-body"><span class="t-hi">$</span> oxidepm status
+ID  NAME    STATUS   ↺   CPU  MEM  UPTIME  PID  MODE
+ 5  mailer  <span class="t-ox">errored</span>  3  0.0%   0B      0s    -  cmd
 <span class="t-hi">$</span> oxidepm logs mailer --lines 3
-[2026-11-26 07:30:30.816] cannot reach smtp
-[2026-11-26 07:30:31.219] cannot reach smtp
-[2026-11-26 07:30:32.021] cannot reach smtp</pre></figure>
+[2026-12-07 02:09:39.896] cannot reach smtp
+[2026-12-07 02:09:40.324] cannot reach smtp
+[2026-12-07 02:09:41.151] cannot reach smtp</pre></figure>
 <h2 id="flush">flush</h2>
 <figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>oxidepm flush api</code></pre></figure>
 <p><code>flush</code> truncates the active log files of an app. Rotated files stay. The log contents are lost, so read them first. Log rotation is automatic (<a href="/docs/configuration/log-files/">Log files</a>), so flushing to save space is rarely needed. <code>flush</code> is a dangerous request: an AI actor cannot make it.</p></div><p class="small-note"><a href="/docs/commands/logs.md" type="text/markdown">This page as Markdown</a></p><div class="pager"><a href="/docs/commands/status/" rel="prev"><small>Previous</small><span>status and show</span></a><a href="/docs/commands/save-and-resurrect/" rel="next"><small>Next</small><span>save and resurrect</span></a></div></article></main><nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#logs">logs</a></li><li><a href="#flush">flush</a></li></ul></nav></div>

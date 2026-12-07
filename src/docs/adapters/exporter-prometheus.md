@@ -25,24 +25,10 @@ scrape_configs:
 
 ## What it exports
 
-```term wrap="yes" label="Metrics served by the exporter"
-{hi:$} curl -s 127.0.0.1:9616/metrics
-# HELP oxidepm_up Whether the exporter could read the process list from the daemon (1) or not (0)
-# TYPE oxidepm_up gauge
-oxidepm_up 1
-# HELP oxidepm_processes_total Total number of managed processes
-# TYPE oxidepm_processes_total gauge
-oxidepm_processes_total 4
-# HELP oxidepm_process_up Whether the process is running (1) or not (0)
-# TYPE oxidepm_process_up gauge
-oxidepm_process_up{name="db",id="1",mode="cmd"} 1
-oxidepm_process_up{name="worker",id="4",mode="cmd"} 0
-# HELP oxidepm_process_restarts_total Total number of process restarts
-# TYPE oxidepm_process_restarts_total counter
-oxidepm_process_restarts_total{name="worker",id="4",mode="cmd"} 3
+```term cap="exporter-metrics" wrap="yes" label="Metrics served by the exporter"
 ```
 
-That is a part of the real output. The other families are `oxidepm_process_uptime_seconds`, `oxidepm_process_memory_bytes` and `oxidepm_process_cpu_percent`, each per app with the labels `name`, `id` and `mode`. Label values are escaped.
+Each per-app metric carries the labels `name`, `id` and `mode`, with label values escaped.
 
 If the daemon cannot be asked (it is stopped, busy, or refused the request), the answer is HTTP 503 with only `oxidepm_up 0`, never an empty list that looks healthy.
 

@@ -44,16 +44,7 @@ The [exporter-prometheus](/docs/adapters/exporter-prometheus/) service serves `/
 
 When an adapter is not installed, the command is refused with exit code 2 and the message names the adapter:
 
-```term wrap="yes" label="Terminal output of oxidepm notify when the notifier is not installed"
-{hi:$} oxidepm notify status
-error: unrecognized subcommand 'notify'
-
-Usage: oxidepm [OPTIONS] <COMMAND>
-
-For more information, try '--help'.
-
-'notify' is provided by the adapter 'notifier', which is not installed.
-Install it with: oxidepm adapter import notifier   (see: oxidepm adapter list --available)
+```term cap="notify-missing" wrap="yes" label="Terminal output of oxidepm notify when the notifier is not installed"
 ```
 
 Run `oxidepm adapter import notifier --enable` to use the signed online catalogue or `oxidepm adapter import --bundled notifier --enable` to install offline.
@@ -71,10 +62,7 @@ The core runs one runtime itself: `cmd`, which runs any program with its argumen
 
 On Linux, the install script runs `oxidepm adapter import --bundled --tag runtime --enable --yes` after installing the release bundle. See [Runtimes](/docs/getting-started/install/#runtimes) for manual installs. Starting an app whose runtime is missing fails and creates nothing:
 
-```term wrap="yes" label="Terminal output of oxidepm start when the runtime adapter is not enabled"
-{hi:$} oxidepm start /srv/app/app.js
-{ox:✗} runtime 'node' is provided by the adapter 'runtime-node', which is not enabled. Run: oxidepm adapter import runtime-node --enable
-{ox:Error:} runtime 'node' is provided by the adapter 'runtime-node', which is not enabled. Run: oxidepm adapter import runtime-node --enable
+```term cap="runtime-missing" wrap="yes" label="Terminal output of oxidepm start when the runtime adapter is not enabled"
 ```
 
 The import hint uses the signed online catalogue. For an offline import, use `oxidepm adapter import --bundled runtime-node --enable`. If the adapter is already installed, run `oxidepm adapter enable runtime-node`. The error code is `E_ADAPTER_MISSING`.

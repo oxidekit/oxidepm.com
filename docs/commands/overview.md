@@ -82,7 +82,7 @@ On Linux, the install script runs `oxidepm adapter import --bundled --tag runtim
 *Terminal output of oxidepm start when the runtime adapter is not enabled*
 
 ```text
-$ oxidepm start /srv/app/app.js
+$ oxidepm start /demo/app.js
 ✗ runtime 'node' is provided by the adapter 'runtime-node', which is not enabled. Run: oxidepm adapter import runtime-node --enable
 Error: runtime 'node' is provided by the adapter 'runtime-node', which is not enabled. Run: oxidepm adapter import runtime-node --enable
 ```

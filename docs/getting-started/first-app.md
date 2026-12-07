@@ -71,16 +71,14 @@ An app that waits for its dependencies shows as `waiting`, and the start returns
 
 ```text
 $ oxidepm status
-╭────┬──────┬──────┬─────────┬───┬──────────┬──────┬─────┬────────╮
-│ id │ name │ mode │ pid     │ ↺ │ status   │ cpu  │ mem │ uptime │
-├────┼──────┼──────┼─────────┼───┼──────────┼──────┼─────┼────────┤
-│  1 │ db   │ cmd  │ 3400065 │ 0 │ online   │ 0.0% │ 0B  │ 0s     │
-│  2 │ api  │ cmd  │ 3400066 │ 0 │ starting │ 0.0% │ 0B  │ 0s     │
-│  3 │ web  │ cmd  │ -       │ 0 │ waiting  │ 0.0% │ 0B  │ 0s     │
-╰────┴──────┴──────┴─────────┴───┴──────────┴──────┴─────┴────────╯
+ID  NAME  STATUS    ↺   CPU  MEM  UPTIME  PID  MODE
+ 1  db    online    0  0.0%   0B      0s  124  cmd
+ 2  api   starting  0  0.0%   0B      0s  125  cmd
+ 3  web   waiting   0  0.0%   0B      0s    -  cmd
+waiting  web: Waiting for dependency 'api'
 ```
 
-The columns are `id`, `name`, `mode` (the runtime), `pid`, `↺` (restarts), `status`, `cpu`, `mem` and `uptime`. `online` is the status the table shows for an app that is running; `--json` calls it `running`. [All statuses](https://oxidepm.com/docs/configuration/restarts/).
+The columns are `ID`, `NAME`, `STATUS`, `↺` (restarts), `CPU`, `MEM`, `UPTIME`, `PID` and `MODE` (the runtime). `online` is the status the table shows for an app that is running; `--json` calls it `running`. [All statuses](https://oxidepm.com/docs/configuration/restarts/).
 
 `oxidepm status --more` adds the port, the working directory and the policy markers. `oxidepm show <name>` prints one app in detail. `oxidepm status --json` prints the table as JSON.
 

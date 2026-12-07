@@ -10,7 +10,7 @@
 ```term cap="status-daemon" label="Terminal output of oxidepm status --daemon"
 ```
 
-Here Landlock is at ABI 10 (which also restricts connecting to Unix sockets), seccomp is available, `ptrace_scope` is 1 and the launcher is installed. This output is the daemon's capability report. Use adapter info for the enforcement observed by the adapter's self-test.
+Here Landlock is at ABI 11 (which also restricts connecting to Unix sockets), seccomp is available, `ptrace_scope` is 1 and the launcher is installed. This output is the daemon's capability report. Use adapter info for the enforcement observed by the adapter's self-test.
 
 ## What is enforced on each kernel
 

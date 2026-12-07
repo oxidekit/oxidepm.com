@@ -16,9 +16,7 @@ Command arguments, URLs, logs, other command output and config files are not scr
 
 `oxidepm env set` and `env unset` are refused. The daemon has no request that changes the environment of a saved app. Pass `--env KEY=VALUE` when starting the app, or set `env` in the config file and start the file again.
 
-```term label="Terminal output of oxidepm env list"
-{hi:$} oxidepm env list api
-api: no environment variables set
+```term cap="env-list" label="Terminal output of oxidepm env list"
 ```
 
 ## Event hooks

@@ -1,12 +1,14 @@
 `adapter import` verifies and installs an adapter. With `--enable`, it also asks you to approve the grant. Services start when enabled, and tools start when called.
 
-The recorded examples below show earlier adapter versions.
-
 ## List
 
-`oxidepm adapter list` shows installed adapters. `oxidepm adapter list --available` lists the offers from the [signed online catalogue](/security/#adapter-catalogue).
+`oxidepm adapter list` shows installed adapters. `oxidepm adapter list --available` and `oxidepm adapter search <word>` query the [signed online catalogue](/security/#adapter-catalogue).
 
-```term cap="adapter-search" wrap="yes" label="Terminal output of oxidepm adapter search watch"
+```sh
+oxidepm adapter search watch
+```
+
+```term cap="adapter-list-installed" wrap="yes" label="Terminal output of oxidepm adapter list"
 ```
 
 ## Import from the catalogue
@@ -69,9 +71,9 @@ You can enable with less than the adapter asks for. `--level read` or `--level l
 
 ## Update bundled adapters
 
-After `oxidepm update`, restart the daemon and run `oxidepm adapter update --all` to refresh the adapters you imported from the release bundle. Use `oxidepm adapter update <name>` to update just one.
+After `oxidepm update`, restart the daemon and run `oxidepm adapter update --all` to refresh the adapters you imported from the release bundle. Use `oxidepm adapter update <name>` to update just one. When installed adapters already match the release bundle, the command reports that they are up to date.
 
-```term cap="adapter-update" wrap="yes" label="Excerpt from oxidepm adapter update --all"
+```term cap="adapter-update" wrap="yes" label="Terminal output of oxidepm adapter update --all"
 ```
 
 The update uses the bundle installed with the new release and follows the same verification and consent checks as import. If it needs a broader grant, review the permissions and run `oxidepm adapter update <name> --accept <fingerprint>` with the fingerprint from the preview. See [Upgrade](/docs/getting-started/upgrade/#update-bundled-adapters) for when the updater prints the reminder.

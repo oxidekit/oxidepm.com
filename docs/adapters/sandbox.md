@@ -19,10 +19,10 @@ Source: https://oxidepm.com/docs/adapters/sandbox/
 $ oxidepm status --daemon
 audit log:    ok
 agent socket: bound
-sandbox:      landlock abi 10 (restricts unix connect), seccomp, ptrace_scope 1 (launcher installed)
+sandbox:      landlock abi 11 (restricts unix connect), seccomp, ptrace_scope 1 (launcher installed)
 ```
 
-Here Landlock is at ABI 10 (which also restricts connecting to Unix sockets), seccomp is available, `ptrace_scope` is 1 and the launcher is installed. This output is the daemon's capability report. Use adapter info for the enforcement observed by the adapter's self-test.
+Here Landlock is at ABI 11 (which also restricts connecting to Unix sockets), seccomp is available, `ptrace_scope` is 1 and the launcher is installed. This output is the daemon's capability report. Use adapter info for the enforcement observed by the adapter's self-test.
 
 ## What is enforced on each kernel
 
