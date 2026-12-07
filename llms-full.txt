@@ -575,9 +575,9 @@ $ oxidepm status
 ID  NAME    STATUS   ↺   CPU  MEM  UPTIME  PID  MODE
  5  mailer  errored  3  0.0%   0B      0s    -  cmd
 $ oxidepm logs mailer --lines 3
-[2026-12-07 02:09:39.896] cannot reach smtp
-[2026-12-07 02:09:40.324] cannot reach smtp
-[2026-12-07 02:09:41.151] cannot reach smtp
+[2026-12-07 02:12:25.354] cannot reach smtp
+[2026-12-07 02:12:25.779] cannot reach smtp
+[2026-12-07 02:12:26.606] cannot reach smtp
 ```
 
 Here the app was started with `max_restarts = 3` and `restart_delay = 200`. The `↺` column counts restarts. Read the logs before you restart an errored app: the cause is usually there.
@@ -1171,8 +1171,8 @@ Source: https://oxidepm.com/docs/commands/status/
 $ oxidepm status
 ID  NAME  STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
  1  db    online  0  0.0%   7.7M      2s  124  cmd
- 2  api   online  0  0.0%  21.6M      2s  125  cmd
- 3  web   online  0  0.0%     0B      0s  255  cmd
+ 2  api   online  0  0.0%  21.5M      2s  125  cmd
+ 3  web   online  0  0.0%     0B      0s  254  cmd
 ```
 
 The columns are:
@@ -1197,7 +1197,7 @@ $ oxidepm status --more
 ID  NAME  STATUS  ↺  UPTIME  PID  MODE  PORT  POLICY      CWD
  1  db    online  0      2s  124  cmd      -  protected   /demo/project
  2  api   online  0      2s  125  cmd      -  ai-control  /demo/project
- 3  web   online  0      0s  255  cmd      -  ai-control  /demo/project
+ 3  web   online  0      0s  254  cmd      -  ai-control  /demo/project
 ```
 
 `--more` drops `CPU` and `MEM` and adds `PORT`, `POLICY` (`-`, `protected`, `ai-control`, or both) and `CWD`. The working directory is shortened from the left.
@@ -1258,9 +1258,9 @@ $ oxidepm status
 ID  NAME    STATUS   ↺   CPU  MEM  UPTIME  PID  MODE
  5  mailer  errored  3  0.0%   0B      0s    -  cmd
 $ oxidepm logs mailer --lines 3
-[2026-12-07 02:09:39.896] cannot reach smtp
-[2026-12-07 02:09:40.324] cannot reach smtp
-[2026-12-07 02:09:41.151] cannot reach smtp
+[2026-12-07 02:12:25.354] cannot reach smtp
+[2026-12-07 02:12:25.779] cannot reach smtp
+[2026-12-07 02:12:26.606] cannot reach smtp
 ```
 
 ## flush
@@ -1370,7 +1370,7 @@ $ oxidepm --json status
       "tree": {
         "process_count": 1,
         "cpu_percent": 0.0,
-        "memory_bytes": 7655424
+        "memory_bytes": 7839744
       },
       "seconds_since_output": 2,
       "restarts": 0,
@@ -1393,7 +1393,7 @@ $ oxidepm --json status
       "tree": {
         "process_count": 1,
         "cpu_percent": 0.0,
-        "memory_bytes": 21360640
+        "memory_bytes": 21213184
       },
       "seconds_since_output": 0,
       "restarts": 0,
@@ -1402,7 +1402,7 @@ $ oxidepm --json status
       "wait_reason": null,
       "health": {
         "healthy": true,
-        "last_check_at": "2026-12-07T02:09:38.979Z",
+        "last_check_at": "2026-12-07T02:12:24.424Z",
         "failures": 0
       },
       "last_exit": null
@@ -1412,7 +1412,7 @@ $ oxidepm --json status
       "name": "web",
       "state": "running",
       "desired": "running",
-      "pid": 255,
+      "pid": 254,
       "tree": {
         "process_count": 0,
         "cpu_percent": 0.0,
@@ -1789,7 +1789,7 @@ On a terminal, `oxidepm adapter enable watch` shows the permissions and asks for
 $ oxidepm adapter enable watch
 Adapter   watch 0.5.0 (service)   Restart an app when its files change.
           Watches the directories an app lists under adapters.watch (paths, ignore, debounce_ms) and restarts that app, and only that app, after a trailing debounce window. It has no network, spawns no programs and writes nothing.
-Source    bundled installed 2026-12-07T02:09:36Z
+Source    bundled installed 2026-12-07T02:12:22Z
 Trust     bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
 Needs     host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
           network   none.                                                                   Enforced on this machine: yes (seccomp)
@@ -1870,7 +1870,7 @@ watch 0.5.0 (service)  Restart an app when its files change.
 State:    ready
 Source:   bundled
 Trust:    bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
-Installed 2026-12-07T02:09:36Z
+Installed 2026-12-07T02:12:22Z
 Grant:    level lifecycle, scope opted-in
 Enforced: network, fs_write, fs_read, spawn
 Health:   0 crash(es), 0 protocol strike(s)
@@ -2191,8 +2191,8 @@ oxidepm_process_restarts_total{name="web",id="3",mode="cmd"} 1
 oxidepm_process_restarts_total{name="worker",id="4",mode="cmd"} 1
 # HELP oxidepm_process_memory_bytes Process memory usage in bytes
 # TYPE oxidepm_process_memory_bytes gauge
-oxidepm_process_memory_bytes{name="db",id="1",mode="cmd"} 8032256
-oxidepm_process_memory_bytes{name="api",id="2",mode="cmd"} 22654976
+oxidepm_process_memory_bytes{name="db",id="1",mode="cmd"} 8081408
+oxidepm_process_memory_bytes{name="api",id="2",mode="cmd"} 22523904
 oxidepm_process_memory_bytes{name="web",id="3",mode="cmd"} 0
 oxidepm_process_memory_bytes{name="worker",id="4",mode="cmd"} 0
 # HELP oxidepm_process_cpu_percent Process CPU usage percentage
@@ -2424,9 +2424,9 @@ An individually recorded request has a `decision` line (who asked, the operation
 *Lines of audit-security.jsonl*
 
 ```text
-{"v":1,"seq":27,"prev":"2720ccd96536a2015efbf1556de41b0a","ts":"2026-12-07T02:09:39.084Z","phase":"decision","req":"r79","client_req":"123-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":291,"uid":1001},"op":"restart","tier":"caution","selector":"db","decision":"deny","deny":{"code":"E_PROTECTED","why":"ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person"},"dry_run":false}
-{"v":1,"seq":28,"prev":"ebbc52b607c930a671565d9688a63ad0","ts":"2026-12-07T02:09:39.085Z","phase":"decision","req":"r80","client_req":"126-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":294,"uid":1001},"op":"delete","tier":"dangerous","selector":"api","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it"},"dry_run":false}
-{"v":1,"seq":29,"prev":"a7de8fbcb73fbd0b04caeebb0867f758","ts":"2026-12-07T02:09:39.086Z","phase":"decision","req":"r81","client_req":"129-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":297,"uid":1001},"op":"stop","tier":"caution","selector":"all","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not use 'all' or a tag with 'stop': name the apps"},"dry_run":false}
+{"v":1,"seq":27,"prev":"6c1e9c81e517e6ff684ebefbb122cc26","ts":"2026-12-07T02:12:24.538Z","phase":"decision","req":"r79","client_req":"123-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":291,"uid":1001},"op":"restart","tier":"caution","selector":"db","decision":"deny","deny":{"code":"E_PROTECTED","why":"ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person"},"dry_run":false}
+{"v":1,"seq":28,"prev":"4a0f23ff987bbb1dd7899fb76fbc739e","ts":"2026-12-07T02:12:24.538Z","phase":"decision","req":"r80","client_req":"126-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":294,"uid":1001},"op":"delete","tier":"dangerous","selector":"api","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it"},"dry_run":false}
+{"v":1,"seq":29,"prev":"91e1a62d4af7b6d6e2de44b675486210","ts":"2026-12-07T02:12:24.539Z","phase":"decision","req":"r81","client_req":"129-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":297,"uid":1001},"op":"stop","tier":"caution","selector":"all","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not use 'all' or a tag with 'stop': name the apps"},"dry_run":false}
 ```
 
 ## What is recorded
@@ -2449,13 +2449,13 @@ A non-human actor's caution or dangerous request is written to disk before it ru
 
 ```text
 $ oxidepm audit --tail 7
-2026-12-07T02:09:39.079Z #33     ai:assistant stop [caution] allow web (dry run)
-2026-12-07T02:09:39.083Z #34     result r78 ok changed=0 failed=0 0ms
-2026-12-07T02:09:39.084Z #35     ai:assistant restart [caution] DENIED E_PROTECTED: ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person db
-2026-12-07T02:09:39.085Z #36     ai:assistant delete [dangerous] DENIED E_POLICY_DENIED: ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it api
-2026-12-07T02:09:39.086Z #37     ai:assistant stop [caution] DENIED E_POLICY_DENIED: ai:assistant may not use 'all' or a tag with 'stop': name the apps all
-2026-12-07T02:09:39.088Z #38     human:cli set_policy [dangerous] allow web
-2026-12-07T02:09:39.089Z #39     result r82 ok changed=1 failed=0 0ms
+2026-12-07T02:12:24.531Z #33     ai:assistant stop [caution] allow web (dry run)
+2026-12-07T02:12:24.536Z #34     result r78 ok changed=0 failed=0 0ms
+2026-12-07T02:12:24.538Z #35     ai:assistant restart [caution] DENIED E_PROTECTED: ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person db
+2026-12-07T02:12:24.538Z #36     ai:assistant delete [dangerous] DENIED E_POLICY_DENIED: ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it api
+2026-12-07T02:12:24.539Z #37     ai:assistant stop [caution] DENIED E_POLICY_DENIED: ai:assistant may not use 'all' or a tag with 'stop': name the apps all
+2026-12-07T02:12:24.541Z #38     human:cli set_policy [dangerous] allow web
+2026-12-07T02:12:24.541Z #39     result r82 ok changed=1 failed=0 0ms
 ```
 
 ```sh

@@ -88,7 +88,7 @@ On a terminal, `oxidepm adapter enable watch` shows the permissions and asks for
 $ oxidepm adapter enable watch
 Adapter   watch 0.5.0 (service)   Restart an app when its files change.
           Watches the directories an app lists under adapters.watch (paths, ignore, debounce_ms) and restarts that app, and only that app, after a trailing debounce window. It has no network, spawns no programs and writes nothing.
-Source    bundled installed 2026-12-07T02:09:36Z
+Source    bundled installed 2026-12-07T02:12:22Z
 Trust     bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
 Needs     host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
           network   none.                                                                   Enforced on this machine: yes (seccomp)
@@ -169,7 +169,7 @@ watch 0.5.0 (service)  Restart an app when its files change.
 State:    ready
 Source:   bundled
 Trust:    bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
-Installed 2026-12-07T02:09:36Z
+Installed 2026-12-07T02:12:22Z
 Grant:    level lifecycle, scope opted-in
 Enforced: network, fs_write, fs_read, spawn
 Health:   0 crash(es), 0 protocol strike(s)

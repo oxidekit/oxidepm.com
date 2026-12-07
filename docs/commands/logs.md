@@ -28,9 +28,9 @@ $ oxidepm status
 ID  NAME    STATUS   ↺   CPU  MEM  UPTIME  PID  MODE
  5  mailer  errored  3  0.0%   0B      0s    -  cmd
 $ oxidepm logs mailer --lines 3
-[2026-12-07 02:09:39.896] cannot reach smtp
-[2026-12-07 02:09:40.324] cannot reach smtp
-[2026-12-07 02:09:41.151] cannot reach smtp
+[2026-12-07 02:12:25.354] cannot reach smtp
+[2026-12-07 02:12:25.779] cannot reach smtp
+[2026-12-07 02:12:26.606] cannot reach smtp
 ```
 
 ## flush

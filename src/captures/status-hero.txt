@@ -1,6 +1,6 @@
 $ oxidepm status
 ID  NAME    STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
  1  db      online  0  0.0%   7.7M      2s  124  cmd
- 2  api     online  0  0.0%  21.6M      2s  125  cmd
+ 2  api     online  0  0.0%  21.5M      2s  125  cmd
  3  web     online  1  0.0%     0B      0s  277  cmd
  4  worker  online  1  0.0%     0B      0s  335  cmd

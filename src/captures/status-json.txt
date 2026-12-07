@@ -11,7 +11,7 @@ $ oxidepm --json status
       "tree": {
         "process_count": 1,
         "cpu_percent": 0.0,
-        "memory_bytes": 7655424
+        "memory_bytes": 7839744
       },
       "seconds_since_output": 2,
       "restarts": 0,
@@ -34,7 +34,7 @@ $ oxidepm --json status
       "tree": {
         "process_count": 1,
         "cpu_percent": 0.0,
-        "memory_bytes": 21360640
+        "memory_bytes": 21213184
       },
       "seconds_since_output": 0,
       "restarts": 0,
@@ -43,7 +43,7 @@ $ oxidepm --json status
       "wait_reason": null,
       "health": {
         "healthy": true,
-        "last_check_at": "2026-12-07T02:09:38.979Z",
+        "last_check_at": "2026-12-07T02:12:24.424Z",
         "failures": 0
       },
       "last_exit": null
@@ -53,7 +53,7 @@ $ oxidepm --json status
       "name": "web",
       "state": "running",
       "desired": "running",
-      "pid": 255,
+      "pid": 254,
       "tree": {
         "process_count": 0,
         "cpu_percent": 0.0,

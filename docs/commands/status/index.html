@@ -72,8 +72,8 @@
 <figure class="blueprint term" role="img" aria-label="Terminal output of oxidepm status"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre class="term-body"><span class="t-hi">$</span> oxidepm status
 ID  NAME  STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
  1  db    <span class="t-hi">online</span>  0  0.0%   7.7M      2s  124  cmd
- 2  api   <span class="t-hi">online</span>  0  0.0%  21.6M      2s  125  cmd
- 3  web   <span class="t-hi">online</span>  0  0.0%     0B      0s  255  cmd</pre></figure>
+ 2  api   <span class="t-hi">online</span>  0  0.0%  21.5M      2s  125  cmd
+ 3  web   <span class="t-hi">online</span>  0  0.0%     0B      0s  254  cmd</pre></figure>
 <p>The columns are:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Column</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>ID</code></td><td>The app&#x27;s id.</td></tr><tr><td><code>NAME</code></td><td>The name.</td></tr><tr><td><code>STATUS</code></td><td>One of the <a href="/docs/configuration/restarts/">states</a>. The table calls a running app <code>online</code>.</td></tr><tr><td><code>↺</code></td><td>Restarts.</td></tr><tr><td><code>CPU</code>, <code>MEM</code></td><td>Sampled from the app&#x27;s first process.</td></tr><tr><td><code>UPTIME</code></td><td>Time since the launch.</td></tr><tr><td><code>PID</code></td><td>The process id, or <code>-</code> when it is not running.</td></tr><tr><td><code>MODE</code></td><td>The runtime.</td></tr></tbody></table></div>
 <h2 id="status-more">status --more</h2>
@@ -81,7 +81,7 @@ ID  NAME  STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
 ID  NAME  STATUS  ↺  UPTIME  PID  MODE  PORT  POLICY      CWD
  1  db    <span class="t-hi">online</span>  0      2s  124  cmd      -  protected   /demo/project
  2  api   <span class="t-hi">online</span>  0      2s  125  cmd      -  ai-control  /demo/project
- 3  web   <span class="t-hi">online</span>  0      0s  255  cmd      -  ai-control  /demo/project</pre></figure>
+ 3  web   <span class="t-hi">online</span>  0      0s  254  cmd      -  ai-control  /demo/project</pre></figure>
 <p><code>--more</code> drops <code>CPU</code> and <code>MEM</code> and adds <code>PORT</code>, <code>POLICY</code> (<code>-</code>, <code>protected</code>, <code>ai-control</code>, or both) and <code>CWD</code>. The working directory is shortened from the left.</p>
 <h2 id="status-daemon">status --daemon</h2>
 <figure class="blueprint term" role="img" aria-label="Terminal output of oxidepm status --daemon"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre class="term-body"><span class="t-hi">$</span> oxidepm status --daemon

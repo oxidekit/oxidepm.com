@@ -264,7 +264,7 @@ class ManifestTests(unittest.TestCase):
             staging = cast_path.parent
             cap_dir = staging / "captures"
             cap_dir.mkdir(parents=True, exist_ok=True)
-            (cap_dir / "status-docs.txt").write_text("$ oxidepm status\nID NAME\n", encoding="utf-8")
+            (cap_dir / "status-docs.txt").write_text("$ oxidepm status\nID NAME\n\n", encoding="utf-8")
             cast_path.write_text(json.dumps({"version": 2, "timestamp": 1796091269, "core_revision": GOOD}) + "\n")
 
         with TemporaryDirectory() as directory:

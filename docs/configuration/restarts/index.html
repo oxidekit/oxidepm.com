@@ -84,9 +84,9 @@
 ID  NAME    STATUS   ↺   CPU  MEM  UPTIME  PID  MODE
  5  mailer  <span class="t-ox">errored</span>  3  0.0%   0B      0s    -  cmd
 <span class="t-hi">$</span> oxidepm logs mailer --lines 3
-[2026-12-07 02:09:39.896] cannot reach smtp
-[2026-12-07 02:09:40.324] cannot reach smtp
-[2026-12-07 02:09:41.151] cannot reach smtp</pre></figure>
+[2026-12-07 02:12:25.354] cannot reach smtp
+[2026-12-07 02:12:25.779] cannot reach smtp
+[2026-12-07 02:12:26.606] cannot reach smtp</pre></figure>
 <p>Here the app was started with <code>max_restarts = 3</code> and <code>restart_delay = 200</code>. The <code>↺</code> column counts restarts. Read the logs before you restart an errored app: the cause is usually there.</p>
 <span id="reload-is-a-restart"></span>
 <h2 id="reload">Reload</h2>

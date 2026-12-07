@@ -606,7 +606,9 @@ def main():
                     if not src_txt.is_file():
                         raise RuntimeError(f"docs-captures did not produce {spec['name']}.txt")
                     dst_txt = args.captures_out / f"{spec['name']}.txt"
-                    src_txt.replace(dst_txt)
+                    text = src_txt.read_text(encoding="utf-8").rstrip("\n") + "\n"
+                    dst_txt.write_text(text, encoding="utf-8")
+                    src_txt.unlink()
                     cap_entries.append(text_capture_entry(spec["name"], dst_txt, spec["shown"], top, captured_at))
                 cast.unlink(missing_ok=True)
                 dropped = merge_manifest(args.screens_out / "manifest.json", top, dict(image), [], [], cap_entries)

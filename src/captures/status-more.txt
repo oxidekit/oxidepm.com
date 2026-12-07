@@ -2,4 +2,4 @@ $ oxidepm status --more
 ID  NAME  STATUS  ↺  UPTIME  PID  MODE  PORT  POLICY      CWD
  1  db    online  0      2s  124  cmd      -  protected   /demo/project
  2  api   online  0      2s  125  cmd      -  ai-control  /demo/project
- 3  web   online  0      0s  255  cmd      -  ai-control  /demo/project
+ 3  web   online  0      0s  254  cmd      -  ai-control  /demo/project
