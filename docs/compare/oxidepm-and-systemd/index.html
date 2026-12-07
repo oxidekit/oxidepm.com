@@ -27,11 +27,11 @@
 <meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
 <link rel="alternate" type="text/markdown" href="https://oxidepm.com/docs/compare/oxidepm-and-systemd.md">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://oxidepm.com/docs/"},{"@type":"ListItem","position":3,"name":"Compare","item":"https://oxidepm.com/docs/compare/oxidepm-and-pm2/"},{"@type":"ListItem","position":4,"name":"OxidePM and systemd"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"OxidePM and systemd: when to use a process manager","description":"Is systemd enough to keep an app running on Linux? Where systemd is the better choice, where OxidePM is, the real differences and how to use both.","url":"https://oxidepm.com/docs/compare/oxidepm-and-systemd/","mainEntityOfPage":"https://oxidepm.com/docs/compare/oxidepm-and-systemd/","inLanguage":"en","dateModified":"2026-12-03","articleSection":"Compare","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"OxidePM and systemd: when to use a process manager","description":"Is systemd enough to keep an app running on Linux? Where systemd is the better choice, where OxidePM is, the real differences and how to use both.","url":"https://oxidepm.com/docs/compare/oxidepm-and-systemd/","mainEntityOfPage":"https://oxidepm.com/docs/compare/oxidepm-and-systemd/","inLanguage":"en","dateModified":"2026-12-06","articleSection":"Compare","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
-<link rel="stylesheet" href="/assets/site.css?v=dd36b2fca9">
+<link rel="stylesheet" href="/assets/site.css?v=80fa6078e6">
 <script src="/assets/site.js?v=d1c05f450b" defer></script>
 </head>
 <body>
@@ -46,6 +46,7 @@
       <a href="/docs/" aria-current="page">Docs</a>
       <a href="/demos/">Demos</a>
       <a href="/ui/">UI</a>
+      <a href="/benchmarks/">Benchmarks</a>
       <a href="/adapters/">Adapters</a>
       <a href="/security/">Security</a>
       <a href="https://github.com/oxidekit/oxidepm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
@@ -60,6 +61,7 @@
     <a href="/docs/" aria-current="page">Docs</a>
     <a href="/demos/">Demos</a>
     <a href="/ui/">UI</a>
+    <a href="/benchmarks/">Benchmarks</a>
     <a href="/adapters/">Adapters</a>
     <a href="/security/">Security</a>
     <a href="https://github.com/oxidekit/oxidepm">GitHub</a>
@@ -76,6 +78,7 @@
 <p>OxidePM adds an agent socket and checks the tier, the named app and its policy markers before applying a change. The policy covers requests classified as AI. A process under the daemon&#x27;s Linux UID can reach the main socket and local state. To give an agent OS-level isolation, use a separate UID or a container limited to the agent socket. <a href="/docs/ai-safety/agent-connections/">Agent connections</a></p>
 <h2 id="using-them-together">Using them together</h2>
 <p>Run <code>oxidepm startup systemd</code> to generate the boot configuration for the OxidePM daemon. Follow the printed setup steps and save the apps that should return after a reboot. Keep apps that already have a systemd service under that service, and run each app under one supervisor. <a href="/docs/getting-started/reboot/">Survive a reboot</a></p>
+<p>For measured OxidePM idle memory, start latency, crash recovery and soak numbers with raw JSON data (systemd was not measured on that host), see <a href="/benchmarks/">Measured performance</a>.</p>
 <p>Next: <a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a>.</p></div><p class="small-note"><a href="/docs/compare/oxidepm-and-systemd.md" type="text/markdown">This page as Markdown</a></p><div class="pager"><a href="/docs/compare/oxidepm-and-pm2/" rel="prev"><small>Previous</small><span>OxidePM and PM2</span></a></div></article></main><nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#in-short">In short</a></li><li><a href="#services-and-isolation">Services and isolation</a></li><li><a href="#agent-access">Agent access</a></li><li><a href="#using-them-together">Using them together</a></li></ul></nav></div>
 <footer class="site-footer">
   <div class="footer-grid">
@@ -109,6 +112,7 @@
       <h2>Project</h2>
       <ul>
         <li><a href="/adapters/">Adapters</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
         <li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li>
         <li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li>
         <li><a href="/llms.txt">llms.txt</a></li>

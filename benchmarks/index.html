@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OxidePM measured performance and soak results</title>
+<meta name="description" content="Measured OxidePM 0.5.0 idle memory, fleet start, crash recovery and full-day soak results on an AMD EPYC-Milan Linux VM, with raw JSON data.">
+<link rel="canonical" href="https://oxidepm.com/benchmarks/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OxidePM">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="OxidePM measured performance and soak results">
+<meta property="og:description" content="Measured OxidePM 0.5.0 idle memory, fleet start, crash recovery and full-day soak results on an AMD EPYC-Milan Linux VM, with raw JSON data.">
+<meta property="og:url" content="https://oxidepm.com/benchmarks/">
+<meta property="og:image" content="https://oxidepm.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OxidePM measured performance and soak results">
+<meta name="twitter:description" content="Measured OxidePM 0.5.0 idle memory, fleet start, crash recovery and full-day soak results on an AMD EPYC-Milan Linux VM, with raw JSON data.">
+<meta name="twitter:image" content="https://oxidepm.com/og-image.png">
+<meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"Benchmarks"}]}</script>
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="/assets/site.css?v=80fa6078e6">
+<script src="/assets/site.js?v=d1c05f450b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="OxidePM home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.75" y="0.75" width="20.5" height="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="brand-dot" cx="15" cy="7" r="2.4"/></svg>
+      <span class="brand-word">oxide<span>pm</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/docs/">Docs</a>
+      <a href="/demos/">Demos</a>
+      <a href="/ui/">UI</a>
+      <a href="/benchmarks/" aria-current="page">Benchmarks</a>
+      <a href="/adapters/">Adapters</a>
+      <a href="/security/">Security</a>
+      <a href="https://github.com/oxidekit/oxidepm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+    </div>
+    <button type="button" class="btn btn-ghost btn-icon theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    </button>
+    <button type="button" class="btn btn-secondary menu-btn" data-menu-toggle aria-expanded="false" aria-controls="site-menu">Menu</button>
+  </nav>
+  <div id="site-menu" class="site-menu" hidden>
+    <a href="/docs/">Docs</a>
+    <a href="/demos/">Demos</a>
+    <a href="/ui/">UI</a>
+    <a href="/benchmarks/" aria-current="page">Benchmarks</a>
+    <a href="/adapters/">Adapters</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/oxidekit/oxidepm">GitHub</a>
+  </div>
+</header>
+
+<main id="main" class="wrap page-top">
+  <h1 class="display display-page" style="max-width:16ch">Measured performance</h1>
+  <p style="font-size:19px;line-height:1.55;max-width:62ch;margin:24px 0 0" class="muted">Offline benchmark, crash-recovery and continuous soak results for OxidePM 0.5.0 on a dedicated-vCPU Linux x86_64 cloud VM. Every figure on this page is generated at build time from the unmodified JSON files linked below.</p>
+
+  <nav class="sec-nav" aria-label="On this page">
+    <ol>
+      <li><a href="#machine">01 Machine and versions</a></li>
+      <li><a href="#method">02 Method</a></li>
+      <li><a href="#idle">03 Idle cost</a></li>
+      <li><a href="#lifecycle">04 Lifecycle and status</a></li>
+      <li><a href="#crash-recovery">05 Crash recovery</a></li>
+      <li><a href="#soak">06 Continuous soak</a></li>
+      <li><a href="#comparators">07 Comparators and limits</a></li>
+      <li><a href="#raw-data">08 Raw data and reproduce</a></li>
+    </ol>
+  </nav>
+
+  <section class="sec-block" aria-label="Headline measured figures">
+    <ul class="bench-strip" data-bench="headline"><li><b>Idle daemon (10 apps)</b><strong>19.32 MiB RSS · 1.783% CPU</strong><span>median over 3 blocks</span></li><li><b>Fleet start (100 apps)</b><strong>261.8 ms ready</strong><span>10 valid, 0 failed</span></li><li><b>App crash recovery</b><strong>510.57 ms p50 · 511.04 ms p95</strong><span>200 kills, includes 500 ms delay</span></li><li><b>24 h publishable soak</b><strong>8,640 samples · 0.00 KiB/h slope</strong><span>0 failed probes, no trend alarms</span></li></ul>
+  </section>
+
+  <section id="machine" class="sec-block" aria-labelledby="h-machine">
+    <div class="split split-start">
+      <div>
+        <span class="num">01</span>
+        <h2 id="h-machine" class="h-block" style="margin-bottom:16px">Machine and versions</h2>
+        <p class="max-52 muted">This dataset was collected on a quiet dedicated-vCPU cloud VM rather than bare metal. Because the host is virtualized and the guest exposes no CPU frequency governor, timings reflect this VM configuration only and do not apply to native aarch64 or other hardware.</p>
+      </div>
+      <div>
+        <h3 class="h-sub">Host environment</h3>
+        <dl class="facts bench-gen" data-bench="machine"><div><dt>Environment</dt><dd>Dedicated-vCPU Linux cloud VM (virtualized timing, not bare metal)</dd></div><div><dt>CPU</dt><dd>AMD EPYC-Milan Processor, 8 dedicated vCPUs (x86_64)</dd></div><div><dt>Memory</dt><dd>32 GiB VM (32,082,016 kB / 30.6 GiB OS-visible; swap 0 kB)</dd></div><div><dt>Kernel and OS</dt><dd>Ubuntu Linux, kernel 7.0.0-44-generic</dd></div><div><dt>CPU governor</dt><dd>unset (null in VM guest)</dd></div><div><dt>CPU pinning</dt><dd>Manager and apps on CPUs 0-3; probe on CPU 4</dd></div><div><dt>Host 1-min load</dt><dd>crash-recovery 0.09 to 0.11; soak 0.18 to 0.12</dd></div><div><dt>Harness runtime</dt><dd>Schema 1, Python 3.14.4, seed 1127</dd></div></dl>
+      </div>
+    </div>
+    <div class="bench-subblock">
+      <h3 class="h-sub">Binaries and fixture digests</h3>
+      <dl class="facts bench-gen" data-bench="versions"><div><dt>OxidePM release</dt><dd class="bench-mono-wrap"><a href="https://github.com/oxidekit/oxidepm/releases/tag/v0.5.0"><code>0.5.0</code></a> (tag <code>v0.5.0</code>)</dd></div><div><dt>Harness source</dt><dd class="bench-mono-wrap"><a href="https://github.com/oxidekit/oxidepm/tree/5cbb060ef3d5712ace451b96a4bb60bfb9681d5a/bench"><code>bench/</code> at <code>5cbb060ef3d5</code></a> (<a href="https://github.com/oxidekit/oxidepm/blob/5cbb060ef3d5712ace451b96a4bb60bfb9681d5a/docs/BENCHMARKS.md">docs/BENCHMARKS.md</a>)</dd></div><div><dt>oxidepm SHA-256</dt><dd class="bench-mono-wrap"><code>e834788fc6481795d7a0163bc9d7019f036333f993b5ef3fba30fbc2a9de53d9</code></dd></div><div><dt>oxidepmd SHA-256</dt><dd class="bench-mono-wrap"><code>4e697235868b01d3e39711adc143ed8b3fda4cb765ac9f9dce835d8ff50fdcf4</code></dd></div><div><dt>Fixture SHA-256</dt><dd class="bench-mono-wrap"><code>012692b5cd684b819821884b377dc754832072b1402b3d59623b34b32057c5a3</code></dd></div><div><dt>Run timestamps (UTC)</dt><dd class="bench-mono-wrap">standard <code>2026-12-05T22:54:37Z</code> · crash-recovery <code>2026-12-05T23:32:18Z</code> · soak start <code>2026-12-05T23:34:09Z</code></dd></div></dl>
+    </div>
+  </section>
+
+  <section id="method" class="sec-block split split-start" aria-labelledby="h-method">
+    <div>
+      <span class="num">02</span>
+      <h2 id="h-method" class="h-block" style="margin-bottom:16px">Method</h2>
+      <p class="max-52 muted">The harness runs offline on one Linux host, talks to the daemon and fixtures over Unix domain sockets only, and records warm-ups alongside valid and failed trials.</p>
+    </div>
+    <div class="max-60">
+      <ol class="bench-method bench-gen" data-bench="method"><li>What is timed: offline Linux harness driving compiled native fixtures (bench/fixture.rs) over Unix sockets with CLOCK_MONOTONIC; fleet start (scales 1,10,100), status (RPC and CLI), manual restart, policy-inclusive crash recovery (500 ms first restart delay), and idle daemon RSS/CPU.</li><li>Sample counts: 3 independent idle blocks (60 s warm-up plus 120 s at 1 Hz), 10 fleet starts per scale, 20 status samples per scale, 10 manual restarts, and 10 crash recoveries in the standard run; plus 200 app kills and 20 daemon kills in the crash-recovery run.</li><li>Warm-up and failures: one warm-up trial per timed scenario is recorded and excluded from aggregates; all failures and timeouts remain in the denominator; p95 is reported only when at least 40 valid samples exist.</li><li>CPU pinning and isolation: manager and fixtures pinned to CPUs 0-3, probe pinned to CPU 4, fresh private HOME and OXIDEPM_HOME per scenario, fixed seed 1127, no external network.</li><li>Continuous 24 h publishable soak: 10 steady fixtures plus one restarted every 60 s and one killed every 300 s, sampled every 10 s (8,640 total samples) with a 3 h trend warm-up (7,560 trend samples) and Theil–Sen plus Mann–Kendall leak checks every 15 min.</li></ol>
+    </div>
+  </section>
+
+  <section id="idle" class="sec-block" aria-labelledby="h-idle">
+    <div class="head-row">
+      <div>
+        <span class="num">03</span>
+        <h2 id="h-idle" class="h-block">Idle daemon cost</h2>
+      </div>
+      <p>Resident memory and CPU of <code>oxidepmd</code> while managing silent synthetic fixtures, plus per-app delta relative to the empty daemon.</p>
+    </div>
+    <div class="table-wrap bench-table" data-bench="idle-table"><table><thead><tr><th scope="col">Managed apps</th><th scope="col">Blocks</th><th scope="col">Daemon RSS median (MiB)</th><th scope="col">Daemon RSS range (MiB)</th><th scope="col">Daemon CPU median</th><th scope="col">Daemon CPU range</th><th scope="col">RSS / app (KiB)</th><th scope="col">CPU / app</th><th scope="col">Fixture RSS total (MiB)</th></tr></thead><tbody><tr><td>0</td><td class="num-cell">3</td><td class="num-cell">16.69</td><td class="num-cell">16.39–16.80</td><td class="num-cell">0.042%</td><td class="num-cell">0.042%–0.042%</td><td class="num-cell">–</td><td class="num-cell">–</td><td class="num-cell">0.00</td></tr><tr><td>1</td><td class="num-cell">3</td><td class="num-cell">18.46</td><td class="num-cell">18.13–18.47</td><td class="num-cell">1.083%</td><td class="num-cell">1.083%–1.133%</td><td class="num-cell">1816.0</td><td class="num-cell">1.0417%</td><td class="num-cell">2.36</td></tr><tr><td>10</td><td class="num-cell">3</td><td class="num-cell">19.32</td><td class="num-cell">19.30–19.64</td><td class="num-cell">1.783%</td><td class="num-cell">1.742%–1.875%</td><td class="num-cell">269.2</td><td class="num-cell">0.1742%</td><td class="num-cell">23.63</td></tr><tr><td>100</td><td class="num-cell">3</td><td class="num-cell">23.94</td><td class="num-cell">23.76–23.95</td><td class="num-cell">7.658%</td><td class="num-cell">7.642%–7.950%</td><td class="num-cell">74.2</td><td class="num-cell">0.0762%</td><td class="num-cell">236.16</td></tr></tbody></table></div>
+    <figure class="blueprint bench-chart" data-bench="idle-chart"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><svg xmlns="http://www.w3.org/2000/svg" role="img" width="640" height="166" viewBox="0 0 640 166" aria-labelledby="bench-idle-chart-title bench-idle-chart-desc"><title id="bench-idle-chart-title">Idle daemon resident memory (median RSS across 3 blocks)</title><desc id="bench-idle-chart-desc">0 apps (empty) 16.69 MiB, 1 app 18.46 MiB, 10 apps 19.32 MiB, 100 apps 23.94 MiB.</desc><text x="12" y="34" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">0 apps (empty)</text><rect x="228" y="21" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="21" width="202" height="18" fill="var(--color-accent-solid)"/><text x="530" y="34" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">16.69 MiB</text><text x="12" y="68" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">1 app</text><rect x="228" y="55" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="55" width="224" height="18" fill="var(--color-accent-solid)"/><text x="530" y="68" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">18.46 MiB</text><text x="12" y="102" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">10 apps</text><rect x="228" y="89" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="89" width="234" height="18" fill="var(--color-accent-solid)"/><text x="530" y="102" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">19.32 MiB</text><text x="12" y="136" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">100 apps</text><rect x="228" y="123" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="123" width="290" height="18" fill="var(--color-accent-solid)"/><text x="530" y="136" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">23.94 MiB</text></svg><figcaption class="bench-cap">Idle daemon resident memory (median RSS across 3 blocks). 0 apps (empty) 16.69 MiB, 1 app 18.46 MiB, 10 apps 19.32 MiB, 100 apps 23.94 MiB.</figcaption></figure>
+  </section>
+
+  <section id="lifecycle" class="sec-block" aria-labelledby="h-lifecycle">
+    <div class="head-row">
+      <div>
+        <span class="num">04</span>
+        <h2 id="h-lifecycle" class="h-block">Fleet start, status and lifecycle</h2>
+      </div>
+      <p>Start times measure from CLI spawn to the last fresh fixture health reply and CLI exit. Crash recovery is policy-inclusive and includes OxidePM’s default restart delay.</p>
+    </div>
+    <div class="table-wrap bench-table" data-bench="lifecycle-table"><table><thead><tr><th scope="col">Scenario</th><th scope="col">n (valid / failed)</th><th scope="col">Median (ms)</th><th scope="col">Q1–Q3 (ms)</th><th scope="col">Min–Max (ms)</th><th scope="col">p95 (ms)</th></tr></thead><tbody><tr><td>Start 1 app (ready)</td><td class="num-cell">10 / 0</td><td class="num-cell">11.0</td><td class="num-cell">9.9–11.9</td><td class="num-cell">9.7–15.1</td><td class="num-cell">–</td></tr><tr><td>Start 1 app (CLI done)</td><td class="num-cell">10 / 0</td><td class="num-cell">12.4</td><td class="num-cell">11.2–13.2</td><td class="num-cell">10.9–17.3</td><td class="num-cell">–</td></tr><tr><td>Start 10 apps (ready)</td><td class="num-cell">10 / 0</td><td class="num-cell">42.3</td><td class="num-cell">41.9–46.6</td><td class="num-cell">41.4–47.0</td><td class="num-cell">–</td></tr><tr><td>Start 10 apps (CLI done)</td><td class="num-cell">10 / 0</td><td class="num-cell">43.9</td><td class="num-cell">41.6–46.6</td><td class="num-cell">41.2–46.8</td><td class="num-cell">–</td></tr><tr><td>Start 100 apps (ready)</td><td class="num-cell">10 / 0</td><td class="num-cell">261.8</td><td class="num-cell">256.6–270.4</td><td class="num-cell">251.2–281.2</td><td class="num-cell">–</td></tr><tr><td>Start 100 apps (CLI done)</td><td class="num-cell">10 / 0</td><td class="num-cell">271.4</td><td class="num-cell">265.9–275.5</td><td class="num-cell">255.9–286.3</td><td class="num-cell">–</td></tr><tr><td>Status 1 app (RPC)</td><td class="num-cell">20 / 0</td><td class="num-cell">0.3</td><td class="num-cell">0.3–0.4</td><td class="num-cell">0.2–0.4</td><td class="num-cell">–</td></tr><tr><td>Status 1 app (CLI)</td><td class="num-cell">20 / 0</td><td class="num-cell">5.7</td><td class="num-cell">3.5–6.9</td><td class="num-cell">3.4–7.0</td><td class="num-cell">–</td></tr><tr><td>Status 10 apps (RPC)</td><td class="num-cell">20 / 0</td><td class="num-cell">0.4</td><td class="num-cell">0.3–0.4</td><td class="num-cell">0.3–1.2</td><td class="num-cell">–</td></tr><tr><td>Status 10 apps (CLI)</td><td class="num-cell">20 / 0</td><td class="num-cell">5.8</td><td class="num-cell">3.6–7.0</td><td class="num-cell">3.5–7.6</td><td class="num-cell">–</td></tr><tr><td>Status 100 apps (RPC)</td><td class="num-cell">20 / 0</td><td class="num-cell">0.6</td><td class="num-cell">0.6–0.7</td><td class="num-cell">0.6–1.1</td><td class="num-cell">–</td></tr><tr><td>Status 100 apps (CLI)</td><td class="num-cell">20 / 0</td><td class="num-cell">4.0</td><td class="num-cell">3.9–6.4</td><td class="num-cell">3.9–6.7</td><td class="num-cell">–</td></tr><tr><td>Manual restart (1 app)</td><td class="num-cell">10 / 0</td><td class="num-cell">41.2</td><td class="num-cell">40.4–41.6</td><td class="num-cell">40.2–42.1</td><td class="num-cell">–</td></tr><tr><td>Crash recovery (includes 500 ms delay)</td><td class="num-cell">10 / 0</td><td class="num-cell">510.9</td><td class="num-cell">510.8–511.1</td><td class="num-cell">510.5–512.9</td><td class="num-cell">–</td></tr></tbody></table></div>
+    <figure class="blueprint bench-chart" data-bench="lifecycle-chart"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><svg xmlns="http://www.w3.org/2000/svg" role="img" width="640" height="200" viewBox="0 0 640 200" aria-labelledby="bench-lifecycle-chart-title bench-lifecycle-chart-desc"><title id="bench-lifecycle-chart-title">Median lifecycle latencies (standard run)</title><desc id="bench-lifecycle-chart-desc">Start 1 app (ready) 11.0 ms, Manual restart (1 app) 41.2 ms, Start 10 apps (ready) 42.3 ms, Start 100 apps (ready) 261.8 ms, Crash recovery (500 ms delay) 510.9 ms.</desc><text x="12" y="34" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">Start 1 app (ready)</text><rect x="228" y="21" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="21" width="6" height="18" fill="var(--color-accent-solid)"/><text x="530" y="34" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">11.0 ms</text><text x="12" y="68" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">Manual restart (1 app)</text><rect x="228" y="55" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="55" width="23" height="18" fill="var(--color-accent-solid)"/><text x="530" y="68" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">41.2 ms</text><text x="12" y="102" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">Start 10 apps (ready)</text><rect x="228" y="89" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="89" width="24" height="18" fill="var(--color-accent-solid)"/><text x="530" y="102" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">42.3 ms</text><text x="12" y="136" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">Start 100 apps (ready)</text><rect x="228" y="123" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="123" width="149" height="18" fill="var(--color-accent-solid)"/><text x="530" y="136" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">261.8 ms</text><text x="12" y="170" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">Crash recovery (500 ms delay)</text><rect x="228" y="157" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="157" width="290" height="18" fill="var(--color-accent-solid)"/><text x="530" y="170" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">510.9 ms</text></svg><figcaption class="bench-cap">Median lifecycle latencies (standard run). Start 1 app (ready) 11.0 ms, Manual restart (1 app) 41.2 ms, Start 10 apps (ready) 42.3 ms, Start 100 apps (ready) 261.8 ms, Crash recovery (500 ms delay) 510.9 ms.</figcaption></figure>
+  </section>
+
+  <section id="crash-recovery" class="sec-block" aria-labelledby="h-crash">
+    <div class="head-row">
+      <div>
+        <span class="num">05</span>
+        <h2 id="h-crash" class="h-block">Repeated crash recovery</h2>
+      </div>
+      <p>Repeated <code>SIGKILL</code> trials on a managed fixture followed by repeated daemon kills over a multi-app fleet, checking registry integrity, file descriptors and process cleanup.</p>
+    </div>
+    <div class="table-wrap bench-table" data-bench="crash-table"><table><thead><tr><th scope="col">Metric</th><th scope="col">Measured result</th></tr></thead><tbody><tr><td>Scenario duration</td><td class="num-cell">109.94 s</td></tr><tr><td>App crash recovery (valid / failed)</td><td class="num-cell">200 / 0 — p50 510.57 ms, p95 511.04 ms, range 508.29–511.16 ms</td></tr><tr><td>Daemon crash recovery (10 apps, valid / failed)</td><td class="num-cell">20 / 0 — range 119.67–149.84 ms</td></tr><tr><td>Open file descriptors (start to end)</td><td class="num-cell">27 to 27 (0 leaked)</td></tr><tr><td>Leaked processes (app phase / after shutdown)</td><td class="num-cell">0 / 0</td></tr><tr><td>Duplicate / orphan fixture processes</td><td class="num-cell">0 / 0</td></tr><tr><td>Registry state intact and all apps ready</td><td class="num-cell">true / true</td></tr><tr><td>Alarms</td><td class="num-cell">0</td></tr></tbody></table></div>
+  </section>
+
+  <section id="soak" class="sec-block" aria-labelledby="h-soak">
+    <div class="head-row">
+      <div>
+        <span class="num">06</span>
+        <h2 id="h-soak" class="h-block">Continuous publishable soak</h2>
+      </div>
+      <p>Single continuous run with steady fixtures, periodic restarts and injected app crashes. Trend analysis checks daemon memory, file descriptors, threads, disk growth and status latency.</p>
+    </div>
+    <div class="table-wrap bench-table" data-bench="soak-table"><table><thead><tr><th scope="col">Metric</th><th scope="col">Measured result</th></tr></thead><tbody><tr><td>Duration</td><td class="num-cell">86400.00 s (24 h, publishable=true)</td></tr><tr><td>Samples (total / post-warmup trend)</td><td class="num-cell">8,640 / 7,560 (0 failed probes)</td></tr><tr><td>Trend alarms (trend.json)</td><td class="num-cell">0 (no trend alarms over 8,640 samples)</td></tr><tr><td>Daemon RSS (start to end)</td><td class="num-cell">19,572 to 20,520 KiB (19.11 to 20.04 MiB)</td></tr><tr><td>Daemon PSS (start to end)</td><td class="num-cell">16,799 to 17,747 KiB (16.41 to 17.33 MiB)</td></tr><tr><td>Daemon RSS slope</td><td class="num-cell">0.00 KiB/hour</td></tr><tr><td>Open file descriptors (start to end)</td><td class="num-cell">99 to 88</td></tr><tr><td>Threads (start to end)</td><td class="num-cell">14 to 10</td></tr><tr><td>Disk growth total (db / wal / logs / audit / other)</td><td class="num-cell">+2,453,134 B (db +16,384 B, wal -276,072 B, logs +0 B, audit +729,402 B, other +1,983,420 B)</td></tr><tr><td>Status latency — first hour</td><td class="num-cell">p50 0.84 ms, p95 2.16 ms (n=360 / 0)</td></tr><tr><td>Status latency — last hour</td><td class="num-cell">p50 0.83 ms, p95 2.62 ms (n=360 / 0)</td></tr><tr><td>Scheduled churn restarts (valid / failed)</td><td class="num-cell">1,439 / 0 — p50 41.89 ms, p95 48.16 ms, range 35.88–67.24 ms</td></tr><tr><td>Injected app crashes (valid / failed)</td><td class="num-cell">287 / 0 — p50 511.05 ms, p95 515.99 ms, range 510.26–520.76 ms</td></tr><tr><td>Final state (all ready / intact / dup / orphan / leaked)</td><td class="num-cell">true / true / 0 / 0 / 0</td></tr></tbody></table></div>
+    <figure class="blueprint bench-chart" data-bench="soak-chart"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><svg xmlns="http://www.w3.org/2000/svg" role="img" width="640" height="166" viewBox="0 0 640 166" aria-labelledby="bench-soak-chart-title bench-soak-chart-desc"><title id="bench-soak-chart-title">24-hour soak daemon memory (start vs end)</title><desc id="bench-soak-chart-desc">RSS start 19.11 MiB, RSS end (24 h) 20.04 MiB, PSS start 16.41 MiB, PSS end (24 h) 17.33 MiB.</desc><text x="12" y="34" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">RSS start</text><rect x="228" y="21" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="21" width="231" height="18" fill="var(--color-accent-solid)"/><text x="530" y="34" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">19.11 MiB</text><text x="12" y="68" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">RSS end (24 h)</text><rect x="228" y="55" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="55" width="242" height="18" fill="var(--color-accent-solid)"/><text x="530" y="68" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">20.04 MiB</text><text x="12" y="102" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">PSS start</text><rect x="228" y="89" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="89" width="198" height="18" fill="var(--color-accent-solid)"/><text x="530" y="102" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">16.41 MiB</text><text x="12" y="136" fill="var(--color-text)" font-size="13" font-family="var(--font-body)">PSS end (24 h)</text><rect x="228" y="123" width="290" height="18" fill="var(--color-surface)" stroke="var(--color-divider)" stroke-width="1"/><rect x="228" y="123" width="209" height="18" fill="var(--color-accent-solid)"/><text x="530" y="136" fill="var(--ink-2)" font-size="13" font-family="var(--font-mono)">17.33 MiB</text></svg><figcaption class="bench-cap">24-hour soak daemon memory (start vs end). RSS start 19.11 MiB, RSS end (24 h) 20.04 MiB, PSS start 16.41 MiB, PSS end (24 h) 17.33 MiB.</figcaption></figure>
+  </section>
+
+  <section id="comparators" class="sec-block" aria-labelledby="h-comparators">
+    <div class="head-row">
+      <div>
+        <span class="num">07</span>
+        <h2 id="h-comparators" class="h-block">Comparators and what was not measured</h2>
+      </div>
+      <p>Only OxidePM ran on this host. Measurements from other machines or upstream repositories are never placed next to these numbers.</p>
+    </div>
+    <div class="table-wrap bench-table" data-bench="comparators"><table><thead><tr><th scope="col">Manager</th><th scope="col">Status on this host</th><th scope="col">Note</th></tr></thead><tbody><tr><td>OxidePM 0.5.0</td><td class="num-cell">Measured</td><td class="num-cell">Standard, crash-recovery, and publishable soak tables above</td></tr><tr><td>PM2</td><td class="num-cell">Not measured on this host</td><td class="num-cell">Only OxidePM ran in this harness on this host. Upstream or other-host numbers are not repeated here.</td></tr><tr><td>systemd</td><td class="num-cell">Not measured on this host</td><td class="num-cell">Only OxidePM ran in this harness on this host. Upstream or other-host numbers are not repeated here.</td></tr><tr><td>Supervisor</td><td class="num-cell">Not measured on this host</td><td class="num-cell">Only OxidePM ran in this harness on this host. Upstream or other-host numbers are not repeated here.</td></tr><tr><td>Oxmgr</td><td class="num-cell">Not measured on this host</td><td class="num-cell">Only OxidePM ran in this harness on this host. Upstream or other-host numbers are not repeated here.</td></tr></tbody></table></div>
+    <div class="blueprint note" style="margin-top:28px">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <span class="lbl">Scope and limits</span>
+      <ul class="bench-limits">
+        <li>Comparators (PM2, systemd, Supervisor and Oxmgr) were not measured on this host; comparative feature notes are on <a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a> and <a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a>.</li>
+        <li>Native aarch64 performance, bare-metal Linux hosts and multi-run soak replication remain unmeasured here.</li>
+        <li>The workload uses silent synthetic native fixtures with no external network, adapters or application-level I/O; real application workloads will have their own CPU, memory and log profiles.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="raw-data" class="sec-block" aria-labelledby="h-raw">
+    <div class="head-row">
+      <div>
+        <span class="num">08</span>
+        <h2 id="h-raw" class="h-block">Raw data and reproduce</h2>
+      </div>
+      <p>Every JSON manifest, summary and trend file used to generate the tables above is served unmodified alongside its SHA-256 digest.</p>
+    </div>
+    <div class="table-wrap bench-table" data-bench="raw-files"><table><thead><tr><th scope="col">File</th><th scope="col">Scenario</th><th scope="col">Bytes</th><th scope="col">Date (UTC)</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="/assets/benchmarks/standard/manifest.json"><code>standard/manifest.json</code></a></td><td class="num-cell">standard</td><td class="num-cell">855</td><td class="num-cell">2026-12-05T22:54:37Z</td><td><code class="bench-hash">52072b6829290539a2c2b66e0f17d13f4f29c90f87b55eba3d61874757761f60</code></td></tr><tr><td><a href="/assets/benchmarks/standard/summary.json"><code>standard/summary.json</code></a></td><td class="num-cell">standard</td><td class="num-cell">5,644</td><td class="num-cell">2026-12-05T22:54:37Z</td><td><code class="bench-hash">6a276d70465118136a3dc8ce4a13dacf53380b92d51347b3218dedced1e6dac2</code></td></tr><tr><td><a href="/assets/benchmarks/crash-recovery/manifest.json"><code>crash-recovery/manifest.json</code></a></td><td class="num-cell">crash-recovery</td><td class="num-cell">955</td><td class="num-cell">2026-12-05T23:32:18Z</td><td><code class="bench-hash">63540f15376b19f7fd34d1c65ce72ff420549f167ac99749cc653f96766ccd6b</code></td></tr><tr><td><a href="/assets/benchmarks/crash-recovery/summary.json"><code>crash-recovery/summary.json</code></a></td><td class="num-cell">crash-recovery</td><td class="num-cell">5,643</td><td class="num-cell">2026-12-05T23:32:18Z</td><td><code class="bench-hash">3189aca38c7bbad57d4d3ea82cd872d2d20ac9a903a91006a5be7fe61a98a35b</code></td></tr><tr><td><a href="/assets/benchmarks/soak/manifest.json"><code>soak/manifest.json</code></a></td><td class="num-cell">soak</td><td class="num-cell">1,360</td><td class="num-cell">2026-12-05T23:34:09Z</td><td><code class="bench-hash">5501ac93aabf07df45fa74febe61c68e360aa2c07d92778030daa66ebdcef67c</code></td></tr><tr><td><a href="/assets/benchmarks/soak/summary.json"><code>soak/summary.json</code></a></td><td class="num-cell">soak</td><td class="num-cell">7,290</td><td class="num-cell">2026-12-05T23:34:09Z</td><td><code class="bench-hash">46ef30cba96fab8efdee468bd5820d53da97a008c2d37c0fbb48302124d763c0</code></td></tr><tr><td><a href="/assets/benchmarks/soak/trend.json"><code>soak/trend.json</code></a></td><td class="num-cell">soak</td><td class="num-cell">78</td><td class="num-cell">2026-12-05T23:34:09Z</td><td><code class="bench-hash">91473f5af2d86bf2e0e5e52840d474b3d1ec9afd2f76d40e90a405bd74f621bd</code></td></tr><tr><td><a href="/assets/benchmarks/manifest.json"><code>manifest.json</code></a></td><td class="num-cell">index</td><td class="num-cell">–</td><td class="num-cell">2026-12-05T22:54:37Z</td><td><span>Lists every file above with checksums and harness commit</span></td></tr></tbody></table></div>
+    <div class="bench-subblock">
+      <h3 class="h-sub">Reproduce locally</h3>
+      <p class="muted max-60">Clone the repository at the release tag named above, build the release binaries, and run the offline harness documented in <a href="https://github.com/oxidekit/oxidepm/blob/v0.5.0/docs/BENCHMARKS.md"><code>docs/BENCHMARKS.md</code></a> (source under <a href="https://github.com/oxidekit/oxidepm/tree/v0.5.0/bench"><code>bench/</code></a>).</p>
+      <figure class="blueprint codefig" data-bench="reproduce"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Reproduce with bench/bench.py (Linux, offline)</span><button type="button" class="btn btn-ghost" data-copy="bench-repro-cmd" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="bench-repro-cmd">cargo build --release -p oxidepm -p oxidepmd
+python3 bench/bench.py --bin-dir target/release --manager-cpus 0-3 --probe-cpus 4 \
+  --seed 1127 --work /var/tmp/oxb-std --out results/standard --scenario standard --scales 1,10,100
+python3 bench/bench.py --bin-dir target/release --manager-cpus 0-3 --probe-cpus 4 \
+  --seed 1127 --work /var/tmp/oxb-crash --out results/crash-recovery --scenario crash-recovery
+python3 bench/bench.py --bin-dir target/release --manager-cpus 0-3 --probe-cpus 4 \
+  --seed 1127 --work /var/tmp/oxb-soak --out results/soak --scenario soak --publishable \
+  --trend-warmup-seconds 10800</code></pre></figure>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="OxidePM home">
+        <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.75" y="0.75" width="20.5" height="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="brand-dot" cx="15" cy="7" r="2.4"/></svg>
+        <span class="brand-word">oxide<span>pm</span></span>
+      </a>
+      <p>OxidePM is a process manager written in Rust for Linux, designed for humans and AI agents to operate infrastructure together.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Source</h2>
+      <ul>
+        <li><a href="https://github.com/oxidekit/oxidepm">oxidepm</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/releases">Releases</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/issues">Issues</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/docs/getting-started/install/">Getting started</a></li>
+        <li><a href="/demos/">See it run</a></li>
+        <li><a href="/docs/configuration/config-file/">Configuration</a></li>
+        <li><a href="/docs/commands/overview/">Commands</a></li>
+        <li><a href="/docs/adapter-protocol/overview/">Adapter protocol</a></li>
+        <li><a href="/security/">Security and AI safety</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="/adapters/">Adapters</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
+        <li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li>
+        <li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm#license">Apache-2.0</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/security/advisories/new">Report a vulnerability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="https://github.com/oxidekit/oxidepm/issues">GitHub issues</a></li>
+        <li><a href="mailto:nayiem@mono-labs.org">nayiem@mono-labs.org</a></li>
+        <li><a href="https://t.me/nayiem">Telegram @nayiem</a></li>
+        <li><a href="https://x.com/NayiemW">X @NayiemW</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>OxidePM is released under the Apache License 2.0.</span>
+    <span>This site has no tracking and sets no cookies.</span>
+  </div>
+</footer>
+
+<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

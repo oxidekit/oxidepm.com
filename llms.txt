@@ -82,6 +82,7 @@ The adapter catalogue uses the release signing key and lists the archive hashes.
 - [Home](https://oxidepm.com/): what OxidePM is, with recorded screens of the real tool
 - [Demos](https://oxidepm.com/demos/): terminal recordings of real sessions, each listed in a manifest with the build commit
 - [UI gallery](https://oxidepm.com/ui/): recorded terminal dashboard and status screens
+- [Benchmarks](https://oxidepm.com/benchmarks/): measured OxidePM 0.5.0 performance, crash recovery and soak results with raw JSON data
 - [Screen manifest](https://oxidepm.com/assets/screens/manifest.json): the recorded screens and demos, with checksums
 - [Adapters](https://oxidepm.com/adapters/): the bundled adapters and their permissions
 - [Security and AI safety](https://oxidepm.com/security/): how agents and adapters are limited

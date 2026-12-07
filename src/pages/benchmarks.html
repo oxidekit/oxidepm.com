@@ -1,0 +1,138 @@
+title: OxidePM measured performance and soak results
+description: Measured OxidePM 0.5.0 idle memory, fleet start, crash recovery and full-day soak results on an AMD EPYC-Milan Linux VM, with raw JSON data.
+path: /benchmarks/
+nav: benchmarks
+---
+<main id="main" class="wrap page-top">
+  <h1 class="display display-page" style="max-width:16ch">Measured performance</h1>
+  <p style="font-size:19px;line-height:1.55;max-width:62ch;margin:24px 0 0" class="muted">Offline benchmark, crash-recovery and continuous soak results for OxidePM {{release_version}} on a dedicated-vCPU Linux x86_64 cloud VM. Every figure on this page is generated at build time from the unmodified JSON files linked below.</p>
+
+  <nav class="sec-nav" aria-label="On this page">
+    <ol>
+      <li><a href="#machine">01 Machine and versions</a></li>
+      <li><a href="#method">02 Method</a></li>
+      <li><a href="#idle">03 Idle cost</a></li>
+      <li><a href="#lifecycle">04 Lifecycle and status</a></li>
+      <li><a href="#crash-recovery">05 Crash recovery</a></li>
+      <li><a href="#soak">06 Continuous soak</a></li>
+      <li><a href="#comparators">07 Comparators and limits</a></li>
+      <li><a href="#raw-data">08 Raw data and reproduce</a></li>
+    </ol>
+  </nav>
+
+  <section class="sec-block" aria-label="Headline measured figures">
+    {{bench:headline}}
+  </section>
+
+  <section id="machine" class="sec-block" aria-labelledby="h-machine">
+    <div class="split split-start">
+      <div>
+        <span class="num">01</span>
+        <h2 id="h-machine" class="h-block" style="margin-bottom:16px">Machine and versions</h2>
+        <p class="max-52 muted">This dataset was collected on a quiet dedicated-vCPU cloud VM rather than bare metal. Because the host is virtualized and the guest exposes no CPU frequency governor, timings reflect this VM configuration only and do not apply to native aarch64 or other hardware.</p>
+      </div>
+      <div>
+        <h3 class="h-sub">Host environment</h3>
+        {{bench:machine}}
+      </div>
+    </div>
+    <div class="bench-subblock">
+      <h3 class="h-sub">Binaries and fixture digests</h3>
+      {{bench:versions}}
+    </div>
+  </section>
+
+  <section id="method" class="sec-block split split-start" aria-labelledby="h-method">
+    <div>
+      <span class="num">02</span>
+      <h2 id="h-method" class="h-block" style="margin-bottom:16px">Method</h2>
+      <p class="max-52 muted">The harness runs offline on one Linux host, talks to the daemon and fixtures over Unix domain sockets only, and records warm-ups alongside valid and failed trials.</p>
+    </div>
+    <div class="max-60">
+      {{bench:method}}
+    </div>
+  </section>
+
+  <section id="idle" class="sec-block" aria-labelledby="h-idle">
+    <div class="head-row">
+      <div>
+        <span class="num">03</span>
+        <h2 id="h-idle" class="h-block">Idle daemon cost</h2>
+      </div>
+      <p>Resident memory and CPU of <code>oxidepmd</code> while managing silent synthetic fixtures, plus per-app delta relative to the empty daemon.</p>
+    </div>
+    {{bench:idle-table}}
+    {{bench:idle-chart}}
+  </section>
+
+  <section id="lifecycle" class="sec-block" aria-labelledby="h-lifecycle">
+    <div class="head-row">
+      <div>
+        <span class="num">04</span>
+        <h2 id="h-lifecycle" class="h-block">Fleet start, status and lifecycle</h2>
+      </div>
+      <p>Start times measure from CLI spawn to the last fresh fixture health reply and CLI exit. Crash recovery is policy-inclusive and includes OxidePM’s default restart delay.</p>
+    </div>
+    {{bench:lifecycle-table}}
+    {{bench:lifecycle-chart}}
+  </section>
+
+  <section id="crash-recovery" class="sec-block" aria-labelledby="h-crash">
+    <div class="head-row">
+      <div>
+        <span class="num">05</span>
+        <h2 id="h-crash" class="h-block">Repeated crash recovery</h2>
+      </div>
+      <p>Repeated <code>SIGKILL</code> trials on a managed fixture followed by repeated daemon kills over a multi-app fleet, checking registry integrity, file descriptors and process cleanup.</p>
+    </div>
+    {{bench:crash-table}}
+  </section>
+
+  <section id="soak" class="sec-block" aria-labelledby="h-soak">
+    <div class="head-row">
+      <div>
+        <span class="num">06</span>
+        <h2 id="h-soak" class="h-block">Continuous publishable soak</h2>
+      </div>
+      <p>Single continuous run with steady fixtures, periodic restarts and injected app crashes. Trend analysis checks daemon memory, file descriptors, threads, disk growth and status latency.</p>
+    </div>
+    {{bench:soak-table}}
+    {{bench:soak-chart}}
+  </section>
+
+  <section id="comparators" class="sec-block" aria-labelledby="h-comparators">
+    <div class="head-row">
+      <div>
+        <span class="num">07</span>
+        <h2 id="h-comparators" class="h-block">Comparators and what was not measured</h2>
+      </div>
+      <p>Only OxidePM ran on this host. Measurements from other machines or upstream repositories are never placed next to these numbers.</p>
+    </div>
+    {{bench:comparators}}
+    <div class="blueprint note" style="margin-top:28px">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <span class="lbl">Scope and limits</span>
+      <ul class="bench-limits">
+        <li>Comparators (PM2, systemd, Supervisor and Oxmgr) were not measured on this host; comparative feature notes are on <a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a> and <a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a>.</li>
+        <li>Native aarch64 performance, bare-metal Linux hosts and multi-run soak replication remain unmeasured here.</li>
+        <li>The workload uses silent synthetic native fixtures with no external network, adapters or application-level I/O; real application workloads will have their own CPU, memory and log profiles.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="raw-data" class="sec-block" aria-labelledby="h-raw">
+    <div class="head-row">
+      <div>
+        <span class="num">08</span>
+        <h2 id="h-raw" class="h-block">Raw data and reproduce</h2>
+      </div>
+      <p>Every JSON manifest, summary and trend file used to generate the tables above is served unmodified alongside its SHA-256 digest.</p>
+    </div>
+    {{bench:raw-files}}
+    <div class="bench-subblock">
+      <h3 class="h-sub">Reproduce locally</h3>
+      <p class="muted max-60">Clone the repository at the release tag named above, build the release binaries, and run the offline harness documented in <a href="https://github.com/oxidekit/oxidepm/blob/v0.5.0/docs/BENCHMARKS.md"><code>docs/BENCHMARKS.md</code></a> (source under <a href="https://github.com/oxidekit/oxidepm/tree/v0.5.0/bench"><code>bench/</code></a>).</p>
+      {{bench:reproduce}}
+    </div>
+  </section>
+</main>

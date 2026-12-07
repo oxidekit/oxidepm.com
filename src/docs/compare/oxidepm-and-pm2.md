@@ -56,4 +56,6 @@ Write the equivalent OxidePM fields in `[[apps]]`. OxidePM accepts TOML, YAML or
 
 Keep each app under one supervisor when running both managers on a host.
 
+For measured OxidePM idle memory, start latency, crash recovery and soak numbers with raw JSON data (PM2 was not measured on that host), see [Measured performance](/benchmarks/).
+
 Next: [OxidePM and systemd](/docs/compare/oxidepm-and-systemd/).

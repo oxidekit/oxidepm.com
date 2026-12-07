@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "oxidepm_version": "0.5.0",
+  "release_tag": "v0.5.0",
+  "harness_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+  "environment": "dedicated-vCPU Linux cloud VM",
+  "machine": "Dedicated-vCPU cloud VM (8 vCPU AMD EPYC-Milan Processor, x86_64, 32082016 kB OS-visible RAM, Linux 7.0.0-44-generic, governor unset)",
+  "comparators_measured": [],
+  "files": [
+    {
+      "path": "standard/manifest.json",
+      "scenario": "standard",
+      "sha256": "52072b6829290539a2c2b66e0f17d13f4f29c90f87b55eba3d61874757761f60",
+      "bytes": 855,
+      "oxidepm_version": "0.5.0",
+      "harness_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "date": "2026-12-05T22:54:37Z",
+      "machine": "Dedicated-vCPU cloud VM (8 vCPU AMD EPYC-Milan Processor, x86_64, 32082016 kB OS-visible RAM, Linux 7.0.0-44-generic, governor unset)"
+    },
+    {
+      "path": "standard/summary.json",
+      "scenario": "standard",
+      "sha256": "6a276d70465118136a3dc8ce4a13dacf53380b92d51347b3218dedced1e6dac2",
+      "bytes": 5644,
+      "oxidepm_version": "0.5.0",
+      "harness_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "date": "2026-12-05T22:54:37Z",
+      "machine": "Dedicated-vCPU cloud VM (8 vCPU AMD EPYC-Milan Processor, x86_64, 32082016 kB OS-visible RAM, Linux 7.0.0-44-generic, governor unset)"
+    },
+    {
+      "path": "crash-recovery/manifest.json",
+      "scenario": "crash-recovery",
+      "sha256": "63540f15376b19f7fd34d1c65ce72ff420549f167ac99749cc653f96766ccd6b",
+      "bytes": 955,
+      "oxidepm_version": "0.5.0",
+      "harness_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "date": "2026-12-05T23:32:18Z",
+      "machine": "Dedicated-vCPU cloud VM (8 vCPU AMD EPYC-Milan Processor, x86_64, 32082016 kB OS-visible RAM, Linux 7.0.0-44-generic, governor unset)"
+    },
+    {
+      "path": "crash-recovery/summary.json",
+      "scenario": "crash-recovery",
+      "sha256": "3189aca38c7bbad57d4d3ea82cd872d2d20ac9a903a91006a5be7fe61a98a35b",
+      "bytes": 5643,
+      "oxidepm_version": "0.5.0",
+      "harness_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "date": "2026-12-05T23:32:18Z",
+      "machine": "Dedicated-vCPU cloud VM (8 vCPU AMD EPYC-Milan Processor, x86_64, 32082016 kB OS-visible RAM, Linux 7.0.0-44-generic, governor unset)"
+    },
+    {
+      "path": "soak/manifest.json",
+      "scenario": "soak",
+      "sha256": "5501ac93aabf07df45fa74febe61c68e360aa2c07d92778030daa66ebdcef67c",
+      "bytes": 1360,
+      "oxidepm_version": "0.5.0",
+      "harness_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "date": "2026-12-05T23:34:09Z",
+      "machine": "Dedicated-vCPU cloud VM (8 vCPU AMD EPYC-Milan Processor, x86_64, 32082016 kB OS-visible RAM, Linux 7.0.0-44-generic, governor unset)"
+    },
+    {
+      "path": "soak/summary.json",
+      "scenario": "soak",
+      "sha256": "46ef30cba96fab8efdee468bd5820d53da97a008c2d37c0fbb48302124d763c0",
+      "bytes": 7290,
+      "oxidepm_version": "0.5.0",
+      "harness_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "date": "2026-12-05T23:34:09Z",
+      "machine": "Dedicated-vCPU cloud VM (8 vCPU AMD EPYC-Milan Processor, x86_64, 32082016 kB OS-visible RAM, Linux 7.0.0-44-generic, governor unset)"
+    },
+    {
+      "path": "soak/trend.json",
+      "scenario": "soak",
+      "sha256": "91473f5af2d86bf2e0e5e52840d474b3d1ec9afd2f76d40e90a405bd74f621bd",
+      "bytes": 78,
+      "oxidepm_version": "0.5.0",
+      "harness_commit": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a",
+      "date": "2026-12-05T23:34:09Z",
+      "machine": "Dedicated-vCPU cloud VM (8 vCPU AMD EPYC-Milan Processor, x86_64, 32082016 kB OS-visible RAM, Linux 7.0.0-44-generic, governor unset)"
+    }
+  ]
+}

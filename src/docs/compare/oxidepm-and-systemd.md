@@ -26,4 +26,6 @@ OxidePM adds an agent socket and checks the tier, the named app and its policy m
 
 Run `oxidepm startup systemd` to generate the boot configuration for the OxidePM daemon. Follow the printed setup steps and save the apps that should return after a reboot. Keep apps that already have a systemd service under that service, and run each app under one supervisor. [Survive a reboot](/docs/getting-started/reboot/)
 
+For measured OxidePM idle memory, start latency, crash recovery and soak numbers with raw JSON data (systemd was not measured on that host), see [Measured performance](/benchmarks/).
+
 Next: [OxidePM and PM2](/docs/compare/oxidepm-and-pm2/).

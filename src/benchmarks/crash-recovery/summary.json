@@ -1,0 +1,356 @@
+{
+  "alarms": [],
+  "app_final": {
+    "all_ready": true,
+    "duplicate_processes": 0,
+    "fds_end": 27,
+    "fds_start": 27,
+    "fixture_processes": [
+      {
+        "app": "a0",
+        "identity": [
+          5802,
+          247502
+        ],
+        "parent_pid": 5583
+      }
+    ],
+    "leaked_fds": 0,
+    "leaked_processes": 0,
+    "orphan_processes": 0,
+    "registry": [
+      [
+        1,
+        "a0"
+      ]
+    ],
+    "state_intact": true,
+    "unreaped_app_identities": []
+  },
+  "daemon_initial": {
+    "all_ready": true,
+    "duplicate_processes": 0,
+    "fixture_processes": [
+      {
+        "app": "a0",
+        "identity": [
+          5821,
+          247718
+        ],
+        "parent_pid": 5803
+      },
+      {
+        "app": "a1",
+        "identity": [
+          5822,
+          247718
+        ],
+        "parent_pid": 5803
+      },
+      {
+        "app": "a2",
+        "identity": [
+          5826,
+          247719
+        ],
+        "parent_pid": 5803
+      },
+      {
+        "app": "a3",
+        "identity": [
+          5818,
+          247717
+        ],
+        "parent_pid": 5803
+      },
+      {
+        "app": "a4",
+        "identity": [
+          5827,
+          247719
+        ],
+        "parent_pid": 5803
+      },
+      {
+        "app": "a5",
+        "identity": [
+          5830,
+          247719
+        ],
+        "parent_pid": 5803
+      },
+      {
+        "app": "a6",
+        "identity": [
+          5819,
+          247717
+        ],
+        "parent_pid": 5803
+      },
+      {
+        "app": "a7",
+        "identity": [
+          5829,
+          247719
+        ],
+        "parent_pid": 5803
+      },
+      {
+        "app": "a8",
+        "identity": [
+          5828,
+          247719
+        ],
+        "parent_pid": 5803
+      },
+      {
+        "app": "a9",
+        "identity": [
+          5820,
+          247717
+        ],
+        "parent_pid": 5803
+      }
+    ],
+    "orphan_processes": 0,
+    "registry": [
+      [
+        1,
+        "a0"
+      ],
+      [
+        2,
+        "a1"
+      ],
+      [
+        3,
+        "a2"
+      ],
+      [
+        4,
+        "a3"
+      ],
+      [
+        5,
+        "a4"
+      ],
+      [
+        6,
+        "a5"
+      ],
+      [
+        7,
+        "a6"
+      ],
+      [
+        8,
+        "a7"
+      ],
+      [
+        9,
+        "a8"
+      ],
+      [
+        10,
+        "a9"
+      ]
+    ],
+    "state_intact": true
+  },
+  "daemon_recovery": {
+    "duplicate_processes": 0,
+    "orphan_processes": 0,
+    "state_intact": true
+  },
+  "duration_s": 109.93586386300012,
+  "final": {
+    "all_ready": true,
+    "duplicate_processes": 0,
+    "fixture_processes": [
+      {
+        "app": "a0",
+        "identity": [
+          6313,
+          248013
+        ],
+        "parent_pid": 6290
+      },
+      {
+        "app": "a1",
+        "identity": [
+          6311,
+          248013
+        ],
+        "parent_pid": 6290
+      },
+      {
+        "app": "a2",
+        "identity": [
+          6312,
+          248013
+        ],
+        "parent_pid": 6290
+      },
+      {
+        "app": "a3",
+        "identity": [
+          6310,
+          248013
+        ],
+        "parent_pid": 6290
+      },
+      {
+        "app": "a4",
+        "identity": [
+          6305,
+          248012
+        ],
+        "parent_pid": 6290
+      },
+      {
+        "app": "a5",
+        "identity": [
+          6306,
+          248012
+        ],
+        "parent_pid": 6290
+      },
+      {
+        "app": "a6",
+        "identity": [
+          6308,
+          248012
+        ],
+        "parent_pid": 6290
+      },
+      {
+        "app": "a7",
+        "identity": [
+          6309,
+          248013
+        ],
+        "parent_pid": 6290
+      },
+      {
+        "app": "a8",
+        "identity": [
+          6307,
+          248012
+        ],
+        "parent_pid": 6290
+      },
+      {
+        "app": "a9",
+        "identity": [
+          6304,
+          248012
+        ],
+        "parent_pid": 6290
+      }
+    ],
+    "orphan_processes": 0,
+    "registry": [
+      [
+        1,
+        "a0"
+      ],
+      [
+        2,
+        "a1"
+      ],
+      [
+        3,
+        "a2"
+      ],
+      [
+        4,
+        "a3"
+      ],
+      [
+        5,
+        "a4"
+      ],
+      [
+        6,
+        "a5"
+      ],
+      [
+        7,
+        "a6"
+      ],
+      [
+        8,
+        "a7"
+      ],
+      [
+        9,
+        "a8"
+      ],
+      [
+        10,
+        "a9"
+      ]
+    ],
+    "state_intact": true
+  },
+  "initial": {
+    "all_ready": true,
+    "duplicate_processes": 0,
+    "fixture_processes": [
+      {
+        "app": "a0",
+        "identity": [
+          5598,
+          237035
+        ],
+        "parent_pid": 5583
+      }
+    ],
+    "orphan_processes": 0,
+    "registry": [
+      [
+        1,
+        "a0"
+      ]
+    ],
+    "state_intact": true
+  },
+  "leaked_processes_after_shutdown": 0,
+  "missing_status_samples": 0,
+  "recovery": {
+    "app_crash": {
+      "max": 0.5111596369997642,
+      "median": 0.5105720369997471,
+      "min": 0.5082922040000994,
+      "n_failed": 0,
+      "n_valid": 200,
+      "p95": 0.5110366769999928,
+      "q1": 0.5092284349997271,
+      "q3": 0.5108328130000928
+    },
+    "churn": {
+      "max": null,
+      "median": null,
+      "min": null,
+      "n_failed": 0,
+      "n_valid": 0,
+      "p95": null,
+      "q1": null,
+      "q3": null
+    },
+    "daemon_crash": {
+      "max": 0.14984452899989265,
+      "median": null,
+      "min": 0.1196687850001581,
+      "n_failed": 0,
+      "n_valid": 20,
+      "p95": null,
+      "q1": null,
+      "q3": null
+    }
+  },
+  "samples": 0,
+  "scenario": "crash-recovery",
+  "schema": 1,
+  "trend_samples": 0
+}

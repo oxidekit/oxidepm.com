@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
+import benchmarks
 import build
 import screens
 
@@ -336,7 +337,11 @@ def main(argv):
     out = Path(argv[0]).resolve() if argv else ROOT
     problems = check(out)
     if out.is_dir():
-        problems += screens.verify(ROOT, out) + install_commands(out)
+        problems += (
+            screens.verify(ROOT, out)
+            + benchmarks.verify(ROOT, out, require_page=(out == ROOT))
+            + install_commands(out)
+        )
     for problem in problems[:20]:
         print("error: " + problem, file=sys.stderr)
     print(f"{len(problems)} problems" if problems else "ok")

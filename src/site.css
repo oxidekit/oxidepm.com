@@ -550,4 +550,45 @@ pre.term-body, .term-body {
 .term-ink { padding: 0; }
 .link-row { margin: 16px 0 0; }
 
+/* ---- benchmarks page ---- */
+
+.bench-strip {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  border-top: 1px solid var(--color-divider); border-bottom: 1px solid var(--color-divider);
+}
+.bench-strip li {
+  padding: 20px 20px 20px 0; display: flex; flex-direction: column; gap: 6px;
+}
+.bench-strip b {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--color-accent-700);
+}
+.bench-strip strong {
+  font-family: var(--font-heading); font-weight: 600; font-size: 24px; line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.bench-strip span { font-size: 14px; color: var(--ink-2); }
+.bench-subblock { margin-top: 40px; }
+.bench-mono-wrap { overflow-wrap: anywhere; }
+.bench-mono-wrap code { font-size: 13.5px; }
+.bench-method { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 12px; }
+.bench-method li { color: var(--color-text); }
+.bench-table { overflow-x: auto; margin: 0 0 24px; }
+.bench-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.bench-table th {
+  text-align: left; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-2); padding: 10px 14px 10px 0; border-bottom: 1px solid var(--color-divider); white-space: nowrap;
+}
+.bench-table td {
+  padding: 10px 14px 10px 0; vertical-align: top;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+.bench-table .num-cell { font-variant-numeric: tabular-nums; }
+.bench-hash { font-size: 12.5px; word-break: break-all; }
+.bench-chart { padding: 18px 20px; margin: 20px 0 0; max-width: 720px; }
+.bench-chart svg { width: 100%; height: auto; }
+.bench-cap { margin: 12px 0 0; font-size: 14px; color: var(--ink-2); }
+.bench-limits { margin: 8px 0 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; }
+
 html * { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "calt" 0 !important; }

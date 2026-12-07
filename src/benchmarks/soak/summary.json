@@ -1,0 +1,435 @@
+{
+  "alarms": [],
+  "duration_s": 86400.000238237,
+  "final": {
+    "all_ready": true,
+    "duplicate_processes": 0,
+    "fixture_processes": [
+      {
+        "app": "a0",
+        "identity": [
+          6355,
+          248088
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a1",
+        "identity": [
+          6361,
+          248089
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a2",
+        "identity": [
+          6364,
+          248090
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a3",
+        "identity": [
+          6365,
+          248090
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a4",
+        "identity": [
+          6351,
+          248087
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a5",
+        "identity": [
+          6360,
+          248089
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a6",
+        "identity": [
+          6363,
+          248089
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a7",
+        "identity": [
+          6353,
+          248087
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a8",
+        "identity": [
+          6362,
+          248089
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a9",
+        "identity": [
+          6354,
+          248088
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a10",
+        "identity": [
+          24342,
+          8882096
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a11",
+        "identity": [
+          24322,
+          8858143
+        ],
+        "parent_pid": 6336
+      }
+    ],
+    "orphan_processes": 0,
+    "registry": [
+      [
+        1,
+        "a0"
+      ],
+      [
+        2,
+        "a1"
+      ],
+      [
+        3,
+        "a2"
+      ],
+      [
+        4,
+        "a3"
+      ],
+      [
+        5,
+        "a4"
+      ],
+      [
+        6,
+        "a5"
+      ],
+      [
+        7,
+        "a6"
+      ],
+      [
+        8,
+        "a7"
+      ],
+      [
+        9,
+        "a8"
+      ],
+      [
+        10,
+        "a9"
+      ],
+      [
+        11,
+        "a10"
+      ],
+      [
+        12,
+        "a11"
+      ]
+    ],
+    "state_intact": true
+  },
+  "first": {
+    "cpu_percent": 0.0,
+    "disk_bytes": {
+      "audit": 1264,
+      "db": 49152,
+      "logs": 0,
+      "other": 40747,
+      "total": 367235,
+      "wal": 276072
+    },
+    "elapsed_s": 0.00010768099991764757,
+    "fds": 99,
+    "fixture_rss_kb": {
+      "a0": 2424,
+      "a1": 2420,
+      "a10": 2416,
+      "a11": 2376,
+      "a2": 2420,
+      "a3": 2416,
+      "a4": 2420,
+      "a5": 2424,
+      "a6": 2372,
+      "a7": 2416,
+      "a8": 2420,
+      "a9": 2416
+    },
+    "fs_free_bytes": 229097611264,
+    "pss_kb": 16799,
+    "rss_kb": 19572,
+    "status_s": 0.0005265599997983372,
+    "threads": 14
+  },
+  "initial": {
+    "all_ready": true,
+    "duplicate_processes": 0,
+    "fixture_processes": [
+      {
+        "app": "a0",
+        "identity": [
+          6355,
+          248088
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a1",
+        "identity": [
+          6361,
+          248089
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a2",
+        "identity": [
+          6364,
+          248090
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a3",
+        "identity": [
+          6365,
+          248090
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a4",
+        "identity": [
+          6351,
+          248087
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a5",
+        "identity": [
+          6360,
+          248089
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a6",
+        "identity": [
+          6363,
+          248089
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a7",
+        "identity": [
+          6353,
+          248087
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a8",
+        "identity": [
+          6362,
+          248089
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a9",
+        "identity": [
+          6354,
+          248088
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a10",
+        "identity": [
+          6358,
+          248088
+        ],
+        "parent_pid": 6336
+      },
+      {
+        "app": "a11",
+        "identity": [
+          6352,
+          248087
+        ],
+        "parent_pid": 6336
+      }
+    ],
+    "orphan_processes": 0,
+    "registry": [
+      [
+        1,
+        "a0"
+      ],
+      [
+        2,
+        "a1"
+      ],
+      [
+        3,
+        "a2"
+      ],
+      [
+        4,
+        "a3"
+      ],
+      [
+        5,
+        "a4"
+      ],
+      [
+        6,
+        "a5"
+      ],
+      [
+        7,
+        "a6"
+      ],
+      [
+        8,
+        "a7"
+      ],
+      [
+        9,
+        "a8"
+      ],
+      [
+        10,
+        "a9"
+      ],
+      [
+        11,
+        "a10"
+      ],
+      [
+        12,
+        "a11"
+      ]
+    ],
+    "state_intact": true
+  },
+  "last": {
+    "cpu_percent": 1.9999968910056067,
+    "disk_bytes": {
+      "audit": 730666,
+      "db": 65536,
+      "logs": 0,
+      "other": 2024167,
+      "total": 2820369,
+      "wal": 0
+    },
+    "elapsed_s": 86390.000242682,
+    "fds": 88,
+    "fixture_rss_kb": {
+      "a0": 2424,
+      "a1": 2420,
+      "a10": 2420,
+      "a11": 2420,
+      "a2": 2420,
+      "a3": 2416,
+      "a4": 2420,
+      "a5": 2424,
+      "a6": 2372,
+      "a7": 2416,
+      "a8": 2420,
+      "a9": 2416
+    },
+    "fs_free_bytes": 229084831744,
+    "pss_kb": 17747,
+    "rss_kb": 20520,
+    "status_s": 0.0008425830019405112,
+    "threads": 10
+  },
+  "leaked_processes_after_shutdown": 0,
+  "missing_status_samples": 0,
+  "recovery": {
+    "app_crash": {
+      "max": 0.5207635419992585,
+      "median": 0.511054337999667,
+      "min": 0.5102560049999738,
+      "n_failed": 0,
+      "n_valid": 287,
+      "p95": 0.5159904020001704,
+      "q1": 0.5107375005063659,
+      "q3": 0.5154273350008225
+    },
+    "churn": {
+      "max": 0.06724102799489629,
+      "median": 0.04189142999530304,
+      "min": 0.035883754997485084,
+      "n_failed": 0,
+      "n_valid": 1439,
+      "p95": 0.04815687399968738,
+      "q1": 0.041696941494592465,
+      "q3": 0.04330933349956467
+    },
+    "daemon_crash": {
+      "max": null,
+      "median": null,
+      "min": null,
+      "n_failed": 0,
+      "n_valid": 0,
+      "p95": null,
+      "q1": null,
+      "q3": null
+    }
+  },
+  "rss_slope_kb_per_s": 0.0,
+  "samples": 8640,
+  "scenario": "soak",
+  "schema": 1,
+  "status_first_hour": {
+    "max": 0.005625909000627871,
+    "median": 0.0008372364995921089,
+    "min": 0.0005255119999674207,
+    "n_failed": 0,
+    "n_valid": 360,
+    "p95": 0.0021556340002462093,
+    "q1": 0.0007717292498909956,
+    "q3": 0.0008756334999588944
+  },
+  "status_last_hour": {
+    "max": 0.005925700010266155,
+    "median": 0.0008301225025206804,
+    "min": 0.0004897309991065413,
+    "n_failed": 0,
+    "n_valid": 360,
+    "p95": 0.002621173989609815,
+    "q1": 0.0007628195053257514,
+    "q3": 0.0008800635005172808
+  },
+  "trend_samples": 7560
+}

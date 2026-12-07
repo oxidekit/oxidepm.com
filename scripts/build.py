@@ -25,6 +25,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import benchmarks  # noqa: E402
 import demos_page  # noqa: E402
 import screens  # noqa: E402
 
@@ -32,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT  # where the site is written; python3 scripts/build.py --out DIR writes it elsewhere
 SITE = "https://oxidepm.com"
-GENERATED_DIRS = ["docs", "adapters", "security", "demos", "ui"]
+GENERATED_DIRS = ["docs", "adapters", "security", "demos", "ui", "benchmarks"]
 IMAGE = SITE + "/og-image.png"
 IMAGE_ALT = "OxidePM, a process manager written in Rust: the status table of four apps that are online."
 TAGLINE = ("OxidePM is a process manager written in Rust for Linux, designed for humans and AI agents "
@@ -49,7 +50,14 @@ AI_CRAWLERS = [
     "Applebot-Extended", "Amazonbot", "cohere-ai", "DuckAssistBot", "MistralAI-User", "Meta-ExternalAgent",
 ]
 
-NAV_LINKS = [("docs", "Docs", "/docs/"), ("demos", "Demos", "/demos/"), ("ui", "UI", "/ui/"), ("adapters", "Adapters", "/adapters/"), ("security", "Security", "/security/")]
+NAV_LINKS = [
+    ("docs", "Docs", "/docs/"),
+    ("demos", "Demos", "/demos/"),
+    ("ui", "UI", "/ui/"),
+    ("benchmarks", "Benchmarks", "/benchmarks/"),
+    ("adapters", "Adapters", "/adapters/"),
+    ("security", "Security", "/security/"),
+]
 
 
 def read(path):
@@ -726,6 +734,7 @@ def llms_files(nav, flat, adapters):
         "- [Home](%s/): what OxidePM is, with recorded screens of the real tool" % SITE,
         "- [Demos](%s/demos/): terminal recordings of real sessions, each listed in a manifest with the build commit" % SITE,
         "- [UI gallery](%s/ui/): recorded terminal dashboard and status screens" % SITE,
+        "- [Benchmarks](%s/benchmarks/): measured OxidePM %s performance, crash recovery and soak results with raw JSON data" % (SITE, RELEASE_VERSION),
         "- [Screen manifest](%s/assets/screens/manifest.json): the recorded screens and demos, with checksums" % SITE,
         "- [Adapters](%s/adapters/): the bundled adapters and their permissions" % SITE,
         "- [Security and AI safety](%s/security/): how agents and adapters are limited" % SITE,
@@ -941,6 +950,7 @@ def main(argv=None):
     write("assets/screens/manifest.json", read(screens_dir / "manifest.json"))
     for cast in sorted(screens_dir.glob("*.cast")):
         write("assets/screens/" + cast.name, read(cast))
+    benchmarks.copy_assets(ROOT, OUT)
 
     adapters = json.loads(read(SRC / "adapters.json"))
     counts = {
@@ -973,8 +983,11 @@ def main(argv=None):
             _, _, cast = demos_page.recording_facts("hero", manifest)
             sources.extend((trace, cast, Path(demos_page.__file__)))
             page_values = dict(values, event_replay=demos_page.replay_html(trace))
+        if "{{bench:" in body:
+            sources.extend(benchmarks.sources(ROOT))
         if "{{" in body:
             body = screens.resolve(resolve_captures(body), RELEASE_VERSION, ROOT, manifest)
+            body = benchmarks.resolve(body, ROOT)
             body = resolve_diagrams(fill(body, page_values), page_file.stem)
         if path in ("/", "/adapters/"):
             sources.extend((SRC / "adapters.json", Path(__file__)))
@@ -1007,7 +1020,7 @@ def main(argv=None):
     print("built %d pages" % len(entries))
     for warning in dict.fromkeys(screens.WARNINGS):
         print(warning, file=sys.stderr)
-    problems = screens.verify(ROOT, OUT)
+    problems = screens.verify(ROOT, OUT) + benchmarks.verify(ROOT, OUT, require_page=True)
     for problem in problems:
         print("error: " + problem, file=sys.stderr)
     return 1 if problems else 0

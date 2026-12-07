@@ -27,11 +27,11 @@
 <meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
 <link rel="alternate" type="text/markdown" href="https://oxidepm.com/docs/compare/oxidepm-and-pm2.md">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://oxidepm.com/docs/"},{"@type":"ListItem","position":3,"name":"Compare","item":"https://oxidepm.com/docs/compare/oxidepm-and-pm2/"},{"@type":"ListItem","position":4,"name":"OxidePM and PM2"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"OxidePM and PM2: a Rust PM2 alternative compared","description":"PM2 or OxidePM? What each process manager is for, where PM2 is the better choice, where OxidePM is, and a command map for moving apps from PM2.","url":"https://oxidepm.com/docs/compare/oxidepm-and-pm2/","mainEntityOfPage":"https://oxidepm.com/docs/compare/oxidepm-and-pm2/","inLanguage":"en","dateModified":"2026-12-05","articleSection":"Compare","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"OxidePM and PM2: a Rust PM2 alternative compared","description":"PM2 or OxidePM? What each process manager is for, where PM2 is the better choice, where OxidePM is, and a command map for moving apps from PM2.","url":"https://oxidepm.com/docs/compare/oxidepm-and-pm2/","mainEntityOfPage":"https://oxidepm.com/docs/compare/oxidepm-and-pm2/","inLanguage":"en","dateModified":"2026-12-06","articleSection":"Compare","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
-<link rel="stylesheet" href="/assets/site.css?v=dd36b2fca9">
+<link rel="stylesheet" href="/assets/site.css?v=80fa6078e6">
 <script src="/assets/site.js?v=d1c05f450b" defer></script>
 </head>
 <body>
@@ -46,6 +46,7 @@
       <a href="/docs/" aria-current="page">Docs</a>
       <a href="/demos/">Demos</a>
       <a href="/ui/">UI</a>
+      <a href="/benchmarks/">Benchmarks</a>
       <a href="/adapters/">Adapters</a>
       <a href="/security/">Security</a>
       <a href="https://github.com/oxidekit/oxidepm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
@@ -60,6 +61,7 @@
     <a href="/docs/" aria-current="page">Docs</a>
     <a href="/demos/">Demos</a>
     <a href="/ui/">UI</a>
+    <a href="/benchmarks/">Benchmarks</a>
     <a href="/adapters/">Adapters</a>
     <a href="/security/">Security</a>
     <a href="https://github.com/oxidekit/oxidepm">GitHub</a>
@@ -82,6 +84,7 @@
 <p>Write the equivalent OxidePM fields in <code>[[apps]]</code>. OxidePM accepts TOML, YAML or JSON app config and has no PM2 ecosystem importer. This map covers common fields. <a href="https://pm2.keymetrics.io/docs/usage/application-declaration/">PM2 field reference</a> · <a href="/docs/configuration/apps/">OxidePM app fields</a></p>
 <div class="table-wrap"><table><thead><tr><th scope="col">PM2</th><th scope="col">OxidePM</th></tr></thead><tbody><tr><td><code>name</code>, <code>cwd</code>, <code>env</code></td><td>Same field names</td></tr><tr><td><code>args</code></td><td><code>args</code> as an array of strings</td></tr><tr><td><code>script</code> and <code>interpreter</code></td><td>Choose an OxidePM <code>mode</code> and provide its <code>script</code> or configure a command</td></tr><tr><td><code>instances</code></td><td><code>instances</code> with an explicit count. Configure ports per instance for listeners</td></tr><tr><td><code>exec_mode: &quot;cluster&quot;</code></td><td>Shared-listener semantics have no equivalent. Route to each instance&#x27;s listener externally</td></tr><tr><td><code>watch</code></td><td>Configure the watch adapter for the app</td></tr><tr><td><code>cron_restart</code></td><td><code>restart_cron</code> (UTC)</td></tr></tbody></table></div>
 <p>Keep each app under one supervisor when running both managers on a host.</p>
+<p>For measured OxidePM idle memory, start latency, crash recovery and soak numbers with raw JSON data (PM2 was not measured on that host), see <a href="/benchmarks/">Measured performance</a>.</p>
 <p>Next: <a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a>.</p></div><p class="small-note"><a href="/docs/compare/oxidepm-and-pm2.md" type="text/markdown">This page as Markdown</a></p><div class="pager"><a href="/docs/adapter-protocol/write-an-adapter/" rel="prev"><small>Previous</small><span>Write an adapter</span></a><a href="/docs/compare/oxidepm-and-systemd/" rel="next"><small>Next</small><span>OxidePM and systemd</span></a></div></article></main><nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#in-short">In short</a></li><li><a href="#cluster-and-reload-behavior">Cluster and reload behavior</a></li><li><a href="#configuration-and-operation">Configuration and operation</a></li><li><a href="#moving-from-pm2">Moving from PM2</a></li></ul></nav></div>
 <footer class="site-footer">
   <div class="footer-grid">
@@ -115,6 +118,7 @@
       <h2>Project</h2>
       <ul>
         <li><a href="/adapters/">Adapters</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
         <li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li>
         <li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li>
         <li><a href="/llms.txt">llms.txt</a></li>

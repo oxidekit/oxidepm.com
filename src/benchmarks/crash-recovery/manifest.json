@@ -1,0 +1,33 @@
+{
+  "clk_tck": 100,
+  "cpu_count": 8,
+  "cpu_model": "AMD EPYC-Milan Processor",
+  "created_utc": "2026-12-05T23:32:18Z",
+  "fixture_sha256": "012692b5cd684b819821884b377dc754832072b1402b3d59623b34b32057c5a3",
+  "governor": null,
+  "kernel": "7.0.0-44-generic",
+  "load_1m_end": 0.11,
+  "load_1m_start": 0.09,
+  "machine": "x86_64",
+  "manager_cpus": "0-3",
+  "mem_total_kb": "32082016 kB",
+  "oxidepm_sha256": "e834788fc6481795d7a0163bc9d7019f036333f993b5ef3fba30fbc2a9de53d9",
+  "oxidepm_version": "0.5.0",
+  "oxidepmd_sha256": "4e697235868b01d3e39711adc143ed8b3fda4cb765ac9f9dce835d8ff50fdcf4",
+  "probe_cpus": "4",
+  "python": "3.14.4",
+  "scenario": "crash-recovery",
+  "schema": 1,
+  "settings": {
+    "app_kills": 200,
+    "daemon_kills": 20,
+    "daemon_recovery_apps": 10,
+    "fixture_restart_policy": {
+      "crash_window": 1,
+      "max_restart_delay": 500,
+      "restart_delay": 500
+    },
+    "seed": 1127
+  },
+  "swap_total_kb": "0 kB"
+}

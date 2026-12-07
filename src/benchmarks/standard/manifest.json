@@ -1,0 +1,30 @@
+{
+  "clk_tck": 100,
+  "cpu_count": 8,
+  "cpu_model": "AMD EPYC-Milan Processor",
+  "created_utc": "2026-12-05T22:54:37Z",
+  "fixture_sha256": "012692b5cd684b819821884b377dc754832072b1402b3d59623b34b32057c5a3",
+  "governor": null,
+  "kernel": "7.0.0-44-generic",
+  "machine": "x86_64",
+  "manager_cpus": "0-3",
+  "mem_total_kb": "32082016 kB",
+  "oxidepm_sha256": "e834788fc6481795d7a0163bc9d7019f036333f993b5ef3fba30fbc2a9de53d9",
+  "oxidepm_version": "0.5.0",
+  "oxidepmd_sha256": "4e697235868b01d3e39711adc143ed8b3fda4cb765ac9f9dce835d8ff50fdcf4",
+  "probe_cpus": "4",
+  "python": "3.14.4",
+  "schema": 1,
+  "settings": {
+    "crashes": 10,
+    "idle_blocks": 3,
+    "idle_seconds": 120.0,
+    "idle_warm": 60.0,
+    "restarts": 10,
+    "scales": "1,10,100",
+    "seed": 1127,
+    "status_samples": 20,
+    "trials": 10
+  },
+  "swap_total_kb": "0 kB"
+}
