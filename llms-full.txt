@@ -953,7 +953,7 @@ binary = "./api"
 DB_PASSWORD = "prod.db.password"
 ```
 
-It is off by default. It needs a secrets provider adapter, which you build, import and enable yourself; the [`secrets` preview adapter](https://oxidepm.com/adapters/) is one. When a person starts or restarts the app, the daemon asks that adapter for each value and puts it in the new process's environment only. If a value cannot be had, the app is not started. The `secrets` adapter also asks for an approval for each launch.
+It is off by default. It needs a secrets provider adapter, which you build, import and enable yourself; the [`secrets` preview adapter](https://oxidepm.com/adapters/#preview-adapters) is one. When a person starts or restarts the app, the daemon asks that adapter for each value and puts it in the new process's environment only. If a value cannot be had, the app is not started. The `secrets` adapter also asks for an approval for each launch.
 
 What follows from that:
 
@@ -4143,3 +4143,18 @@ Details: https://oxidepm.com/adapters/
 - `deploy` (bundled): Pull code and restart services with oxidepm deploy. Inspect the remote checkout with oxidepm diff.
 - `watch` (bundled): Restart opted-in apps when files change under the paths set in apps.adapters.watch.
 - `AI adapters` (planned): AI adapters are unavailable in this release.
+
+## Preview adapters (build from source)
+
+Not in the release bundle or the catalogue: https://oxidepm.com/adapters/#preview-adapters
+
+- `mcp` (preview): A Model Context Protocol server over standard input and output, so that an AI client can look at the daemon's health, apps, scrubbed logs, adapters, the audit log and its own approval requests. Reading the audit log needs 0.6.0-rc.1. Read-only: it cannot start, stop or change an app or an adapter. Adding, enabling or removing an adapter is only a proposal, which a person approves and then carries out.
+- `secrets` (preview): Runs one approved command with a secret on its standard input, rotates secrets after approval and supplies the values of secret_env. A person accepts or refuses the requests that agents file. Policy, not a wall while agents run as the same user.
+- `repo` (preview): Reports changes to frozen paths and line limits, hands commits over as a checked Git bundle and watches CI status with a read-only token file. It refuses redirects and tokens that report write access. The adapter checks the destination host itself; the kernel does not enforce it per host.
+- `privilege-rules` (preview): Drafts private sudoers rules for commands you pick and, after your approval, prints the commands to install them. Agents can only file requests, which a person accepts. Worthless while an agent can read your sudo password or terminal, or run as you.
+- `relay` (preview): Pastes an approved, cleaned, single-line message into a tmux pane and does not press Enter. Agents can only file requests, which a person accepts. Any process that runs as your user can call tmux itself. Needs Landlock ABI 9 or later.
+- `guard` (preview): Watches load, memory, swap and disk space, schedules the builds that ask for a turn by slot and priority, and holds future starts by tag.
+- `sentinel` (preview): Tracks app health and host measurements by rules, including rules on live app logs and a breaker for login loops.
+- `explainer` (preview): Builds structured evidence bundles and daily digests. It can ask a model on loopback for suggestions, which is off by default.
+- `ledger` (preview): Keeps roadmaps with progress, decisions and evidence in an append-only local journal.
+- `artifacts` (preview): Hashes files into manifests, keeps a list of protected paths and moves files to quarantine only after approval, so that they can be restored.

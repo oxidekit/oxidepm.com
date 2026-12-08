@@ -39,6 +39,7 @@ IMAGE_ALT = "OxidePM, a process manager written in Rust: the status table of fou
 TAGLINE = ("OxidePM is a process manager written in Rust for Linux, designed for humans and AI agents "
            "to operate infrastructure together.")
 REPO = "https://github.com/oxidekit/oxidepm"
+ADAPTERS_REPO = "https://github.com/oxidekit/oxidepm-adapters"
 ASSET_VERSIONS = {}
 RELEASE_VERSION = "0.5.0"
 # Set this only when a newer pre-release is published.
@@ -630,6 +631,20 @@ def adapter_cards(adapters):
     return "\n".join(items)
 
 
+def preview_cards(previews):
+    items = []
+    for a in previews:
+        limit = '<p class="acard-limit">%s</p>' % esc(a["limit"]) if a.get("limit") else ""
+        items.append(
+            '<li class="blueprint acard">%s<div class="acard-top"><span class="acard-kind">%s</span>'
+            '<span class="tag tag-outline">Preview</span></div><h3 class="acard-name">%s</h3><p>%s</p>%s'
+            '<p class="acard-cmd"><a href="%s/tree/main/%s">Source and README for %s</a></p></li>'
+            % (corners(), esc(a["kind"]), esc(a["name"]), esc(a["summary"]), limit,
+               ADAPTERS_REPO, a["name"], esc(a["name"]))
+        )
+    return "\n".join(items)
+
+
 def chips(adapters, status):
     cls = "tag tag-neutral chip" if status == "available" else "tag tag-outline chip"
     return "\n".join('<li class="%s">%s</li>' % (cls, esc(a["name"])) for a in adapters if a["status"] == status)
@@ -712,7 +727,7 @@ def doc_markdown(p, canonical, source):
         p["title"], absolute_links(p["summary"]), canonical, md_export(source).strip("\n"))
 
 
-def llms_files(nav, flat, adapters):
+def llms_files(nav, flat, adapters, previews):
     """llms.txt (a title, a summary, then links with one-line descriptions) and llms-full.txt (the
     docs text), written from the same docs sources as the pages."""
     head = [
@@ -777,6 +792,10 @@ def llms_files(nav, flat, adapters):
     for a in adapters:
         state = "bundled" if a["status"] == "available" else "planned"
         full.append("- `%s` (%s): %s" % (a["name"], state, a["summary"]))
+    full += ["", "## Preview adapters (build from source)", "",
+             "Not in the release bundle or the catalogue: %s/adapters/#preview-adapters" % SITE, ""]
+    for a in previews:
+        full.append(("- `%s` (preview): %s %s" % (a["name"], a["summary"], a.get("limit", ""))).rstrip())
     full.append("")
     write("llms-full.txt", "\n".join(full))
 
@@ -981,8 +1000,10 @@ def main(argv=None):
         "available": sum(1 for a in adapters if a["status"] == "available"),
         "later": sum(1 for a in adapters if a["status"] == "later"),
     }
+    previews = json.loads(read(SRC / "preview-adapters.json"))
     values = {
         "adapter_cards": adapter_cards(adapters),
+        "preview_cards": preview_cards(previews),
         "chips_available": chips(adapters, "available"),
         "chips_later": chips(adapters, "later"),
         "count_all": str(counts["all"]),
@@ -1014,6 +1035,8 @@ def main(argv=None):
             body = resolve_diagrams(fill(body, page_values), page_file.stem)
         if path in ("/", "/adapters/"):
             sources.extend((SRC / "adapters.json", Path(__file__)))
+        if path == "/adapters/":
+            sources.append(SRC / "preview-adapters.json")
         if path == "/":
             ld = home_ld(meta["description"])
         elif meta.get("robots") == "noindex":
@@ -1028,7 +1051,7 @@ def main(argv=None):
         )
     flat = build_docs(site)
     nav, _ = load_docs()
-    llms_files(nav, flat, adapters)
+    llms_files(nav, flat, adapters, previews)
 
     entries = sorted(set(site.urls), key=lambda e: (e[0] != SITE + "/", e[0]))
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

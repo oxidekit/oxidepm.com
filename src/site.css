@@ -400,14 +400,15 @@ pre.term-body, .term-body {
 .acard { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px; }
 .acard-top { min-height: 26px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .acard-kind { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); }
-.acard h2 { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 19px; letter-spacing: 0; line-height: 1.3; }
+.acard h2, .acard h3.acard-name { margin: 0; font-family: var(--font-mono); font-weight: 500; font-size: 19px; letter-spacing: 0; line-height: 1.3; }
 .acard p { margin: 0; font-size: 15px; line-height: 1.55; }
 .acard-perms { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--color-divider); flex: 1; }
 .acard-perms h3 { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
 .acard-perms ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 .acard-perms li { display: flex; gap: 10px; }
 .acard-perms li::before { content: "+"; color: var(--color-accent-700); flex: none; }
-.acard p.acard-cmd { display: block; font-size: 13.5px; color: var(--ink-2); overflow-wrap: anywhere; padding-top: 10px; border-top: 1px solid var(--color-divider); }
+.acard p.acard-limit { color: var(--ink-2); }
+.acard p.acard-cmd { display: block; margin-top: auto; font-size: 13.5px; color: var(--ink-2); overflow-wrap: anywhere; padding-top: 10px; border-top: 1px solid var(--color-divider); }
 .empty { margin: 40px 0 0; padding: 40px 0; border-bottom: 1px solid var(--color-divider); }
 .empty p { margin: 0; font-size: 18px; }
 .empty p + p { margin-top: 8px; font-size: 16px; color: var(--ink-2); }

@@ -46,7 +46,7 @@ binary = "./api"
 DB_PASSWORD = "prod.db.password"
 ```
 
-It is off by default. It needs a secrets provider adapter, which you build, import and enable yourself; the [`secrets` preview adapter](https://oxidepm.com/adapters/) is one. When a person starts or restarts the app, the daemon asks that adapter for each value and puts it in the new process's environment only. If a value cannot be had, the app is not started. The `secrets` adapter also asks for an approval for each launch.
+It is off by default. It needs a secrets provider adapter, which you build, import and enable yourself; the [`secrets` preview adapter](https://oxidepm.com/adapters/#preview-adapters) is one. When a person starts or restarts the app, the daemon asks that adapter for each value and puts it in the new process's environment only. If a value cannot be had, the app is not started. The `secrets` adapter also asks for an approval for each launch.
 
 What follows from that:
 

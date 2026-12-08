@@ -1,3 +1,4 @@
+import json
 import re
 import subprocess
 import sys
@@ -83,3 +84,35 @@ class SiteCopy(unittest.TestCase):
         self.assertEqual(install_versions, {"0.5.0"})
         for name in ("install.sh", "index.html"):
             self.assertNotIn("0.6.0", (self.out / name).read_text())
+
+    def test_preview_adapters_are_listed_apart_from_the_bundle(self):
+        page = (self.out / "adapters/index.html").read_text()
+        bundled, _, preview = page.partition('<section id="preview-adapters"')
+        self.assertIn("Preview adapters (build from source)", preview)
+        for name in ("mcp", "secrets", "repo", "privilege-rules", "relay"):
+            with self.subTest(name=name):
+                self.assertIn(f'<h3 class="acard-name">{name}</h3>', preview)
+                self.assertNotIn(f"<h2>{name}</h2>", bundled)
+                self.assertNotIn(f"oxidepm adapter import {name} --enable", page)
+        self.assertEqual(page.count("data-card "), len(json.loads((build.SRC / "adapters.json").read_text())))
+        self.assertIn("cannot start, stop or change", preview)
+        self.assertIn("only a proposal", preview)
+        self.assertIn("## Preview adapters (build from source)", (self.out / "llms-full.txt").read_text())
+
+    def test_features_of_the_release_candidate_are_marked_as_new(self):
+        pages = {
+            "docs/configuration/clusters.md": ("oxidepm scale", "reported, not rolled back", "--dry-run"),
+            "docs/configuration/environment-and-hooks.md": ("[apps.secret_env]", "same Linux user", "Only a person"),
+            "docs/commands/json-output.md": ("open_fds",),
+            "docs/adapter-protocol/messages.md": ("provider.secret",),
+            "docs/adapter-protocol/host-api.md": ("audit.tail", "audit.verify"),
+            "docs/recipes/agent-fleet.md": ("built from source", "not in the release bundle"),
+            "docs/recipes/agents-without-keys.md": ("built from source", "release bundle"),
+        }
+        for route, details in pages.items():
+            with self.subTest(route=route):
+                text = (self.out / route).read_text()
+                self.assertIn("**New in 0.6.0-rc.1.**", text)
+                for detail in details:
+                    self.assertIn(detail, text)
+        self.assertIn("New in 0.6.0-rc.1", (self.out / "docs/index.html").read_text())
