@@ -116,3 +116,10 @@ class SiteCopy(unittest.TestCase):
                 for detail in details:
                     self.assertIn(detail, text)
         self.assertIn("New in 0.6.0-rc.1", (self.out / "docs/index.html").read_text())
+
+    def test_widget_and_fleet_state_their_status_and_licence(self):
+        page = (self.out / "ui/index.html").read_text()
+        for detail in ('href="https://github.com/oxidekit/oxidepm-omarchy"', "not yet in a marketplace listing",
+                       'href="https://github.com/oxidekit/oxidepm-fleet"', "source-available", "FSL-1.1-ALv2",
+                       "separate from the Apache-2.0 core"):
+            self.assertIn(detail, page)

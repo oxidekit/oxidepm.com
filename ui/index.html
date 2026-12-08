@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OxidePM terminal dashboard and status views</title>
-<meta name="description" content="See recorded OxidePM terminal dashboard, log and status views, and learn how to connect to the browser dashboard.">
+<meta name="description" content="Recorded OxidePM terminal dashboard, log and status views, the browser dashboard, an Omarchy bar widget and the optional Fleet companion.">
 <link rel="canonical" href="https://oxidepm.com/ui/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="color-scheme" content="light dark">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="OxidePM">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="OxidePM terminal dashboard and status views">
-<meta property="og:description" content="See recorded OxidePM terminal dashboard, log and status views, and learn how to connect to the browser dashboard.">
+<meta property="og:description" content="Recorded OxidePM terminal dashboard, log and status views, the browser dashboard, an Omarchy bar widget and the optional Fleet companion.">
 <meta property="og:url" content="https://oxidepm.com/ui/">
 <meta property="og:image" content="https://oxidepm.com/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OxidePM terminal dashboard and status views">
-<meta name="twitter:description" content="See recorded OxidePM terminal dashboard, log and status views, and learn how to connect to the browser dashboard.">
+<meta name="twitter:description" content="Recorded OxidePM terminal dashboard, log and status views, the browser dashboard, an Omarchy bar widget and the optional Fleet companion.">
 <meta name="twitter:image" content="https://oxidepm.com/og-image.png">
 <meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"UI"}]}</script>
@@ -338,6 +338,20 @@ held     worker: maintenance</desc><rect class="sc-bg" width="448" height="169"/
   <section id="browser" aria-labelledby="ui-browser">
     <h2 id="ui-browser" class="h-section hm-h2">Browser dashboard</h2>
     <p>The bundled <code>ui-web</code> adapter serves the browser dashboard, a REST API and a WebSocket. Enable it, run <code>oxidepm web</code> and connect to the printed address with the access key. Approvals stay in the terminal. <a href="https://github.com/oxidekit/oxidepm-adapters/blob/v0.5.0/ui-web/README.md#dashboard">Dashboard documentation</a>.</p>
+  </section>
+
+  <section id="omarchy" aria-labelledby="ui-omarchy">
+    <h2 id="ui-omarchy" class="h-section hm-h2">Omarchy bar widget</h2>
+    <p>A widget shows the state of your apps in the Omarchy bar, for example <code>OX 4 up</code> or <code>OX 3 up 1 down</code>, with per-app details, log tails, confirmed restart and stop of one app, pending approvals, Procfile import and optional Sentinel alerts. Approvals are never decided from the widget.</p>
+    <p><strong>Status:</strong> it installs from its git repository, which <code>omarchy plugin add</code> clones. It is not yet in a marketplace listing.</p>
+    <p><code>omarchy plugin add https://github.com/oxidekit/oxidepm-omarchy.git --enable</code></p>
+    <p>It needs OxidePM 0.5.0 or newer and Python 3.11 or newer. Omarchy plugins run inside the shell without a sandbox, so read the widget's helper scripts before you enable it. It is a third-party add-on, not part of Omarchy and not endorsed by it. Apache-2.0. <a href="https://github.com/oxidekit/oxidepm-omarchy">oxidepm-omarchy on GitHub</a>.</p>
+  </section>
+
+  <section id="fleet" aria-labelledby="ui-fleet">
+    <h2 id="ui-fleet" class="h-section hm-h2">OxidePM Fleet</h2>
+    <p>Fleet is an optional companion for people who run many agents and long jobs with OxidePM, on x86_64 and aarch64 Linux with glibc. You do not need it to use OxidePM.</p>
+    <p>It is separate from the Apache-2.0 core and is source-available under the <a href="https://github.com/oxidekit/oxidepm-fleet/blob/main/LICENSE.md">Functional Source License 1.1 (FSL-1.1-ALv2)</a>: you may use it for any purpose other than a competing use, and each version also becomes available under Apache-2.0 two years after it is published. <a href="https://github.com/oxidekit/oxidepm-fleet">oxidepm-fleet on GitHub</a>.</p>
   </section>
 </div>
 </main>

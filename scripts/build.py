@@ -771,6 +771,8 @@ def llms_files(nav, flat, adapters, previews):
         "- [Home](%s/): what OxidePM is, with recorded screens of the real tool" % SITE,
         "- [Demos](%s/demos/): terminal recordings of real sessions, each listed in a manifest with the build commit" % SITE,
         "- [UI gallery](%s/ui/): recorded terminal dashboard and status screens" % SITE,
+        "- [Omarchy bar widget](https://github.com/oxidekit/oxidepm-omarchy): app status in the Omarchy bar; installs from its git repository",
+        "- [OxidePM Fleet](https://github.com/oxidekit/oxidepm-fleet): optional companion, source-available under FSL-1.1-ALv2, separate from the Apache-2.0 core",
         "- [Benchmarks](%s/benchmarks/): measured OxidePM %s performance, crash recovery and soak results with raw JSON data" % (SITE, RELEASE_VERSION),
         "- [Screen manifest](%s/assets/screens/manifest.json): the recorded screens and demos, with checksums" % SITE,
         "- [Adapters](%s/adapters/): the bundled adapters and their permissions" % SITE,
