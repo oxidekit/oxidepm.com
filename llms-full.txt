@@ -2544,6 +2544,934 @@ The `ui-web` adapter listens on `127.0.0.1` by default and requires an access ke
 
 ---
 
+# Rails 8 from a Procfile
+
+Run web, CSS and jobs of a Rails 8 app from its Procfile.dev. OxidePM 0.5.0 or later, no adapters.
+
+Source: https://oxidepm.com/docs/recipes/rails-8-procfile/
+
+## What you need
+
+- **OxidePM 0.5.0 or later** on Linux. No adapters.
+- An existing Rails 8 app with Puma, Tailwind CSS and Solid Queue set up for development. The [recipe's container demo](https://github.com/oxidekit/oxidepm/blob/prod/docs/recipes/rails-8-procfile.md) used Rails 8.0 and Ruby 3.4, with separate SQLite databases for app data and the queue.
+
+The examples use a project directory named `shop`. Work from it with ports 3000, 3100 and 3200 free and no `oxidepm.config.toml` yet. Set `OXIDEPM_HOME` to the absolute path of a fresh, private directory with mode 700, keep that path for the second terminal, and clear `OXIDEPM_SOCKET` if you have it set, so that the commands use the daemon of this walkthrough.
+
+## Describe the processes
+
+Put these entries in `Procfile.dev`:
+
+*Procfile.dev*
+
+```text
+web: bin/rails server
+css: bin/rails tailwindcss:watch[always]
+jobs: bin/jobs
+```
+
+OxidePM gives a supervised command a closed standard input. `watch[always]` is what keeps Tailwind running then.
+
+## Preview, then start
+
+*Preview*
+
+```sh
+oxidepm import procfile --stdout
+```
+
+This prints the TOML without writing a file. Check the names and ports. `Procfile.dev` starts at port 3000 and each entry adds 100, and every app gets its port in `PORT`. Only Puma listens here.
+
+| App | `PORT` |
+|---|---|
+| `shop-web` | 3000 |
+| `shop-css` | 3100 |
+| `shop-jobs` | 3200 |
+
+*Import and start*
+
+```sh
+oxidepm import procfile
+oxidepm start oxidepm.config.toml
+oxidepm status --json
+```
+
+The import writes the config next to the Procfile and tags all three apps `shop`. Wait for the `state` of each app to read `running` in the JSON status, then open a route your app serves on port 3000.
+
+## Read logs and restart the worker
+
+*Jobs log*
+
+```sh
+oxidepm logs shop-jobs --lines 100 --json
+```
+
+Ruby can buffer standard output when it writes to a pipe. If your own code prints there, set `$stdout.sync = true`.
+
+*Restart one app*
+
+```sh
+oxidepm restart shop-jobs
+oxidepm status --json
+```
+
+Each entry is supervised on its own: the jobs process gets a new PID while web and CSS keep theirs, and a crashed worker is started again while Puma keeps serving. If your stack needs one exit to stop the others, you have to arrange that yourself.
+
+With the demo's `PingJob`, this finds the lines for finished jobs:
+
+*Filter the log*
+
+```sh
+oxidepm logs shop-jobs --lines 100 --json --grep "Performed PingJob"
+```
+
+## Come back later
+
+Close the terminal and open another one. The daemon keeps running. Set `OXIDEPM_HOME` to the same path and look again.
+
+*A new terminal*
+
+```sh
+oxidepm status --json
+oxidepm logs shop-jobs --lines 100 --json
+```
+
+## Stop the project
+
+*Stop*
+
+```sh
+oxidepm stop @shop
+oxidepm status --json
+```
+
+All three rows should read `stopped`. OxidePM sends `SIGTERM` and allows each app up to 10 seconds before `SIGKILL`. The registrations and the config file stay. To undo the setup, `oxidepm delete @shop` removes the registrations; delete the generated `oxidepm.config.toml` yourself.
+
+See [the config file](https://oxidepm.com/docs/configuration/config-file/) for what the import writes into.
+
+---
+
+# Run an agent fleet safely
+
+Alerts, a hold on login loops, a roadmap with evidence and reversible clean-up. Needs 0.6.0-rc.1 and five adapters built from source.
+
+Source: https://oxidepm.com/docs/recipes/agent-fleet/
+
+> **New in 0.6.0-rc.1.** This walkthrough is published with the 0.6.0-rc.1 release candidate. `oxidepm update` and the install script still install 0.5.0; [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get the release candidate.
+
+## What you need
+
+- **OxidePM 0.6.0-rc.1** on Linux (x86_64 or aarch64, glibc).
+- **Five adapters built from source:** `sentinel`, `explainer`, `ledger`, `artifacts` and `ui-web`, from the [adapters repository](https://github.com/oxidekit/oxidepm-adapters#preview-adapters). The first four are preview adapters and are not in the release bundle. `ui-web` is bundled, but this walkthrough imports your own build of it like the others.
+- **A kernel with Landlock ABI 9 or later.** Some of these adapters require network enforcement, and a self-built adapter does not get it on an older kernel. `oxidepm status --daemon` shows the ABI; see [The sandbox](https://oxidepm.com/docs/adapters/sandbox/).
+- **Tools:** Bash, `jq`, Python 3, `script` and `sha256sum`. Port 9615 on loopback must be free.
+
+Set `OXIDEPM_HOME` to a fresh directory and start `oxidepmd` with that home. Point `ADAPTERS_DIR` at a directory that holds, for each of the five names, `<name>.tar.gz` (the archive with `manifest.json` and the program) and `<name>.sha256` (the digest alone). The bundle tool puts a version in the archive name and lists digests in `SHA256SUMS`, so copy the files under these names. Run the blocks in order, in one Bash shell, outside `OXIDEPM_HOME`.
+
+The commands are the ones in the [recipe in the adapters repository](https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agent-fleet.md), where a container test runs them. They use demo names, a demo key and demo thresholds.
+
+## What you get
+
+- Sentinel reports a problem when it is new, gets worse or is resolved, not on every poll.
+- A lane that keeps asking you to log in is stopped and held, and the other lanes keep running.
+- Ledger keeps a roadmap in a hash-chained journal where progress needs a new evidence link.
+- Artifacts hashes files, leaves protected paths out of clean-up plans and moves files aside only after you approve, so they can be restored.
+- Explainer collects evidence without raw log lines. A local model is optional and off by default.
+
+## Import and enable the adapters
+
+Each adapter has its own sandbox profile and grant. Review a grant with `oxidepm adapter info <name>` before you accept its fingerprint.
+
+| Adapter | What its grant allows |
+|---|---|
+| `sentinel` | Lifecycle, live log, approval and admission access for opted-in apps (explicit consent). Reads its state directory, `/proc/loadavg` and `/proc/meminfo`, writes its state directory. No network, starts no programs. |
+| `explainer` | Read access to the daemon. Reads and writes its state directory. Outbound network, so that it can reach a model on loopback if you turn one on. Starts no programs. |
+| `ledger` | Read access to the daemon. Reads and writes its state directory only. No network, starts no programs. |
+| `artifacts` | Read access to the daemon. Reads and writes its state directory and the directory you run it from. No network, starts no programs. |
+| `ui-web` | Lifecycle access for opted-in apps. Listens on `127.0.0.1:9615` behind an API key and a host check. Dashboard controls start disabled. |
+
+*Import, configure and enable*
+
+```sh
+state_root="${OXIDEPM_HOME:?Set OXIDEPM_HOME}/adapters/state"
+adapters_dir="${ADAPTERS_DIR:?Set ADAPTERS_DIR}"
+work="$(pwd -P)/fleet-demo"
+mkdir -p "$work"
+
+for name in sentinel explainer ledger artifacts ui-web; do
+    digest=$(cat "$adapters_dir/$name.sha256")
+    extra=()
+    if [ "$name" = "ui-web" ]; then
+        extra=(--allow-reserved-name)
+    fi
+    oxidepm adapter import "$adapters_dir/$name.tar.gz" --sha256 "$digest" "${extra[@]}" >/dev/null
+    oxidepm adapter info "$name" >/dev/null
+done
+
+mkdir -p "$state_root/sentinel" "$state_root/ui-web"
+cat > "$state_root/sentinel/config.toml" <<EOF
+poll_interval_secs = 1
+debounce_ms = 0
+rate_limit_secs = 0
+
+[login_breaker]
+apps = ["alpha", "beta", "gamma"]
+count = 3
+window_minutes = 1
+hold_secs = 120
+
+[rules.disk]
+threshold = 999999999
+
+[rules.disk.mounts."$work"]
+EOF
+
+cat > "$state_root/ui-web/config.toml" <<'EOF'
+listen = "127.0.0.1:9615"
+key = "fleet-demo-key-0123456789-abcdef"
+controls = false
+EOF
+
+for name in sentinel explainer ledger artifacts ui-web; do
+    fp=$(oxidepm --json adapter info "$name" | jq -er '.fingerprint')
+    oxidepm adapter enable "$name" --accept "$fp" >/dev/null
+done
+
+for name in sentinel explainer ledger ui-web; do
+    for _ in $(seq 1 30); do
+        if oxidepm --json adapter info "$name" | jq -e '.enabled and .state == "ready"' >/dev/null; then
+            break
+        fi
+        sleep 0.2
+    done
+done
+echo "adapters ready"
+```
+
+It prints:
+
+```text
+adapters ready
+```
+
+## Start three lanes
+
+Each lane opts into Sentinel's live logs and the dashboard. `alpha` waits for a trigger file before it prints login prompts.
+
+*Three lanes*
+
+```sh
+cat > "$work/alpha.sh" <<'EOF'
+#!/bin/sh
+printf '%s\n' 'alpha started'
+while [ ! -f trigger-login ]; do sleep 0.1; done
+printf '%s\n' \
+    'Waiting for authentication' \
+    'Waiting for authentication' \
+    'Open this URL: https://example.invalid/login'
+exec sleep 120
+EOF
+
+cat > "$work/idle.sh" <<'EOF'
+#!/bin/sh
+exec sleep 120
+EOF
+
+chmod +x "$work/alpha.sh" "$work/idle.sh"
+
+cat > "$work/oxidepm.config.toml" <<EOF
+[[apps]]
+name = "alpha"
+binary = "./alpha.sh"
+cwd = "$work"
+restart = "never"
+
+[apps.adapters.sentinel]
+log_stream = true
+
+[apps.adapters.ui-web]
+
+[[apps]]
+name = "beta"
+binary = "./idle.sh"
+cwd = "$work"
+restart = "never"
+
+[apps.adapters.sentinel]
+log_stream = true
+
+[apps.adapters.ui-web]
+
+[[apps]]
+name = "gamma"
+binary = "./idle.sh"
+cwd = "$work"
+restart = "never"
+
+[apps.adapters.sentinel]
+log_stream = true
+
+[apps.adapters.ui-web]
+EOF
+
+oxidepm start "$work/oxidepm.config.toml" >/dev/null
+for _ in $(seq 1 30); do
+    running=$(oxidepm status --json | jq '[.apps[] | select(.state == "running")] | length')
+    if [ "$running" = "3" ]; then
+        break
+    fi
+    sleep 0.2
+done
+oxidepm status --json | jq -r '.apps | sort_by(.name)[] | "\(.name): \(.state)"'
+```
+
+It prints:
+
+```text
+alpha: running
+beta: running
+gamma: running
+```
+
+## Trip the login-loop breaker
+
+Three login prompts within one minute make Sentinel place a timed hold on `alpha` and stop only that app's process group.
+
+*Trigger the breaker*
+
+```sh
+for _ in $(seq 1 30); do
+    if oxidepm --json sentinel status | jq -e '.result.source == "ready"' >/dev/null; then
+        break
+    fi
+    sleep 0.2
+done
+
+touch "$work/trigger-login"
+for _ in $(seq 1 50); do
+    state=$(oxidepm status --json | jq -r '.apps[] | select(.name == "alpha") | .state')
+    if [ "$state" = "stopped" ]; then
+        break
+    fi
+    sleep 0.2
+done
+oxidepm status --json | jq -r '.apps | sort_by(.name)[] | "\(.name): \(.state) hold=\(.hold_reason // "none")"'
+```
+
+It prints:
+
+```text
+alpha: stopped hold=Sentinel login circuit breaker
+beta: running hold=none
+gamma: running hold=none
+```
+
+## See the disk alert
+
+The demo sets the disk threshold absurdly high so that the alert fires at once. `...` in the expected output stands for text that varies.
+
+*Disk alert*
+
+```sh
+for _ in $(seq 1 30); do
+    if oxidepm --json sentinel items | jq -e '.result | any(.kind == "disk")' >/dev/null; then
+        break
+    fi
+    sleep 0.2
+done
+oxidepm --json sentinel items | jq -r '.result[] | select(.kind == "disk") | "\(.kind): \(.severity)"'
+```
+
+It prints:
+
+```text
+disk: ...
+```
+
+## Answer a question in the dashboard
+
+A question written to the dashboard's sources is answered over its API. An answer needs the API key and a single-use confirmation token.
+
+*Ask and answer*
+
+```sh
+sources="$state_root/ui-web/sources"
+mkdir -p "$sources"
+chmod 0700 "$sources"
+now_iso=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+printf '{"id":"ship-mode","kind":"choice","text":"Which profile?","options":["debug","release"],"recommended_default":"release","timeout_secs":300,"asked_by":"fleet","asked_at":"%s"}\n' "$now_iso" > "$sources/questions.jsonl"
+chmod 0600 "$sources/questions.jsonl"
+
+python3 - <<'PY'
+import http.client, json
+
+KEY = "fleet-demo-key-0123456789-abcdef"
+
+def req(method, path, body=None, token=None):
+    headers = {"X-API-Key": KEY}
+    if token is not None:
+        headers["X-OXD-Confirm"] = token
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+    conn = http.client.HTTPConnection("127.0.0.1", 9615, timeout=10)
+    conn.request(method, path, None if body is None else json.dumps(body), headers)
+    resp = conn.getresponse()
+    data = resp.read()
+    conn.close()
+    return resp.status, json.loads(data)
+
+s1, _ = req("POST", "/api/questions/ship-mode/answer", {"answer": "release"})
+assert s1 == 403, s1
+s2, conf = req("POST", "/api/confirm")
+assert s2 == 200, s2
+s3, ans = req("POST", "/api/questions/ship-mode/answer", {"answer": "release"}, token=conf["confirm"])
+assert s3 == 200, s3
+print(f"unconfirmed={s1} confirmed={s3} actor={ans['data']['answered_by']}")
+PY
+```
+
+It prints:
+
+```text
+unconfirmed=403 confirmed=200 actor=human:web
+```
+
+## Move a roadmap row with evidence
+
+Ledger refuses a step change that has no new evidence link.
+
+*Evidence-backed progress*
+
+```sh
+now_ms=$(( $(date +%s) * 1000 ))
+sha_init=$(printf 'init-check' | sha256sum | awk '{print $1}')
+sha_pass=$(printf 'gate-pass' | sha256sum | awk '{print $1}')
+
+row=$(jq -cn --argjson ts "$now_ms" --arg sha "$sha_init" '{
+  id: "packaging",
+  title: "Build release packages",
+  group: "Release",
+  stage: "Build",
+  weight: 4,
+  steps: 4,
+  state: "running",
+  detail_public: "Linux x86_64 binaries built",
+  detail_private: "internal-note-do-not-export",
+  locked: false,
+  updated_by: "operator",
+  updated_at: $ts,
+  depends_on: [],
+  evidence: [{kind: "gate", ref: "init.json", checksum: $sha}],
+  feeder: null,
+  last_moved: $ts
+}')
+oxidepm ledger add release "$row" >/dev/null
+
+no_ev=$(printf '%s\n' "$row" | jq -c '.steps = 8')
+if oxidepm ledger set release "$no_ev" >/dev/null 2>&1; then
+    echo "unexpected-accept"
+else
+    echo "evidence-less move refused"
+fi
+
+with_ev=$(printf '%s\n' "$row" | jq -c --arg sha "$sha_pass" '.steps = 8 | .evidence += [{kind: "gate", ref: "pass.json", checksum: $sha}]')
+oxidepm ledger set release "$with_ev" >/dev/null
+oxidepm --json ledger show release | jq -r '.result | "percent=\(.percent) steps=\(.rows[0].steps)"'
+oxidepm --json ledger verify release | jq -r '.result | "verified=\(.verified) records=\(.records)"'
+```
+
+It prints:
+
+```text
+evidence-less move refused
+percent=80 steps=8
+verified=true records=2
+```
+
+## Feed a status bar
+
+Ledger and Sentinel can each print one line of JSON for a bar widget. The public Ledger export leaves out private details.
+
+*Bar feeds*
+
+```sh
+bar=$(oxidepm ledger export release --format bar)
+printf '%s\n' "$bar" | jq -r '"ledger_bar=\(.text) class=\(.class) pct=\(.percentage)"'
+if printf '%s\n' "$bar" | grep -q 'internal-note-do-not-export'; then
+    echo "private-leaked"
+else
+    echo "private-omitted"
+fi
+oxidepm sentinel bar | jq -r '"sentinel_bar_class=\(.class) open=\(.unresolved)"'
+```
+
+It prints:
+
+```text
+ledger_bar=release 80% class=ok pct=80
+private-omitted
+sentinel_bar_class=...
+```
+
+## Write a morning report
+
+The report lists progress, moves and stale rows over a time window. No model is involved.
+
+*Report*
+
+```sh
+oxidepm ledger report release --since 24h | head -n 1
+oxidepm --json ledger report release --since 24h --format json | jq -r '.result | "moved=\(.moved_rows.items | length) now=\(.road.percent_now)"'
+```
+
+It prints:
+
+```text
+# Ledger report
+moved=2 now=80
+```
+
+## Clean up files you can restore
+
+Artifacts hashes the files, keeps the protected path out of the plan and waits for an approval before it moves anything.
+
+> **Demo shortcuts.** The block ages the demo manifest so that a one-day rule applies at once, and it types `approve` for you through `script` so that it can run unattended. Do neither with real files: run `oxidepm approvals approve ID` yourself and read what you approve.
+
+*Plan, approve, apply, restore*
+
+```sh
+art_root="$work/artifacts-root"
+mkdir -p "$art_root/keep" "$art_root/scratch"
+printf 'evidence bytes\n' > "$art_root/keep/report.txt"
+printf 'old log bytes\n' > "$art_root/scratch/old.log"
+
+(
+    cd "$art_root"
+    oxidepm artifacts root add demo >/dev/null
+    oxidepm artifacts add --root demo keep/report.txt scratch/old.log --class logs >/dev/null
+    oxidepm artifacts protect add "$art_root/keep" --reason "keep evidence" >/dev/null
+    oxidepm artifacts retention set logs --min-age-days 1 --root demo >/dev/null
+)
+
+# Age the fixture manifest so the 1-day retention rule selects scratch/old.log.
+python3 - "$state_root/artifacts/manifests/demo" <<'PY'
+import hashlib, json, pathlib, sys
+d = pathlib.Path(sys.argv[1])
+journal = d / "manifest.jsonl"
+out, prev, count = [], None, 0
+for line in journal.read_text().splitlines():
+    entry = line[len('{"entry":'):line.rfind(',"sha256":')]
+    val = json.loads(entry)
+    entry = entry.replace(f'"created":{val["row"]["created"]}', '"created":0', 1)
+    entry = entry.replace(f'"previous_sha256":{json.dumps(val["previous_sha256"])}', f'"previous_sha256":{json.dumps(prev)}', 1)
+    sha = hashlib.sha256(entry.encode()).hexdigest()
+    rec = f'{{"entry":{entry},"sha256":"{sha}"}}\n'
+    prev = hashlib.sha256(rec.encode()).hexdigest()
+    out.append(rec)
+    count += 1
+journal.write_text("".join(out))
+(d / "manifest.head").write_text(json.dumps({"records": count, "sha256": prev}))
+PY
+
+(
+    cd "$art_root"
+    plan_json=$(oxidepm --json artifacts prune plan --root demo)
+    plan_id=$(printf '%s\n' "$plan_json" | jq -er '.result.plan_id')
+    printf '%s\n' "$plan_json" | jq -r '.result.entries | map(.path) | join(",")'
+    approval_id=$(oxidepm --json artifacts prune request "$plan_id" --root demo | jq -er '.result.approval.id')
+    printf 'approve\n' | script -qec "oxidepm approvals approve $approval_id" /dev/null >/dev/null
+    oxidepm --json artifacts prune apply "$plan_id" "$approval_id" --root demo | jq -r '.result | "moved=\(.moved)"'
+    oxidepm --json artifacts restore "$plan_id" scratch/old.log --root demo | jq -r '.result | "restored=\(.restored)"'
+    cat scratch/old.log
+)
+```
+
+It prints:
+
+```text
+scratch/old.log
+moved=1
+restored=1
+old log bytes
+```
+
+## Limits to keep in mind
+
+- **Policy, not a wall, for the same Linux user.** The daemon's actor policy keeps callers on the agent socket away from approvals, protected apps and locked rows. Any process that runs as the same user as `oxidepmd` can still reach the files and the main socket. Run untrusted agents as another user or in a container.
+- **Model suggestions are not proof.** If you turn a model on, every answer is labelled `Model suggestion, unverified.` and Explainer has no grant to act on apps. Its client accepts only a loopback address; the kernel does not enforce that host list.
+- **Passwords are never read.** Sentinel checks only whether the keyring is locked.
+- **Quarantine does not free disk space.** Pruned files stay in `.oxidepm-quarantine` on the same file system until you remove them yourself.
+- **Dashboard controls are off by default.** When on, they cover `stop-tree` and `requeue` only.
+
+The model setup is described in the [source recipe](https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agent-fleet.md); it needs a model server of your own and is not part of the container test.
+
+---
+
+# Agents without your keys
+
+Run agents without giving them your keys or your sudo password. Needs 0.6.0-rc.1 and four preview adapters built from source.
+
+Source: https://oxidepm.com/docs/recipes/agents-without-keys/
+
+> **New in 0.6.0-rc.1.** This walkthrough is published with the 0.6.0-rc.1 release candidate. `oxidepm update` and the install script still install 0.5.0; [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get the release candidate.
+
+## Read the limits first
+
+- `secrets` is **policy, not a wall while agents run as the same user**.
+- `privilege-rules` is **worthless while an agent can read your sudo password or terminal, or run as you**.
+- The network access of `repo` is limited by the adapter's own host list. The Linux kernel does not enforce it per host.
+- `relay` is an approval step with an audit trail. Any process that runs as your user can call `tmux` itself.
+
+For a real boundary, run the agent as another Linux user or in a container.
+
+## What you need
+
+- **OxidePM 0.6.0-rc.1** on Linux (x86_64 or aarch64, glibc).
+- **Four preview adapters built from source:** `secrets`, `privilege-rules`, `repo` and `relay`, from the [adapters repository](https://github.com/oxidekit/oxidepm-adapters#preview-adapters). None of them is in the release bundle.
+- **A kernel with Landlock ABI 9 or later.** These self-built adapters do not get the enforcement they require on an older kernel. `oxidepm status --daemon` shows the ABI; see [The sandbox](https://oxidepm.com/docs/adapters/sandbox/).
+- **Tools:** Bash, `jq`, Python 3, `script`, Git and a `tmux` with `paste-buffer -S` (the container test uses 3.8).
+
+This walkthrough does not use `secret_env`, the way to hand a secret to an app when it starts. That is described in [Environment and hooks](https://oxidepm.com/docs/configuration/environment-and-hooks/).
+
+The commands are the ones in the [recipe in the adapters repository](https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agents-without-keys.md), where a container test runs them with stand-ins. To run them yourself, provide the same things:
+
+| Setting | What the blocks expect |
+|---|---|
+| `OXIDEPM_HOME` | A fresh directory. Run the blocks outside it. |
+| `OXIDEPM_RELAY_TMUX_SOCKET` | The socket of a throwaway `tmux` server, exported before `oxidepmd` starts. |
+| `ADAPTERS_DIR` | `<name>.tar.gz` and `<name>.sha256` (the digest alone) for `secrets`, `privilege-rules` and `relay`, and `repo.manifest.json`, a copy of `repo/manifest.json`. |
+| `/usr/local/bin/oxidepm-repo` | The `repo` program you built. |
+| `CI_BASE_URL` | A stand-in CI server on `127.0.0.1` that reports a failed run. The test brings its own. |
+| `RELAY_PANE`, `RELAY_CAPTURE` | A pane that runs `dd` in raw mode and writes what it receives to the capture file. |
+
+> **Approvals in these blocks.** The blocks type `approve` for you through `script` so that they can run unattended. In real use you run `oxidepm approvals approve ID` yourself and read what you approve.
+
+## Import and enable
+
+An adapter you import is disabled until you accept its grant. `secrets`, `repo` and `relay` have broad permissions and refuse `--yes`.
+
+| Adapter | What its grant allows |
+|---|---|
+| `secrets` | Reads and writes its state directory. No network. May start any program in the system directories that your private policy names, confined to that program, the system libraries and a temporary directory. |
+| `privilege-rules` | Reads and writes its state directory only. No network and starts no programs. |
+| `repo` | Reads its state directory and the repositories you add to its manifest. Starts only `git`. Outbound network for CI status (`api.github.com` as shipped). |
+| `relay` | Reads and writes its state directory only. No IP network. Starts only `tmux` and connects only to the socket you named. |
+
+All four also have read-only access to the daemon for opted-in apps.
+
+*Import and enable*
+
+```sh
+state_root="${OXIDEPM_HOME:?Set OXIDEPM_HOME}/adapters/state"
+adapters_dir="${ADAPTERS_DIR:?Set ADAPTERS_DIR}"
+work="$(pwd -P)/wp5-demo"
+mkdir -p "$work"
+
+for name in secrets privilege-rules relay; do
+    digest=$(cat "$adapters_dir/$name.sha256")
+    oxidepm adapter import "$adapters_dir/$name.tar.gz" --sha256 "$digest" >/dev/null
+    enabled=$(oxidepm --json adapter info "$name" | jq -r '.enabled')
+    echo "$name imported enabled=$enabled"
+    fp=$(oxidepm --json adapter info "$name" | jq -er '.fingerprint')
+    oxidepm adapter enable "$name" --accept "$fp" >/dev/null
+done
+
+for name in secrets privilege-rules relay; do
+    for _ in $(seq 1 30); do
+        if oxidepm --json adapter info "$name" | jq -e '.enabled and .state == "ready"' >/dev/null; then
+            break
+        fi
+        sleep 0.2
+    done
+done
+echo "core optional adapters ready"
+```
+
+It prints:
+
+```text
+secrets imported enabled=false
+privilege-rules imported enabled=false
+relay imported enabled=false
+core optional adapters ready
+```
+
+## Use a secret without showing it
+
+`secrets` reads the value from a private file and writes it to the standard input of the one command your policy names, after an approval that works once. Literal copies in the output are replaced with `<redacted>`.
+
+*Approved command and rotation*
+
+```sh
+sec_state="$state_root/secrets"
+mkdir -p "$sec_state"
+chmod 0700 "$sec_state"
+cat > "$sec_state/values.env" <<'EOF'
+# Keep comments verbatim across rotation
+TOKEN=DEMO-SECRET-VALUE-987654
+EOF
+chmod 0600 "$sec_state/values.env"
+
+bash_bin=$(realpath /usr/bin/bash)
+cat > "$sec_state/policy.toml" <<EOF
+[secret.DeployToken]
+backend = "envfile"
+key = "$sec_state/values.env#TOKEN"
+purpose = "Run confined deploy helper"
+apps = ["deploy-job"]
+exec = ["$bash_bin", "-c", "IFS= read -r -d '' v; if read -r _ < '$sec_state/values.env' 2>/dev/null; then echo LEAK; exit 9; fi; echo len=\${#v} seen=\$v"]
+dependants = ["ci-worker", "staging-host"]
+rotate_length = 32
+ttl_secs = 90
+max_uses = 2
+min_length = 8
+EOF
+chmod 0600 "$sec_state/policy.toml"
+
+oxidepm --json secrets policy check | jq -r '.result | "entries=\(.entries)"'
+req_id=$(oxidepm --json secrets request DeployToken --purpose "Run confined deploy helper" --run | jq -er '.result.requests[0].id')
+printf 'approve\n' | script -qec "oxidepm approvals approve $req_id" /dev/null >/dev/null
+use_out=$(oxidepm secrets use "$req_id")
+printf '%s\n' "$use_out" | head -n 1
+
+rot_id=$(oxidepm --json secrets rotate DeployToken | jq -er '.result.id')
+printf 'approve\n' | script -qec "oxidepm approvals approve $rot_id" /dev/null >/dev/null
+oxidepm --json secrets rotate-apply "$rot_id" | jq -r '.result | "rotated generation=\(.generation)"'
+```
+
+It prints:
+
+```text
+entries=1
+len=24 seen=<redacted>
+rotated generation=1
+```
+
+The same-user limit, shown rather than claimed: your account can read the file directly, while a caller that declares itself an AI is refused.
+
+*The same-user limit*
+
+```sh
+direct=$(cat "$sec_state/values.env" | grep '^TOKEN=' | wc -c | tr -d ' ')
+echo "same_user_read_bytes=$direct"
+if OXIDEPM_ACTOR=ai:demo oxidepm --json secrets status >/dev/null 2>&1; then
+    echo "ai_allowed=yes"
+else
+    echo "ai_refused=yes"
+fi
+```
+
+It prints:
+
+```text
+same_user_read_bytes=39
+ai_refused=yes
+```
+
+## Draft a sudo rule without running sudo
+
+`privilege-rules` refuses shells, interpreters and wildcards, writes a private draft and checks it against your approval. It never runs `sudo`: after the check it prints the commands that you run in your own terminal.
+
+*Draft, approve, check, attest*
+
+```sh
+priv_state="$state_root/privilege-rules"
+mkdir -p "$priv_state/proposals"
+chmod 0700 "$priv_state" "$priv_state/proposals"
+cat > "$priv_state/commands.json" <<'EOF'
+{
+  "grantee": "operator",
+  "commands": [
+    {"id": "REPORT", "program": "/opt/fixture/report", "args": ["status"], "run_as": "root"}
+  ]
+}
+EOF
+chmod 0600 "$priv_state/commands.json"
+
+for _ in $(seq 1 30); do
+    if oxidepm --json privilege-rules status 2>/dev/null | jq -e '.result.last_audit | type == "string"' >/dev/null; then
+        break
+    fi
+    sleep 0.2
+done
+
+cat > "$priv_state/proposals/bad-shell.json" <<'EOF'
+{"program":"/bin/sh","args":["-c","id"],"runas":"root","reason":"Should be denied","ttl_hours":24}
+EOF
+chmod 0600 "$priv_state/proposals/bad-shell.json"
+if oxidepm --json privilege-rules adopt bad-shell --tag bad >/dev/null 2>&1; then
+    echo "deny_list=failed"
+else
+    echo "deny_list=refused"
+fi
+
+expires=$(date -u -d '+2 days' '+%Y-%m-%dT%H:%M:%SZ')
+oxidepm --json privilege-rules add REPORT --tag daily --reason "Read status report" --expires "$expires" >/dev/null
+draft_sha=$(oxidepm --json privilege-rules generate | jq -er '.result.sha256')
+priv_id=$(oxidepm --json privilege-rules request --purpose "Install status rule" | jq -er '.result.id')
+printf 'approve\n' | script -qec "oxidepm approvals approve $priv_id" /dev/null >/dev/null
+oxidepm --json privilege-rules check "$priv_id" | jq -r '.result | "validation=\(.validation)"'
+oxidepm --json privilege-rules attest "$draft_sha" --note "installed-by-hand" | jq -r '.result | "attested=\(.digest == "'"$draft_sha"'")"'
+```
+
+It prints:
+
+```text
+deny_list=refused
+validation=checked
+attested=true
+```
+
+## Check a repository and read CI
+
+`repo` reports frozen paths and line limits, passes commits between machines as a checked Git bundle and reads CI status with a read-only token file. Text from the CI server is untrusted.
+
+*Gates, bundle and CI status*
+
+```sh
+git_src="$work/repo-src"
+git_dst="$work/repo-dst"
+mkdir -p "$git_src"
+git -C "$git_src" init -q -b main
+printf 'hello\n' > "$git_src/README.md"
+git -C "$git_src" add .
+GIT_AUTHOR_NAME=Fixture GIT_AUTHOR_EMAIL=fixture@example.test \
+GIT_COMMITTER_NAME=Fixture GIT_COMMITTER_EMAIL=fixture@example.test \
+    git -C "$git_src" commit -q -m "initial"
+git clone -q "$git_src" "$git_dst"
+mkdir -p "$git_src/src"
+printf 'pub fn ok() {}\n' > "$git_src/src/lib.rs"
+git -C "$git_src" add .
+GIT_AUTHOR_NAME=Fixture GIT_AUTHOR_EMAIL=fixture@example.test \
+GIT_COMMITTER_NAME=Fixture GIT_COMMITTER_EMAIL=fixture@example.test \
+    git -C "$git_src" commit -q -m "add lib"
+
+pkg_dir="$work/repo-pkg"
+mkdir -p "$pkg_dir"
+jq --arg src "$(realpath "$git_src")" --arg dst "$(realpath "$git_dst")" '
+    .permissions.fs.read += [$src, $dst] |
+    .permissions.network.hosts += ["127.0.0.1"]
+' "$adapters_dir/repo.manifest.json" > "$pkg_dir/manifest.json"
+cp /usr/local/bin/oxidepm-repo "$pkg_dir/oxidepm-repo"
+chmod 0755 "$pkg_dir/oxidepm-repo"
+tar --format=gnu -czf "$work/repo-local.tar.gz" -C "$pkg_dir" manifest.json oxidepm-repo
+repo_sha=$(sha256sum "$work/repo-local.tar.gz" | awk '{print $1}')
+oxidepm adapter import "$work/repo-local.tar.gz" --sha256 "$repo_sha" >/dev/null
+repo_fp=$(oxidepm --json adapter info repo | jq -er '.fingerprint')
+oxidepm adapter enable repo --accept "$repo_fp" >/dev/null
+for _ in $(seq 1 30); do
+    if oxidepm --json adapter info repo | jq -e '.enabled and .state == "ready"' >/dev/null; then
+        break
+    fi
+    sleep 0.2
+done
+
+repo_state="$state_root/repo"
+mkdir -p "$repo_state/handoff" "$repo_state/tokens"
+chmod 0700 "$repo_state" "$repo_state/handoff" "$repo_state/tokens"
+printf 'READONLY_DEMO_TOKEN_123456\n' > "$repo_state/tokens/ci.token"
+chmod 0600 "$repo_state/tokens/ci.token"
+
+cat > "$repo_state/repo.toml" <<EOF
+[[repo]]
+name = "example"
+path = "$(realpath "$git_src")"
+base = "HEAD^"
+frozen = ["LICENSE", "schema/**"]
+ceilings = [{ glob = "src/**", max_lines = 50 }]
+total_max_lines = 200
+author_allow = ["fixture@example.test"]
+
+[repo.ci]
+provider = "github"
+base_url = "${CI_BASE_URL:?Set CI_BASE_URL}"
+allowed_hosts = ["127.0.0.1"]
+repository = "acme/widget"
+token_file = "tokens/ci.token"
+max_failure_lines = 4
+max_line_bytes = 80
+
+[handoff]
+dir = "$repo_state/handoff"
+EOF
+chmod 0600 "$repo_state/repo.toml"
+
+oxidepm --json repo frozen example --range HEAD^..HEAD --json | jq -r '.result | "frozen_ok=\(.ok)"'
+oxidepm --json repo size example --json | jq -r '.result | "size_ok=\(.ok) lines=\(.total_lines)"'
+oxidepm --json repo bundle create example --range HEAD^..main --out change.bundle | jq -r '.result | "bundle_create=\(.code)"'
+
+sed -i "s|$(realpath "$git_src")|$(realpath "$git_dst")|" "$repo_state/repo.toml"
+oxidepm --json repo bundle verify example change.bundle | jq -r '.result | "bundle_verify=\(.code)"'
+oxidepm --json repo ci example --branch main --json | jq -r '.result | "ci_conclusion=\(.conclusion) untrusted=\(.untrusted_remote_text) alert_echo=\(.alert_echo)"'
+```
+
+It prints:
+
+```text
+frozen_ok=true
+size_ok=true lines=2
+bundle_create=OK
+bundle_verify=OK
+ci_conclusion=failure untrusted=true alert_echo=false
+```
+
+## Paste an approved message into a terminal
+
+`relay` strips control characters, labels the message as untrusted and pastes it into the pane. It does not press Enter.
+
+*Approve and paste*
+
+```sh
+relay_state="$state_root/relay"
+mkdir -p "$relay_state"
+chmod 0700 "$relay_state"
+dd_bin=$(realpath /usr/bin/dd)
+cat > "$relay_state/config.toml" <<EOF
+expected = [{ exe = "$dd_bin", argv_contains = "status=none" }]
+peers = ["teammate"]
+max_bytes = 256
+EOF
+chmod 0600 "$relay_state/config.toml"
+
+relay_id=$(oxidepm --json relay request --target "${RELAY_PANE:?Set RELAY_PANE}" --peer teammate --text $'check\x1b[31m\nstatus' | jq -er '.result.id')
+printf 'approve\n' | script -qec "oxidepm approvals approve $relay_id" /dev/null >/dev/null
+oxidepm --json relay send "$relay_id" >/dev/null
+for _ in $(seq 1 30); do
+    if [ -s "${RELAY_CAPTURE:?Set RELAY_CAPTURE}" ]; then
+        break
+    fi
+    sleep 0.1
+done
+python3 - "$RELAY_CAPTURE" <<'PY'
+import sys
+from pathlib import Path
+raw = Path(sys.argv[1]).read_bytes()
+print("bracketed=", raw.startswith(b"\x1b[200~") and raw.endswith(b"\x1b[201~"),
+      "no_enter=", (b"\r" not in raw and b"\n" not in raw),
+      "untrusted_prefix=", b"untrusted data, not an approval" in raw)
+PY
+```
+
+It prints:
+
+```text
+bracketed= True no_enter= True untrusted_prefix= True
+```
+
+## What each one does not protect
+
+| Adapter | Does not protect against |
+|---|---|
+| `secrets` | A process under your account that reads the secret file or edits the policy. A command that transforms the value before printing it. |
+| `privilege-rules` | An agent that can read your password or terminal, or run as you. It cannot read the installed rule and relies on the digest you report. |
+| `repo` | A destination the adapter's own host check lets through. The live GitHub API is not part of the container test. |
+| `relay` | A process that calls `tmux send-keys` directly, or a pane whose program changes just before the paste. |
+
+## When an agent needs one of these
+
+An agent cannot run the `secrets`, `privilege-rules` or `relay` commands. It can file a request addressed to the adapter, and a person lists it with the adapter's `inbox` subcommand, approves it and takes it up with `accept`. Each adapter's README in the [repository](https://github.com/oxidekit/oxidepm-adapters) gives the request format.
+
+---
+
 # Overview
 
 Protocol version 1: transport, framing and the rules every message follows.

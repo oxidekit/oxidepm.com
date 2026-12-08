@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run an agent fleet safely with OxidePM</title>
+<meta name="description" content="A walkthrough for supervising agent lanes with preview adapters: alerts, a hold on login loops, a roadmap with evidence and reversible clean-up.">
+<link rel="canonical" href="https://oxidepm.com/docs/recipes/agent-fleet/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OxidePM">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Run an agent fleet safely with OxidePM">
+<meta property="og:description" content="A walkthrough for supervising agent lanes with preview adapters: alerts, a hold on login loops, a roadmap with evidence and reversible clean-up.">
+<meta property="og:url" content="https://oxidepm.com/docs/recipes/agent-fleet/">
+<meta property="og:image" content="https://oxidepm.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run an agent fleet safely with OxidePM">
+<meta name="twitter:description" content="A walkthrough for supervising agent lanes with preview adapters: alerts, a hold on login loops, a roadmap with evidence and reversible clean-up.">
+<meta name="twitter:image" content="https://oxidepm.com/og-image.png">
+<meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
+<link rel="alternate" type="text/markdown" href="https://oxidepm.com/docs/recipes/agent-fleet.md">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://oxidepm.com/docs/"},{"@type":"ListItem","position":3,"name":"Recipes","item":"https://oxidepm.com/docs/recipes/rails-8-procfile/"},{"@type":"ListItem","position":4,"name":"Run an agent fleet safely"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Run an agent fleet safely with OxidePM","description":"A walkthrough for supervising agent lanes with preview adapters: alerts, a hold on login loops, a roadmap with evidence and reversible clean-up.","url":"https://oxidepm.com/docs/recipes/agent-fleet/","mainEntityOfPage":"https://oxidepm.com/docs/recipes/agent-fleet/","inLanguage":"en","dateModified":"2026-12-07","articleSection":"Recipes","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="/assets/site.css?v=80fa6078e6">
+<script src="/assets/site.js?v=d1c05f450b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="OxidePM home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.75" y="0.75" width="20.5" height="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="brand-dot" cx="15" cy="7" r="2.4"/></svg>
+      <span class="brand-word">oxide<span>pm</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/demos/">Demos</a>
+      <a href="/ui/">UI</a>
+      <a href="/benchmarks/">Benchmarks</a>
+      <a href="/adapters/">Adapters</a>
+      <a href="/security/">Security</a>
+      <a href="https://github.com/oxidekit/oxidepm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+    </div>
+    <button type="button" class="btn btn-ghost btn-icon theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    </button>
+    <button type="button" class="btn btn-secondary menu-btn" data-menu-toggle aria-expanded="false" aria-controls="site-menu">Menu</button>
+  </nav>
+  <div id="site-menu" class="site-menu" hidden>
+    <a href="/docs/" aria-current="page">Docs</a>
+    <a href="/demos/">Demos</a>
+    <a href="/ui/">UI</a>
+    <a href="/benchmarks/">Benchmarks</a>
+    <a href="/adapters/">Adapters</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/oxidekit/oxidepm">GitHub</a>
+  </div>
+</header>
+
+<div class="docs"><aside class="docs-side" aria-label="Documentation" data-docs-nav><label class="sr-only" for="docs-filter">Filter the docs</label><input id="docs-filter" class="input" type="search" placeholder="Filter pages" data-docs-filter><div class="docs-group" data-group="Getting started"><h2>Getting started</h2><ul><li><a href="/docs/getting-started/install/">Install</a></li><li><a href="/docs/getting-started/first-app/">Your first app</a></li><li><a href="/docs/getting-started/reboot/">Survive a reboot</a></li><li><a href="/docs/getting-started/upgrade/">Upgrade</a></li></ul></div><div class="docs-group" data-group="Configuration"><h2>Configuration</h2><ul><li><a href="/docs/configuration/config-file/">The config file</a></li><li><a href="/docs/configuration/apps/">Apps</a></li><li><a href="/docs/configuration/restarts/">Restarts and states</a></li><li><a href="/docs/configuration/dependencies/">Dependencies</a></li><li><a href="/docs/configuration/health-checks/">Health checks</a></li><li><a href="/docs/configuration/limits-and-cron/">Limits and cron</a></li><li><a href="/docs/configuration/clusters/">Clusters</a></li><li><a href="/docs/configuration/log-files/">Log files</a></li><li><a href="/docs/configuration/environment-and-hooks/">Environment and hooks</a></li><li><a href="/docs/configuration/daemon-settings/">Daemon settings</a></li></ul></div><div class="docs-group" data-group="Commands"><h2>Commands</h2><ul><li><a href="/docs/commands/overview/">Overview</a></li><li><a href="/docs/commands/start-stop-restart/">start, stop, restart</a></li><li><a href="/docs/commands/status/">status and show</a></li><li><a href="/docs/commands/logs/">logs and flush</a></li><li><a href="/docs/commands/save-and-resurrect/">save and resurrect</a></li><li><a href="/docs/commands/dry-run/">Dry run</a></li><li><a href="/docs/commands/json-output/">JSON output</a></li><li><a href="/docs/commands/error-codes/">Error codes</a></li><li><a href="/docs/commands/other-commands/">Other commands</a></li></ul></div><div class="docs-group" data-group="Adapters"><h2>Adapters</h2><ul><li><a href="/docs/adapters/how-adapters-work/">How adapters work</a></li><li><a href="/docs/adapters/import-and-enable/">Import and enable</a></li><li><a href="/docs/adapters/permissions/">Permissions</a></li><li><a href="/docs/adapters/sandbox/">The sandbox</a></li><li><a href="/docs/adapters/notifier/">The notifier</a></li><li><a href="/docs/adapters/exporter-prometheus/">The Prometheus exporter</a></li></ul></div><div class="docs-group" data-group="AI safety"><h2>AI safety</h2><ul><li><a href="/docs/ai-safety/agent-connections/">Agent connections</a></li><li><a href="/docs/ai-safety/permission-tiers/">Permission tiers</a></li><li><a href="/docs/ai-safety/protected-apps/">Protected apps</a></li><li><a href="/docs/ai-safety/audit-log/">Audit log</a></li><li><a href="/docs/ai-safety/safe-use/">Safe use with AI agents</a></li></ul></div><div class="docs-group" data-group="Recipes"><h2>Recipes</h2><ul><li><a href="/docs/recipes/rails-8-procfile/">Rails 8 from a Procfile</a></li><li><a href="/docs/recipes/agent-fleet/" aria-current="page">Run an agent fleet safely</a></li><li><a href="/docs/recipes/agents-without-keys/">Agents without your keys</a></li></ul></div><div class="docs-group" data-group="Adapter protocol"><h2>Adapter protocol</h2><ul><li><a href="/docs/adapter-protocol/overview/">Overview</a></li><li><a href="/docs/adapter-protocol/messages/">Messages</a></li><li><a href="/docs/adapter-protocol/lifecycle/">Handshake and lifecycle</a></li><li><a href="/docs/adapter-protocol/host-api/">The host API</a></li><li><a href="/docs/adapter-protocol/events/">Events</a></li><li><a href="/docs/adapter-protocol/limits/">Limits and timeouts</a></li><li><a href="/docs/adapter-protocol/errors/">Errors</a></li><li><a href="/docs/adapter-protocol/write-an-adapter/">Write an adapter</a></li></ul></div><div class="docs-group" data-group="Compare"><h2>Compare</h2><ul><li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li><li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li></ul></div><p class="docs-empty" data-docs-none hidden>No page matches &ldquo;<span data-docs-query></span>&rdquo;.</p></aside><div class="docs-mobile"><button type="button" class="btn btn-secondary" data-docs-toggle aria-expanded="false" aria-controls="docs-nav"><span>Docs: Recipes / Run an agent fleet safely</span><span data-docs-toggle-label>Menu</span></button><nav id="docs-nav" aria-label="Documentation" hidden data-docs-nav><label class="sr-only" for="docs-filter-m">Filter the docs</label><input id="docs-filter-m" class="input" type="search" placeholder="Filter pages" data-docs-filter><div class="docs-group" data-group="Getting started"><h2>Getting started</h2><ul><li><a href="/docs/getting-started/install/">Install</a></li><li><a href="/docs/getting-started/first-app/">Your first app</a></li><li><a href="/docs/getting-started/reboot/">Survive a reboot</a></li><li><a href="/docs/getting-started/upgrade/">Upgrade</a></li></ul></div><div class="docs-group" data-group="Configuration"><h2>Configuration</h2><ul><li><a href="/docs/configuration/config-file/">The config file</a></li><li><a href="/docs/configuration/apps/">Apps</a></li><li><a href="/docs/configuration/restarts/">Restarts and states</a></li><li><a href="/docs/configuration/dependencies/">Dependencies</a></li><li><a href="/docs/configuration/health-checks/">Health checks</a></li><li><a href="/docs/configuration/limits-and-cron/">Limits and cron</a></li><li><a href="/docs/configuration/clusters/">Clusters</a></li><li><a href="/docs/configuration/log-files/">Log files</a></li><li><a href="/docs/configuration/environment-and-hooks/">Environment and hooks</a></li><li><a href="/docs/configuration/daemon-settings/">Daemon settings</a></li></ul></div><div class="docs-group" data-group="Commands"><h2>Commands</h2><ul><li><a href="/docs/commands/overview/">Overview</a></li><li><a href="/docs/commands/start-stop-restart/">start, stop, restart</a></li><li><a href="/docs/commands/status/">status and show</a></li><li><a href="/docs/commands/logs/">logs and flush</a></li><li><a href="/docs/commands/save-and-resurrect/">save and resurrect</a></li><li><a href="/docs/commands/dry-run/">Dry run</a></li><li><a href="/docs/commands/json-output/">JSON output</a></li><li><a href="/docs/commands/error-codes/">Error codes</a></li><li><a href="/docs/commands/other-commands/">Other commands</a></li></ul></div><div class="docs-group" data-group="Adapters"><h2>Adapters</h2><ul><li><a href="/docs/adapters/how-adapters-work/">How adapters work</a></li><li><a href="/docs/adapters/import-and-enable/">Import and enable</a></li><li><a href="/docs/adapters/permissions/">Permissions</a></li><li><a href="/docs/adapters/sandbox/">The sandbox</a></li><li><a href="/docs/adapters/notifier/">The notifier</a></li><li><a href="/docs/adapters/exporter-prometheus/">The Prometheus exporter</a></li></ul></div><div class="docs-group" data-group="AI safety"><h2>AI safety</h2><ul><li><a href="/docs/ai-safety/agent-connections/">Agent connections</a></li><li><a href="/docs/ai-safety/permission-tiers/">Permission tiers</a></li><li><a href="/docs/ai-safety/protected-apps/">Protected apps</a></li><li><a href="/docs/ai-safety/audit-log/">Audit log</a></li><li><a href="/docs/ai-safety/safe-use/">Safe use with AI agents</a></li></ul></div><div class="docs-group" data-group="Recipes"><h2>Recipes</h2><ul><li><a href="/docs/recipes/rails-8-procfile/">Rails 8 from a Procfile</a></li><li><a href="/docs/recipes/agent-fleet/" aria-current="page">Run an agent fleet safely</a></li><li><a href="/docs/recipes/agents-without-keys/">Agents without your keys</a></li></ul></div><div class="docs-group" data-group="Adapter protocol"><h2>Adapter protocol</h2><ul><li><a href="/docs/adapter-protocol/overview/">Overview</a></li><li><a href="/docs/adapter-protocol/messages/">Messages</a></li><li><a href="/docs/adapter-protocol/lifecycle/">Handshake and lifecycle</a></li><li><a href="/docs/adapter-protocol/host-api/">The host API</a></li><li><a href="/docs/adapter-protocol/events/">Events</a></li><li><a href="/docs/adapter-protocol/limits/">Limits and timeouts</a></li><li><a href="/docs/adapter-protocol/errors/">Errors</a></li><li><a href="/docs/adapter-protocol/write-an-adapter/">Write an adapter</a></li></ul></div><div class="docs-group" data-group="Compare"><h2>Compare</h2><ul><li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li><li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li></ul></div><p class="docs-empty" data-docs-none hidden>No page matches &ldquo;<span data-docs-query></span>&rdquo;.</p></nav></div><noscript><nav class="docs-mobile-static" aria-label="Documentation"><div class="docs-group" data-group="Getting started"><h2>Getting started</h2><ul><li><a href="/docs/getting-started/install/">Install</a></li><li><a href="/docs/getting-started/first-app/">Your first app</a></li><li><a href="/docs/getting-started/reboot/">Survive a reboot</a></li><li><a href="/docs/getting-started/upgrade/">Upgrade</a></li></ul></div><div class="docs-group" data-group="Configuration"><h2>Configuration</h2><ul><li><a href="/docs/configuration/config-file/">The config file</a></li><li><a href="/docs/configuration/apps/">Apps</a></li><li><a href="/docs/configuration/restarts/">Restarts and states</a></li><li><a href="/docs/configuration/dependencies/">Dependencies</a></li><li><a href="/docs/configuration/health-checks/">Health checks</a></li><li><a href="/docs/configuration/limits-and-cron/">Limits and cron</a></li><li><a href="/docs/configuration/clusters/">Clusters</a></li><li><a href="/docs/configuration/log-files/">Log files</a></li><li><a href="/docs/configuration/environment-and-hooks/">Environment and hooks</a></li><li><a href="/docs/configuration/daemon-settings/">Daemon settings</a></li></ul></div><div class="docs-group" data-group="Commands"><h2>Commands</h2><ul><li><a href="/docs/commands/overview/">Overview</a></li><li><a href="/docs/commands/start-stop-restart/">start, stop, restart</a></li><li><a href="/docs/commands/status/">status and show</a></li><li><a href="/docs/commands/logs/">logs and flush</a></li><li><a href="/docs/commands/save-and-resurrect/">save and resurrect</a></li><li><a href="/docs/commands/dry-run/">Dry run</a></li><li><a href="/docs/commands/json-output/">JSON output</a></li><li><a href="/docs/commands/error-codes/">Error codes</a></li><li><a href="/docs/commands/other-commands/">Other commands</a></li></ul></div><div class="docs-group" data-group="Adapters"><h2>Adapters</h2><ul><li><a href="/docs/adapters/how-adapters-work/">How adapters work</a></li><li><a href="/docs/adapters/import-and-enable/">Import and enable</a></li><li><a href="/docs/adapters/permissions/">Permissions</a></li><li><a href="/docs/adapters/sandbox/">The sandbox</a></li><li><a href="/docs/adapters/notifier/">The notifier</a></li><li><a href="/docs/adapters/exporter-prometheus/">The Prometheus exporter</a></li></ul></div><div class="docs-group" data-group="AI safety"><h2>AI safety</h2><ul><li><a href="/docs/ai-safety/agent-connections/">Agent connections</a></li><li><a href="/docs/ai-safety/permission-tiers/">Permission tiers</a></li><li><a href="/docs/ai-safety/protected-apps/">Protected apps</a></li><li><a href="/docs/ai-safety/audit-log/">Audit log</a></li><li><a href="/docs/ai-safety/safe-use/">Safe use with AI agents</a></li></ul></div><div class="docs-group" data-group="Recipes"><h2>Recipes</h2><ul><li><a href="/docs/recipes/rails-8-procfile/">Rails 8 from a Procfile</a></li><li><a href="/docs/recipes/agent-fleet/" aria-current="page">Run an agent fleet safely</a></li><li><a href="/docs/recipes/agents-without-keys/">Agents without your keys</a></li></ul></div><div class="docs-group" data-group="Adapter protocol"><h2>Adapter protocol</h2><ul><li><a href="/docs/adapter-protocol/overview/">Overview</a></li><li><a href="/docs/adapter-protocol/messages/">Messages</a></li><li><a href="/docs/adapter-protocol/lifecycle/">Handshake and lifecycle</a></li><li><a href="/docs/adapter-protocol/host-api/">The host API</a></li><li><a href="/docs/adapter-protocol/events/">Events</a></li><li><a href="/docs/adapter-protocol/limits/">Limits and timeouts</a></li><li><a href="/docs/adapter-protocol/errors/">Errors</a></li><li><a href="/docs/adapter-protocol/write-an-adapter/">Write an adapter</a></li></ul></div><div class="docs-group" data-group="Compare"><h2>Compare</h2><ul><li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li><li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li></ul></div><p class="docs-empty" data-docs-none hidden>No page matches &ldquo;<span data-docs-query></span>&rdquo;.</p></nav></noscript><main id="main" class="docs-main"><article class="docs-article"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs/">Docs</a></li><li aria-hidden="true">/</li><li><a href="/docs/recipes/rails-8-procfile/">Recipes</a></li><li aria-hidden="true">/</li><li aria-current="page">Run an agent fleet safely</li></ol></nav><h1>Run an agent fleet safely</h1><p class="docs-lede">Alerts, a hold on login loops, a roadmap with evidence and reversible clean-up. Needs 0.6.0-rc.1 and five adapters built from source.</p><div class="prose"><div class="blueprint note"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="lbl">New in 0.6.0-rc.1</span><p>This walkthrough is published with the 0.6.0-rc.1 release candidate. <code>oxidepm update</code> and the install script still install 0.5.0; <a href="/docs/getting-started/upgrade/">Upgrade</a> shows how to get the release candidate.</p></div>
+<h2 id="what-you-need">What you need</h2>
+<ul><li><strong>OxidePM 0.6.0-rc.1</strong> on Linux (x86_64 or aarch64, glibc).</li><li><strong>Five adapters built from source:</strong> <code>sentinel</code>, <code>explainer</code>, <code>ledger</code>, <code>artifacts</code> and <code>ui-web</code>, from the <a href="https://github.com/oxidekit/oxidepm-adapters#preview-adapters">adapters repository</a>. The first four are preview adapters and are not in the release bundle. <code>ui-web</code> is bundled, but this walkthrough imports your own build of it like the others.</li><li><strong>A kernel with Landlock ABI 9 or later.</strong> Some of these adapters require network enforcement, and a self-built adapter does not get it on an older kernel. <code>oxidepm status --daemon</code> shows the ABI; see <a href="/docs/adapters/sandbox/">The sandbox</a>.</li><li><strong>Tools:</strong> Bash, <code>jq</code>, Python 3, <code>script</code> and <code>sha256sum</code>. Port 9615 on loopback must be free.</li></ul>
+<p>Set <code>OXIDEPM_HOME</code> to a fresh directory and start <code>oxidepmd</code> with that home. Point <code>ADAPTERS_DIR</code> at a directory that holds, for each of the five names, <code>&lt;name&gt;.tar.gz</code> (the archive with <code>manifest.json</code> and the program) and <code>&lt;name&gt;.sha256</code> (the digest alone). The bundle tool puts a version in the archive name and lists digests in <code>SHA256SUMS</code>, so copy the files under these names. Run the blocks in order, in one Bash shell, outside <code>OXIDEPM_HOME</code>.</p>
+<p>The commands are the ones in the <a href="https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agent-fleet.md">recipe in the adapters repository</a>, where a container test runs them. They use demo names, a demo key and demo thresholds.</p>
+<h2 id="what-you-get">What you get</h2>
+<ul><li>Sentinel reports a problem when it is new, gets worse or is resolved, not on every poll.</li><li>A lane that keeps asking you to log in is stopped and held, and the other lanes keep running.</li><li>Ledger keeps a roadmap in a hash-chained journal where progress needs a new evidence link.</li><li>Artifacts hashes files, leaves protected paths out of clean-up plans and moves files aside only after you approve, so they can be restored.</li><li>Explainer collects evidence without raw log lines. A local model is optional and off by default.</li></ul>
+<h2 id="import-and-enable-the-adapters">Import and enable the adapters</h2>
+<p>Each adapter has its own sandbox profile and grant. Review a grant with <code>oxidepm adapter info &lt;name&gt;</code> before you accept its fingerprint.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Adapter</th><th scope="col">What its grant allows</th></tr></thead><tbody><tr><td><code>sentinel</code></td><td>Lifecycle, live log, approval and admission access for opted-in apps (explicit consent). Reads its state directory, <code>/proc/loadavg</code> and <code>/proc/meminfo</code>, writes its state directory. No network, starts no programs.</td></tr><tr><td><code>explainer</code></td><td>Read access to the daemon. Reads and writes its state directory. Outbound network, so that it can reach a model on loopback if you turn one on. Starts no programs.</td></tr><tr><td><code>ledger</code></td><td>Read access to the daemon. Reads and writes its state directory only. No network, starts no programs.</td></tr><tr><td><code>artifacts</code></td><td>Read access to the daemon. Reads and writes its state directory and the directory you run it from. No network, starts no programs.</td></tr><tr><td><code>ui-web</code></td><td>Lifecycle access for opted-in apps. Listens on <code>127.0.0.1:9615</code> behind an API key and a host check. Dashboard controls start disabled.</td></tr></tbody></table></div>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Import, configure and enable</span><button type="button" class="btn btn-ghost" data-copy="code-75" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-75">state_root=&quot;${OXIDEPM_HOME:?Set OXIDEPM_HOME}/adapters/state&quot;
+adapters_dir=&quot;${ADAPTERS_DIR:?Set ADAPTERS_DIR}&quot;
+work=&quot;$(pwd -P)/fleet-demo&quot;
+mkdir -p &quot;$work&quot;
+
+for name in sentinel explainer ledger artifacts ui-web; do
+    digest=$(cat &quot;$adapters_dir/$name.sha256&quot;)
+    extra=()
+    if [ &quot;$name&quot; = &quot;ui-web&quot; ]; then
+        extra=(--allow-reserved-name)
+    fi
+    oxidepm adapter import &quot;$adapters_dir/$name.tar.gz&quot; --sha256 &quot;$digest&quot; &quot;${extra[@]}&quot; &gt;/dev/null
+    oxidepm adapter info &quot;$name&quot; &gt;/dev/null
+done
+
+mkdir -p &quot;$state_root/sentinel&quot; &quot;$state_root/ui-web&quot;
+cat &gt; &quot;$state_root/sentinel/config.toml&quot; &lt;&lt;EOF
+poll_interval_secs = 1
+debounce_ms = 0
+rate_limit_secs = 0
+
+[login_breaker]
+apps = [&quot;alpha&quot;, &quot;beta&quot;, &quot;gamma&quot;]
+count = 3
+window_minutes = 1
+hold_secs = 120
+
+[rules.disk]
+threshold = 999999999
+
+[rules.disk.mounts.&quot;$work&quot;]
+EOF
+
+cat &gt; &quot;$state_root/ui-web/config.toml&quot; &lt;&lt;&#x27;EOF&#x27;
+listen = &quot;127.0.0.1:9615&quot;
+key = &quot;fleet-demo-key-0123456789-abcdef&quot;
+controls = false
+EOF
+
+for name in sentinel explainer ledger artifacts ui-web; do
+    fp=$(oxidepm --json adapter info &quot;$name&quot; | jq -er &#x27;.fingerprint&#x27;)
+    oxidepm adapter enable &quot;$name&quot; --accept &quot;$fp&quot; &gt;/dev/null
+done
+
+for name in sentinel explainer ledger ui-web; do
+    for _ in $(seq 1 30); do
+        if oxidepm --json adapter info &quot;$name&quot; | jq -e &#x27;.enabled and .state == &quot;ready&quot;&#x27; &gt;/dev/null; then
+            break
+        fi
+        sleep 0.2
+    done
+done
+echo &quot;adapters ready&quot;</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>adapters ready</code></pre></figure>
+<h2 id="start-three-lanes">Start three lanes</h2>
+<p>Each lane opts into Sentinel&#x27;s live logs and the dashboard. <code>alpha</code> waits for a trigger file before it prints login prompts.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Three lanes</span><button type="button" class="btn btn-ghost" data-copy="code-77" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-77">cat &gt; &quot;$work/alpha.sh&quot; &lt;&lt;&#x27;EOF&#x27;
+#!/bin/sh
+printf &#x27;%s\n&#x27; &#x27;alpha started&#x27;
+while [ ! -f trigger-login ]; do sleep 0.1; done
+printf &#x27;%s\n&#x27; \
+    &#x27;Waiting for authentication&#x27; \
+    &#x27;Waiting for authentication&#x27; \
+    &#x27;Open this URL: https://example.invalid/login&#x27;
+exec sleep 120
+EOF
+
+cat &gt; &quot;$work/idle.sh&quot; &lt;&lt;&#x27;EOF&#x27;
+#!/bin/sh
+exec sleep 120
+EOF
+
+chmod +x &quot;$work/alpha.sh&quot; &quot;$work/idle.sh&quot;
+
+cat &gt; &quot;$work/oxidepm.config.toml&quot; &lt;&lt;EOF
+[[apps]]
+name = &quot;alpha&quot;
+binary = &quot;./alpha.sh&quot;
+cwd = &quot;$work&quot;
+restart = &quot;never&quot;
+
+[apps.adapters.sentinel]
+log_stream = true
+
+[apps.adapters.ui-web]
+
+[[apps]]
+name = &quot;beta&quot;
+binary = &quot;./idle.sh&quot;
+cwd = &quot;$work&quot;
+restart = &quot;never&quot;
+
+[apps.adapters.sentinel]
+log_stream = true
+
+[apps.adapters.ui-web]
+
+[[apps]]
+name = &quot;gamma&quot;
+binary = &quot;./idle.sh&quot;
+cwd = &quot;$work&quot;
+restart = &quot;never&quot;
+
+[apps.adapters.sentinel]
+log_stream = true
+
+[apps.adapters.ui-web]
+EOF
+
+oxidepm start &quot;$work/oxidepm.config.toml&quot; &gt;/dev/null
+for _ in $(seq 1 30); do
+    running=$(oxidepm status --json | jq &#x27;[.apps[] | select(.state == &quot;running&quot;)] | length&#x27;)
+    if [ &quot;$running&quot; = &quot;3&quot; ]; then
+        break
+    fi
+    sleep 0.2
+done
+oxidepm status --json | jq -r &#x27;.apps | sort_by(.name)[] | &quot;\(.name): \(.state)&quot;&#x27;</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>alpha: running
+beta: running
+gamma: running</code></pre></figure>
+<h2 id="trip-the-login-loop-breaker">Trip the login-loop breaker</h2>
+<p>Three login prompts within one minute make Sentinel place a timed hold on <code>alpha</code> and stop only that app&#x27;s process group.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Trigger the breaker</span><button type="button" class="btn btn-ghost" data-copy="code-79" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-79">for _ in $(seq 1 30); do
+    if oxidepm --json sentinel status | jq -e &#x27;.result.source == &quot;ready&quot;&#x27; &gt;/dev/null; then
+        break
+    fi
+    sleep 0.2
+done
+
+touch &quot;$work/trigger-login&quot;
+for _ in $(seq 1 50); do
+    state=$(oxidepm status --json | jq -r &#x27;.apps[] | select(.name == &quot;alpha&quot;) | .state&#x27;)
+    if [ &quot;$state&quot; = &quot;stopped&quot; ]; then
+        break
+    fi
+    sleep 0.2
+done
+oxidepm status --json | jq -r &#x27;.apps | sort_by(.name)[] | &quot;\(.name): \(.state) hold=\(.hold_reason // &quot;none&quot;)&quot;&#x27;</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>alpha: stopped hold=Sentinel login circuit breaker
+beta: running hold=none
+gamma: running hold=none</code></pre></figure>
+<h2 id="see-the-disk-alert">See the disk alert</h2>
+<p>The demo sets the disk threshold absurdly high so that the alert fires at once. <code>...</code> in the expected output stands for text that varies.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Disk alert</span><button type="button" class="btn btn-ghost" data-copy="code-81" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-81">for _ in $(seq 1 30); do
+    if oxidepm --json sentinel items | jq -e &#x27;.result | any(.kind == &quot;disk&quot;)&#x27; &gt;/dev/null; then
+        break
+    fi
+    sleep 0.2
+done
+oxidepm --json sentinel items | jq -r &#x27;.result[] | select(.kind == &quot;disk&quot;) | &quot;\(.kind): \(.severity)&quot;&#x27;</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>disk: ...</code></pre></figure>
+<h2 id="answer-a-question-in-the-dashboard">Answer a question in the dashboard</h2>
+<p>A question written to the dashboard&#x27;s sources is answered over its API. An answer needs the API key and a single-use confirmation token.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Ask and answer</span><button type="button" class="btn btn-ghost" data-copy="code-83" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-83">sources=&quot;$state_root/ui-web/sources&quot;
+mkdir -p &quot;$sources&quot;
+chmod 0700 &quot;$sources&quot;
+now_iso=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+printf &#x27;{&quot;id&quot;:&quot;ship-mode&quot;,&quot;kind&quot;:&quot;choice&quot;,&quot;text&quot;:&quot;Which profile?&quot;,&quot;options&quot;:[&quot;debug&quot;,&quot;release&quot;],&quot;recommended_default&quot;:&quot;release&quot;,&quot;timeout_secs&quot;:300,&quot;asked_by&quot;:&quot;fleet&quot;,&quot;asked_at&quot;:&quot;%s&quot;}\n&#x27; &quot;$now_iso&quot; &gt; &quot;$sources/questions.jsonl&quot;
+chmod 0600 &quot;$sources/questions.jsonl&quot;
+
+python3 - &lt;&lt;&#x27;PY&#x27;
+import http.client, json
+
+KEY = &quot;fleet-demo-key-0123456789-abcdef&quot;
+
+def req(method, path, body=None, token=None):
+    headers = {&quot;X-API-Key&quot;: KEY}
+    if token is not None:
+        headers[&quot;X-OXD-Confirm&quot;] = token
+    if body is not None:
+        headers[&quot;Content-Type&quot;] = &quot;application/json&quot;
+    conn = http.client.HTTPConnection(&quot;127.0.0.1&quot;, 9615, timeout=10)
+    conn.request(method, path, None if body is None else json.dumps(body), headers)
+    resp = conn.getresponse()
+    data = resp.read()
+    conn.close()
+    return resp.status, json.loads(data)
+
+s1, _ = req(&quot;POST&quot;, &quot;/api/questions/ship-mode/answer&quot;, {&quot;answer&quot;: &quot;release&quot;})
+assert s1 == 403, s1
+s2, conf = req(&quot;POST&quot;, &quot;/api/confirm&quot;)
+assert s2 == 200, s2
+s3, ans = req(&quot;POST&quot;, &quot;/api/questions/ship-mode/answer&quot;, {&quot;answer&quot;: &quot;release&quot;}, token=conf[&quot;confirm&quot;])
+assert s3 == 200, s3
+print(f&quot;unconfirmed={s1} confirmed={s3} actor={ans[&#x27;data&#x27;][&#x27;answered_by&#x27;]}&quot;)
+PY</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>unconfirmed=403 confirmed=200 actor=human:web</code></pre></figure>
+<h2 id="move-a-roadmap-row-with-evidence">Move a roadmap row with evidence</h2>
+<p>Ledger refuses a step change that has no new evidence link.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Evidence-backed progress</span><button type="button" class="btn btn-ghost" data-copy="code-85" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-85">now_ms=$(( $(date +%s) * 1000 ))
+sha_init=$(printf &#x27;init-check&#x27; | sha256sum | awk &#x27;{print $1}&#x27;)
+sha_pass=$(printf &#x27;gate-pass&#x27; | sha256sum | awk &#x27;{print $1}&#x27;)
+
+row=$(jq -cn --argjson ts &quot;$now_ms&quot; --arg sha &quot;$sha_init&quot; &#x27;{
+  id: &quot;packaging&quot;,
+  title: &quot;Build release packages&quot;,
+  group: &quot;Release&quot;,
+  stage: &quot;Build&quot;,
+  weight: 4,
+  steps: 4,
+  state: &quot;running&quot;,
+  detail_public: &quot;Linux x86_64 binaries built&quot;,
+  detail_private: &quot;internal-note-do-not-export&quot;,
+  locked: false,
+  updated_by: &quot;operator&quot;,
+  updated_at: $ts,
+  depends_on: [],
+  evidence: [{kind: &quot;gate&quot;, ref: &quot;init.json&quot;, checksum: $sha}],
+  feeder: null,
+  last_moved: $ts
+}&#x27;)
+oxidepm ledger add release &quot;$row&quot; &gt;/dev/null
+
+no_ev=$(printf &#x27;%s\n&#x27; &quot;$row&quot; | jq -c &#x27;.steps = 8&#x27;)
+if oxidepm ledger set release &quot;$no_ev&quot; &gt;/dev/null 2&gt;&amp;1; then
+    echo &quot;unexpected-accept&quot;
+else
+    echo &quot;evidence-less move refused&quot;
+fi
+
+with_ev=$(printf &#x27;%s\n&#x27; &quot;$row&quot; | jq -c --arg sha &quot;$sha_pass&quot; &#x27;.steps = 8 | .evidence += [{kind: &quot;gate&quot;, ref: &quot;pass.json&quot;, checksum: $sha}]&#x27;)
+oxidepm ledger set release &quot;$with_ev&quot; &gt;/dev/null
+oxidepm --json ledger show release | jq -r &#x27;.result | &quot;percent=\(.percent) steps=\(.rows[0].steps)&quot;&#x27;
+oxidepm --json ledger verify release | jq -r &#x27;.result | &quot;verified=\(.verified) records=\(.records)&quot;&#x27;</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>evidence-less move refused
+percent=80 steps=8
+verified=true records=2</code></pre></figure>
+<h2 id="feed-a-status-bar">Feed a status bar</h2>
+<p>Ledger and Sentinel can each print one line of JSON for a bar widget. The public Ledger export leaves out private details.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Bar feeds</span><button type="button" class="btn btn-ghost" data-copy="code-87" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-87">bar=$(oxidepm ledger export release --format bar)
+printf &#x27;%s\n&#x27; &quot;$bar&quot; | jq -r &#x27;&quot;ledger_bar=\(.text) class=\(.class) pct=\(.percentage)&quot;&#x27;
+if printf &#x27;%s\n&#x27; &quot;$bar&quot; | grep -q &#x27;internal-note-do-not-export&#x27;; then
+    echo &quot;private-leaked&quot;
+else
+    echo &quot;private-omitted&quot;
+fi
+oxidepm sentinel bar | jq -r &#x27;&quot;sentinel_bar_class=\(.class) open=\(.unresolved)&quot;&#x27;</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>ledger_bar=release 80% class=ok pct=80
+private-omitted
+sentinel_bar_class=...</code></pre></figure>
+<h2 id="write-a-morning-report">Write a morning report</h2>
+<p>The report lists progress, moves and stale rows over a time window. No model is involved.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Report</span><button type="button" class="btn btn-ghost" data-copy="code-89" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-89">oxidepm ledger report release --since 24h | head -n 1
+oxidepm --json ledger report release --since 24h --format json | jq -r &#x27;.result | &quot;moved=\(.moved_rows.items | length) now=\(.road.percent_now)&quot;&#x27;</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code># Ledger report
+moved=2 now=80</code></pre></figure>
+<h2 id="clean-up-files-you-can-restore">Clean up files you can restore</h2>
+<p>Artifacts hashes the files, keeps the protected path out of the plan and waits for an approval before it moves anything.</p>
+<div class="blueprint note"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="lbl">Demo shortcuts</span><p>The block ages the demo manifest so that a one-day rule applies at once, and it types <code>approve</code> for you through <code>script</code> so that it can run unattended. Do neither with real files: run <code>oxidepm approvals approve ID</code> yourself and read what you approve.</p></div>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Plan, approve, apply, restore</span><button type="button" class="btn btn-ghost" data-copy="code-91" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-91">art_root=&quot;$work/artifacts-root&quot;
+mkdir -p &quot;$art_root/keep&quot; &quot;$art_root/scratch&quot;
+printf &#x27;evidence bytes\n&#x27; &gt; &quot;$art_root/keep/report.txt&quot;
+printf &#x27;old log bytes\n&#x27; &gt; &quot;$art_root/scratch/old.log&quot;
+
+(
+    cd &quot;$art_root&quot;
+    oxidepm artifacts root add demo &gt;/dev/null
+    oxidepm artifacts add --root demo keep/report.txt scratch/old.log --class logs &gt;/dev/null
+    oxidepm artifacts protect add &quot;$art_root/keep&quot; --reason &quot;keep evidence&quot; &gt;/dev/null
+    oxidepm artifacts retention set logs --min-age-days 1 --root demo &gt;/dev/null
+)
+
+# Age the fixture manifest so the 1-day retention rule selects scratch/old.log.
+python3 - &quot;$state_root/artifacts/manifests/demo&quot; &lt;&lt;&#x27;PY&#x27;
+import hashlib, json, pathlib, sys
+d = pathlib.Path(sys.argv[1])
+journal = d / &quot;manifest.jsonl&quot;
+out, prev, count = [], None, 0
+for line in journal.read_text().splitlines():
+    entry = line[len(&#x27;{&quot;entry&quot;:&#x27;):line.rfind(&#x27;,&quot;sha256&quot;:&#x27;)]
+    val = json.loads(entry)
+    entry = entry.replace(f&#x27;&quot;created&quot;:{val[&quot;row&quot;][&quot;created&quot;]}&#x27;, &#x27;&quot;created&quot;:0&#x27;, 1)
+    entry = entry.replace(f&#x27;&quot;previous_sha256&quot;:{json.dumps(val[&quot;previous_sha256&quot;])}&#x27;, f&#x27;&quot;previous_sha256&quot;:{json.dumps(prev)}&#x27;, 1)
+    sha = hashlib.sha256(entry.encode()).hexdigest()
+    rec = f&#x27;{{&quot;entry&quot;:{entry},&quot;sha256&quot;:&quot;{sha}&quot;}}\n&#x27;
+    prev = hashlib.sha256(rec.encode()).hexdigest()
+    out.append(rec)
+    count += 1
+journal.write_text(&quot;&quot;.join(out))
+(d / &quot;manifest.head&quot;).write_text(json.dumps({&quot;records&quot;: count, &quot;sha256&quot;: prev}))
+PY
+
+(
+    cd &quot;$art_root&quot;
+    plan_json=$(oxidepm --json artifacts prune plan --root demo)
+    plan_id=$(printf &#x27;%s\n&#x27; &quot;$plan_json&quot; | jq -er &#x27;.result.plan_id&#x27;)
+    printf &#x27;%s\n&#x27; &quot;$plan_json&quot; | jq -r &#x27;.result.entries | map(.path) | join(&quot;,&quot;)&#x27;
+    approval_id=$(oxidepm --json artifacts prune request &quot;$plan_id&quot; --root demo | jq -er &#x27;.result.approval.id&#x27;)
+    printf &#x27;approve\n&#x27; | script -qec &quot;oxidepm approvals approve $approval_id&quot; /dev/null &gt;/dev/null
+    oxidepm --json artifacts prune apply &quot;$plan_id&quot; &quot;$approval_id&quot; --root demo | jq -r &#x27;.result | &quot;moved=\(.moved)&quot;&#x27;
+    oxidepm --json artifacts restore &quot;$plan_id&quot; scratch/old.log --root demo | jq -r &#x27;.result | &quot;restored=\(.restored)&quot;&#x27;
+    cat scratch/old.log
+)</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>scratch/old.log
+moved=1
+restored=1
+old log bytes</code></pre></figure>
+<h2 id="limits-to-keep-in-mind">Limits to keep in mind</h2>
+<ul><li><strong>Policy, not a wall, for the same Linux user.</strong> The daemon&#x27;s actor policy keeps callers on the agent socket away from approvals, protected apps and locked rows. Any process that runs as the same user as <code>oxidepmd</code> can still reach the files and the main socket. Run untrusted agents as another user or in a container.</li><li><strong>Model suggestions are not proof.</strong> If you turn a model on, every answer is labelled <code>Model suggestion, unverified.</code> and Explainer has no grant to act on apps. Its client accepts only a loopback address; the kernel does not enforce that host list.</li><li><strong>Passwords are never read.</strong> Sentinel checks only whether the keyring is locked.</li><li><strong>Quarantine does not free disk space.</strong> Pruned files stay in <code>.oxidepm-quarantine</code> on the same file system until you remove them yourself.</li><li><strong>Dashboard controls are off by default.</strong> When on, they cover <code>stop-tree</code> and <code>requeue</code> only.</li></ul>
+<p>The model setup is described in the <a href="https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agent-fleet.md">source recipe</a>; it needs a model server of your own and is not part of the container test.</p></div><p class="small-note"><a href="/docs/recipes/agent-fleet.md" type="text/markdown">This page as Markdown</a></p><div class="pager"><a href="/docs/recipes/rails-8-procfile/" rel="prev"><small>Previous</small><span>Rails 8 from a Procfile</span></a><a href="/docs/recipes/agents-without-keys/" rel="next"><small>Next</small><span>Agents without your keys</span></a></div></article></main><nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#what-you-get">What you get</a></li><li><a href="#import-and-enable-the-adapters">Import and enable the adapters</a></li><li><a href="#start-three-lanes">Start three lanes</a></li><li><a href="#trip-the-login-loop-breaker">Trip the login-loop breaker</a></li><li><a href="#see-the-disk-alert">See the disk alert</a></li><li><a href="#answer-a-question-in-the-dashboard">Answer a question in the dashboard</a></li><li><a href="#move-a-roadmap-row-with-evidence">Move a roadmap row with evidence</a></li><li><a href="#feed-a-status-bar">Feed a status bar</a></li><li><a href="#write-a-morning-report">Write a morning report</a></li><li><a href="#clean-up-files-you-can-restore">Clean up files you can restore</a></li><li><a href="#limits-to-keep-in-mind">Limits to keep in mind</a></li></ul></nav></div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="OxidePM home">
+        <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.75" y="0.75" width="20.5" height="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="brand-dot" cx="15" cy="7" r="2.4"/></svg>
+        <span class="brand-word">oxide<span>pm</span></span>
+      </a>
+      <p>OxidePM is a process manager written in Rust for Linux, designed for humans and AI agents to operate infrastructure together.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Source</h2>
+      <ul>
+        <li><a href="https://github.com/oxidekit/oxidepm">oxidepm</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/releases">Releases</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/issues">Issues</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/docs/getting-started/install/">Getting started</a></li>
+        <li><a href="/demos/">See it run</a></li>
+        <li><a href="/docs/configuration/config-file/">Configuration</a></li>
+        <li><a href="/docs/commands/overview/">Commands</a></li>
+        <li><a href="/docs/adapter-protocol/overview/">Adapter protocol</a></li>
+        <li><a href="/security/">Security and AI safety</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="/adapters/">Adapters</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
+        <li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li>
+        <li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm#license">Apache-2.0</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/security/advisories/new">Report a vulnerability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="https://github.com/oxidekit/oxidepm/issues">GitHub issues</a></li>
+        <li><a href="mailto:nayiem@mono-labs.org">nayiem@mono-labs.org</a></li>
+        <li><a href="https://t.me/nayiem">Telegram @nayiem</a></li>
+        <li><a href="https://x.com/NayiemW">X @NayiemW</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>OxidePM is released under the Apache License 2.0.</span>
+    <span>This site has no tracking and sets no cookies.</span>
+  </div>
+</footer>
+
+<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

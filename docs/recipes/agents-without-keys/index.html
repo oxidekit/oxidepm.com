@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run agents without your keys or sudo password | OxidePM</title>
+<meta name="description" content="Approved secret use, sudo rule drafts, CI status and approved terminal messages with four preview adapters, and the limits of each.">
+<link rel="canonical" href="https://oxidepm.com/docs/recipes/agents-without-keys/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OxidePM">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Run agents without your keys or sudo password | OxidePM">
+<meta property="og:description" content="Approved secret use, sudo rule drafts, CI status and approved terminal messages with four preview adapters, and the limits of each.">
+<meta property="og:url" content="https://oxidepm.com/docs/recipes/agents-without-keys/">
+<meta property="og:image" content="https://oxidepm.com/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run agents without your keys or sudo password | OxidePM">
+<meta name="twitter:description" content="Approved secret use, sudo rule drafts, CI status and approved terminal messages with four preview adapters, and the limits of each.">
+<meta name="twitter:image" content="https://oxidepm.com/og-image.png">
+<meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
+<link rel="alternate" type="text/markdown" href="https://oxidepm.com/docs/recipes/agents-without-keys.md">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://oxidepm.com/docs/"},{"@type":"ListItem","position":3,"name":"Recipes","item":"https://oxidepm.com/docs/recipes/rails-8-procfile/"},{"@type":"ListItem","position":4,"name":"Agents without your keys"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Run agents without your keys or sudo password","description":"Approved secret use, sudo rule drafts, CI status and approved terminal messages with four preview adapters, and the limits of each.","url":"https://oxidepm.com/docs/recipes/agents-without-keys/","mainEntityOfPage":"https://oxidepm.com/docs/recipes/agents-without-keys/","inLanguage":"en","dateModified":"2026-12-07","articleSection":"Recipes","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
+<link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="/assets/site.css?v=80fa6078e6">
+<script src="/assets/site.js?v=d1c05f450b" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="OxidePM home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.75" y="0.75" width="20.5" height="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="brand-dot" cx="15" cy="7" r="2.4"/></svg>
+      <span class="brand-word">oxide<span>pm</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="/docs/" aria-current="page">Docs</a>
+      <a href="/demos/">Demos</a>
+      <a href="/ui/">UI</a>
+      <a href="/benchmarks/">Benchmarks</a>
+      <a href="/adapters/">Adapters</a>
+      <a href="/security/">Security</a>
+      <a href="https://github.com/oxidekit/oxidepm"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+    </div>
+    <button type="button" class="btn btn-ghost btn-icon theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    </button>
+    <button type="button" class="btn btn-secondary menu-btn" data-menu-toggle aria-expanded="false" aria-controls="site-menu">Menu</button>
+  </nav>
+  <div id="site-menu" class="site-menu" hidden>
+    <a href="/docs/" aria-current="page">Docs</a>
+    <a href="/demos/">Demos</a>
+    <a href="/ui/">UI</a>
+    <a href="/benchmarks/">Benchmarks</a>
+    <a href="/adapters/">Adapters</a>
+    <a href="/security/">Security</a>
+    <a href="https://github.com/oxidekit/oxidepm">GitHub</a>
+  </div>
+</header>
+
+<div class="docs"><aside class="docs-side" aria-label="Documentation" data-docs-nav><label class="sr-only" for="docs-filter">Filter the docs</label><input id="docs-filter" class="input" type="search" placeholder="Filter pages" data-docs-filter><div class="docs-group" data-group="Getting started"><h2>Getting started</h2><ul><li><a href="/docs/getting-started/install/">Install</a></li><li><a href="/docs/getting-started/first-app/">Your first app</a></li><li><a href="/docs/getting-started/reboot/">Survive a reboot</a></li><li><a href="/docs/getting-started/upgrade/">Upgrade</a></li></ul></div><div class="docs-group" data-group="Configuration"><h2>Configuration</h2><ul><li><a href="/docs/configuration/config-file/">The config file</a></li><li><a href="/docs/configuration/apps/">Apps</a></li><li><a href="/docs/configuration/restarts/">Restarts and states</a></li><li><a href="/docs/configuration/dependencies/">Dependencies</a></li><li><a href="/docs/configuration/health-checks/">Health checks</a></li><li><a href="/docs/configuration/limits-and-cron/">Limits and cron</a></li><li><a href="/docs/configuration/clusters/">Clusters</a></li><li><a href="/docs/configuration/log-files/">Log files</a></li><li><a href="/docs/configuration/environment-and-hooks/">Environment and hooks</a></li><li><a href="/docs/configuration/daemon-settings/">Daemon settings</a></li></ul></div><div class="docs-group" data-group="Commands"><h2>Commands</h2><ul><li><a href="/docs/commands/overview/">Overview</a></li><li><a href="/docs/commands/start-stop-restart/">start, stop, restart</a></li><li><a href="/docs/commands/status/">status and show</a></li><li><a href="/docs/commands/logs/">logs and flush</a></li><li><a href="/docs/commands/save-and-resurrect/">save and resurrect</a></li><li><a href="/docs/commands/dry-run/">Dry run</a></li><li><a href="/docs/commands/json-output/">JSON output</a></li><li><a href="/docs/commands/error-codes/">Error codes</a></li><li><a href="/docs/commands/other-commands/">Other commands</a></li></ul></div><div class="docs-group" data-group="Adapters"><h2>Adapters</h2><ul><li><a href="/docs/adapters/how-adapters-work/">How adapters work</a></li><li><a href="/docs/adapters/import-and-enable/">Import and enable</a></li><li><a href="/docs/adapters/permissions/">Permissions</a></li><li><a href="/docs/adapters/sandbox/">The sandbox</a></li><li><a href="/docs/adapters/notifier/">The notifier</a></li><li><a href="/docs/adapters/exporter-prometheus/">The Prometheus exporter</a></li></ul></div><div class="docs-group" data-group="AI safety"><h2>AI safety</h2><ul><li><a href="/docs/ai-safety/agent-connections/">Agent connections</a></li><li><a href="/docs/ai-safety/permission-tiers/">Permission tiers</a></li><li><a href="/docs/ai-safety/protected-apps/">Protected apps</a></li><li><a href="/docs/ai-safety/audit-log/">Audit log</a></li><li><a href="/docs/ai-safety/safe-use/">Safe use with AI agents</a></li></ul></div><div class="docs-group" data-group="Recipes"><h2>Recipes</h2><ul><li><a href="/docs/recipes/rails-8-procfile/">Rails 8 from a Procfile</a></li><li><a href="/docs/recipes/agent-fleet/">Run an agent fleet safely</a></li><li><a href="/docs/recipes/agents-without-keys/" aria-current="page">Agents without your keys</a></li></ul></div><div class="docs-group" data-group="Adapter protocol"><h2>Adapter protocol</h2><ul><li><a href="/docs/adapter-protocol/overview/">Overview</a></li><li><a href="/docs/adapter-protocol/messages/">Messages</a></li><li><a href="/docs/adapter-protocol/lifecycle/">Handshake and lifecycle</a></li><li><a href="/docs/adapter-protocol/host-api/">The host API</a></li><li><a href="/docs/adapter-protocol/events/">Events</a></li><li><a href="/docs/adapter-protocol/limits/">Limits and timeouts</a></li><li><a href="/docs/adapter-protocol/errors/">Errors</a></li><li><a href="/docs/adapter-protocol/write-an-adapter/">Write an adapter</a></li></ul></div><div class="docs-group" data-group="Compare"><h2>Compare</h2><ul><li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li><li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li></ul></div><p class="docs-empty" data-docs-none hidden>No page matches &ldquo;<span data-docs-query></span>&rdquo;.</p></aside><div class="docs-mobile"><button type="button" class="btn btn-secondary" data-docs-toggle aria-expanded="false" aria-controls="docs-nav"><span>Docs: Recipes / Agents without your keys</span><span data-docs-toggle-label>Menu</span></button><nav id="docs-nav" aria-label="Documentation" hidden data-docs-nav><label class="sr-only" for="docs-filter-m">Filter the docs</label><input id="docs-filter-m" class="input" type="search" placeholder="Filter pages" data-docs-filter><div class="docs-group" data-group="Getting started"><h2>Getting started</h2><ul><li><a href="/docs/getting-started/install/">Install</a></li><li><a href="/docs/getting-started/first-app/">Your first app</a></li><li><a href="/docs/getting-started/reboot/">Survive a reboot</a></li><li><a href="/docs/getting-started/upgrade/">Upgrade</a></li></ul></div><div class="docs-group" data-group="Configuration"><h2>Configuration</h2><ul><li><a href="/docs/configuration/config-file/">The config file</a></li><li><a href="/docs/configuration/apps/">Apps</a></li><li><a href="/docs/configuration/restarts/">Restarts and states</a></li><li><a href="/docs/configuration/dependencies/">Dependencies</a></li><li><a href="/docs/configuration/health-checks/">Health checks</a></li><li><a href="/docs/configuration/limits-and-cron/">Limits and cron</a></li><li><a href="/docs/configuration/clusters/">Clusters</a></li><li><a href="/docs/configuration/log-files/">Log files</a></li><li><a href="/docs/configuration/environment-and-hooks/">Environment and hooks</a></li><li><a href="/docs/configuration/daemon-settings/">Daemon settings</a></li></ul></div><div class="docs-group" data-group="Commands"><h2>Commands</h2><ul><li><a href="/docs/commands/overview/">Overview</a></li><li><a href="/docs/commands/start-stop-restart/">start, stop, restart</a></li><li><a href="/docs/commands/status/">status and show</a></li><li><a href="/docs/commands/logs/">logs and flush</a></li><li><a href="/docs/commands/save-and-resurrect/">save and resurrect</a></li><li><a href="/docs/commands/dry-run/">Dry run</a></li><li><a href="/docs/commands/json-output/">JSON output</a></li><li><a href="/docs/commands/error-codes/">Error codes</a></li><li><a href="/docs/commands/other-commands/">Other commands</a></li></ul></div><div class="docs-group" data-group="Adapters"><h2>Adapters</h2><ul><li><a href="/docs/adapters/how-adapters-work/">How adapters work</a></li><li><a href="/docs/adapters/import-and-enable/">Import and enable</a></li><li><a href="/docs/adapters/permissions/">Permissions</a></li><li><a href="/docs/adapters/sandbox/">The sandbox</a></li><li><a href="/docs/adapters/notifier/">The notifier</a></li><li><a href="/docs/adapters/exporter-prometheus/">The Prometheus exporter</a></li></ul></div><div class="docs-group" data-group="AI safety"><h2>AI safety</h2><ul><li><a href="/docs/ai-safety/agent-connections/">Agent connections</a></li><li><a href="/docs/ai-safety/permission-tiers/">Permission tiers</a></li><li><a href="/docs/ai-safety/protected-apps/">Protected apps</a></li><li><a href="/docs/ai-safety/audit-log/">Audit log</a></li><li><a href="/docs/ai-safety/safe-use/">Safe use with AI agents</a></li></ul></div><div class="docs-group" data-group="Recipes"><h2>Recipes</h2><ul><li><a href="/docs/recipes/rails-8-procfile/">Rails 8 from a Procfile</a></li><li><a href="/docs/recipes/agent-fleet/">Run an agent fleet safely</a></li><li><a href="/docs/recipes/agents-without-keys/" aria-current="page">Agents without your keys</a></li></ul></div><div class="docs-group" data-group="Adapter protocol"><h2>Adapter protocol</h2><ul><li><a href="/docs/adapter-protocol/overview/">Overview</a></li><li><a href="/docs/adapter-protocol/messages/">Messages</a></li><li><a href="/docs/adapter-protocol/lifecycle/">Handshake and lifecycle</a></li><li><a href="/docs/adapter-protocol/host-api/">The host API</a></li><li><a href="/docs/adapter-protocol/events/">Events</a></li><li><a href="/docs/adapter-protocol/limits/">Limits and timeouts</a></li><li><a href="/docs/adapter-protocol/errors/">Errors</a></li><li><a href="/docs/adapter-protocol/write-an-adapter/">Write an adapter</a></li></ul></div><div class="docs-group" data-group="Compare"><h2>Compare</h2><ul><li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li><li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li></ul></div><p class="docs-empty" data-docs-none hidden>No page matches &ldquo;<span data-docs-query></span>&rdquo;.</p></nav></div><noscript><nav class="docs-mobile-static" aria-label="Documentation"><div class="docs-group" data-group="Getting started"><h2>Getting started</h2><ul><li><a href="/docs/getting-started/install/">Install</a></li><li><a href="/docs/getting-started/first-app/">Your first app</a></li><li><a href="/docs/getting-started/reboot/">Survive a reboot</a></li><li><a href="/docs/getting-started/upgrade/">Upgrade</a></li></ul></div><div class="docs-group" data-group="Configuration"><h2>Configuration</h2><ul><li><a href="/docs/configuration/config-file/">The config file</a></li><li><a href="/docs/configuration/apps/">Apps</a></li><li><a href="/docs/configuration/restarts/">Restarts and states</a></li><li><a href="/docs/configuration/dependencies/">Dependencies</a></li><li><a href="/docs/configuration/health-checks/">Health checks</a></li><li><a href="/docs/configuration/limits-and-cron/">Limits and cron</a></li><li><a href="/docs/configuration/clusters/">Clusters</a></li><li><a href="/docs/configuration/log-files/">Log files</a></li><li><a href="/docs/configuration/environment-and-hooks/">Environment and hooks</a></li><li><a href="/docs/configuration/daemon-settings/">Daemon settings</a></li></ul></div><div class="docs-group" data-group="Commands"><h2>Commands</h2><ul><li><a href="/docs/commands/overview/">Overview</a></li><li><a href="/docs/commands/start-stop-restart/">start, stop, restart</a></li><li><a href="/docs/commands/status/">status and show</a></li><li><a href="/docs/commands/logs/">logs and flush</a></li><li><a href="/docs/commands/save-and-resurrect/">save and resurrect</a></li><li><a href="/docs/commands/dry-run/">Dry run</a></li><li><a href="/docs/commands/json-output/">JSON output</a></li><li><a href="/docs/commands/error-codes/">Error codes</a></li><li><a href="/docs/commands/other-commands/">Other commands</a></li></ul></div><div class="docs-group" data-group="Adapters"><h2>Adapters</h2><ul><li><a href="/docs/adapters/how-adapters-work/">How adapters work</a></li><li><a href="/docs/adapters/import-and-enable/">Import and enable</a></li><li><a href="/docs/adapters/permissions/">Permissions</a></li><li><a href="/docs/adapters/sandbox/">The sandbox</a></li><li><a href="/docs/adapters/notifier/">The notifier</a></li><li><a href="/docs/adapters/exporter-prometheus/">The Prometheus exporter</a></li></ul></div><div class="docs-group" data-group="AI safety"><h2>AI safety</h2><ul><li><a href="/docs/ai-safety/agent-connections/">Agent connections</a></li><li><a href="/docs/ai-safety/permission-tiers/">Permission tiers</a></li><li><a href="/docs/ai-safety/protected-apps/">Protected apps</a></li><li><a href="/docs/ai-safety/audit-log/">Audit log</a></li><li><a href="/docs/ai-safety/safe-use/">Safe use with AI agents</a></li></ul></div><div class="docs-group" data-group="Recipes"><h2>Recipes</h2><ul><li><a href="/docs/recipes/rails-8-procfile/">Rails 8 from a Procfile</a></li><li><a href="/docs/recipes/agent-fleet/">Run an agent fleet safely</a></li><li><a href="/docs/recipes/agents-without-keys/" aria-current="page">Agents without your keys</a></li></ul></div><div class="docs-group" data-group="Adapter protocol"><h2>Adapter protocol</h2><ul><li><a href="/docs/adapter-protocol/overview/">Overview</a></li><li><a href="/docs/adapter-protocol/messages/">Messages</a></li><li><a href="/docs/adapter-protocol/lifecycle/">Handshake and lifecycle</a></li><li><a href="/docs/adapter-protocol/host-api/">The host API</a></li><li><a href="/docs/adapter-protocol/events/">Events</a></li><li><a href="/docs/adapter-protocol/limits/">Limits and timeouts</a></li><li><a href="/docs/adapter-protocol/errors/">Errors</a></li><li><a href="/docs/adapter-protocol/write-an-adapter/">Write an adapter</a></li></ul></div><div class="docs-group" data-group="Compare"><h2>Compare</h2><ul><li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li><li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li></ul></div><p class="docs-empty" data-docs-none hidden>No page matches &ldquo;<span data-docs-query></span>&rdquo;.</p></nav></noscript><main id="main" class="docs-main"><article class="docs-article"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/docs/">Docs</a></li><li aria-hidden="true">/</li><li><a href="/docs/recipes/rails-8-procfile/">Recipes</a></li><li aria-hidden="true">/</li><li aria-current="page">Agents without your keys</li></ol></nav><h1>Agents without your keys</h1><p class="docs-lede">Run agents without giving them your keys or your sudo password. Needs 0.6.0-rc.1 and four preview adapters built from source.</p><div class="prose"><div class="blueprint note"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="lbl">New in 0.6.0-rc.1</span><p>This walkthrough is published with the 0.6.0-rc.1 release candidate. <code>oxidepm update</code> and the install script still install 0.5.0; <a href="/docs/getting-started/upgrade/">Upgrade</a> shows how to get the release candidate.</p></div>
+<h2 id="read-the-limits-first">Read the limits first</h2>
+<ul><li><code>secrets</code> is <strong>policy, not a wall while agents run as the same user</strong>.</li><li><code>privilege-rules</code> is <strong>worthless while an agent can read your sudo password or terminal, or run as you</strong>.</li><li>The network access of <code>repo</code> is limited by the adapter&#x27;s own host list. The Linux kernel does not enforce it per host.</li><li><code>relay</code> is an approval step with an audit trail. Any process that runs as your user can call <code>tmux</code> itself.</li></ul>
+<p>For a real boundary, run the agent as another Linux user or in a container.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul><li><strong>OxidePM 0.6.0-rc.1</strong> on Linux (x86_64 or aarch64, glibc).</li><li><strong>Four preview adapters built from source:</strong> <code>secrets</code>, <code>privilege-rules</code>, <code>repo</code> and <code>relay</code>, from the <a href="https://github.com/oxidekit/oxidepm-adapters#preview-adapters">adapters repository</a>. None of them is in the release bundle.</li><li><strong>A kernel with Landlock ABI 9 or later.</strong> These self-built adapters do not get the enforcement they require on an older kernel. <code>oxidepm status --daemon</code> shows the ABI; see <a href="/docs/adapters/sandbox/">The sandbox</a>.</li><li><strong>Tools:</strong> Bash, <code>jq</code>, Python 3, <code>script</code>, Git and a <code>tmux</code> with <code>paste-buffer -S</code> (the container test uses 3.8).</li></ul>
+<p>This walkthrough does not use <code>secret_env</code>, the way to hand a secret to an app when it starts. That is described in <a href="/docs/configuration/environment-and-hooks/">Environment and hooks</a>.</p>
+<p>The commands are the ones in the <a href="https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agents-without-keys.md">recipe in the adapters repository</a>, where a container test runs them with stand-ins. To run them yourself, provide the same things:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Setting</th><th scope="col">What the blocks expect</th></tr></thead><tbody><tr><td><code>OXIDEPM_HOME</code></td><td>A fresh directory. Run the blocks outside it.</td></tr><tr><td><code>OXIDEPM_RELAY_TMUX_SOCKET</code></td><td>The socket of a throwaway <code>tmux</code> server, exported before <code>oxidepmd</code> starts.</td></tr><tr><td><code>ADAPTERS_DIR</code></td><td><code>&lt;name&gt;.tar.gz</code> and <code>&lt;name&gt;.sha256</code> (the digest alone) for <code>secrets</code>, <code>privilege-rules</code> and <code>relay</code>, and <code>repo.manifest.json</code>, a copy of <code>repo/manifest.json</code>.</td></tr><tr><td><code>/usr/local/bin/oxidepm-repo</code></td><td>The <code>repo</code> program you built.</td></tr><tr><td><code>CI_BASE_URL</code></td><td>A stand-in CI server on <code>127.0.0.1</code> that reports a failed run. The test brings its own.</td></tr><tr><td><code>RELAY_PANE</code>, <code>RELAY_CAPTURE</code></td><td>A pane that runs <code>dd</code> in raw mode and writes what it receives to the capture file.</td></tr></tbody></table></div>
+<div class="blueprint note"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="lbl">Approvals in these blocks</span><p>The blocks type <code>approve</code> for you through <code>script</code> so that they can run unattended. In real use you run <code>oxidepm approvals approve ID</code> yourself and read what you approve.</p></div>
+<h2 id="import-and-enable">Import and enable</h2>
+<p>An adapter you import is disabled until you accept its grant. <code>secrets</code>, <code>repo</code> and <code>relay</code> have broad permissions and refuse <code>--yes</code>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Adapter</th><th scope="col">What its grant allows</th></tr></thead><tbody><tr><td><code>secrets</code></td><td>Reads and writes its state directory. No network. May start any program in the system directories that your private policy names, confined to that program, the system libraries and a temporary directory.</td></tr><tr><td><code>privilege-rules</code></td><td>Reads and writes its state directory only. No network and starts no programs.</td></tr><tr><td><code>repo</code></td><td>Reads its state directory and the repositories you add to its manifest. Starts only <code>git</code>. Outbound network for CI status (<code>api.github.com</code> as shipped).</td></tr><tr><td><code>relay</code></td><td>Reads and writes its state directory only. No IP network. Starts only <code>tmux</code> and connects only to the socket you named.</td></tr></tbody></table></div>
+<p>All four also have read-only access to the daemon for opted-in apps.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Import and enable</span><button type="button" class="btn btn-ghost" data-copy="code-93" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-93">state_root=&quot;${OXIDEPM_HOME:?Set OXIDEPM_HOME}/adapters/state&quot;
+adapters_dir=&quot;${ADAPTERS_DIR:?Set ADAPTERS_DIR}&quot;
+work=&quot;$(pwd -P)/wp5-demo&quot;
+mkdir -p &quot;$work&quot;
+
+for name in secrets privilege-rules relay; do
+    digest=$(cat &quot;$adapters_dir/$name.sha256&quot;)
+    oxidepm adapter import &quot;$adapters_dir/$name.tar.gz&quot; --sha256 &quot;$digest&quot; &gt;/dev/null
+    enabled=$(oxidepm --json adapter info &quot;$name&quot; | jq -r &#x27;.enabled&#x27;)
+    echo &quot;$name imported enabled=$enabled&quot;
+    fp=$(oxidepm --json adapter info &quot;$name&quot; | jq -er &#x27;.fingerprint&#x27;)
+    oxidepm adapter enable &quot;$name&quot; --accept &quot;$fp&quot; &gt;/dev/null
+done
+
+for name in secrets privilege-rules relay; do
+    for _ in $(seq 1 30); do
+        if oxidepm --json adapter info &quot;$name&quot; | jq -e &#x27;.enabled and .state == &quot;ready&quot;&#x27; &gt;/dev/null; then
+            break
+        fi
+        sleep 0.2
+    done
+done
+echo &quot;core optional adapters ready&quot;</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>secrets imported enabled=false
+privilege-rules imported enabled=false
+relay imported enabled=false
+core optional adapters ready</code></pre></figure>
+<h2 id="use-a-secret-without-showing-it">Use a secret without showing it</h2>
+<p><code>secrets</code> reads the value from a private file and writes it to the standard input of the one command your policy names, after an approval that works once. Literal copies in the output are replaced with <code>&lt;redacted&gt;</code>.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Approved command and rotation</span><button type="button" class="btn btn-ghost" data-copy="code-95" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-95">sec_state=&quot;$state_root/secrets&quot;
+mkdir -p &quot;$sec_state&quot;
+chmod 0700 &quot;$sec_state&quot;
+cat &gt; &quot;$sec_state/values.env&quot; &lt;&lt;&#x27;EOF&#x27;
+# Keep comments verbatim across rotation
+TOKEN=DEMO-SECRET-VALUE-987654
+EOF
+chmod 0600 &quot;$sec_state/values.env&quot;
+
+bash_bin=$(realpath /usr/bin/bash)
+cat &gt; &quot;$sec_state/policy.toml&quot; &lt;&lt;EOF
+[secret.DeployToken]
+backend = &quot;envfile&quot;
+key = &quot;$sec_state/values.env#TOKEN&quot;
+purpose = &quot;Run confined deploy helper&quot;
+apps = [&quot;deploy-job&quot;]
+exec = [&quot;$bash_bin&quot;, &quot;-c&quot;, &quot;IFS= read -r -d &#x27;&#x27; v; if read -r _ &lt; &#x27;$sec_state/values.env&#x27; 2&gt;/dev/null; then echo LEAK; exit 9; fi; echo len=\${#v} seen=\$v&quot;]
+dependants = [&quot;ci-worker&quot;, &quot;staging-host&quot;]
+rotate_length = 32
+ttl_secs = 90
+max_uses = 2
+min_length = 8
+EOF
+chmod 0600 &quot;$sec_state/policy.toml&quot;
+
+oxidepm --json secrets policy check | jq -r &#x27;.result | &quot;entries=\(.entries)&quot;&#x27;
+req_id=$(oxidepm --json secrets request DeployToken --purpose &quot;Run confined deploy helper&quot; --run | jq -er &#x27;.result.requests[0].id&#x27;)
+printf &#x27;approve\n&#x27; | script -qec &quot;oxidepm approvals approve $req_id&quot; /dev/null &gt;/dev/null
+use_out=$(oxidepm secrets use &quot;$req_id&quot;)
+printf &#x27;%s\n&#x27; &quot;$use_out&quot; | head -n 1
+
+rot_id=$(oxidepm --json secrets rotate DeployToken | jq -er &#x27;.result.id&#x27;)
+printf &#x27;approve\n&#x27; | script -qec &quot;oxidepm approvals approve $rot_id&quot; /dev/null &gt;/dev/null
+oxidepm --json secrets rotate-apply &quot;$rot_id&quot; | jq -r &#x27;.result | &quot;rotated generation=\(.generation)&quot;&#x27;</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>entries=1
+len=24 seen=&lt;redacted&gt;
+rotated generation=1</code></pre></figure>
+<p>The same-user limit, shown rather than claimed: your account can read the file directly, while a caller that declares itself an AI is refused.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>The same-user limit</span><button type="button" class="btn btn-ghost" data-copy="code-97" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-97">direct=$(cat &quot;$sec_state/values.env&quot; | grep &#x27;^TOKEN=&#x27; | wc -c | tr -d &#x27; &#x27;)
+echo &quot;same_user_read_bytes=$direct&quot;
+if OXIDEPM_ACTOR=ai:demo oxidepm --json secrets status &gt;/dev/null 2&gt;&amp;1; then
+    echo &quot;ai_allowed=yes&quot;
+else
+    echo &quot;ai_refused=yes&quot;
+fi</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>same_user_read_bytes=39
+ai_refused=yes</code></pre></figure>
+<h2 id="draft-a-sudo-rule-without-running-sudo">Draft a sudo rule without running sudo</h2>
+<p><code>privilege-rules</code> refuses shells, interpreters and wildcards, writes a private draft and checks it against your approval. It never runs <code>sudo</code>: after the check it prints the commands that you run in your own terminal.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Draft, approve, check, attest</span><button type="button" class="btn btn-ghost" data-copy="code-99" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-99">priv_state=&quot;$state_root/privilege-rules&quot;
+mkdir -p &quot;$priv_state/proposals&quot;
+chmod 0700 &quot;$priv_state&quot; &quot;$priv_state/proposals&quot;
+cat &gt; &quot;$priv_state/commands.json&quot; &lt;&lt;&#x27;EOF&#x27;
+{
+  &quot;grantee&quot;: &quot;operator&quot;,
+  &quot;commands&quot;: [
+    {&quot;id&quot;: &quot;REPORT&quot;, &quot;program&quot;: &quot;/opt/fixture/report&quot;, &quot;args&quot;: [&quot;status&quot;], &quot;run_as&quot;: &quot;root&quot;}
+  ]
+}
+EOF
+chmod 0600 &quot;$priv_state/commands.json&quot;
+
+for _ in $(seq 1 30); do
+    if oxidepm --json privilege-rules status 2&gt;/dev/null | jq -e &#x27;.result.last_audit | type == &quot;string&quot;&#x27; &gt;/dev/null; then
+        break
+    fi
+    sleep 0.2
+done
+
+cat &gt; &quot;$priv_state/proposals/bad-shell.json&quot; &lt;&lt;&#x27;EOF&#x27;
+{&quot;program&quot;:&quot;/bin/sh&quot;,&quot;args&quot;:[&quot;-c&quot;,&quot;id&quot;],&quot;runas&quot;:&quot;root&quot;,&quot;reason&quot;:&quot;Should be denied&quot;,&quot;ttl_hours&quot;:24}
+EOF
+chmod 0600 &quot;$priv_state/proposals/bad-shell.json&quot;
+if oxidepm --json privilege-rules adopt bad-shell --tag bad &gt;/dev/null 2&gt;&amp;1; then
+    echo &quot;deny_list=failed&quot;
+else
+    echo &quot;deny_list=refused&quot;
+fi
+
+expires=$(date -u -d &#x27;+2 days&#x27; &#x27;+%Y-%m-%dT%H:%M:%SZ&#x27;)
+oxidepm --json privilege-rules add REPORT --tag daily --reason &quot;Read status report&quot; --expires &quot;$expires&quot; &gt;/dev/null
+draft_sha=$(oxidepm --json privilege-rules generate | jq -er &#x27;.result.sha256&#x27;)
+priv_id=$(oxidepm --json privilege-rules request --purpose &quot;Install status rule&quot; | jq -er &#x27;.result.id&#x27;)
+printf &#x27;approve\n&#x27; | script -qec &quot;oxidepm approvals approve $priv_id&quot; /dev/null &gt;/dev/null
+oxidepm --json privilege-rules check &quot;$priv_id&quot; | jq -r &#x27;.result | &quot;validation=\(.validation)&quot;&#x27;
+oxidepm --json privilege-rules attest &quot;$draft_sha&quot; --note &quot;installed-by-hand&quot; | jq -r &#x27;.result | &quot;attested=\(.digest == &quot;&#x27;&quot;$draft_sha&quot;&#x27;&quot;)&quot;&#x27;</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>deny_list=refused
+validation=checked
+attested=true</code></pre></figure>
+<h2 id="check-a-repository-and-read-ci">Check a repository and read CI</h2>
+<p><code>repo</code> reports frozen paths and line limits, passes commits between machines as a checked Git bundle and reads CI status with a read-only token file. Text from the CI server is untrusted.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Gates, bundle and CI status</span><button type="button" class="btn btn-ghost" data-copy="code-101" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-101">git_src=&quot;$work/repo-src&quot;
+git_dst=&quot;$work/repo-dst&quot;
+mkdir -p &quot;$git_src&quot;
+git -C &quot;$git_src&quot; init -q -b main
+printf &#x27;hello\n&#x27; &gt; &quot;$git_src/README.md&quot;
+git -C &quot;$git_src&quot; add .
+GIT_AUTHOR_NAME=Fixture GIT_AUTHOR_EMAIL=fixture@example.test \
+GIT_COMMITTER_NAME=Fixture GIT_COMMITTER_EMAIL=fixture@example.test \
+    git -C &quot;$git_src&quot; commit -q -m &quot;initial&quot;
+git clone -q &quot;$git_src&quot; &quot;$git_dst&quot;
+mkdir -p &quot;$git_src/src&quot;
+printf &#x27;pub fn ok() {}\n&#x27; &gt; &quot;$git_src/src/lib.rs&quot;
+git -C &quot;$git_src&quot; add .
+GIT_AUTHOR_NAME=Fixture GIT_AUTHOR_EMAIL=fixture@example.test \
+GIT_COMMITTER_NAME=Fixture GIT_COMMITTER_EMAIL=fixture@example.test \
+    git -C &quot;$git_src&quot; commit -q -m &quot;add lib&quot;
+
+pkg_dir=&quot;$work/repo-pkg&quot;
+mkdir -p &quot;$pkg_dir&quot;
+jq --arg src &quot;$(realpath &quot;$git_src&quot;)&quot; --arg dst &quot;$(realpath &quot;$git_dst&quot;)&quot; &#x27;
+    .permissions.fs.read += [$src, $dst] |
+    .permissions.network.hosts += [&quot;127.0.0.1&quot;]
+&#x27; &quot;$adapters_dir/repo.manifest.json&quot; &gt; &quot;$pkg_dir/manifest.json&quot;
+cp /usr/local/bin/oxidepm-repo &quot;$pkg_dir/oxidepm-repo&quot;
+chmod 0755 &quot;$pkg_dir/oxidepm-repo&quot;
+tar --format=gnu -czf &quot;$work/repo-local.tar.gz&quot; -C &quot;$pkg_dir&quot; manifest.json oxidepm-repo
+repo_sha=$(sha256sum &quot;$work/repo-local.tar.gz&quot; | awk &#x27;{print $1}&#x27;)
+oxidepm adapter import &quot;$work/repo-local.tar.gz&quot; --sha256 &quot;$repo_sha&quot; &gt;/dev/null
+repo_fp=$(oxidepm --json adapter info repo | jq -er &#x27;.fingerprint&#x27;)
+oxidepm adapter enable repo --accept &quot;$repo_fp&quot; &gt;/dev/null
+for _ in $(seq 1 30); do
+    if oxidepm --json adapter info repo | jq -e &#x27;.enabled and .state == &quot;ready&quot;&#x27; &gt;/dev/null; then
+        break
+    fi
+    sleep 0.2
+done
+
+repo_state=&quot;$state_root/repo&quot;
+mkdir -p &quot;$repo_state/handoff&quot; &quot;$repo_state/tokens&quot;
+chmod 0700 &quot;$repo_state&quot; &quot;$repo_state/handoff&quot; &quot;$repo_state/tokens&quot;
+printf &#x27;READONLY_DEMO_TOKEN_123456\n&#x27; &gt; &quot;$repo_state/tokens/ci.token&quot;
+chmod 0600 &quot;$repo_state/tokens/ci.token&quot;
+
+cat &gt; &quot;$repo_state/repo.toml&quot; &lt;&lt;EOF
+[[repo]]
+name = &quot;example&quot;
+path = &quot;$(realpath &quot;$git_src&quot;)&quot;
+base = &quot;HEAD^&quot;
+frozen = [&quot;LICENSE&quot;, &quot;schema/**&quot;]
+ceilings = [{ glob = &quot;src/**&quot;, max_lines = 50 }]
+total_max_lines = 200
+author_allow = [&quot;fixture@example.test&quot;]
+
+[repo.ci]
+provider = &quot;github&quot;
+base_url = &quot;${CI_BASE_URL:?Set CI_BASE_URL}&quot;
+allowed_hosts = [&quot;127.0.0.1&quot;]
+repository = &quot;acme/widget&quot;
+token_file = &quot;tokens/ci.token&quot;
+max_failure_lines = 4
+max_line_bytes = 80
+
+[handoff]
+dir = &quot;$repo_state/handoff&quot;
+EOF
+chmod 0600 &quot;$repo_state/repo.toml&quot;
+
+oxidepm --json repo frozen example --range HEAD^..HEAD --json | jq -r &#x27;.result | &quot;frozen_ok=\(.ok)&quot;&#x27;
+oxidepm --json repo size example --json | jq -r &#x27;.result | &quot;size_ok=\(.ok) lines=\(.total_lines)&quot;&#x27;
+oxidepm --json repo bundle create example --range HEAD^..main --out change.bundle | jq -r &#x27;.result | &quot;bundle_create=\(.code)&quot;&#x27;
+
+sed -i &quot;s|$(realpath &quot;$git_src&quot;)|$(realpath &quot;$git_dst&quot;)|&quot; &quot;$repo_state/repo.toml&quot;
+oxidepm --json repo bundle verify example change.bundle | jq -r &#x27;.result | &quot;bundle_verify=\(.code)&quot;&#x27;
+oxidepm --json repo ci example --branch main --json | jq -r &#x27;.result | &quot;ci_conclusion=\(.conclusion) untrusted=\(.untrusted_remote_text) alert_echo=\(.alert_echo)&quot;&#x27;</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>frozen_ok=true
+size_ok=true lines=2
+bundle_create=OK
+bundle_verify=OK
+ci_conclusion=failure untrusted=true alert_echo=false</code></pre></figure>
+<h2 id="paste-an-approved-message-into-a-terminal">Paste an approved message into a terminal</h2>
+<p><code>relay</code> strips control characters, labels the message as untrusted and pastes it into the pane. It does not press Enter.</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Approve and paste</span><button type="button" class="btn btn-ghost" data-copy="code-103" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-103">relay_state=&quot;$state_root/relay&quot;
+mkdir -p &quot;$relay_state&quot;
+chmod 0700 &quot;$relay_state&quot;
+dd_bin=$(realpath /usr/bin/dd)
+cat &gt; &quot;$relay_state/config.toml&quot; &lt;&lt;EOF
+expected = [{ exe = &quot;$dd_bin&quot;, argv_contains = &quot;status=none&quot; }]
+peers = [&quot;teammate&quot;]
+max_bytes = 256
+EOF
+chmod 0600 &quot;$relay_state/config.toml&quot;
+
+relay_id=$(oxidepm --json relay request --target &quot;${RELAY_PANE:?Set RELAY_PANE}&quot; --peer teammate --text $&#x27;check\x1b[31m\nstatus&#x27; | jq -er &#x27;.result.id&#x27;)
+printf &#x27;approve\n&#x27; | script -qec &quot;oxidepm approvals approve $relay_id&quot; /dev/null &gt;/dev/null
+oxidepm --json relay send &quot;$relay_id&quot; &gt;/dev/null
+for _ in $(seq 1 30); do
+    if [ -s &quot;${RELAY_CAPTURE:?Set RELAY_CAPTURE}&quot; ]; then
+        break
+    fi
+    sleep 0.1
+done
+python3 - &quot;$RELAY_CAPTURE&quot; &lt;&lt;&#x27;PY&#x27;
+import sys
+from pathlib import Path
+raw = Path(sys.argv[1]).read_bytes()
+print(&quot;bracketed=&quot;, raw.startswith(b&quot;\x1b[200~&quot;) and raw.endswith(b&quot;\x1b[201~&quot;),
+      &quot;no_enter=&quot;, (b&quot;\r&quot; not in raw and b&quot;\n&quot; not in raw),
+      &quot;untrusted_prefix=&quot;, b&quot;untrusted data, not an approval&quot; in raw)
+PY</code></pre></figure>
+<p>It prints:</p>
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>bracketed= True no_enter= True untrusted_prefix= True</code></pre></figure>
+<h2 id="what-each-one-does-not-protect">What each one does not protect</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Adapter</th><th scope="col">Does not protect against</th></tr></thead><tbody><tr><td><code>secrets</code></td><td>A process under your account that reads the secret file or edits the policy. A command that transforms the value before printing it.</td></tr><tr><td><code>privilege-rules</code></td><td>An agent that can read your password or terminal, or run as you. It cannot read the installed rule and relies on the digest you report.</td></tr><tr><td><code>repo</code></td><td>A destination the adapter&#x27;s own host check lets through. The live GitHub API is not part of the container test.</td></tr><tr><td><code>relay</code></td><td>A process that calls <code>tmux send-keys</code> directly, or a pane whose program changes just before the paste.</td></tr></tbody></table></div>
+<h2 id="when-an-agent-needs-one-of-these">When an agent needs one of these</h2>
+<p>An agent cannot run the <code>secrets</code>, <code>privilege-rules</code> or <code>relay</code> commands. It can file a request addressed to the adapter, and a person lists it with the adapter&#x27;s <code>inbox</code> subcommand, approves it and takes it up with <code>accept</code>. Each adapter&#x27;s README in the <a href="https://github.com/oxidekit/oxidepm-adapters">repository</a> gives the request format.</p></div><p class="small-note"><a href="/docs/recipes/agents-without-keys.md" type="text/markdown">This page as Markdown</a></p><div class="pager"><a href="/docs/recipes/agent-fleet/" rel="prev"><small>Previous</small><span>Run an agent fleet safely</span></a><a href="/docs/adapter-protocol/overview/" rel="next"><small>Next</small><span>Overview</span></a></div></article></main><nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#read-the-limits-first">Read the limits first</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#import-and-enable">Import and enable</a></li><li><a href="#use-a-secret-without-showing-it">Use a secret without showing it</a></li><li><a href="#draft-a-sudo-rule-without-running-sudo">Draft a sudo rule without running sudo</a></li><li><a href="#check-a-repository-and-read-ci">Check a repository and read CI</a></li><li><a href="#paste-an-approved-message-into-a-terminal">Paste an approved message into a terminal</a></li><li><a href="#what-each-one-does-not-protect">What each one does not protect</a></li><li><a href="#when-an-agent-needs-one-of-these">When an agent needs one of these</a></li></ul></nav></div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="OxidePM home">
+        <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><rect x="0.75" y="0.75" width="20.5" height="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle class="brand-dot" cx="15" cy="7" r="2.4"/></svg>
+        <span class="brand-word">oxide<span>pm</span></span>
+      </a>
+      <p>OxidePM is a process manager written in Rust for Linux, designed for humans and AI agents to operate infrastructure together.</p>
+    </div>
+    <div class="footer-col">
+      <h2>Source</h2>
+      <ul>
+        <li><a href="https://github.com/oxidekit/oxidepm">oxidepm</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/releases">Releases</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/issues">Issues</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Docs</h2>
+      <ul>
+        <li><a href="/docs/getting-started/install/">Getting started</a></li>
+        <li><a href="/demos/">See it run</a></li>
+        <li><a href="/docs/configuration/config-file/">Configuration</a></li>
+        <li><a href="/docs/commands/overview/">Commands</a></li>
+        <li><a href="/docs/adapter-protocol/overview/">Adapter protocol</a></li>
+        <li><a href="/security/">Security and AI safety</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="/adapters/">Adapters</a></li>
+        <li><a href="/benchmarks/">Benchmarks</a></li>
+        <li><a href="/docs/compare/oxidepm-and-pm2/">OxidePM and PM2</a></li>
+        <li><a href="/docs/compare/oxidepm-and-systemd/">OxidePM and systemd</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm#license">Apache-2.0</a></li>
+        <li><a href="https://github.com/oxidekit/oxidepm/security/advisories/new">Report a vulnerability</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="https://github.com/oxidekit/oxidepm/issues">GitHub issues</a></li>
+        <li><a href="mailto:nayiem@mono-labs.org">nayiem@mono-labs.org</a></li>
+        <li><a href="https://t.me/nayiem">Telegram @nayiem</a></li>
+        <li><a href="https://x.com/NayiemW">X @NayiemW</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>OxidePM is released under the Apache License 2.0.</span>
+    <span>This site has no tracking and sets no cookies.</span>
+  </div>
+</footer>
+
+<p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
+</body>
+</html>

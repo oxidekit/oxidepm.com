@@ -61,6 +61,12 @@ The adapter catalogue uses the release signing key and lists the archive hashes.
 - [Audit log](https://oxidepm.com/docs/ai-safety/audit-log.md): What the daemon records, when writes are required, and how to read the audit log.
 - [Safe use with AI agents](https://oxidepm.com/docs/ai-safety/safe-use.md): A runbook: which commands are safe to let an agent run, and the mistakes agents make.
 
+## Recipes
+
+- [Rails 8 from a Procfile](https://oxidepm.com/docs/recipes/rails-8-procfile.md): Run web, CSS and jobs of a Rails 8 app from its Procfile.dev. OxidePM 0.5.0 or later, no adapters.
+- [Run an agent fleet safely](https://oxidepm.com/docs/recipes/agent-fleet.md): Alerts, a hold on login loops, a roadmap with evidence and reversible clean-up. Needs 0.6.0-rc.1 and five adapters built from source.
+- [Agents without your keys](https://oxidepm.com/docs/recipes/agents-without-keys.md): Run agents without giving them your keys or your sudo password. Needs 0.6.0-rc.1 and four preview adapters built from source.
+
 ## Adapter protocol
 
 - [Overview](https://oxidepm.com/docs/adapter-protocol/overview.md): Protocol version 1: transport, framing and the rules every message follows.

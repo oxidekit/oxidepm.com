@@ -49,6 +49,9 @@
   <url><loc>https://oxidepm.com/docs/getting-started/install/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://oxidepm.com/docs/getting-started/reboot/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://oxidepm.com/docs/getting-started/upgrade/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://oxidepm.com/docs/recipes/agent-fleet/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://oxidepm.com/docs/recipes/agents-without-keys/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://oxidepm.com/docs/recipes/rails-8-procfile/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://oxidepm.com/security/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://oxidepm.com/ui/</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
