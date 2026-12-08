@@ -113,6 +113,8 @@ class SiteCopy(unittest.TestCase):
             with self.subTest(route=route):
                 text = (self.out / route).read_text()
                 self.assertIn("**New in 0.6.0-rc.1.**", text)
+                html = (self.out / route.replace(".md", "/index.html")).read_text()
+                self.assertNotRegex(html, r"\]\((/|#|https:)")
                 for detail in details:
                     self.assertIn(detail, text)
         self.assertIn("New in 0.6.0-rc.1", (self.out / "docs/index.html").read_text())

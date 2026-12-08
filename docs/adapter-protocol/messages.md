@@ -60,7 +60,7 @@ The `provider.*` and `gate.*` method names are reserved. 0.6.0-rc.1 puts one of 
 
 > **New in 0.6.0-rc.1.** 0.5.0 does not send this request.
 
-An adapter that lists `provider.secret` in `provides.serves` of its manifest supplies the values of [`secret_env`](https://oxidepm.com/docs/configuration/environment-and-hooks/#secret-references). Only one enabled adapter may serve it; enabling a second one is refused with `E_ADAPTER_INVALID`.
+An adapter that lists `provider.secret` in `provides.serves` of its manifest supplies the values of an app's [secret references](https://oxidepm.com/docs/configuration/environment-and-hooks/#secret-references) (`secret_env`). Only one enabled adapter may serve it; enabling a second one is refused with `E_ADAPTER_INVALID`.
 
 The request goes from the daemon to the adapter only. Nothing can route to it: a `provider.secret` frame sent by an adapter is answered with `-32601`. When a person launches an app, the daemon sends one request for each variable, in the order of the variable names:
 
