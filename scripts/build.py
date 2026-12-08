@@ -101,10 +101,19 @@ def split_front(text):
 
 # ---------------------------------------------------------------- inline and block markup
 
+CODE_SPAN = r"`[^`]+`"
+# A link whose text holds code. It is read before the code, which may itself contain "]".
+CODE_LINK = r"\[(?:[^\]`]*%s)+[^\]`]*\]\([^)\s]+\)" % CODE_SPAN
+
+
 def inline(text):
-    parts = re.split(r"(`[^`]+`)", text)
+    parts = re.split("(%s|%s)" % (CODE_LINK, CODE_SPAN), text)
     out = []
     for part in parts:
+        if re.fullmatch(CODE_LINK, part):
+            label, _, url = part[1:-1].rpartition("](")
+            out.append('<a href="%s">%s</a>' % (esc(url), inline(label)))
+            continue
         if len(part) > 1 and part.startswith("`") and part.endswith("`"):
             out.append("<code>%s</code>" % esc(part[1:-1]))
             continue
