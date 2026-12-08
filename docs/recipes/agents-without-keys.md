@@ -45,7 +45,7 @@ An adapter you import is disabled until you accept its grant. `secrets`, `repo` 
 |---|---|
 | `secrets` | Reads and writes its state directory. No network. May start any program in the system directories that your private policy names, confined to that program, the system libraries and a temporary directory. |
 | `privilege-rules` | Reads and writes its state directory only. No network and starts no programs. |
-| `repo` | Reads its state directory and the repositories you add to its manifest. Starts only `git`. Outbound network for CI status (`api.github.com` as shipped). |
+| `repo` | Reads its state directory, the system resolver files and the repositories you add to its manifest. Writes its state directory. Starts only `git`. Outbound network for CI status (`api.github.com` as shipped). |
 | `relay` | Reads and writes its state directory only. No IP network. Starts only `tmux` and connects only to the socket you named. |
 
 All four also have read-only access to the daemon for opted-in apps.
@@ -355,7 +355,7 @@ bracketed= True no_enter= True untrusted_prefix= True
 |---|---|
 | `secrets` | A process under your account that reads the secret file or edits the policy. A command that transforms the value before printing it. |
 | `privilege-rules` | An agent that can read your password or terminal, or run as you. It cannot read the installed rule and relies on the digest you report. |
-| `repo` | A destination the adapter's own host check lets through. The live GitHub API is not part of the container test. |
+| `repo` | A fault in its own host check: the kernel allows it outbound network and does not look at the host. The live GitHub API is not part of the container test. |
 | `relay` | A process that calls `tmux send-keys` directly, or a pane whose program changes just before the paste. |
 
 ## When an agent needs one of these

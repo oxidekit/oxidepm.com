@@ -2740,11 +2740,11 @@ Each adapter has its own sandbox profile and grant. Review a grant with `oxidepm
 
 | Adapter | What its grant allows |
 |---|---|
-| `sentinel` | Lifecycle, live log, approval and admission access for opted-in apps (explicit consent). Reads its state directory, `/proc/loadavg` and `/proc/meminfo`, writes its state directory. No network, starts no programs. |
-| `explainer` | Read access to the daemon. Reads and writes its state directory. Outbound network, so that it can reach a model on loopback if you turn one on. Starts no programs. |
-| `ledger` | Read access to the daemon. Reads and writes its state directory only. No network, starts no programs. |
-| `artifacts` | Read access to the daemon. Reads and writes its state directory and the directory you run it from. No network, starts no programs. |
-| `ui-web` | Lifecycle access for opted-in apps. Listens on `127.0.0.1:9615` behind an API key and a host check. Dashboard controls start disabled. |
+| `sentinel` | Lifecycle, live log, approval and admission access for opted-in apps (explicit consent). Reads its state directory, `/proc/loadavg` and `/proc/meminfo`, writes its state directory. May connect to the session bus socket named in `OXIDEPM_SESSION_BUS`, if you set it. No network, starts no programs. |
+| `explainer` | Read access to the daemon for opted-in apps. Reads and writes its state directory. Outbound network, so that it can reach a model on loopback if you turn one on. Starts no programs. |
+| `ledger` | Read access to the daemon for opted-in apps. Reads and writes its state directory only. No network, starts no programs. |
+| `artifacts` | Read access to the daemon for opted-in apps. Reads and writes its state directory and the directory you run it from. No network, starts no programs. |
+| `ui-web` | Lifecycle access for opted-in apps. Reads and writes its state directory. Listens on `127.0.0.1:9615` behind an API key and a host check, and may make outbound connections (no hosts named). Dashboard controls start disabled. |
 
 *Import, configure and enable*
 
@@ -3153,7 +3153,7 @@ old log bytes
 
 ## Limits to keep in mind
 
-- **Policy, not a wall, for the same Linux user.** The daemon's actor policy keeps callers on the agent socket away from approvals, protected apps and locked rows. Any process that runs as the same user as `oxidepmd` can still reach the files and the main socket. Run untrusted agents as another user or in a container.
+- **Policy, not a wall, for the same Linux user.** The daemon's actor policy keeps AI callers on the agent socket away from operator commands, approval decisions, locked ledger rows and changes to protected apps. Any process that runs as the same user as `oxidepmd` can still reach the files and the main socket. Run untrusted agents as another user or in a container.
 - **Model suggestions are not proof.** If you turn a model on, every answer is labelled `Model suggestion, unverified.` and Explainer has no grant to act on apps. Its client accepts only a loopback address; the kernel does not enforce that host list.
 - **Passwords are never read.** Sentinel checks only whether the keyring is locked.
 - **Quarantine does not free disk space.** Pruned files stay in `.oxidepm-quarantine` on the same file system until you remove them yourself.
@@ -3210,7 +3210,7 @@ An adapter you import is disabled until you accept its grant. `secrets`, `repo` 
 |---|---|
 | `secrets` | Reads and writes its state directory. No network. May start any program in the system directories that your private policy names, confined to that program, the system libraries and a temporary directory. |
 | `privilege-rules` | Reads and writes its state directory only. No network and starts no programs. |
-| `repo` | Reads its state directory and the repositories you add to its manifest. Starts only `git`. Outbound network for CI status (`api.github.com` as shipped). |
+| `repo` | Reads its state directory, the system resolver files and the repositories you add to its manifest. Writes its state directory. Starts only `git`. Outbound network for CI status (`api.github.com` as shipped). |
 | `relay` | Reads and writes its state directory only. No IP network. Starts only `tmux` and connects only to the socket you named. |
 
 All four also have read-only access to the daemon for opted-in apps.
@@ -3520,7 +3520,7 @@ bracketed= True no_enter= True untrusted_prefix= True
 |---|---|
 | `secrets` | A process under your account that reads the secret file or edits the policy. A command that transforms the value before printing it. |
 | `privilege-rules` | An agent that can read your password or terminal, or run as you. It cannot read the installed rule and relies on the digest you report. |
-| `repo` | A destination the adapter's own host check lets through. The live GitHub API is not part of the container test. |
+| `repo` | A fault in its own host check: the kernel allows it outbound network and does not look at the host. The live GitHub API is not part of the container test. |
 | `relay` | A process that calls `tmux send-keys` directly, or a pane whose program changes just before the paste. |
 
 ## When an agent needs one of these

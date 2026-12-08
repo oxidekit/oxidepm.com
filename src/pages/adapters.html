@@ -46,7 +46,7 @@ nav: adapters
     <div class="rule rule-gap"></div>
     <h2 id="preview-title" class="h-section" style="margin-bottom:16px">Preview adapters (build from source)</h2>
     <p style="max-width:70ch">These are in the <a href="https://github.com/oxidekit/oxidepm-adapters#preview-adapters">adapters repository</a>. They are not in the release bundle or the signed catalogue, so <code>oxidepm adapter import --bundled</code> does not find them, and their behaviour and options can change. Their current source goes with the 0.6.0-rc.1 release candidate.</p>
-    <p class="muted" style="max-width:70ch">Build and package one, <a href="/docs/adapters/import-and-enable/#import-a-self-built-adapter">import the archive by SHA-256</a> and read its grant before you enable it. A self-built adapter that requires network enforcement needs Landlock ABI 9 or later. Walkthroughs: <a href="/docs/recipes/agent-fleet/">run an agent fleet safely</a> and <a href="/docs/recipes/agents-without-keys/">agents without your keys</a>.</p>
+    <p class="muted" style="max-width:70ch">Build and package one, <a href="/docs/adapters/import-and-enable/#import-a-self-built-adapter">import the archive by SHA-256</a> and read its grant before you enable it. On a kernel older than Landlock ABI 9, enabling a self-built adapter that requires network enforcement is refused unless you accept the missing enforcement. Walkthroughs: <a href="/docs/recipes/agent-fleet/">run an agent fleet safely</a> and <a href="/docs/recipes/agents-without-keys/">agents without your keys</a>.</p>
     <ul class="grid">
 {{preview_cards}}
     </ul>
