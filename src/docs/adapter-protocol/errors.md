@@ -19,6 +19,8 @@ The numeric codes are the JSON-RPC ones, and those of OxidePM's own range.
 | `-32027` | Dry run unsupported | `E_DRY_RUN_UNSUPPORTED` |
 | `-32028` | Rate limited | `E_RATE_LIMITED` |
 | `-32029` | Busy | `E_ADAPTER_BUSY` |
+| `-32030` | Secret denied (new in 0.6.0-rc.1) | `E_SECRET_DENIED` |
+| `-32031` | Secret unknown (new in 0.6.0-rc.1) | `E_SECRET_UNKNOWN` |
 
 ```term wrap="yes" label="A permission error"
 {hi:daemon:} {"jsonrpc":"2.0","id":7,"error":{"code":-32023,"message":"outside the grant","data":{"code":"E_POLICY_DENIED"}}}

@@ -740,6 +740,9 @@ def llms_files(nav, flat, adapters):
         "The adapter catalogue uses the release signing key and lists the archive hashes. "
         "[Catalogue verification](%s/security/#adapter-catalogue)" % SITE, "",
     ]
+    if PRERELEASE_VERSION:
+        head += ["Documentation marked New in %s needs that release candidate. `oxidepm update` and the install "
+                 "script still install %s." % (PRERELEASE_VERSION, RELEASE_VERSION), ""]
     short = ["# OxidePM"] + head[1:]
     lines = list(head)
     for g in nav:
@@ -896,6 +899,7 @@ def build_docs(site):
         )
 
     # the docs landing page
+    newer = " Parts marked New in %s need that release candidate." % PRERELEASE_VERSION if PRERELEASE_VERSION else ""
     cards = []
     for g in nav:
         lis = "".join('<li><a href="%s">%s</a></li>' % (p["path"], esc(p["title"])) for p in g["pages"])
@@ -903,8 +907,8 @@ def build_docs(site):
     inner = (
         '<article class="docs-article wide"><h1>Documentation</h1>'
         '<p class="docs-lede">How to install OxidePM, configure apps, use the commands, add adapters and keep AI agents inside limits. '
-        'These pages cover OxidePM %s.</p>'
-        '<div class="docs-index">%s</div></article>' % (RELEASE_VERSION, "".join(cards))
+        'These pages cover OxidePM %s.%s</p>'
+        '<div class="docs-index">%s</div></article>' % (RELEASE_VERSION, newer, "".join(cards))
     )
     body = docs_shell(nav, "", "Documentation", inner, "")
     site.page("/docs/", "OxidePM documentation: install, config, commands, adapters",

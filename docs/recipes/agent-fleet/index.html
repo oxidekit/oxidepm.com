@@ -78,7 +78,7 @@
 <h2 id="import-and-enable-the-adapters">Import and enable the adapters</h2>
 <p>Each adapter has its own sandbox profile and grant. Review a grant with <code>oxidepm adapter info &lt;name&gt;</code> before you accept its fingerprint.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Adapter</th><th scope="col">What its grant allows</th></tr></thead><tbody><tr><td><code>sentinel</code></td><td>Lifecycle, live log, approval and admission access for opted-in apps (explicit consent). Reads its state directory, <code>/proc/loadavg</code> and <code>/proc/meminfo</code>, writes its state directory. No network, starts no programs.</td></tr><tr><td><code>explainer</code></td><td>Read access to the daemon. Reads and writes its state directory. Outbound network, so that it can reach a model on loopback if you turn one on. Starts no programs.</td></tr><tr><td><code>ledger</code></td><td>Read access to the daemon. Reads and writes its state directory only. No network, starts no programs.</td></tr><tr><td><code>artifacts</code></td><td>Read access to the daemon. Reads and writes its state directory and the directory you run it from. No network, starts no programs.</td></tr><tr><td><code>ui-web</code></td><td>Lifecycle access for opted-in apps. Listens on <code>127.0.0.1:9615</code> behind an API key and a host check. Dashboard controls start disabled.</td></tr></tbody></table></div>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Import, configure and enable</span><button type="button" class="btn btn-ghost" data-copy="code-75" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-75">state_root=&quot;${OXIDEPM_HOME:?Set OXIDEPM_HOME}/adapters/state&quot;
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Import, configure and enable</span><button type="button" class="btn btn-ghost" data-copy="code-77" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-77">state_root=&quot;${OXIDEPM_HOME:?Set OXIDEPM_HOME}/adapters/state&quot;
 adapters_dir=&quot;${ADAPTERS_DIR:?Set ADAPTERS_DIR}&quot;
 work=&quot;$(pwd -P)/fleet-demo&quot;
 mkdir -p &quot;$work&quot;
@@ -135,7 +135,7 @@ echo &quot;adapters ready&quot;</code></pre></figure>
 <figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>adapters ready</code></pre></figure>
 <h2 id="start-three-lanes">Start three lanes</h2>
 <p>Each lane opts into Sentinel&#x27;s live logs and the dashboard. <code>alpha</code> waits for a trigger file before it prints login prompts.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Three lanes</span><button type="button" class="btn btn-ghost" data-copy="code-77" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-77">cat &gt; &quot;$work/alpha.sh&quot; &lt;&lt;&#x27;EOF&#x27;
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Three lanes</span><button type="button" class="btn btn-ghost" data-copy="code-79" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-79">cat &gt; &quot;$work/alpha.sh&quot; &lt;&lt;&#x27;EOF&#x27;
 #!/bin/sh
 printf &#x27;%s\n&#x27; &#x27;alpha started&#x27;
 while [ ! -f trigger-login ]; do sleep 0.1; done
@@ -203,7 +203,7 @@ beta: running
 gamma: running</code></pre></figure>
 <h2 id="trip-the-login-loop-breaker">Trip the login-loop breaker</h2>
 <p>Three login prompts within one minute make Sentinel place a timed hold on <code>alpha</code> and stop only that app&#x27;s process group.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Trigger the breaker</span><button type="button" class="btn btn-ghost" data-copy="code-79" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-79">for _ in $(seq 1 30); do
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Trigger the breaker</span><button type="button" class="btn btn-ghost" data-copy="code-81" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-81">for _ in $(seq 1 30); do
     if oxidepm --json sentinel status | jq -e &#x27;.result.source == &quot;ready&quot;&#x27; &gt;/dev/null; then
         break
     fi
@@ -225,7 +225,7 @@ beta: running hold=none
 gamma: running hold=none</code></pre></figure>
 <h2 id="see-the-disk-alert">See the disk alert</h2>
 <p>The demo sets the disk threshold absurdly high so that the alert fires at once. <code>...</code> in the expected output stands for text that varies.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Disk alert</span><button type="button" class="btn btn-ghost" data-copy="code-81" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-81">for _ in $(seq 1 30); do
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Disk alert</span><button type="button" class="btn btn-ghost" data-copy="code-83" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-83">for _ in $(seq 1 30); do
     if oxidepm --json sentinel items | jq -e &#x27;.result | any(.kind == &quot;disk&quot;)&#x27; &gt;/dev/null; then
         break
     fi
@@ -236,7 +236,7 @@ oxidepm --json sentinel items | jq -r &#x27;.result[] | select(.kind == &quot;di
 <figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>disk: ...</code></pre></figure>
 <h2 id="answer-a-question-in-the-dashboard">Answer a question in the dashboard</h2>
 <p>A question written to the dashboard&#x27;s sources is answered over its API. An answer needs the API key and a single-use confirmation token.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Ask and answer</span><button type="button" class="btn btn-ghost" data-copy="code-83" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-83">sources=&quot;$state_root/ui-web/sources&quot;
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Ask and answer</span><button type="button" class="btn btn-ghost" data-copy="code-85" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-85">sources=&quot;$state_root/ui-web/sources&quot;
 mkdir -p &quot;$sources&quot;
 chmod 0700 &quot;$sources&quot;
 now_iso=$(date -u +%Y-%m-%dT%H:%M:%SZ)
@@ -273,7 +273,7 @@ PY</code></pre></figure>
 <figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>unconfirmed=403 confirmed=200 actor=human:web</code></pre></figure>
 <h2 id="move-a-roadmap-row-with-evidence">Move a roadmap row with evidence</h2>
 <p>Ledger refuses a step change that has no new evidence link.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Evidence-backed progress</span><button type="button" class="btn btn-ghost" data-copy="code-85" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-85">now_ms=$(( $(date +%s) * 1000 ))
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Evidence-backed progress</span><button type="button" class="btn btn-ghost" data-copy="code-87" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-87">now_ms=$(( $(date +%s) * 1000 ))
 sha_init=$(printf &#x27;init-check&#x27; | sha256sum | awk &#x27;{print $1}&#x27;)
 sha_pass=$(printf &#x27;gate-pass&#x27; | sha256sum | awk &#x27;{print $1}&#x27;)
 
@@ -314,7 +314,7 @@ percent=80 steps=8
 verified=true records=2</code></pre></figure>
 <h2 id="feed-a-status-bar">Feed a status bar</h2>
 <p>Ledger and Sentinel can each print one line of JSON for a bar widget. The public Ledger export leaves out private details.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Bar feeds</span><button type="button" class="btn btn-ghost" data-copy="code-87" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-87">bar=$(oxidepm ledger export release --format bar)
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Bar feeds</span><button type="button" class="btn btn-ghost" data-copy="code-89" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-89">bar=$(oxidepm ledger export release --format bar)
 printf &#x27;%s\n&#x27; &quot;$bar&quot; | jq -r &#x27;&quot;ledger_bar=\(.text) class=\(.class) pct=\(.percentage)&quot;&#x27;
 if printf &#x27;%s\n&#x27; &quot;$bar&quot; | grep -q &#x27;internal-note-do-not-export&#x27;; then
     echo &quot;private-leaked&quot;
@@ -328,7 +328,7 @@ private-omitted
 sentinel_bar_class=...</code></pre></figure>
 <h2 id="write-a-morning-report">Write a morning report</h2>
 <p>The report lists progress, moves and stale rows over a time window. No model is involved.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Report</span><button type="button" class="btn btn-ghost" data-copy="code-89" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-89">oxidepm ledger report release --since 24h | head -n 1
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Report</span><button type="button" class="btn btn-ghost" data-copy="code-91" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-91">oxidepm ledger report release --since 24h | head -n 1
 oxidepm --json ledger report release --since 24h --format json | jq -r &#x27;.result | &quot;moved=\(.moved_rows.items | length) now=\(.road.percent_now)&quot;&#x27;</code></pre></figure>
 <p>It prints:</p>
 <figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code># Ledger report
@@ -336,7 +336,7 @@ moved=2 now=80</code></pre></figure>
 <h2 id="clean-up-files-you-can-restore">Clean up files you can restore</h2>
 <p>Artifacts hashes the files, keeps the protected path out of the plan and waits for an approval before it moves anything.</p>
 <div class="blueprint note"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="lbl">Demo shortcuts</span><p>The block ages the demo manifest so that a one-day rule applies at once, and it types <code>approve</code> for you through <code>script</code> so that it can run unattended. Do neither with real files: run <code>oxidepm approvals approve ID</code> yourself and read what you approve.</p></div>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Plan, approve, apply, restore</span><button type="button" class="btn btn-ghost" data-copy="code-91" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-91">art_root=&quot;$work/artifacts-root&quot;
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Plan, approve, apply, restore</span><button type="button" class="btn btn-ghost" data-copy="code-93" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-93">art_root=&quot;$work/artifacts-root&quot;
 mkdir -p &quot;$art_root/keep&quot; &quot;$art_root/scratch&quot;
 printf &#x27;evidence bytes\n&#x27; &gt; &quot;$art_root/keep/report.txt&quot;
 printf &#x27;old log bytes\n&#x27; &gt; &quot;$art_root/scratch/old.log&quot;

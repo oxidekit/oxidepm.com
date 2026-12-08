@@ -74,7 +74,7 @@
 <p>For a real boundary, run the agent as another Linux user or in a container.</p>
 <h2 id="what-you-need">What you need</h2>
 <ul><li><strong>OxidePM 0.6.0-rc.1</strong> on Linux (x86_64 or aarch64, glibc).</li><li><strong>Four preview adapters built from source:</strong> <code>secrets</code>, <code>privilege-rules</code>, <code>repo</code> and <code>relay</code>, from the <a href="https://github.com/oxidekit/oxidepm-adapters#preview-adapters">adapters repository</a>. None of them is in the release bundle.</li><li><strong>A kernel with Landlock ABI 9 or later.</strong> These self-built adapters do not get the enforcement they require on an older kernel. <code>oxidepm status --daemon</code> shows the ABI; see <a href="/docs/adapters/sandbox/">The sandbox</a>.</li><li><strong>Tools:</strong> Bash, <code>jq</code>, Python 3, <code>script</code>, Git and a <code>tmux</code> with <code>paste-buffer -S</code> (the container test uses 3.8).</li></ul>
-<p>This walkthrough does not use <code>secret_env</code>, the way to hand a secret to an app when it starts. That is described in <a href="/docs/configuration/environment-and-hooks/">Environment and hooks</a>.</p>
+<p>This walkthrough does not use <code>secret_env</code>, the way to hand a secret to an app when it starts. That is described in <a href="/docs/configuration/environment-and-hooks/#secret-references">Environment and hooks</a>.</p>
 <p>The commands are the ones in the <a href="https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agents-without-keys.md">recipe in the adapters repository</a>, where a container test runs them with stand-ins. To run them yourself, provide the same things:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Setting</th><th scope="col">What the blocks expect</th></tr></thead><tbody><tr><td><code>OXIDEPM_HOME</code></td><td>A fresh directory. Run the blocks outside it.</td></tr><tr><td><code>OXIDEPM_RELAY_TMUX_SOCKET</code></td><td>The socket of a throwaway <code>tmux</code> server, exported before <code>oxidepmd</code> starts.</td></tr><tr><td><code>ADAPTERS_DIR</code></td><td><code>&lt;name&gt;.tar.gz</code> and <code>&lt;name&gt;.sha256</code> (the digest alone) for <code>secrets</code>, <code>privilege-rules</code> and <code>relay</code>, and <code>repo.manifest.json</code>, a copy of <code>repo/manifest.json</code>.</td></tr><tr><td><code>/usr/local/bin/oxidepm-repo</code></td><td>The <code>repo</code> program you built.</td></tr><tr><td><code>CI_BASE_URL</code></td><td>A stand-in CI server on <code>127.0.0.1</code> that reports a failed run. The test brings its own.</td></tr><tr><td><code>RELAY_PANE</code>, <code>RELAY_CAPTURE</code></td><td>A pane that runs <code>dd</code> in raw mode and writes what it receives to the capture file.</td></tr></tbody></table></div>
 <div class="blueprint note"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="lbl">Approvals in these blocks</span><p>The blocks type <code>approve</code> for you through <code>script</code> so that they can run unattended. In real use you run <code>oxidepm approvals approve ID</code> yourself and read what you approve.</p></div>
@@ -82,7 +82,7 @@
 <p>An adapter you import is disabled until you accept its grant. <code>secrets</code>, <code>repo</code> and <code>relay</code> have broad permissions and refuse <code>--yes</code>.</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">Adapter</th><th scope="col">What its grant allows</th></tr></thead><tbody><tr><td><code>secrets</code></td><td>Reads and writes its state directory. No network. May start any program in the system directories that your private policy names, confined to that program, the system libraries and a temporary directory.</td></tr><tr><td><code>privilege-rules</code></td><td>Reads and writes its state directory only. No network and starts no programs.</td></tr><tr><td><code>repo</code></td><td>Reads its state directory and the repositories you add to its manifest. Starts only <code>git</code>. Outbound network for CI status (<code>api.github.com</code> as shipped).</td></tr><tr><td><code>relay</code></td><td>Reads and writes its state directory only. No IP network. Starts only <code>tmux</code> and connects only to the socket you named.</td></tr></tbody></table></div>
 <p>All four also have read-only access to the daemon for opted-in apps.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Import and enable</span><button type="button" class="btn btn-ghost" data-copy="code-93" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-93">state_root=&quot;${OXIDEPM_HOME:?Set OXIDEPM_HOME}/adapters/state&quot;
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Import and enable</span><button type="button" class="btn btn-ghost" data-copy="code-95" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-95">state_root=&quot;${OXIDEPM_HOME:?Set OXIDEPM_HOME}/adapters/state&quot;
 adapters_dir=&quot;${ADAPTERS_DIR:?Set ADAPTERS_DIR}&quot;
 work=&quot;$(pwd -P)/wp5-demo&quot;
 mkdir -p &quot;$work&quot;
@@ -112,7 +112,7 @@ relay imported enabled=false
 core optional adapters ready</code></pre></figure>
 <h2 id="use-a-secret-without-showing-it">Use a secret without showing it</h2>
 <p><code>secrets</code> reads the value from a private file and writes it to the standard input of the one command your policy names, after an approval that works once. Literal copies in the output are replaced with <code>&lt;redacted&gt;</code>.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Approved command and rotation</span><button type="button" class="btn btn-ghost" data-copy="code-95" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-95">sec_state=&quot;$state_root/secrets&quot;
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Approved command and rotation</span><button type="button" class="btn btn-ghost" data-copy="code-97" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-97">sec_state=&quot;$state_root/secrets&quot;
 mkdir -p &quot;$sec_state&quot;
 chmod 0700 &quot;$sec_state&quot;
 cat &gt; &quot;$sec_state/values.env&quot; &lt;&lt;&#x27;EOF&#x27;
@@ -151,7 +151,7 @@ oxidepm --json secrets rotate-apply &quot;$rot_id&quot; | jq -r &#x27;.result | 
 len=24 seen=&lt;redacted&gt;
 rotated generation=1</code></pre></figure>
 <p>The same-user limit, shown rather than claimed: your account can read the file directly, while a caller that declares itself an AI is refused.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>The same-user limit</span><button type="button" class="btn btn-ghost" data-copy="code-97" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-97">direct=$(cat &quot;$sec_state/values.env&quot; | grep &#x27;^TOKEN=&#x27; | wc -c | tr -d &#x27; &#x27;)
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>The same-user limit</span><button type="button" class="btn btn-ghost" data-copy="code-99" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-99">direct=$(cat &quot;$sec_state/values.env&quot; | grep &#x27;^TOKEN=&#x27; | wc -c | tr -d &#x27; &#x27;)
 echo &quot;same_user_read_bytes=$direct&quot;
 if OXIDEPM_ACTOR=ai:demo oxidepm --json secrets status &gt;/dev/null 2&gt;&amp;1; then
     echo &quot;ai_allowed=yes&quot;
@@ -163,7 +163,7 @@ fi</code></pre></figure>
 ai_refused=yes</code></pre></figure>
 <h2 id="draft-a-sudo-rule-without-running-sudo">Draft a sudo rule without running sudo</h2>
 <p><code>privilege-rules</code> refuses shells, interpreters and wildcards, writes a private draft and checks it against your approval. It never runs <code>sudo</code>: after the check it prints the commands that you run in your own terminal.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Draft, approve, check, attest</span><button type="button" class="btn btn-ghost" data-copy="code-99" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-99">priv_state=&quot;$state_root/privilege-rules&quot;
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Draft, approve, check, attest</span><button type="button" class="btn btn-ghost" data-copy="code-101" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-101">priv_state=&quot;$state_root/privilege-rules&quot;
 mkdir -p &quot;$priv_state/proposals&quot;
 chmod 0700 &quot;$priv_state&quot; &quot;$priv_state/proposals&quot;
 cat &gt; &quot;$priv_state/commands.json&quot; &lt;&lt;&#x27;EOF&#x27;
@@ -206,7 +206,7 @@ validation=checked
 attested=true</code></pre></figure>
 <h2 id="check-a-repository-and-read-ci">Check a repository and read CI</h2>
 <p><code>repo</code> reports frozen paths and line limits, passes commits between machines as a checked Git bundle and reads CI status with a read-only token file. Text from the CI server is untrusted.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Gates, bundle and CI status</span><button type="button" class="btn btn-ghost" data-copy="code-101" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-101">git_src=&quot;$work/repo-src&quot;
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Gates, bundle and CI status</span><button type="button" class="btn btn-ghost" data-copy="code-103" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-103">git_src=&quot;$work/repo-src&quot;
 git_dst=&quot;$work/repo-dst&quot;
 mkdir -p &quot;$git_src&quot;
 git -C &quot;$git_src&quot; init -q -b main
@@ -288,7 +288,7 @@ bundle_verify=OK
 ci_conclusion=failure untrusted=true alert_echo=false</code></pre></figure>
 <h2 id="paste-an-approved-message-into-a-terminal">Paste an approved message into a terminal</h2>
 <p><code>relay</code> strips control characters, labels the message as untrusted and pastes it into the pane. It does not press Enter.</p>
-<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Approve and paste</span><button type="button" class="btn btn-ghost" data-copy="code-103" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-103">relay_state=&quot;$state_root/relay&quot;
+<figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>Approve and paste</span><button type="button" class="btn btn-ghost" data-copy="code-105" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-105">relay_state=&quot;$state_root/relay&quot;
 mkdir -p &quot;$relay_state&quot;
 chmod 0700 &quot;$relay_state&quot;
 dd_bin=$(realpath /usr/bin/dd)

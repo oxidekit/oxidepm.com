@@ -5,12 +5,12 @@
   <url><loc>https://oxidepm.com/benchmarks/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://oxidepm.com/demos/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://oxidepm.com/docs/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://oxidepm.com/docs/adapter-protocol/errors/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://oxidepm.com/docs/adapter-protocol/errors/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://oxidepm.com/docs/adapter-protocol/events/</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://oxidepm.com/docs/adapter-protocol/host-api/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://oxidepm.com/docs/adapter-protocol/host-api/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://oxidepm.com/docs/adapter-protocol/lifecycle/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://oxidepm.com/docs/adapter-protocol/limits/</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://oxidepm.com/docs/adapter-protocol/messages/</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://oxidepm.com/docs/adapter-protocol/messages/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://oxidepm.com/docs/adapter-protocol/overview/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://oxidepm.com/docs/adapter-protocol/write-an-adapter/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://oxidepm.com/docs/adapters/exporter-prometheus/</loc><lastmod>2026-12-06</lastmod></url>
@@ -26,7 +26,7 @@
   <url><loc>https://oxidepm.com/docs/ai-safety/safe-use/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://oxidepm.com/docs/commands/dry-run/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://oxidepm.com/docs/commands/error-codes/</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://oxidepm.com/docs/commands/json-output/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://oxidepm.com/docs/commands/json-output/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://oxidepm.com/docs/commands/logs/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://oxidepm.com/docs/commands/other-commands/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://oxidepm.com/docs/commands/overview/</loc><lastmod>2026-12-06</lastmod></url>
@@ -36,11 +36,11 @@
   <url><loc>https://oxidepm.com/docs/compare/oxidepm-and-pm2/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://oxidepm.com/docs/compare/oxidepm-and-systemd/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://oxidepm.com/docs/configuration/apps/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://oxidepm.com/docs/configuration/clusters/</loc><lastmod>2026-10-30</lastmod></url>
+  <url><loc>https://oxidepm.com/docs/configuration/clusters/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://oxidepm.com/docs/configuration/config-file/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://oxidepm.com/docs/configuration/daemon-settings/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://oxidepm.com/docs/configuration/dependencies/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://oxidepm.com/docs/configuration/environment-and-hooks/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://oxidepm.com/docs/configuration/environment-and-hooks/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://oxidepm.com/docs/configuration/health-checks/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://oxidepm.com/docs/configuration/limits-and-cron/</loc><lastmod>2026-10-30</lastmod></url>
   <url><loc>https://oxidepm.com/docs/configuration/log-files/</loc><lastmod>2026-10-30</lastmod></url>

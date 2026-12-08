@@ -12,6 +12,8 @@ The agent socket applies daemon policy to agent requests. Code under the daemon'
 
 The adapter catalogue uses the release signing key and lists the archive hashes. [Catalogue verification](https://oxidepm.com/security/#adapter-catalogue)
 
+Documentation marked New in 0.6.0-rc.1 needs that release candidate. `oxidepm update` and the install script still install 0.5.0.
+
 ## Getting started
 
 - [Install](https://oxidepm.com/docs/getting-started/install.md): Install OxidePM with the install script, a package, a prebuilt archive or from source.

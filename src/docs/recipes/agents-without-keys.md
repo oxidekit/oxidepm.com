@@ -18,7 +18,7 @@ For a real boundary, run the agent as another Linux user or in a container.
 - **A kernel with Landlock ABI 9 or later.** These self-built adapters do not get the enforcement they require on an older kernel. `oxidepm status --daemon` shows the ABI; see [The sandbox](/docs/adapters/sandbox/).
 - **Tools:** Bash, `jq`, Python 3, `script`, Git and a `tmux` with `paste-buffer -S` (the container test uses 3.8).
 
-This walkthrough does not use `secret_env`, the way to hand a secret to an app when it starts. That is described in [Environment and hooks](/docs/configuration/environment-and-hooks/).
+This walkthrough does not use `secret_env`, the way to hand a secret to an app when it starts. That is described in [Environment and hooks](/docs/configuration/environment-and-hooks/#secret-references).
 
 The commands are the ones in the [recipe in the adapters repository](https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agents-without-keys.md), where a container test runs them with stand-ins. To run them yourself, provide the same things:
 

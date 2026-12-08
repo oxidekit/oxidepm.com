@@ -44,4 +44,30 @@ No answer.
 | `invoke.output` | notification | Streams output of a `command.invoke`: `{id, stream, text}`, with `stream` one of `stdout`, `stderr` or `status`. |
 | `cancel` | notification | `{id}`. Accepted and ignored. |
 
-The `provider.*` and `gate.*` method names are reserved.
+The `provider.*` and `gate.*` method names are reserved. 0.6.0-rc.1 puts one of them to use, `provider.secret`.
+
+## Secret provider
+
+::: note New in 0.6.0-rc.1
+0.5.0 does not send this request.
+:::
+
+An adapter that lists `provider.secret` in `provides.serves` of its manifest supplies the values of [`secret_env`](/docs/configuration/environment-and-hooks/#secret-references). Only one enabled adapter may serve it; enabling a second one is refused with `E_ADAPTER_INVALID`.
+
+The request goes from the daemon to the adapter only. Nothing can route to it: a `provider.secret` frame sent by an adapter is answered with `-32601`. When a person launches an app, the daemon sends one request for each variable, in the order of the variable names:
+
+```term wrap="yes" label="provider.secret and its reply"
+{hi:daemon:}  {"jsonrpc":"2.0","id":11,"method":"provider.secret","params":{"ref":"db.password","app_id":7,"app_name":"api"}}
+{dim:adapter:} {"jsonrpc":"2.0","id":11,"result":{"value":"example-secret-value"}}
+```
+
+A provider refuses with one of two errors:
+
+```term wrap="yes" label="Refusals of provider.secret"
+{dim:adapter:} {"jsonrpc":"2.0","id":11,"error":{"code":-32030,"message":"secret denied","data":{"code":"E_SECRET_DENIED"}}}
+{dim:adapter:} {"jsonrpc":"2.0","id":11,"error":{"code":-32031,"message":"secret unknown","data":{"code":"E_SECRET_UNKNOWN"}}}
+```
+
+- The adapter has 5 seconds for each reference, including the time it takes to become ready. A timeout or crash counts against it and the app is not started.
+- `value` is UTF-8, from 6 to 8192 bytes, without a NUL byte. Anything else is a violation, and the launch fails with `E_ADAPTER_PROTOCOL`.
+- The daemon reports a refusal with its own message, naming the app, the reference and the provider. The adapter's text is not passed on.

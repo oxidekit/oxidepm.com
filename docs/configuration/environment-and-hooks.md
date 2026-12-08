@@ -29,6 +29,36 @@ $ oxidepm env list api
 api: no environment variables set
 ```
 
+## Secret references
+
+> **New in 0.6.0-rc.1.** `secret_env` needs OxidePM 0.6.0-rc.1 or later. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get the release candidate.
+
+Instead of writing a password into `env`, map a variable name to the name of a secret:
+
+*oxidepm.config.toml*
+
+```toml
+[[apps]]
+name = "api"
+binary = "./api"
+
+[apps.secret_env]
+DB_PASSWORD = "prod.db.password"
+```
+
+It is off by default. It needs a secrets provider adapter, which you build, import and enable yourself; the [`secrets` preview adapter](https://oxidepm.com/adapters/) is one. When a person starts or restarts the app, the daemon asks that adapter for each value and puts it in the new process's environment only. If a value cannot be had, the app is not started. The `secrets` adapter also asks for an approval for each launch.
+
+What follows from that:
+
+- Only a person may start, import, restart, reload, scale or resurrect an app that uses `secret_env`.
+- Restarts after a crash, a cron rule, a failed health check or a limit, and the resurrect at boot, do not fetch secrets. The app waits for a person to start it.
+- Values are not written to the state database, the saved list, backups, the audit log or the daemon's log, and `status`, `show` (with `--reveal` too) and `describe` show the secret's name only. Build steps, hooks and health-check scripts do not get them.
+- The app's standard output and error are scrubbed of the literal values before they reach the log files or a live log reader.
+
+> **What it does not protect.** Any process that runs as the same Linux user can still read the app's environment under `/proc`, reach that user's secret stores or act as a person on the main socket. Run an agent you do not trust as another user, or give it only the agent socket. The app itself can print an encoded value, write it to a file or send it somewhere, and crash dumps, swap and hibernation can hold copies.
+
+See [AI safety in the repository](https://github.com/oxidekit/oxidepm/blob/prod/docs/AI-SAFETY.md#secrets) for the full rules.
+
 ## Event hooks
 
 ```sh

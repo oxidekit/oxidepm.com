@@ -19,6 +19,19 @@ An adapter reaches the daemon through `host.request` and nothing else. `params.r
 
 Changes require an unprotected app. With an `opted-in` grant, changes also require the app to list the adapter under `adapters`. The host level can allow reads of protected apps and apps without that opt-in. `kill`, `set_policy` and revealing environment values are a person's, whatever the grant.
 
+## Reading the audit log
+
+::: note New in 0.6.0-rc.1
+`audit.tail` and `audit.verify` are not in 0.5.0. A daemon that has them lists `audit-read` among its features.
+:::
+
+A `read` grant also allows two requests, so that an adapter needs no file access to look at the [audit log](/docs/ai-safety/audit-log/):
+
+- `{"type":"audit.tail"}` returns recent records, newest first. It takes the optional fields `limit`, `app`, `actor`, `op`, `since` and `security`. The answer holds at most 500 records and 192 KiB, and sets `truncated` when either bound removed records.
+- `{"type":"audit.verify"}` checks the hash chain of the retained files. It takes the optional fields `security` and `expect_head`.
+
+People and AI actors may make the same two requests. The records hold no environment values, scripts, arguments or log lines, but treat the text that an actor wrote (labels, notes, reasons) as untrusted.
+
 ## Logs and size
 
 `logs` returned to adapters and AI actors use a maximum of 10 000 lines and 1 MiB, keeping the newest lines. The daemon filters exact matches of known app environment values, including qualifying value lines of at least six UTF-8 bytes. Output may still contain secrets the filter cannot match. An answer that would not fit in a frame returns `E_REQUEST_TOO_LARGE`.
