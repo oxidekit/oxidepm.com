@@ -13,6 +13,8 @@ oxidepm update --version 0.5.0    # a specific version
 
 `oxidepm update` and the install script default to [0.5.0](https://github.com/oxidekit/oxidepm/releases/tag/v0.5.0).
 
+To try the [signed pre-release](https://github.com/oxidekit/oxidepm/releases/tag/v0.6.0-rc.1), run `oxidepm update --version 0.6.0-rc.1`.
+
 OxidePM 0.5.0 requires Linux. 0.4.0 was the last macOS release. If pacman or dpkg owns your installation, upgrade through the package manager.
 
 Starting with 0.4.0-rc.4, `oxidepm update` authenticates the release before downloading the archive.

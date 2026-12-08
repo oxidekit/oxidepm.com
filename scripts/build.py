@@ -42,7 +42,7 @@ REPO = "https://github.com/oxidekit/oxidepm"
 ASSET_VERSIONS = {}
 RELEASE_VERSION = "0.5.0"
 # Set this only when a newer pre-release is published.
-PRERELEASE_VERSION = None
+PRERELEASE_VERSION = "0.6.0-rc.1"
 INSTALL_COMMAND = f"curl -fsSL {SITE}/install.sh | sh"
 AI_CRAWLERS = [
     "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot",
