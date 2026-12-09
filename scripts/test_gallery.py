@@ -30,9 +30,9 @@ class Gallery(unittest.TestCase):
         for cast in ("screens/tui-processes", "rec/tui", "screens/tui-narrow",
                      "screens/status-table", "screens/hold-status"):
             self.assertIn(f'href="/assets/{cast}.cast"', page)
-        for label in ("from oxidepm 0.5.0", "5cbb060e", "c251bfba", 'href="/demos/#top"',
+        for label in ("from oxidepm 0.6.0", "6cb35d97", "44cc9f3e", 'href="/demos/#top"',
                       "serves the browser dashboard", "Approvals stay in the terminal"):
             self.assertIn(label, page)
-        for label in ("development build", "new in 0.5.0", "Development preview"):
+        for label in ("development build", "new in 0.5.0", "new in 0.6.0", "Development preview"):
             self.assertNotIn(label, page)
         self.assertNotIn("<img", page)

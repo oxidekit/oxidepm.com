@@ -38,17 +38,17 @@ PORT = "3200"</desc>
 <rect width="856" height="641" rx="8" fill="#1a2733"/>
 <g class="playback">
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.000000s" dur="0.273671s"/>
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="0.297157s"/>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.273671s" dur="0.802449s"/>
+<set attributeName="visibility" to="visible" begin="0.297157s" dur="0.803209s"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="144" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ cat Procfile.dev</text>
 <text x="12" y="40" fill="#e7e7ea" textLength="328" lengthAdjust="spacingAndGlyphs" xml:space="preserve">web: python3 /capture/fixtures/app.py web</text>
 <text x="12" y="57" fill="#e7e7ea" textLength="376" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker: python3 /capture/fixtures/app.py worker</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="376" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest: python3 /capture/fixtures/app.py digest</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="1.076120s" fill="freeze"/>
+<set attributeName="visibility" to="visible" begin="1.100366s" fill="freeze"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[apps.env]</text>
 <text x="12" y="40" fill="#e7e7ea" textLength="104" lengthAdjust="spacingAndGlyphs" xml:space="preserve">PORT = "3000"</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[[apps]]</text>

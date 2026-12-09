@@ -1,4 +1,4 @@
-{"version": 2, "width": 80, "height": 24, "timestamp": 1796496197, "title": "An approval request waiting for a person", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a"}
-[0.40182, "o", "$ oxidepm approvals show apr_2906f176faeb4828314974d07cd16bb0\r\n"]
-[0.402975, "o", "Approval:    apr_2906f176faeb4828314974d07cd16bb0\r\nState:       pending\r\nRequester:   ai:demo-agent (via agent)\r\nKind:        docs.publish\r\nSubject:     worker runbook\r\nSHA-256:     (none)\r\nPurpose:     Publish the updated worker runbook\r\nCreated:     2026-12-05T18:43:17.460322514Z\r\nExpires:     2026-12-05T18:53:17.460322514Z\r\n"]
-[0.403075, "o", "\r\n"]
+{"version": 2, "width": 80, "height": 24, "timestamp": 1796858333, "title": "An approval request waiting for a person", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "6cb35d97b9bd3ee4e9f537291bd38d14bb69cc4e"}
+[0.40059, "o", "$ oxidepm approvals show apr_e1dc2756afcdc616382548fe7c931085\r\n"]
+[0.401963, "o", "Approval:    apr_e1dc2756afcdc616382548fe7c931085\r\nState:       pending\r\nRequester:   ai:demo-agent (via agent)\r\nKind:        docs.publish\r\nSubject:     worker runbook\r\nSHA-256:     (none)\r\nPurpose:     Publish the updated worker runbook\r\nCreated:     2026-12-09T23:18:53.885519095Z\r\nExpires:     2026-12-09T23:28:53.885519095Z\r\n"]
+[0.402119, "o", "\r\n"]

@@ -1,7 +1,7 @@
-{"version": 2, "width": 68, "height": 30, "timestamp": 1796496194, "title": "An agent's stop of a protected app is denied", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a"}
-[0.454196, "o", "$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web\r\n"]
-[0.456588, "o", "\u001b[31m✗\u001b[0m ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person\r\n"]
-[0.456699, "o", "\r\n"]
-[1.321593, "o", "$ oxidepm audit --security --actor ai:demo-agent --op stop\r\n"]
-[1.322545, "o", "\u001b[2m2026-12-05T18:43:15.255Z #3     \u001b[0m\u001b[31m ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person web\u001b[0m\r\n"]
-[1.322667, "o", "\r\n"]
+{"version": 2, "width": 68, "height": 30, "timestamp": 1796858331, "title": "An agent's stop of a protected app is denied", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "6cb35d97b9bd3ee4e9f537291bd38d14bb69cc4e"}
+[0.427375, "o", "$ env OXIDEPM_SOCKET=/demo/oxidepm/agent.sock OXIDEPM_ACTOR=ai:demo-agent oxidepm stop web\r\n"]
+[0.429757, "o", "\u001b[31m✗\u001b[0m ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person\r\n"]
+[0.429834, "o", "\r\n"]
+[1.296819, "o", "$ oxidepm audit --security --actor ai:demo-agent --op stop\r\n"]
+[1.298173, "o", "\u001b[2m2026-12-09T23:18:51.672Z #3     \u001b[0m\u001b[31m ai:demo-agent stop [caution] DENIED E_PROTECTED: ai:demo-agent may not stop protected app(s): web. A protected app is read-only for anything but a person web\u001b[0m\r\n"]
+[1.298354, "o", "\r\n"]

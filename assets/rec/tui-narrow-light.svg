@@ -3,8 +3,8 @@
 <desc id="desc"> OxidePM Monitor   Processes  Details  Logs   3 apps  3 running
  ──────────────────────────────────────────────────────────────
   Logs - web
-  [2026-12-05 18:43:01.185] Listening on http://127.0.0.1:8080
-  [2026-12-05 18:43:01.277] 127.0.0.1 - - [05/Dec/2026 18:43:01
+  [2026-12-09 23:18:30.963] Listening on http://127.0.0.1:8080
+  [2026-12-09 23:18:31.079] 127.0.0.1 - - [09/Dec/2026 23:18:31
 
 
 
@@ -32,10 +32,10 @@
 <text x="20" y="40" fill="#1d1f20" opacity="0.76" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────</text>
 <text x="20" y="57" fill="#1d1f20" font-weight="700" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Logs</text>
 <text x="60" y="57" fill="#27646c" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> - web</text>
-<text x="28" y="74" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-05 18:43:01.185]</text>
+<text x="28" y="74" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-09 23:18:30.963]</text>
 <text x="228" y="74" fill="#1d1f20" textLength="280" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Listening on http://127.0.0.1:8080</text>
-<text x="28" y="91" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-05 18:43:01.277]</text>
-<text x="228" y="91" fill="#1d1f20" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 127.0.0.1 - - [05/Dec/2026 18:43:01</text>
+<text x="28" y="91" fill="#1d1f20" opacity="0.76" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">[2026-12-09 23:18:31.079]</text>
+<text x="228" y="91" fill="#1d1f20" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> 127.0.0.1 - - [09/Dec/2026 23:18:31</text>
 <text x="20" y="363" fill="#1d1f20" opacity="0.76" textLength="496" lengthAdjust="spacingAndGlyphs" xml:space="preserve">──────────────────────────────────────────────────────────────</text>
 <text x="20" y="380" fill="#1d1f20" opacity="0.76" textLength="152" lengthAdjust="spacingAndGlyphs" xml:space="preserve">↑↓ PgUp PgDn scroll</text>
 <text x="196" y="380" fill="#1d1f20" opacity="0.76" textLength="80" lengthAdjust="spacingAndGlyphs" xml:space="preserve">End latest</text>

@@ -59,31 +59,16 @@ class SiteCopy(unittest.TestCase):
 
     def test_release_defaults_to_the_current_final_version(self):
         page = (self.out / "index.html").read_text()
-        self.assertIn("Installs 0.5.0", page)
+        self.assertIn("Installs 0.6.0", page)
         self.assertIn("Linux (x86_64 and aarch64, glibc)", page)
         self.assertIn("0.4.0 was the last macOS release", page)
-        # The pre-release is offered once, as an explicit opt-in on the upgrade page and its export.
-        url = "https://github.com/oxidekit/oxidepm/releases/tag/v0.6.0-rc.1"
-        opt_in = {
-            "docs/getting-started/upgrade/index.html":
-                f'<p>To try the <a href="{url}">signed pre-release</a>, '
-                "run <code>oxidepm update --version 0.6.0-rc.1</code>.</p>",
-            "llms-full.txt": f"To try the [signed pre-release]({url}), run `oxidepm update --version 0.6.0-rc.1`.",
-        }
-        texts = {}
-        for route in ("index.html", "demos/index.html", "docs/getting-started/upgrade/index.html", "llms-full.txt"):
+        for route in ("index.html", "demos/index.html", "docs/getting-started/upgrade/index.html", "llms.txt",
+                      "llms-full.txt"):
             with self.subTest(route=route):
-                text = (self.out / route).read_text()
-                if route in opt_in:
-                    self.assertEqual(text.count(opt_in[route]), 1)
-                    text = text.replace(opt_in[route], "")
-                self.assertNotIn("pre-release", text)
-                texts[route] = text
+                self.assertNotIn("pre-release", (self.out / route).read_text())
         install_versions = set(re.findall(r"oxidepm update --version ([0-9.]+(?:-rc\.[0-9]+)?)",
-                                          texts["llms-full.txt"]))
-        self.assertEqual(install_versions, {"0.5.0"})
-        for name in ("install.sh", "index.html"):
-            self.assertNotIn("0.6.0", (self.out / name).read_text())
+                                          (self.out / "llms-full.txt").read_text()))
+        self.assertEqual(install_versions, {"0.6.0"})
 
     def test_preview_adapters_are_listed_apart_from_the_bundle(self):
         page = (self.out / "adapters/index.html").read_text()
@@ -117,7 +102,7 @@ class SiteCopy(unittest.TestCase):
                 self.assertNotRegex(html, r"\]\((/|#|https:)")
                 for detail in details:
                     self.assertIn(detail, text)
-        self.assertIn("New in 0.6.0-rc.1", (self.out / "docs/index.html").read_text())
+        self.assertIn("These pages cover OxidePM 0.6.0.", (self.out / "docs/index.html").read_text())
 
     def test_widget_and_fleet_state_their_status_and_licence(self):
         page = (self.out / "ui/index.html").read_text()

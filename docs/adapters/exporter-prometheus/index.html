@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
 <link rel="alternate" type="text/markdown" href="https://oxidepm.com/docs/adapters/exporter-prometheus.md">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://oxidepm.com/docs/"},{"@type":"ListItem","position":3,"name":"Adapters","item":"https://oxidepm.com/docs/adapters/how-adapters-work/"},{"@type":"ListItem","position":4,"name":"The Prometheus exporter"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Prometheus metrics for processes: OxidePM exporter","description":"Serve the status of your supervised apps as Prometheus metrics on /metrics with the OxidePM exporter adapter.","url":"https://oxidepm.com/docs/adapters/exporter-prometheus/","mainEntityOfPage":"https://oxidepm.com/docs/adapters/exporter-prometheus/","inLanguage":"en","dateModified":"2026-12-06","articleSection":"Adapters","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Prometheus metrics for processes: OxidePM exporter","description":"Serve the status of your supervised apps as Prometheus metrics on /metrics with the OxidePM exporter adapter.","url":"https://oxidepm.com/docs/adapters/exporter-prometheus/","mainEntityOfPage":"https://oxidepm.com/docs/adapters/exporter-prometheus/","inLanguage":"en","dateModified":"2026-12-09","articleSection":"Adapters","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
@@ -107,8 +107,8 @@ oxidepm_process_restarts_total{name=&quot;web&quot;,id=&quot;3&quot;,mode=&quot;
 oxidepm_process_restarts_total{name=&quot;worker&quot;,id=&quot;4&quot;,mode=&quot;cmd&quot;} 1
 # HELP oxidepm_process_memory_bytes Process memory usage in bytes
 # TYPE oxidepm_process_memory_bytes gauge
-oxidepm_process_memory_bytes{name=&quot;db&quot;,id=&quot;1&quot;,mode=&quot;cmd&quot;} 8081408
-oxidepm_process_memory_bytes{name=&quot;api&quot;,id=&quot;2&quot;,mode=&quot;cmd&quot;} 22523904
+oxidepm_process_memory_bytes{name=&quot;db&quot;,id=&quot;1&quot;,mode=&quot;cmd&quot;} 8278016
+oxidepm_process_memory_bytes{name=&quot;api&quot;,id=&quot;2&quot;,mode=&quot;cmd&quot;} 22691840
 oxidepm_process_memory_bytes{name=&quot;web&quot;,id=&quot;3&quot;,mode=&quot;cmd&quot;} 0
 oxidepm_process_memory_bytes{name=&quot;worker&quot;,id=&quot;4&quot;,mode=&quot;cmd&quot;} 0
 # HELP oxidepm_process_cpu_percent Process CPU usage percentage

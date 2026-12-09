@@ -18,9 +18,9 @@ An individually recorded request has a `decision` line (who asked, the operation
 *Lines of audit-security.jsonl*
 
 ```text
-{"v":1,"seq":27,"prev":"6c1e9c81e517e6ff684ebefbb122cc26","ts":"2026-12-07T02:12:24.538Z","phase":"decision","req":"r79","client_req":"123-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":291,"uid":1001},"op":"restart","tier":"caution","selector":"db","decision":"deny","deny":{"code":"E_PROTECTED","why":"ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person"},"dry_run":false}
-{"v":1,"seq":28,"prev":"4a0f23ff987bbb1dd7899fb76fbc739e","ts":"2026-12-07T02:12:24.538Z","phase":"decision","req":"r80","client_req":"126-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":294,"uid":1001},"op":"delete","tier":"dangerous","selector":"api","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it"},"dry_run":false}
-{"v":1,"seq":29,"prev":"91e1a62d4af7b6d6e2de44b675486210","ts":"2026-12-07T02:12:24.539Z","phase":"decision","req":"r81","client_req":"129-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":297,"uid":1001},"op":"stop","tier":"caution","selector":"all","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not use 'all' or a tag with 'stop': name the apps"},"dry_run":false}
+{"v":1,"seq":27,"prev":"175d63c26ce00f5ecc27423c258720e2","ts":"2026-12-09T23:18:37.304Z","phase":"decision","req":"r78","client_req":"121-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":289,"uid":1001},"op":"restart","tier":"caution","selector":"db","decision":"deny","deny":{"code":"E_PROTECTED","why":"ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person"},"dry_run":false}
+{"v":1,"seq":28,"prev":"648b3c756f5c845ae3c85409f51cdcc3","ts":"2026-12-09T23:18:37.305Z","phase":"decision","req":"r79","client_req":"124-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":292,"uid":1001},"op":"delete","tier":"dangerous","selector":"api","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it"},"dry_run":false}
+{"v":1,"seq":29,"prev":"77a4f3b1ad03524d8fa20496ccbaeb58","ts":"2026-12-09T23:18:37.307Z","phase":"decision","req":"r80","client_req":"127-1","actor":{"class":"ai","label":"assistant","via":"agent","pid":295,"uid":1001},"op":"stop","tier":"caution","selector":"all","decision":"deny","deny":{"code":"E_POLICY_DENIED","why":"ai:assistant may not use 'all' or a tag with 'stop': name the apps"},"dry_run":false}
 ```
 
 ## What is recorded
@@ -43,13 +43,13 @@ A non-human actor's caution or dangerous request is written to disk before it ru
 
 ```text
 $ oxidepm audit --tail 7
-2026-12-07T02:12:24.531Z #33     ai:assistant stop [caution] allow web (dry run)
-2026-12-07T02:12:24.536Z #34     result r78 ok changed=0 failed=0 0ms
-2026-12-07T02:12:24.538Z #35     ai:assistant restart [caution] DENIED E_PROTECTED: ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person db
-2026-12-07T02:12:24.538Z #36     ai:assistant delete [dangerous] DENIED E_POLICY_DENIED: ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it api
-2026-12-07T02:12:24.539Z #37     ai:assistant stop [caution] DENIED E_POLICY_DENIED: ai:assistant may not use 'all' or a tag with 'stop': name the apps all
-2026-12-07T02:12:24.541Z #38     human:cli set_policy [dangerous] allow web
-2026-12-07T02:12:24.541Z #39     result r82 ok changed=1 failed=0 0ms
+2026-12-09T23:18:37.281Z #33     ai:assistant stop [caution] allow web (dry run)
+2026-12-09T23:18:37.302Z #34     result r77 ok changed=0 failed=0 0ms
+2026-12-09T23:18:37.304Z #35     ai:assistant restart [caution] DENIED E_PROTECTED: ai:assistant may not restart protected app(s): db. A protected app is read-only for anything but a person db
+2026-12-09T23:18:37.305Z #36     ai:assistant delete [dangerous] DENIED E_POLICY_DENIED: ai:assistant may not make the request 'delete': it is a dangerous request. Ask a person to run it api
+2026-12-09T23:18:37.307Z #37     ai:assistant stop [caution] DENIED E_POLICY_DENIED: ai:assistant may not use 'all' or a tag with 'stop': name the apps all
+2026-12-09T23:18:37.310Z #38     human:cli set_policy [dangerous] allow web
+2026-12-09T23:18:37.310Z #39     result r81 ok changed=1 failed=0 0ms
 ```
 
 ```sh

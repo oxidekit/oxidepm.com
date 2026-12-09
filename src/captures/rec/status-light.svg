@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 641" role="img" aria-labelledby="title desc caption">
 <title id="title">Read the app status in a table and as JSON</title>
-<desc id="desc">      "hold_until": null,
-      "wait_reason": null,
+<desc id="desc">      "wait_reason": null,
       "health": {
         "healthy": true,
         "last_check_at": null,
@@ -14,12 +13,13 @@
       "name": "digest",
       "state": "running",
       "desired": "running",
-      "pid": 39,
+      "pid": 38,
       "tree": {
         "process_count": 0,
         "cpu_percent": 0.0,
         "memory_bytes": 0
       },
+      "open_fds": null,
       "seconds_since_output": 0,
       "restarts": 0,
       "hold_reason": null,
@@ -36,26 +36,26 @@
 }</desc>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
 <rect width="856" height="641" rx="8" fill="#e9e9ea"/>
-<text x="12" y="23" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "hold_until": null,</text>
-<text x="12" y="40" fill="#1d1f20" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "wait_reason": null,</text>
-<text x="12" y="57" fill="#1d1f20" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "health": {</text>
-<text x="12" y="74" fill="#1d1f20" textLength="192" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "healthy": true,</text>
-<text x="12" y="91" fill="#1d1f20" textLength="240" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "last_check_at": null,</text>
-<text x="12" y="108" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "failures": 0</text>
-<text x="12" y="125" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      },</text>
-<text x="12" y="142" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "last_exit": null</text>
-<text x="12" y="159" fill="#1d1f20" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    },</text>
-<text x="12" y="176" fill="#1d1f20" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    {</text>
-<text x="12" y="193" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "id": 3,</text>
-<text x="12" y="210" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "name": "digest",</text>
-<text x="12" y="227" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "state": "running",</text>
-<text x="12" y="244" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "desired": "running",</text>
-<text x="12" y="261" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "pid": 39,</text>
-<text x="12" y="278" fill="#1d1f20" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "tree": {</text>
-<text x="12" y="295" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "process_count": 0,</text>
-<text x="12" y="312" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "cpu_percent": 0.0,</text>
-<text x="12" y="329" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "memory_bytes": 0</text>
-<text x="12" y="346" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      },</text>
+<text x="12" y="23" fill="#1d1f20" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "wait_reason": null,</text>
+<text x="12" y="40" fill="#1d1f20" textLength="136" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "health": {</text>
+<text x="12" y="57" fill="#1d1f20" textLength="192" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "healthy": true,</text>
+<text x="12" y="74" fill="#1d1f20" textLength="240" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "last_check_at": null,</text>
+<text x="12" y="91" fill="#1d1f20" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "failures": 0</text>
+<text x="12" y="108" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      },</text>
+<text x="12" y="125" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "last_exit": null</text>
+<text x="12" y="142" fill="#1d1f20" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    },</text>
+<text x="12" y="159" fill="#1d1f20" textLength="40" lengthAdjust="spacingAndGlyphs" xml:space="preserve">    {</text>
+<text x="12" y="176" fill="#1d1f20" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "id": 3,</text>
+<text x="12" y="193" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "name": "digest",</text>
+<text x="12" y="210" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "state": "running",</text>
+<text x="12" y="227" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "desired": "running",</text>
+<text x="12" y="244" fill="#1d1f20" textLength="128" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "pid": 38,</text>
+<text x="12" y="261" fill="#1d1f20" textLength="120" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "tree": {</text>
+<text x="12" y="278" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "process_count": 0,</text>
+<text x="12" y="295" fill="#1d1f20" textLength="216" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "cpu_percent": 0.0,</text>
+<text x="12" y="312" fill="#1d1f20" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">        "memory_bytes": 0</text>
+<text x="12" y="329" fill="#1d1f20" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      },</text>
+<text x="12" y="346" fill="#1d1f20" textLength="184" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "open_fds": null,</text>
 <text x="12" y="363" fill="#1d1f20" textLength="256" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "seconds_since_output": 0,</text>
 <text x="12" y="380" fill="#1d1f20" textLength="160" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "restarts": 0,</text>
 <text x="12" y="397" fill="#1d1f20" textLength="208" lengthAdjust="spacingAndGlyphs" xml:space="preserve">      "hold_reason": null,</text>

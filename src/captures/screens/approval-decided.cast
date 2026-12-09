@@ -1,9 +1,9 @@
-{"version": 2, "width": 80, "height": 34, "timestamp": 1796496198, "title": "A person approves a request at the terminal", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "5cbb060ef3d5712ace451b96a4bb60bfb9681d5a"}
-[0.415037, "o", "$ oxidepm approvals approve apr_288aa56c8f3d8d6ff3b63d69bac311cf\r\n"]
-[0.416809, "o", "Approval:    apr_288aa56c8f3d8d6ff3b63d69bac311cf\r\r\nState:       pending\r\r\nRequester:   ai:demo-agent (via agent)\r\r\nKind:        docs.publish\r\r\nSubject:     worker runbook\r\r\nSHA-256:     (none)\r\r\nPurpose:     Publish the updated worker runbook\r\r\nCreated:     2026-12-05T18:43:18.803973585Z\r\r\nExpires:     2026-12-05T18:53:18.803973585Z\r\r\n\r\r\nType 'approve' to confirm: "]
-[1.916621, "o", "approve\r\r\n"]
-[1.926644, "o", "apr_288aa56c8f3d8d6ff3b63d69bac311cf approved\r\r\n"]
-[1.936966, "o", "\r\n"]
-[2.738824, "o", "$ oxidepm approvals show apr_288aa56c8f3d8d6ff3b63d69bac311cf\r\n"]
-[2.740228, "o", "Approval:    apr_288aa56c8f3d8d6ff3b63d69bac311cf\r\nState:       approved\r\nRequester:   ai:demo-agent (via agent)\r\nKind:        docs.publish\r\nSubject:     worker runbook\r\nSHA-256:     (none)\r\nPurpose:     Publish the updated worker runbook\r\nCreated:     2026-12-05T18:43:18.803973585Z\r\nExpires:     2026-12-05T18:53:18.803973585Z\r\nDecider:     human:cli\r\nDecided:     2026-12-05T18:43:20.311430536Z\r\n"]
-[2.740466, "o", "\r\n"]
+{"version": 2, "width": 80, "height": 34, "timestamp": 1796858334, "title": "A person approves a request at the terminal", "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"}, "caption": "Recorded from a real run", "session_script": "https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh", "core_revision": "6cb35d97b9bd3ee4e9f537291bd38d14bb69cc4e"}
+[0.422193, "o", "$ oxidepm approvals approve apr_22d42835cb1e66d4b85b465361f2e3d6\r\n"]
+[0.424956, "o", "Approval:    apr_22d42835cb1e66d4b85b465361f2e3d6\r\r\nState:       pending\r\r\nRequester:   ai:demo-agent (via agent)\r\r\nKind:        docs.publish\r\r\nSubject:     worker runbook\r\r\nSHA-256:     (none)\r\r\nPurpose:     Publish the updated worker runbook\r\r\nCreated:     2026-12-09T23:18:55.256948245Z\r\r\nExpires:     2026-12-09T23:28:55.256948245Z\r\r\n\r\r\nType 'approve' to confirm: "]
+[1.924273, "o", "approve\r\r\n"]
+[1.934357, "o", "apr_22d42835cb1e66d4b85b465361f2e3d6 approved\r\r\n"]
+[1.944513, "o", "\r\n"]
+[2.746634, "o", "$ oxidepm approvals show apr_22d42835cb1e66d4b85b465361f2e3d6\r\n"]
+[2.747747, "o", "Approval:    apr_22d42835cb1e66d4b85b465361f2e3d6\r\nState:       approved\r\nRequester:   ai:demo-agent (via agent)\r\nKind:        docs.publish\r\nSubject:     worker runbook\r\nSHA-256:     (none)\r\nPurpose:     Publish the updated worker runbook\r\nCreated:     2026-12-09T23:18:55.256948245Z\r\nExpires:     2026-12-09T23:28:55.256948245Z\r\nDecider:     human:cli\r\nDecided:     2026-12-09T23:18:56.765632176Z\r\n"]
+[2.747858, "o", "\r\n"]

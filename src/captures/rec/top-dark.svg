@@ -3,9 +3,9 @@
 <desc id="desc">oxidepm top — 3 processes (3 running)
 
 ID  NAME    STATUS    ↺   CPU    MEM  UPTIME  PID  MODE
- 1  web     ● online  0  0.0%  20.0M      2s   39  cmd
- 2  worker  ● online  0  0.0%  19.4M      2s   40  cmd
- 3  digest  ● online  0  0.0%  19.5M      2s   38  cmd
+ 1  web     ● online  0  0.0%  19.9M      2s   38  cmd
+ 2  worker  ● online  0  0.0%  19.2M      2s   40  cmd
+ 3  digest  ● online  0  0.0%  19.4M      2s   39  cmd
 
 Refreshing every 2s — Ctrl+C to exit</desc>
 <style>text{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;font-variant-ligatures:none;white-space:pre}.still{display:none}@media(prefers-reduced-motion:reduce){.playback{display:none}.still{display:inline}}</style>
@@ -25,22 +25,22 @@ Refreshing every 2s — Ctrl+C to exit</desc>
 <text x="44" y="74" fill="#e7e7ea" font-weight="700" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">web</text>
 <text x="108" y="74" fill="#91d2ad" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
 <text x="188" y="74" fill="#e7e7ea" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
-<text x="196" y="74" fill="#e7e7ea" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  20.0M      2s</text>
-<text x="388" y="74" fill="#e7e7ea" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">39</text>
+<text x="196" y="74" fill="#e7e7ea" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.9M      2s</text>
+<text x="388" y="74" fill="#e7e7ea" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">38</text>
 <text x="420" y="74" fill="#e7e7ea" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
 <text x="20" y="91" fill="#e7e7ea" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">2</text>
 <text x="44" y="91" fill="#e7e7ea" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">worker</text>
 <text x="108" y="91" fill="#91d2ad" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
 <text x="188" y="91" fill="#e7e7ea" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
-<text x="196" y="91" fill="#e7e7ea" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.4M      2s</text>
+<text x="196" y="91" fill="#e7e7ea" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.2M      2s</text>
 <text x="388" y="91" fill="#e7e7ea" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">40</text>
 <text x="420" y="91" fill="#e7e7ea" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
 <text x="20" y="108" fill="#e7e7ea" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">3</text>
 <text x="44" y="108" fill="#e7e7ea" font-weight="700" textLength="48" lengthAdjust="spacingAndGlyphs" xml:space="preserve">digest</text>
 <text x="108" y="108" fill="#91d2ad" textLength="64" lengthAdjust="spacingAndGlyphs" xml:space="preserve">● online</text>
 <text x="188" y="108" fill="#e7e7ea" opacity="0.76" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">0</text>
-<text x="196" y="108" fill="#e7e7ea" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.5M      2s</text>
-<text x="388" y="108" fill="#e7e7ea" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">38</text>
+<text x="196" y="108" fill="#e7e7ea" textLength="168" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  0.0%  19.4M      2s</text>
+<text x="388" y="108" fill="#e7e7ea" opacity="0.76" textLength="16" lengthAdjust="spacingAndGlyphs" xml:space="preserve">39</text>
 <text x="420" y="108" fill="#e7e7ea" opacity="0.76" textLength="24" lengthAdjust="spacingAndGlyphs" xml:space="preserve">cmd</text>
 <text x="12" y="142" fill="#e7e7ea" opacity="0.76" textLength="288" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Refreshing every 2s — Ctrl+C to exit</text>
 <a href="https://github.com/oxidekit/oxidepm.com/blob/main/scripts/capture/session.sh"><text id="caption" x="12" y="186" fill="#e7e7ea">Recorded from a real run · Session script</text></a>

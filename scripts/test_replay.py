@@ -39,7 +39,7 @@ class Replay(unittest.TestCase):
         expected = ["start", "online", "crash", "backoff", "restart", "recovered", "agent_denied"]
         self.assertEqual([kind for kind, _ in build.demos_page.replay_events(TRACE)], expected)
         self.assertEqual([offset for _, offset in build.demos_page.replay_events(TRACE)],
-                         [0, 4109, 12274, 12294, 15276, 16335, 32462])
+                         [0, 4063, 12186, 12195, 15187, 16233, 32350])
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "trace.json"
             data = json.loads(TRACE.read_text())

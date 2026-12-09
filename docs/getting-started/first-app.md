@@ -72,8 +72,8 @@ An app that waits for its dependencies shows as `waiting`, and the start returns
 ```text
 $ oxidepm status
 ID  NAME  STATUS    ↺   CPU  MEM  UPTIME  PID  MODE
- 1  db    online    0  0.0%   0B      0s  124  cmd
- 2  api   starting  0  0.0%   0B      0s  125  cmd
+ 1  db    online    0  0.0%   0B      0s  125  cmd
+ 2  api   starting  0  0.0%   0B      0s  126  cmd
  3  web   waiting   0  0.0%   0B      0s    -  cmd
 waiting  web: Waiting for dependency 'api'
 ```

@@ -41,9 +41,9 @@ TAGLINE = ("OxidePM is a process manager written in Rust for Linux, designed for
 REPO = "https://github.com/oxidekit/oxidepm"
 ADAPTERS_REPO = "https://github.com/oxidekit/oxidepm-adapters"
 ASSET_VERSIONS = {}
-RELEASE_VERSION = "0.5.0"
+RELEASE_VERSION = "0.6.0"
 # Set this only when a newer pre-release is published.
-PRERELEASE_VERSION = "0.6.0-rc.1"
+PRERELEASE_VERSION = None
 # The release the published benchmark and soak results were measured on. It moves only with
 # new data under src/benchmarks/.
 BENCHMARK_VERSION = "0.5.0"

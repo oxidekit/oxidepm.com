@@ -12,17 +12,17 @@ batch (id 1, group 39, session 39): PIDs [41]</desc>
 <rect width="856" height="199" rx="8" fill="#1a2733"/>
 <g class="playback">
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.000000s" dur="0.274844s"/>
+<set attributeName="visibility" to="visible" begin="0.000000s" dur="0.270794s"/>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="0.274844s" dur="1.086371s"/>
+<set attributeName="visibility" to="visible" begin="0.270794s" dur="1.089692s"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start reap.toml</text>
 <text x="12" y="40" fill="#91d2ad" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
 <text x="20" y="40" fill="#e7e7ea" textLength="176" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started batch (id: 1)</text>
 <text x="12" y="74" fill="#e7e7ea" textLength="112" lengthAdjust="spacingAndGlyphs" xml:space="preserve">Started 1 apps</text>
 </g>
 <g visibility="hidden">
-<set attributeName="visibility" to="visible" begin="1.361215s" fill="freeze"/>
+<set attributeName="visibility" to="visible" begin="1.360486s" fill="freeze"/>
 <text x="12" y="23" fill="#e7e7ea" textLength="200" lengthAdjust="spacingAndGlyphs" xml:space="preserve">$ oxidepm start reap.toml</text>
 <text x="12" y="40" fill="#91d2ad" textLength="8" lengthAdjust="spacingAndGlyphs" xml:space="preserve">✓</text>
 <text x="20" y="40" fill="#e7e7ea" textLength="176" lengthAdjust="spacingAndGlyphs" xml:space="preserve"> Started batch (id: 1)</text>

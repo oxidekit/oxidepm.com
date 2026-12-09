@@ -2,7 +2,7 @@
 
 > OxidePM is a process manager written in Rust for Linux, designed for humans and AI agents to operate infrastructure together. It starts apps, restarts them when they crash, keeps their logs and brings them back after a reboot. The language runtimes, notifications, the web API, the terminal dashboard and Prometheus metrics are adapters. Licensed under the Apache License 2.0.
 
-OxidePM supports Linux only (x86_64 and aarch64, glibc). OxidePM 0.5.0 bundles all 13 release adapters, and the install script enables only the four runtimes. Source: https://github.com/oxidekit/oxidepm.
+OxidePM supports Linux only (x86_64 and aarch64, glibc). OxidePM 0.6.0 bundles all 13 release adapters, and the install script enables only the four runtimes. Source: https://github.com/oxidekit/oxidepm.
 
 `oxidepm update` verifies the release signature before downloading the archive. Restart the daemon after the upgrade and run `oxidepm adapter update --all` to refresh installed bundled adapters.
 
@@ -11,8 +11,6 @@ Discover adapters with `oxidepm adapter search watch` or `oxidepm adapter list -
 The agent socket applies daemon policy to agent requests. Code under the daemon's Linux UID can reach the main socket and local state. The adapter grant limits requests to the daemon, while Landlock and seccomp depend on the host. [Audit scope](https://oxidepm.com/security/#audit) · [Agent connections](https://oxidepm.com/docs/ai-safety/agent-connections/).
 
 The adapter catalogue uses the release signing key and lists the archive hashes. [Catalogue verification](https://oxidepm.com/security/#adapter-catalogue)
-
-Documentation marked New in 0.6.0-rc.1 needs that release candidate. `oxidepm update` and the install script still install 0.5.0.
 
 ## Getting started
 

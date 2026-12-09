@@ -63,8 +63,8 @@ oxidepm_process_restarts_total{name="web",id="3",mode="cmd"} 1
 oxidepm_process_restarts_total{name="worker",id="4",mode="cmd"} 1
 # HELP oxidepm_process_memory_bytes Process memory usage in bytes
 # TYPE oxidepm_process_memory_bytes gauge
-oxidepm_process_memory_bytes{name="db",id="1",mode="cmd"} 8081408
-oxidepm_process_memory_bytes{name="api",id="2",mode="cmd"} 22523904
+oxidepm_process_memory_bytes{name="db",id="1",mode="cmd"} 8278016
+oxidepm_process_memory_bytes{name="api",id="2",mode="cmd"} 22691840
 oxidepm_process_memory_bytes{name="web",id="3",mode="cmd"} 0
 oxidepm_process_memory_bytes{name="worker",id="4",mode="cmd"} 0
 # HELP oxidepm_process_cpu_percent Process CPU usage percentage

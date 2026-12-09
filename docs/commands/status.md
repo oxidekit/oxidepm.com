@@ -11,9 +11,9 @@ Source: https://oxidepm.com/docs/commands/status/
 ```text
 $ oxidepm status
 ID  NAME  STATUS  ↺   CPU    MEM  UPTIME  PID  MODE
- 1  db    online  0  0.0%   7.7M      2s  124  cmd
- 2  api   online  0  0.0%  21.5M      2s  125  cmd
- 3  web   online  0  0.0%     0B      0s  254  cmd
+ 1  db    online  0  0.0%   7.9M      2s  125  cmd
+ 2  api   online  0  0.0%  21.6M      2s  126  cmd
+ 3  web   online  0  0.0%     0B      0s  252  cmd
 ```
 
 The columns are:
@@ -36,9 +36,9 @@ The columns are:
 ```text
 $ oxidepm status --more
 ID  NAME  STATUS  ↺  UPTIME  PID  MODE  PORT  POLICY      CWD
- 1  db    online  0      2s  124  cmd      -  protected   /demo/project
- 2  api   online  0      2s  125  cmd      -  ai-control  /demo/project
- 3  web   online  0      0s  254  cmd      -  ai-control  /demo/project
+ 1  db    online  0      2s  125  cmd      -  protected   /demo/project
+ 2  api   online  0      2s  126  cmd      -  ai-control  /demo/project
+ 3  web   online  0      0s  252  cmd      -  ai-control  /demo/project
 ```
 
 `--more` drops `CPU` and `MEM` and adds `PORT`, `POLICY` (`-`, `protected`, `ai-control`, or both) and `CWD`. The working directory is shortened from the left.

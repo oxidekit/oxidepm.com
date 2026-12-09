@@ -1,24 +1,24 @@
 $ oxidepm adapter info watch
-watch 0.5.0 (service)  Restart an app when its files change.
+watch 0.6.0 (service)  Restart an app when its files change.
 State:    ready
 Source:   bundled
-Trust:    bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
-Installed 2026-12-07T02:12:22Z
+Trust:    bundled with this release. Program sha256 0a7de5cf6fc2faed3cc32380e675f86f78110bc6ad6aa79f025eb9ec8933adc7
+Installed 2026-12-09T23:18:34Z
 Grant:    level lifecycle, scope opted-in
 Enforced: network, fs_write, fs_read, spawn
 Health:   0 crash(es), 0 protocol strike(s)
 
-Adapter   watch 0.5.0 (service)   Restart an app when its files change.
+Adapter   watch 0.6.0 (service)   Restart an app when its files change.
           Watches the directories an app lists under adapters.watch (paths, ignore, debounce_ms) and restarts that app, and only that app, after a trailing debounce window. It has no network, spawns no programs and writes nothing.
 Source    bundled
-Trust     bundled with this release. Program sha256 084d2e13636910fbefc9635e785ba1da4b34297ea546bb020a8eac584f573f54
+Trust     bundled with this release. Program sha256 0a7de5cf6fc2faed3cc32380e675f86f78110bc6ad6aa79f025eb9ec8933adc7
 Needs     host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
           network   none.                                                                   Enforced on this machine: yes (seccomp)
           files     writes nothing, reads any file you can read.  [BROAD]                   Enforced on this machine: yes (Landlock 11)
           programs  none.                                                                   Enforced on this machine: yes (Landlock 11)
           memory    64 MiB.
 Adds      no commands
-Next      fingerprint 324986f0482839e5
+Next      fingerprint e1d192a90880b87d
 Again, what it needs:
   host      may stop, restart and reload apps. Only the apps that list it. Events: lifecycle.
   network   none.                                                                   Enforced on this machine: yes (seccomp)

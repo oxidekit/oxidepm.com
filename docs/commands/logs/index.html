@@ -27,7 +27,7 @@
 <meta name="twitter:image:alt" content="OxidePM, a process manager written in Rust: the status table of four apps that are online.">
 <link rel="alternate" type="text/markdown" href="https://oxidepm.com/docs/commands/logs.md">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oxidepm.com/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://oxidepm.com/docs/"},{"@type":"ListItem","position":3,"name":"Commands","item":"https://oxidepm.com/docs/commands/overview/"},{"@type":"ListItem","position":4,"name":"logs and flush"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"oxidepm logs: read, follow and filter process logs","description":"Read, follow, filter and truncate the logs of a supervised app with oxidepm logs and flush.","url":"https://oxidepm.com/docs/commands/logs/","mainEntityOfPage":"https://oxidepm.com/docs/commands/logs/","inLanguage":"en","dateModified":"2026-12-06","articleSection":"Commands","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"oxidepm logs: read, follow and filter process logs","description":"Read, follow, filter and truncate the logs of a supervised app with oxidepm logs and flush.","url":"https://oxidepm.com/docs/commands/logs/","mainEntityOfPage":"https://oxidepm.com/docs/commands/logs/","inLanguage":"en","dateModified":"2026-12-09","articleSection":"Commands","image":"https://oxidepm.com/og-image.png","about":{"@type":"SoftwareApplication","name":"OxidePM","url":"https://oxidepm.com/"},"isPartOf":{"@type":"WebSite","name":"OxidePM","url":"https://oxidepm.com/"}}</script>
 <link rel="preload" href="/assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('oxidepm-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light';try{if(matchMedia('(prefers-color-scheme: dark)').matches)t='dark'}catch(e){}}d.setAttribute('data-theme',t)})();</script>
@@ -79,9 +79,9 @@ oxidepm logs api --grep &quot;timeout|refused&quot;</code></pre></figure>
 ID  NAME    STATUS   ↺   CPU  MEM  UPTIME  PID  MODE
  5  mailer  <span class="t-ox">errored</span>  3  0.0%   0B      0s    -  cmd
 <span class="t-hi">$</span> oxidepm logs mailer --lines 3
-[2026-12-07 02:12:25.354] cannot reach smtp
-[2026-12-07 02:12:25.779] cannot reach smtp
-[2026-12-07 02:12:26.606] cannot reach smtp</pre></figure>
+[2026-12-09 23:18:38.368] cannot reach smtp
+[2026-12-09 23:18:38.815] cannot reach smtp
+[2026-12-09 23:18:39.656] cannot reach smtp</pre></figure>
 <h2 id="flush">flush</h2>
 <figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre><code>oxidepm flush api</code></pre></figure>
 <p><code>flush</code> truncates the active log files of an app. Rotated files stay. The log contents are lost, so read them first. Log rotation is automatic (<a href="/docs/configuration/log-files/">Log files</a>), so flushing to save space is rarely needed. <code>flush</code> is a dangerous request: an AI actor cannot make it.</p></div><p class="small-note"><a href="/docs/commands/logs.md" type="text/markdown">This page as Markdown</a></p><div class="pager"><a href="/docs/commands/status/" rel="prev"><small>Previous</small><span>status and show</span></a><a href="/docs/commands/save-and-resurrect/" rel="next"><small>Next</small><span>save and resurrect</span></a></div></article></main><nav class="docs-toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#logs">logs</a></li><li><a href="#flush">flush</a></li></ul></nav></div>

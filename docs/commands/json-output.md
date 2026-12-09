@@ -18,12 +18,13 @@ $ oxidepm --json status
       "name": "db",
       "state": "running",
       "desired": "running",
-      "pid": 124,
+      "pid": 125,
       "tree": {
         "process_count": 1,
         "cpu_percent": 0.0,
-        "memory_bytes": 7839744
+        "memory_bytes": 7917568
       },
+      "open_fds": 3,
       "seconds_since_output": 2,
       "restarts": 0,
       "hold_reason": null,
@@ -41,12 +42,13 @@ $ oxidepm --json status
       "name": "api",
       "state": "running",
       "desired": "running",
-      "pid": 125,
+      "pid": 126,
       "tree": {
         "process_count": 1,
         "cpu_percent": 0.0,
-        "memory_bytes": 21213184
+        "memory_bytes": 21618688
       },
+      "open_fds": 4,
       "seconds_since_output": 0,
       "restarts": 0,
       "hold_reason": null,
@@ -54,7 +56,7 @@ $ oxidepm --json status
       "wait_reason": null,
       "health": {
         "healthy": true,
-        "last_check_at": "2026-12-07T02:12:24.424Z",
+        "last_check_at": "2026-12-09T23:18:37.147Z",
         "failures": 0
       },
       "last_exit": null
@@ -64,12 +66,13 @@ $ oxidepm --json status
       "name": "web",
       "state": "running",
       "desired": "running",
-      "pid": 254,
+      "pid": 252,
       "tree": {
         "process_count": 0,
         "cpu_percent": 0.0,
         "memory_bytes": 0
       },
+      "open_fds": null,
       "seconds_since_output": 0,
       "restarts": 0,
       "hold_reason": null,

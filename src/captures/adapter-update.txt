@@ -1,2 +1,2 @@
 $ oxidepm adapter update --all
-✓ watch is up to date: 0.5.0 is installed and the newest release is 0.5.0
+✓ watch is up to date: 0.6.0 is installed and the newest release is 0.6.0
