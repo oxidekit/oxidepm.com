@@ -42,7 +42,7 @@
  {
   "name": "explainer",
   "kind": "Service",
-  "summary": "Builds structured evidence bundles and daily digests. It can ask a model on loopback for suggestions, or Anthropic's Claude API through an optional remote provider. Both are off by default.",
+  "summary": "Builds structured evidence bundles and daily digests. It can ask a model on loopback for suggestions, or Anthropic's API through an optional remote provider. Both are off by default.",
   "limit": "The remote provider needs a typed confirmation, takes its key only from OXIDEPM_EXPLAINER_API_KEY, connects only to api.anthropic.com over HTTPS and has a monthly spending cap, counted from the prices you enter (5 USD by default, at most 50 USD)."
  },
  {
