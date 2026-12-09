@@ -81,6 +81,8 @@ chromium --headless --no-sandbox --hide-scrollbars --force-device-scale-factor=1
 
 Set `RELEASE_VERSION` in `scripts/build.py` when the site moves to a new release. The build uses it on the home page, in the install and upgrade docs, in structured data and in the plain-text exports. Check the release archives and the adapter installation instructions before rebuilding.
 
+`BENCHMARK_VERSION` is the release the benchmark and soak results were measured on. It does not follow `RELEASE_VERSION`: change it only together with new data under `src/benchmarks/`.
+
 `src/` and `scripts/` are in the served root because Pages serves the repository root. They contain nothing that is not already public in the repository.
 
 ## Publish
