@@ -31,7 +31,7 @@ api: no environment variables set
 
 ## Secret references
 
-> **New in 0.6.0-rc.1.** `secret_env` needs OxidePM 0.6.0-rc.1 or later. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get the release candidate.
+> **New in 0.6.0.** `secret_env` needs OxidePM 0.6.0 or later. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get it.
 
 Instead of writing a password into `env`, map a variable name to the name of a secret:
 

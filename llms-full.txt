@@ -590,9 +590,9 @@ In 0.4.0, `oxidepm reload` stops and starts the target.
 
 ### Rolling reload
 
-In 0.5.0, `oxidepm reload <cluster>` replaces cluster instances one at a time. It needs at least two running instances to begin. Configure `drain_cmd` to tell an external router to stop sending traffic to the old instance and wait for in-flight requests. Configure a health check for readiness and use `ready_cmd` to return the replacement to the router. A failed drain or readiness check stops the roll.
+In 0.5.0 and later, `oxidepm reload <cluster>` replaces cluster instances one at a time. It needs at least two running instances to begin. Configure `drain_cmd` to tell an external router to stop sending traffic to the old instance and wait for in-flight requests. Configure a health check for readiness and use `ready_cmd` to return the replacement to the router. A failed drain or readiness check stops the roll.
 
-A single app, a named instance or a cluster with no running instances falls back to a restart, which can interrupt service. A cluster with exactly one running instance returns a busy error. See the [reload example with a reference router](https://github.com/oxidekit/oxidepm/blob/v0.5.0/README.md#reload).
+A single app, a named instance or a cluster with no running instances falls back to a restart, which can interrupt service. A cluster with exactly one running instance returns a busy error. See the [reload example with a reference router](https://github.com/oxidekit/oxidepm/blob/v0.6.0/README.md#reload).
 
 ---
 
@@ -829,13 +829,13 @@ A cluster is a parent (`web`, with no process) and one app per instance (`web-0`
 
 - The cluster is created all at once. A name that is already taken (`web-1` included) refuses the start with `E_APP_EXISTS` and writes nothing. If an instance cannot launch on the first start, the whole cluster is deleted again and the instance's error is returned.
 - Starting a cluster that exists starts only the instances that are at rest: after `stop web-1`, `start web` brings back `web-1` and leaves the others running.
-- `start` cannot change the number of instances (`E_INVALID_SPEC`). In 0.5.0, delete and recreate. From 0.6.0-rc.1, `oxidepm scale` changes it for a cluster ([below](#change-the-number-of-instances)). Switching between a single app and a cluster still means deleting and recreating, which includes starting an existing single app with more than one instance, or an existing cluster with one.
+- `start` cannot change the number of instances (`E_INVALID_SPEC`). In 0.5.0, delete and recreate. From 0.6.0, `oxidepm scale` changes it for a cluster ([below](#change-the-number-of-instances)). Switching between a single app and a cluster still means deleting and recreating, which includes starting an existing single app with more than one instance, or an existing cluster with one.
 - `delete web` removes the parent and all instance rows in one transaction, before any instance is stopped.
 - A tag or `all` that matches a cluster and its instances acts on the cluster once. `web-1` by name acts on that instance only.
 
 ## Change the number of instances
 
-> **New in 0.6.0-rc.1.** 0.5.0 has no `scale` command. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get the release candidate.
+> **New in 0.6.0.** 0.5.0 has no `scale` command. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get 0.6.0.
 
 ```sh
 oxidepm scale web 4
@@ -934,7 +934,7 @@ api: no environment variables set
 
 ## Secret references
 
-> **New in 0.6.0-rc.1.** `secret_env` needs OxidePM 0.6.0-rc.1 or later. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get the release candidate.
+> **New in 0.6.0.** `secret_env` needs OxidePM 0.6.0 or later. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get it.
 
 Instead of writing a password into `env`, map a variable name to the name of a secret:
 
@@ -1490,7 +1490,7 @@ The response carries a `schema` version and an `apps` list. A running app has `"
 
 ## Open files
 
-> **New in 0.6.0-rc.1.** Each row of `oxidepm status --json` also has `open_fds`. The recording above is from 0.5.0, which does not have it.
+> **New in 0.6.0.** Each row of `oxidepm status --json` also has `open_fds`. 0.5.0 does not report it.
 
 `open_fds` is the latest sampled number of open file descriptors of the app's whole process tree, added up. It is `null` when no process is running or the count is not available.
 
@@ -2354,7 +2354,7 @@ Daemon requests have a tier. Human actors can use all tiers. Requests classified
 | Tier | Requests | An `ai` actor |
 |---|---|---|
 | safe | `status`, `show`, `describe`, `logs`, `ping`, `hello` | Yes, on every app, protected ones too. |
-| caution | `stop`, `restart`, `reload` | Only on an app marked `ai_control` and not `protected`. |
+| caution | `stop`, `restart`, `reload`, `scale` | Only on an app marked `ai_control` and not `protected`. |
 | dangerous | `start` (and a config file: a spec is arbitrary code), `delete`, `flush`, `kill`, `save`, `resurrect`, `show --reveal` | Never. |
 
 ## Rules for caution requests
@@ -2404,7 +2404,7 @@ Source: https://oxidepm.com/docs/ai-safety/protected-apps/
 
 Two markers belong to an app. Both are off by default.
 
-- `ai_control` (boolean, default: false): AI actors may stop, restart and reload the app. Set with `oxidepm start --ai-control`, or `ai_control = true` in the config file.
+- `ai_control` (boolean, default: false): AI actors may stop, restart and reload the app, and scale a cluster. Set with `oxidepm start --ai-control`, or `ai_control = true` in the config file.
 - `protected` (boolean, default: false): The daemon refuses non-human requests to change the app, regardless of `ai_control`. Set with `--protected`, or `protected = true`.
 
 Agents can still use `status`, `show`, `describe` and `logs` for a protected app. Its normal supervision continues. The markers apply to daemon requests. Code under the daemon's Linux UID can reach the main socket or act outside OxidePM.
@@ -2499,7 +2499,7 @@ Request records omit environment values, hook and probe scripts, raw arguments, 
 
 ## Written before it runs
 
-A non-human actor's caution or dangerous request is written to disk before it runs. If the log cannot be written (the directory is a file, the disk is full, the writer is stuck), the request is refused with `E_AUDIT_UNAVAILABLE` and nothing happens. Reads and ordinary human stops can continue while audit is degraded, and lost lines are counted. [Approval decisions and claims](https://github.com/oxidekit/oxidepm/blob/v0.5.0/docs/APPROVALS.md) require an acknowledged audit write before the daemon changes state. `oxidepm status --daemon` shows `audit log: ok` or `degraded`, how many lines were lost, and what is wrong.
+A non-human actor's caution or dangerous request is written to disk before it runs. If the log cannot be written (the directory is a file, the disk is full, the writer is stuck), the request is refused with `E_AUDIT_UNAVAILABLE` and nothing happens. Reads and ordinary human stops can continue while audit is degraded, and lost lines are counted. [Approval decisions and claims](https://github.com/oxidekit/oxidepm/blob/v0.6.0/docs/APPROVALS.md) require an acknowledged audit write before the daemon changes state. `oxidepm status --daemon` shows `audit log: ok` or `degraded`, how many lines were lost, and what is wrong.
 
 ## Read it
 
@@ -2549,6 +2549,7 @@ Start with read-only commands such as `status`, `show`, `describe` and `logs`. R
 |---|---|
 | `start <target>` | Starts a process, or every app of a config file. Check the config first. An app that is already up is refused. |
 | `stop`, `restart`, `reload` | These can interrupt service. `restart` can also start an app that was stopped. |
+| `scale` | Adds or removes instances of a cluster. |
 | `save` | Refuses to replace a non-empty file with an empty list unless `--force`. |
 | `startup` | Generates an autostart script. |
 | `resurrect` | Starts everything the registry says should run. Verify the saved state first. |
@@ -2708,15 +2709,15 @@ See [the config file](https://oxidepm.com/docs/configuration/config-file/) for w
 
 # Run an agent fleet safely
 
-Alerts, a hold on login loops, a roadmap with evidence and reversible clean-up. Needs 0.6.0-rc.1 and five adapters built from source.
+Alerts, a hold on login loops, a roadmap with evidence and reversible clean-up. Needs 0.6.0 and five adapters built from source.
 
 Source: https://oxidepm.com/docs/recipes/agent-fleet/
 
-> **New in 0.6.0-rc.1.** This walkthrough is published with the 0.6.0-rc.1 release candidate. `oxidepm update` and the install script still install 0.5.0; [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get the release candidate.
+> **New in 0.6.0.** This walkthrough is published with OxidePM 0.6.0, which `oxidepm update` and the install script install. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to move from an earlier release.
 
 ## What you need
 
-- **OxidePM 0.6.0-rc.1** on Linux (x86_64 or aarch64, glibc).
+- **OxidePM 0.6.0 or later** on Linux (x86_64 or aarch64, glibc).
 - **Five adapters built from source:** `sentinel`, `explainer`, `ledger`, `artifacts` and `ui-web`, from the [adapters repository](https://github.com/oxidekit/oxidepm-adapters#preview-adapters). The first four are preview adapters and are not in the release bundle. `ui-web` is bundled, but this walkthrough imports your own build of it like the others.
 - **A kernel with Landlock ABI 9 or later.** Some of these adapters require network enforcement, and a self-built adapter does not get it on an older kernel. `oxidepm status --daemon` shows the ABI; see [The sandbox](https://oxidepm.com/docs/adapters/sandbox/).
 - **Tools:** Bash, `jq`, Python 3, `script` and `sha256sum`. Port 9615 on loopback must be free.
@@ -2731,7 +2732,7 @@ The commands are the ones in the [recipe in the adapters repository](https://git
 - A lane that keeps asking you to log in is stopped and held, and the other lanes keep running.
 - Ledger keeps a roadmap in a hash-chained journal where progress needs a new evidence link.
 - Artifacts hashes files, leaves protected paths out of clean-up plans and moves files aside only after you approve, so they can be restored.
-- Explainer collects evidence without raw log lines. A local model is optional and off by default.
+- Explainer collects evidence without raw log lines. A model is optional and off by default.
 
 ## Import and enable the adapters
 
@@ -2740,7 +2741,7 @@ Each adapter has its own sandbox profile and grant. Review a grant with `oxidepm
 | Adapter | What its grant allows |
 |---|---|
 | `sentinel` | Lifecycle, live log, approval and admission access for opted-in apps (explicit consent). Reads its state directory, `/proc/loadavg` and `/proc/meminfo`, writes its state directory. May connect to the session bus socket named in `OXIDEPM_SESSION_BUS`, if you set it. No network, starts no programs. |
-| `explainer` | Read access to the daemon for opted-in apps. Reads and writes its state directory. Outbound network, so that it can reach a model on loopback if you turn one on. Starts no programs. |
+| `explainer` | Read access to the daemon for opted-in apps. Reads and writes its state directory. Outbound network, so that it can reach a model on loopback, or `api.anthropic.com` if you turn on the remote provider. Receives `OXIDEPM_EXPLAINER_API_KEY` from the daemon's environment. Starts no programs. |
 | `ledger` | Read access to the daemon for opted-in apps. Reads and writes its state directory only. No network, starts no programs. |
 | `artifacts` | Read access to the daemon for opted-in apps. Reads and writes its state directory and the directory you run it from. No network, starts no programs. |
 | `ui-web` | Lifecycle access for opted-in apps. Reads and writes its state directory. Listens on `127.0.0.1:9615` behind an API key and a host check, and may make outbound connections (no hosts named). Dashboard controls start disabled. |
@@ -3153,22 +3154,22 @@ old log bytes
 ## Limits to keep in mind
 
 - **Policy, not a wall, for the same Linux user.** The daemon's actor policy keeps AI callers on the agent socket away from operator commands, approval decisions, locked ledger rows and changes to protected apps. Any process that runs as the same user as `oxidepmd` can still reach the files and the main socket. Run untrusted agents as another user or in a container.
-- **Model suggestions are not proof.** If you turn a model on, every answer is labelled `Model suggestion, unverified.` and Explainer has no grant to act on apps. Its client accepts only a loopback address; the kernel does not enforce that host list.
+- **Model suggestions are not proof.** If you turn a model on, every answer is labelled `Model suggestion, unverified.` and Explainer has no grant to act on apps. By default its client accepts only a loopback address. The one other destination is `api.anthropic.com`, and only after you turn on the [remote provider](https://github.com/oxidekit/oxidepm-adapters/blob/v0.6.0/explainer/README.md#remote-provider). The kernel does not enforce the host list.
 - **Passwords are never read.** Sentinel checks only whether the keyring is locked.
 - **Quarantine does not free disk space.** Pruned files stay in `.oxidepm-quarantine` on the same file system until you remove them yourself.
 - **Dashboard controls are off by default.** When on, they cover `stop-tree` and `requeue` only.
 
-The model setup is described in the [source recipe](https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agent-fleet.md); it needs a model server of your own and is not part of the container test.
+The local model setup is described in the [source recipe](https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agent-fleet.md); it needs a model server of your own and is not part of the container test.
 
 ---
 
 # Agents without your keys
 
-Run agents without giving them your keys or your sudo password. Needs 0.6.0-rc.1 and four preview adapters built from source.
+Run agents without giving them your keys or your sudo password. Needs 0.6.0 and four preview adapters built from source.
 
 Source: https://oxidepm.com/docs/recipes/agents-without-keys/
 
-> **New in 0.6.0-rc.1.** This walkthrough is published with the 0.6.0-rc.1 release candidate. `oxidepm update` and the install script still install 0.5.0; [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get the release candidate.
+> **New in 0.6.0.** This walkthrough is published with OxidePM 0.6.0, which `oxidepm update` and the install script install. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to move from an earlier release.
 
 ## Read the limits first
 
@@ -3181,7 +3182,7 @@ For a real boundary, run the agent as another Linux user or in a container.
 
 ## What you need
 
-- **OxidePM 0.6.0-rc.1** on Linux (x86_64 or aarch64, glibc).
+- **OxidePM 0.6.0 or later** on Linux (x86_64 or aarch64, glibc).
 - **Four preview adapters built from source:** `secrets`, `privilege-rules`, `repo` and `relay`, from the [adapters repository](https://github.com/oxidekit/oxidepm-adapters#preview-adapters). None of them is in the release bundle.
 - **A kernel with Landlock ABI 9 or later.** These self-built adapters do not get the enforcement they require on an older kernel. `oxidepm status --daemon` shows the ABI; see [The sandbox](https://oxidepm.com/docs/adapters/sandbox/).
 - **Tools:** Bash, `jq`, Python 3, `script`, Git and a `tmux` with `paste-buffer -S` (the container test uses 3.8).
@@ -3624,11 +3625,11 @@ No answer.
 | `invoke.output` | notification | Streams output of a `command.invoke`: `{id, stream, text}`, with `stream` one of `stdout`, `stderr` or `status`. |
 | `cancel` | notification | `{id}`. Accepted and ignored. |
 
-The `provider.*` and `gate.*` method names are reserved. 0.6.0-rc.1 puts one of them to use, `provider.secret`.
+The `provider.*` and `gate.*` method names are reserved. 0.6.0 puts one of them to use, `provider.secret`.
 
 ## Secret provider
 
-> **New in 0.6.0-rc.1.** 0.5.0 does not send this request.
+> **New in 0.6.0.** 0.5.0 does not send this request.
 
 An adapter that lists `provider.secret` in `provides.serves` of its manifest supplies the values of an app's [secret references](https://oxidepm.com/docs/configuration/environment-and-hooks/#secret-references) (`secret_env`). Only one enabled adapter may serve it; enabling a second one is refused with `E_ADAPTER_INVALID`.
 
@@ -3762,7 +3763,7 @@ Changes require an unprotected app. With an `opted-in` grant, changes also requi
 
 ## Reading the audit log
 
-> **New in 0.6.0-rc.1.** `audit.tail` and `audit.verify` are not in 0.5.0. A daemon that has them lists `audit-read` among its features.
+> **New in 0.6.0.** `audit.tail` and `audit.verify` are not in 0.5.0. A daemon that has them lists `audit-read` among its features.
 
 A `read` grant also allows two requests, so that an adapter needs no file access to look at the [audit log](https://oxidepm.com/docs/ai-safety/audit-log/):
 
@@ -3823,7 +3824,7 @@ Something happened to an adapter: `started`, `exited`, `killed` or `failed`. It 
 
 ## Live app logs
 
-A running service can receive new stdout and stderr from an app after the operator accepts its `log` grant and explicitly enables `log_stream` for that adapter in the app configuration. This opt-in is required even when the adapter's host scope is `all`. The daemon requires an audit record for the grant before delivery. The filter removes known literal environment values, so the output remains potentially sensitive. See [the tagged protocol for log and approval events](https://github.com/oxidekit/oxidepm/blob/v0.5.0/docs/ADAPTER-PROTOCOL.md#live-app-logs).
+A running service can receive new stdout and stderr from an app after the operator accepts its `log` grant and explicitly enables `log_stream` for that adapter in the app configuration. This opt-in is required even when the adapter's host scope is `all`. The daemon requires an audit record for the grant before delivery. The filter removes known literal environment values, so the output remains potentially sensitive. See [the tagged protocol for log and approval events](https://github.com/oxidekit/oxidepm/blob/v0.6.0/docs/ADAPTER-PROTOCOL.md#live-app-logs).
 
 ## Delivery
 
@@ -3891,8 +3892,8 @@ The numeric codes are the JSON-RPC ones, and those of OxidePM's own range.
 | `-32027` | Dry run unsupported | `E_DRY_RUN_UNSUPPORTED` |
 | `-32028` | Rate limited | `E_RATE_LIMITED` |
 | `-32029` | Busy | `E_ADAPTER_BUSY` |
-| `-32030` | Secret denied (new in 0.6.0-rc.1) | `E_SECRET_DENIED` |
-| `-32031` | Secret unknown (new in 0.6.0-rc.1) | `E_SECRET_UNKNOWN` |
+| `-32030` | Secret denied (new in 0.6.0) | `E_SECRET_DENIED` |
+| `-32031` | Secret unknown (new in 0.6.0) | `E_SECRET_UNKNOWN` |
 
 *A permission error*
 
@@ -4028,7 +4029,7 @@ PM2 manages Node.js applications and can also start other scripts or programs. O
 
 PM2's Node.js cluster mode lets workers share a listening port. It can replace workers during a reload, waits for listening or a configured readiness signal, and can fall back to a regular restart on timeout. Graceful shutdown depends on the app handling its shutdown signal and draining work. [PM2 cluster mode](https://pm2.keymetrics.io/docs/usage/cluster-mode/) · [PM2 graceful start and shutdown](https://pm2.keymetrics.io/docs/usage/signals-clean-restart/)
 
-OxidePM 0.5.0 replaces cluster instances one at a time on `reload`. Each instance can receive a separate port. The [reload guide](https://oxidepm.com/docs/configuration/restarts/#reload) covers the external router, readiness and restart fallback.
+OxidePM 0.5.0 and later replace cluster instances one at a time on `reload`. Each instance can receive a separate port. The [reload guide](https://oxidepm.com/docs/configuration/restarts/#reload) covers the external router, readiness and restart fallback.
 
 ## Configuration and operation
 
@@ -4147,7 +4148,7 @@ Details: https://oxidepm.com/adapters/
 
 Not in the release bundle or the catalogue: https://oxidepm.com/adapters/#preview-adapters
 
-- `mcp` (preview): A Model Context Protocol server over standard input and output, so that an AI client can look at the daemon's health, apps, scrubbed logs, adapters, the audit log and its own approval requests. Reading the audit log needs 0.6.0-rc.1. Read-only: it cannot start, stop or change an app or an adapter. Adding, enabling or removing an adapter is only a proposal, which a person approves and then carries out.
+- `mcp` (preview): A Model Context Protocol server over standard input and output, so that an AI client can look at the daemon's health, apps, scrubbed logs, adapters, the audit log and its own approval requests. Reading the audit log needs OxidePM 0.6.0 or later. Read-only: it cannot start, stop or change an app or an adapter. Adding, enabling or removing an adapter is only a proposal, which a person approves and then carries out.
 - `secrets` (preview): Runs one approved command with a secret on its standard input, rotates secrets after approval and supplies the values of secret_env. A person accepts or refuses the requests that agents file. Policy, not a wall while agents run as the same user.
 - `repo` (preview): Reports changes to frozen paths and line limits, hands commits over as a checked Git bundle and watches CI status with a read-only token file. It refuses redirects and tokens that report write access. The adapter checks the destination host itself; the kernel does not enforce it per host.
 - `privilege-rules` (preview): Drafts private sudoers rules for commands you pick and, after your approval, prints the commands to install them. Agents can only file requests, which a person accepts. Worthless while an agent can read your sudo password or terminal, or run as you.

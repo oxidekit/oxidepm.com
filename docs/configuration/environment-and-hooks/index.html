@@ -79,7 +79,7 @@
 <figure class="blueprint term" role="img" aria-label="Terminal output of oxidepm env list"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><pre class="term-body"><span class="t-hi">$</span> oxidepm env list api
 api: no environment variables set</pre></figure>
 <h2 id="secret-references">Secret references</h2>
-<div class="blueprint note"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="lbl">New in 0.6.0-rc.1</span><p><code>secret_env</code> needs OxidePM 0.6.0-rc.1 or later. <a href="/docs/getting-started/upgrade/">Upgrade</a> shows how to get the release candidate.</p></div>
+<div class="blueprint note"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="lbl">New in 0.6.0</span><p><code>secret_env</code> needs OxidePM 0.6.0 or later. <a href="/docs/getting-started/upgrade/">Upgrade</a> shows how to get it.</p></div>
 <p>Instead of writing a password into <code>env</code>, map a variable name to the name of a secret:</p>
 <figure class="blueprint codefig"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><div class="bar"><span>oxidepm.config.toml</span><button type="button" class="btn btn-ghost" data-copy="code-31" data-copy-message="Copied to clipboard"><span data-copy-label>Copy</span></button></div><pre><code id="code-31">[[apps]]
 name = &quot;api&quot;

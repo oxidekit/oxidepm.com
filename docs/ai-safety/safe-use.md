@@ -14,6 +14,7 @@ Start with read-only commands such as `status`, `show`, `describe` and `logs`. R
 |---|---|
 | `start <target>` | Starts a process, or every app of a config file. Check the config first. An app that is already up is refused. |
 | `stop`, `restart`, `reload` | These can interrupt service. `restart` can also start an app that was stopped. |
+| `scale` | Adds or removes instances of a cluster. |
 | `save` | Refuses to replace a non-empty file with an empty list unless `--force`. |
 | `startup` | Generates an autostart script. |
 | `resurrect` | Starts everything the registry says should run. Verify the saved state first. |

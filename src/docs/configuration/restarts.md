@@ -47,6 +47,6 @@ In 0.4.0, `oxidepm reload` stops and starts the target.
 
 ### Rolling reload
 
-In 0.5.0, `oxidepm reload <cluster>` replaces cluster instances one at a time. It needs at least two running instances to begin. Configure `drain_cmd` to tell an external router to stop sending traffic to the old instance and wait for in-flight requests. Configure a health check for readiness and use `ready_cmd` to return the replacement to the router. A failed drain or readiness check stops the roll.
+In 0.5.0 and later, `oxidepm reload <cluster>` replaces cluster instances one at a time. It needs at least two running instances to begin. Configure `drain_cmd` to tell an external router to stop sending traffic to the old instance and wait for in-flight requests. Configure a health check for readiness and use `ready_cmd` to return the replacement to the router. A failed drain or readiness check stops the roll.
 
-A single app, a named instance or a cluster with no running instances falls back to a restart, which can interrupt service. A cluster with exactly one running instance returns a busy error. See the [reload example with a reference router](https://github.com/oxidekit/oxidepm/blob/v0.5.0/README.md#reload).
+A single app, a named instance or a cluster with no running instances falls back to a restart, which can interrupt service. A cluster with exactly one running instance returns a busy error. See the [reload example with a reference router](https://github.com/oxidekit/oxidepm/blob/v0.6.0/README.md#reload).

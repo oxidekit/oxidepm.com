@@ -7,8 +7,8 @@ The response carries a `schema` version and an `apps` list. A running app has `"
 
 ## Open files
 
-::: note New in 0.6.0-rc.1
-Each row of `oxidepm status --json` also has `open_fds`. The recording above is from 0.5.0, which does not have it.
+::: note New in 0.6.0
+Each row of `oxidepm status --json` also has `open_fds`. 0.5.0 does not report it.
 :::
 
 `open_fds` is the latest sampled number of open file descriptors of the app's whole process tree, added up. It is `null` when no process is running or the count is not available.

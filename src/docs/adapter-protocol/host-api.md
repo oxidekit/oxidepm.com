@@ -21,7 +21,7 @@ Changes require an unprotected app. With an `opted-in` grant, changes also requi
 
 ## Reading the audit log
 
-::: note New in 0.6.0-rc.1
+::: note New in 0.6.0
 `audit.tail` and `audit.verify` are not in 0.5.0. A daemon that has them lists `audit-read` among its features.
 :::
 

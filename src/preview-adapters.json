@@ -2,7 +2,7 @@
  {
   "name": "mcp",
   "kind": "Tool",
-  "summary": "A Model Context Protocol server over standard input and output, so that an AI client can look at the daemon's health, apps, scrubbed logs, adapters, the audit log and its own approval requests. Reading the audit log needs 0.6.0-rc.1.",
+  "summary": "A Model Context Protocol server over standard input and output, so that an AI client can look at the daemon's health, apps, scrubbed logs, adapters, the audit log and its own approval requests. Reading the audit log needs OxidePM 0.6.0 or later.",
   "limit": "Read-only: it cannot start, stop or change an app or an adapter. Adding, enabling or removing an adapter is only a proposal, which a person approves and then carries out."
  },
  {

@@ -149,7 +149,7 @@
 }</pre></figure>
 <p>The response carries a <code>schema</code> version and an <code>apps</code> list. A running app has <code>&quot;state&quot;: &quot;running&quot;</code>: the table calls it <code>online</code>.</p>
 <h2 id="open-files">Open files</h2>
-<div class="blueprint note"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="lbl">New in 0.6.0-rc.1</span><p>Each row of <code>oxidepm status --json</code> also has <code>open_fds</code>. The recording above is from 0.5.0, which does not have it.</p></div>
+<div class="blueprint note"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span class="lbl">New in 0.6.0</span><p>Each row of <code>oxidepm status --json</code> also has <code>open_fds</code>. 0.5.0 does not report it.</p></div>
 <p><code>open_fds</code> is the latest sampled number of open file descriptors of the app&#x27;s whole process tree, added up. It is <code>null</code> when no process is running or the count is not available.</p>
 <h2 id="other-output">Other output</h2>
 <ul><li><code>oxidepm --json show &lt;name&gt;</code> prints the same fields plus the command, working directory, arguments, <code>last_exit_code</code>, <code>healthy</code> and the two policy markers.</li><li><code>oxidepm --json &lt;command&gt; --dry-run</code> prints the plan: <code>op</code>, a <code>decision</code>, an <code>items</code> list with one entry per app (<code>id</code>, <code>name</code>, <code>action</code>, <code>detail</code>, <code>order</code>) and <code>warnings</code>.</li><li><code>oxidepm --json audit</code> prints one audit record per line.</li></ul>

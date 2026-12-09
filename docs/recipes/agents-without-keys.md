@@ -1,10 +1,10 @@
 # Agents without your keys
 
-Run agents without giving them your keys or your sudo password. Needs 0.6.0-rc.1 and four preview adapters built from source.
+Run agents without giving them your keys or your sudo password. Needs 0.6.0 and four preview adapters built from source.
 
 Source: https://oxidepm.com/docs/recipes/agents-without-keys/
 
-> **New in 0.6.0-rc.1.** This walkthrough is published with the 0.6.0-rc.1 release candidate. `oxidepm update` and the install script still install 0.5.0; [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get the release candidate.
+> **New in 0.6.0.** This walkthrough is published with OxidePM 0.6.0, which `oxidepm update` and the install script install. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to move from an earlier release.
 
 ## Read the limits first
 
@@ -17,7 +17,7 @@ For a real boundary, run the agent as another Linux user or in a container.
 
 ## What you need
 
-- **OxidePM 0.6.0-rc.1** on Linux (x86_64 or aarch64, glibc).
+- **OxidePM 0.6.0 or later** on Linux (x86_64 or aarch64, glibc).
 - **Four preview adapters built from source:** `secrets`, `privilege-rules`, `repo` and `relay`, from the [adapters repository](https://github.com/oxidekit/oxidepm-adapters#preview-adapters). None of them is in the release bundle.
 - **A kernel with Landlock ABI 9 or later.** These self-built adapters do not get the enforcement they require on an older kernel. `oxidepm status --daemon` shows the ABI; see [The sandbox](https://oxidepm.com/docs/adapters/sandbox/).
 - **Tools:** Bash, `jq`, Python 3, `script`, Git and a `tmux` with `paste-buffer -S` (the container test uses 3.8).

@@ -29,13 +29,13 @@ A cluster is a parent (`web`, with no process) and one app per instance (`web-0`
 
 - The cluster is created all at once. A name that is already taken (`web-1` included) refuses the start with `E_APP_EXISTS` and writes nothing. If an instance cannot launch on the first start, the whole cluster is deleted again and the instance's error is returned.
 - Starting a cluster that exists starts only the instances that are at rest: after `stop web-1`, `start web` brings back `web-1` and leaves the others running.
-- `start` cannot change the number of instances (`E_INVALID_SPEC`). In 0.5.0, delete and recreate. From 0.6.0-rc.1, `oxidepm scale` changes it for a cluster ([below](#change-the-number-of-instances)). Switching between a single app and a cluster still means deleting and recreating, which includes starting an existing single app with more than one instance, or an existing cluster with one.
+- `start` cannot change the number of instances (`E_INVALID_SPEC`). In 0.5.0, delete and recreate. From 0.6.0, `oxidepm scale` changes it for a cluster ([below](#change-the-number-of-instances)). Switching between a single app and a cluster still means deleting and recreating, which includes starting an existing single app with more than one instance, or an existing cluster with one.
 - `delete web` removes the parent and all instance rows in one transaction, before any instance is stopped.
 - A tag or `all` that matches a cluster and its instances acts on the cluster once. `web-1` by name acts on that instance only.
 
 ## Change the number of instances
 
-> **New in 0.6.0-rc.1.** 0.5.0 has no `scale` command. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get the release candidate.
+> **New in 0.6.0.** 0.5.0 has no `scale` command. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get 0.6.0.
 
 ```sh
 oxidepm scale web 4

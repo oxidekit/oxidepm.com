@@ -84,7 +84,7 @@ class SiteCopy(unittest.TestCase):
         self.assertIn("only a proposal", preview)
         self.assertIn("## Preview adapters (build from source)", (self.out / "llms-full.txt").read_text())
 
-    def test_features_of_the_release_candidate_are_marked_as_new(self):
+    def test_features_of_this_release_are_marked_as_new(self):
         pages = {
             "docs/configuration/clusters.md": ("oxidepm scale", "reported, not rolled back", "--dry-run"),
             "docs/configuration/environment-and-hooks.md": ("[apps.secret_env]", "same Linux user", "Only a person"),
@@ -97,12 +97,27 @@ class SiteCopy(unittest.TestCase):
         for route, details in pages.items():
             with self.subTest(route=route):
                 text = (self.out / route).read_text()
-                self.assertIn("**New in 0.6.0-rc.1.**", text)
+                self.assertIn("**New in 0.6.0.**", text)
                 html = (self.out / route.replace(".md", "/index.html")).read_text()
                 self.assertNotRegex(html, r"\]\((/|#|https:)")
                 for detail in details:
                     self.assertIn(detail, text)
         self.assertIn("These pages cover OxidePM 0.6.0.", (self.out / "docs/index.html").read_text())
+
+    def test_no_page_still_describes_a_release_candidate_as_current(self):
+        for path in sorted(self.out.rglob("*")):
+            if path.suffix not in (".html", ".md", ".txt", ".json", ".xml"):
+                continue
+            with self.subTest(path=str(path.relative_to(self.out))):
+                self.assertNotIn("0.6.0-rc", path.read_text())
+
+    def test_ai_tier_descriptions_include_scale(self):
+        security = (self.out / "security/index.html").read_text()
+        self.assertIn("<code>stop, restart, reload, scale</code>", security)
+        for route in ("docs/ai-safety/permission-tiers.md", "docs/ai-safety/safe-use.md",
+                      "docs/ai-safety/protected-apps.md"):
+            with self.subTest(route=route):
+                self.assertIn("scale", (self.out / route).read_text())
 
     def test_widget_and_fleet_state_their_status_and_licence(self):
         page = (self.out / "ui/index.html").read_text()

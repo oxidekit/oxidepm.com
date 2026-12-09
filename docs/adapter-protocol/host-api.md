@@ -29,7 +29,7 @@ Changes require an unprotected app. With an `opted-in` grant, changes also requi
 
 ## Reading the audit log
 
-> **New in 0.6.0-rc.1.** `audit.tail` and `audit.verify` are not in 0.5.0. A daemon that has them lists `audit-read` among its features.
+> **New in 0.6.0.** `audit.tail` and `audit.verify` are not in 0.5.0. A daemon that has them lists `audit-read` among its features.
 
 A `read` grant also allows two requests, so that an adapter needs no file access to look at the [audit log](https://oxidepm.com/docs/ai-safety/audit-log/):
 

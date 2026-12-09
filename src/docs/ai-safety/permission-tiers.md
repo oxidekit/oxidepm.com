@@ -3,7 +3,7 @@ Daemon requests have a tier. Human actors can use all tiers. Requests classified
 | Tier | Requests | An `ai` actor |
 |---|---|---|
 | safe | `status`, `show`, `describe`, `logs`, `ping`, `hello` | Yes, on every app, protected ones too. |
-| caution | `stop`, `restart`, `reload` | Only on an app marked `ai_control` and not `protected`. |
+| caution | `stop`, `restart`, `reload`, `scale` | Only on an app marked `ai_control` and not `protected`. |
 | dangerous | `start` (and a config file: a spec is arbitrary code), `delete`, `flush`, `kill`, `save`, `resurrect`, `show --reveal` | Never. |
 
 ## Rules for caution requests

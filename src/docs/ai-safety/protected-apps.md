@@ -2,7 +2,7 @@ Two markers belong to an app. Both are off by default.
 
 ::: fields
 ai_control | boolean | default: false
-: AI actors may stop, restart and reload the app. Set with `oxidepm start --ai-control`, or `ai_control = true` in the config file.
+: AI actors may stop, restart and reload the app, and scale a cluster. Set with `oxidepm start --ai-control`, or `ai_control = true` in the config file.
 protected | boolean | default: false
 : The daemon refuses non-human requests to change the app, regardless of `ai_control`. Set with `--protected`, or `protected = true`.
 :::

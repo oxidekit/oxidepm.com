@@ -1,14 +1,14 @@
 # Run an agent fleet safely
 
-Alerts, a hold on login loops, a roadmap with evidence and reversible clean-up. Needs 0.6.0-rc.1 and five adapters built from source.
+Alerts, a hold on login loops, a roadmap with evidence and reversible clean-up. Needs 0.6.0 and five adapters built from source.
 
 Source: https://oxidepm.com/docs/recipes/agent-fleet/
 
-> **New in 0.6.0-rc.1.** This walkthrough is published with the 0.6.0-rc.1 release candidate. `oxidepm update` and the install script still install 0.5.0; [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to get the release candidate.
+> **New in 0.6.0.** This walkthrough is published with OxidePM 0.6.0, which `oxidepm update` and the install script install. [Upgrade](https://oxidepm.com/docs/getting-started/upgrade/) shows how to move from an earlier release.
 
 ## What you need
 
-- **OxidePM 0.6.0-rc.1** on Linux (x86_64 or aarch64, glibc).
+- **OxidePM 0.6.0 or later** on Linux (x86_64 or aarch64, glibc).
 - **Five adapters built from source:** `sentinel`, `explainer`, `ledger`, `artifacts` and `ui-web`, from the [adapters repository](https://github.com/oxidekit/oxidepm-adapters#preview-adapters). The first four are preview adapters and are not in the release bundle. `ui-web` is bundled, but this walkthrough imports your own build of it like the others.
 - **A kernel with Landlock ABI 9 or later.** Some of these adapters require network enforcement, and a self-built adapter does not get it on an older kernel. `oxidepm status --daemon` shows the ABI; see [The sandbox](https://oxidepm.com/docs/adapters/sandbox/).
 - **Tools:** Bash, `jq`, Python 3, `script` and `sha256sum`. Port 9615 on loopback must be free.
@@ -23,7 +23,7 @@ The commands are the ones in the [recipe in the adapters repository](https://git
 - A lane that keeps asking you to log in is stopped and held, and the other lanes keep running.
 - Ledger keeps a roadmap in a hash-chained journal where progress needs a new evidence link.
 - Artifacts hashes files, leaves protected paths out of clean-up plans and moves files aside only after you approve, so they can be restored.
-- Explainer collects evidence without raw log lines. A local model is optional and off by default.
+- Explainer collects evidence without raw log lines. A model is optional and off by default.
 
 ## Import and enable the adapters
 
@@ -32,7 +32,7 @@ Each adapter has its own sandbox profile and grant. Review a grant with `oxidepm
 | Adapter | What its grant allows |
 |---|---|
 | `sentinel` | Lifecycle, live log, approval and admission access for opted-in apps (explicit consent). Reads its state directory, `/proc/loadavg` and `/proc/meminfo`, writes its state directory. May connect to the session bus socket named in `OXIDEPM_SESSION_BUS`, if you set it. No network, starts no programs. |
-| `explainer` | Read access to the daemon for opted-in apps. Reads and writes its state directory. Outbound network, so that it can reach a model on loopback if you turn one on. Starts no programs. |
+| `explainer` | Read access to the daemon for opted-in apps. Reads and writes its state directory. Outbound network, so that it can reach a model on loopback, or `api.anthropic.com` if you turn on the remote provider. Receives `OXIDEPM_EXPLAINER_API_KEY` from the daemon's environment. Starts no programs. |
 | `ledger` | Read access to the daemon for opted-in apps. Reads and writes its state directory only. No network, starts no programs. |
 | `artifacts` | Read access to the daemon for opted-in apps. Reads and writes its state directory and the directory you run it from. No network, starts no programs. |
 | `ui-web` | Lifecycle access for opted-in apps. Reads and writes its state directory. Listens on `127.0.0.1:9615` behind an API key and a host check, and may make outbound connections (no hosts named). Dashboard controls start disabled. |
@@ -445,9 +445,9 @@ old log bytes
 ## Limits to keep in mind
 
 - **Policy, not a wall, for the same Linux user.** The daemon's actor policy keeps AI callers on the agent socket away from operator commands, approval decisions, locked ledger rows and changes to protected apps. Any process that runs as the same user as `oxidepmd` can still reach the files and the main socket. Run untrusted agents as another user or in a container.
-- **Model suggestions are not proof.** If you turn a model on, every answer is labelled `Model suggestion, unverified.` and Explainer has no grant to act on apps. Its client accepts only a loopback address; the kernel does not enforce that host list.
+- **Model suggestions are not proof.** If you turn a model on, every answer is labelled `Model suggestion, unverified.` and Explainer has no grant to act on apps. By default its client accepts only a loopback address. The one other destination is `api.anthropic.com`, and only after you turn on the [remote provider](https://github.com/oxidekit/oxidepm-adapters/blob/v0.6.0/explainer/README.md#remote-provider). The kernel does not enforce the host list.
 - **Passwords are never read.** Sentinel checks only whether the keyring is locked.
 - **Quarantine does not free disk space.** Pruned files stay in `.oxidepm-quarantine` on the same file system until you remove them yourself.
 - **Dashboard controls are off by default.** When on, they cover `stop-tree` and `requeue` only.
 
-The model setup is described in the [source recipe](https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agent-fleet.md); it needs a model server of your own and is not part of the container test.
+The local model setup is described in the [source recipe](https://github.com/oxidekit/oxidepm-adapters/blob/main/docs/recipes/agent-fleet.md); it needs a model server of your own and is not part of the container test.

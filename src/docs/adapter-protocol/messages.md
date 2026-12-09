@@ -44,11 +44,11 @@ No answer.
 | `invoke.output` | notification | Streams output of a `command.invoke`: `{id, stream, text}`, with `stream` one of `stdout`, `stderr` or `status`. |
 | `cancel` | notification | `{id}`. Accepted and ignored. |
 
-The `provider.*` and `gate.*` method names are reserved. 0.6.0-rc.1 puts one of them to use, `provider.secret`.
+The `provider.*` and `gate.*` method names are reserved. 0.6.0 puts one of them to use, `provider.secret`.
 
 ## Secret provider
 
-::: note New in 0.6.0-rc.1
+::: note New in 0.6.0
 0.5.0 does not send this request.
 :::
 

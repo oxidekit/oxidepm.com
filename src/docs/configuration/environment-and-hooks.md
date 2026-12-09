@@ -21,8 +21,8 @@ Command arguments, URLs, logs, other command output and config files are not scr
 
 ## Secret references
 
-::: note New in 0.6.0-rc.1
-`secret_env` needs OxidePM 0.6.0-rc.1 or later. [Upgrade](/docs/getting-started/upgrade/) shows how to get the release candidate.
+::: note New in 0.6.0
+`secret_env` needs OxidePM 0.6.0 or later. [Upgrade](/docs/getting-started/upgrade/) shows how to get it.
 :::
 
 Instead of writing a password into `env`, map a variable name to the name of a secret:
