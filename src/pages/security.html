@@ -102,7 +102,7 @@ protected = true     # read-only for every non-human actor
 
 [[apps]]
 name = "web"
-ai_control = true    # AI actors may stop, restart and reload it</code></pre>
+ai_control = true    # AI actors may stop, restart, reload and scale it</code></pre>
     </figure>
   </section>
 
@@ -111,7 +111,7 @@ ai_control = true    # AI actors may stop, restart and reload it</code></pre>
       <div>
         <span class="num">03</span>
         <h2 id="h-prot" class="h-block" style="margin-bottom:16px">Protected apps and dry runs</h2>
-        <p class="max-52">Mark an app <code>protected</code> and an AI actor can’t stop, restart or reload it, whatever <code>ai_control</code> says. It can still read status and logs. A human actor can change the markers with <code>oxidepm policy set</code> while the app runs. Crash recovery still runs.</p>
+        <p class="max-52">Mark an app <code>protected</code> and an AI actor can’t stop, restart, reload or scale it, whatever <code>ai_control</code> says. It can still read status and logs. A human actor can change the markers with <code>oxidepm policy set</code> while the app runs. Crash recovery still runs.</p>
         <p class="max-52 muted">Most commands that change something accept <code>--dry-run</code>. The daemon runs the policy as for the real request and answers with a plan. The <code>init</code>, <code>git-start</code>, <code>deploy</code> and <code>diff</code> commands use their adapters to preview changes through a running daemon. See <a href="/docs/commands/dry-run/">Dry runs</a> for which commands accept the flag.</p>
         <p class="max-52">The <a href="https://github.com/oxidekit/oxidepm/blob/v0.6.0/docs/APPROVALS.md">approval inbox</a> accepts scoped, single-use requests that expire. The default daemon checks a main-socket human actor and a terminal before it accepts a decision. These checks establish properties of the local connection and terminal. Keep untrusted code outside the daemon’s Linux UID.</p>
       </div>

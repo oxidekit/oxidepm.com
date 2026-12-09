@@ -12,7 +12,7 @@ OxidePM 0.5.0 and later replace cluster instances one at a time on `reload`. Eac
 
 PM2 defines apps in an ecosystem file and supports settings such as `interpreter`, `watch` and `cron_restart`. In OxidePM, use a TOML, YAML or JSON [config file](/docs/configuration/config-file/). File watching uses the [watch adapter](/docs/commands/other-commands/#file-watching), and cron restarts use `restart_cron`. [PM2 ecosystem file](https://pm2.keymetrics.io/docs/usage/application-declaration/)
 
-OxidePM app policy applies to requests classified as AI. Agents can ask for permitted reads and can stop, restart or reload named apps that opt in to AI control and are unprotected. A process under the daemon's Linux UID can reach the main socket and local state. See [Safe use with AI agents](/docs/ai-safety/safe-use/) and [what the audit log covers](/docs/ai-safety/audit-log/).
+OxidePM app policy applies to requests classified as AI. Agents can ask for permitted reads and can stop, restart, reload or scale named apps that opt in to AI control and are unprotected. A process under the daemon's Linux UID can reach the main socket and local state. See [Safe use with AI agents](/docs/ai-safety/safe-use/) and [what the audit log covers](/docs/ai-safety/audit-log/).
 
 | | PM2 | OxidePM |
 |---|---|---|

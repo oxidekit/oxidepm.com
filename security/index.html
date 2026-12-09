@@ -124,7 +124,7 @@
       <figure class="d-figure">
         <svg xmlns="http://www.w3.org/2000/svg" class="d-svg" width="520" height="368" viewBox="0 0 520 368" role="img" aria-labelledby="diagram-security-who-is-asking-1-title diagram-security-who-is-asking-1-desc">
   <title id="diagram-security-who-is-asking-1-title">The daemon checks who is asking</title>
-  <desc id="diagram-security-who-is-asking-1-desc">Human requests on the main socket can use all tiers. A connection on the agent socket always gets agent policy. Agents can read, and can stop, restart or reload individually named apps that allow AI control and are unprotected. Dangerous calls are refused by agent policy. Non-human changes require a pre-run audit record. Code running as the daemon's user can reach the main socket.</desc>
+  <desc id="diagram-security-who-is-asking-1-desc">Human requests on the main socket can use all tiers. A connection on the agent socket always gets agent policy. Agents can read, and can stop, restart, reload or scale individually named apps that allow AI control and are unprotected. Dangerous calls are refused by agent policy. Non-human changes require a pre-run audit record. Code running as the daemon's user can reach the main socket.</desc>
   <defs>
     <marker id="diagram-security-who-is-asking-1-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
       <path class="d-arrow" d="M0 0L8 4L0 8Z" />
@@ -187,7 +187,7 @@ protected = true     # read-only for every non-human actor
 
 [[apps]]
 name = "web"
-ai_control = true    # AI actors may stop, restart and reload it</code></pre>
+ai_control = true    # AI actors may stop, restart, reload and scale it</code></pre>
     </figure>
   </section>
 
@@ -196,7 +196,7 @@ ai_control = true    # AI actors may stop, restart and reload it</code></pre>
       <div>
         <span class="num">03</span>
         <h2 id="h-prot" class="h-block" style="margin-bottom:16px">Protected apps and dry runs</h2>
-        <p class="max-52">Mark an app <code>protected</code> and an AI actor can’t stop, restart or reload it, whatever <code>ai_control</code> says. It can still read status and logs. A human actor can change the markers with <code>oxidepm policy set</code> while the app runs. Crash recovery still runs.</p>
+        <p class="max-52">Mark an app <code>protected</code> and an AI actor can’t stop, restart, reload or scale it, whatever <code>ai_control</code> says. It can still read status and logs. A human actor can change the markers with <code>oxidepm policy set</code> while the app runs. Crash recovery still runs.</p>
         <p class="max-52 muted">Most commands that change something accept <code>--dry-run</code>. The daemon runs the policy as for the real request and answers with a plan. The <code>init</code>, <code>git-start</code>, <code>deploy</code> and <code>diff</code> commands use their adapters to preview changes through a running daemon. See <a href="/docs/commands/dry-run/">Dry runs</a> for which commands accept the flag.</p>
         <p class="max-52">The <a href="https://github.com/oxidekit/oxidepm/blob/v0.6.0/docs/APPROVALS.md">approval inbox</a> accepts scoped, single-use requests that expire. The default daemon checks a main-socket human actor and a terminal before it accepts a decision. These checks establish properties of the local connection and terminal. Keep untrusted code outside the daemon’s Linux UID.</p>
       </div>

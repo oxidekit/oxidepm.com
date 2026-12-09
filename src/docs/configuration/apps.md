@@ -100,7 +100,7 @@ log_compress | boolean | default: false
 protected | boolean | default: false
 : Read-only for AI actors and other non-human callers. See [Protected apps](/docs/ai-safety/protected-apps/).
 ai_control | boolean | default: false
-: AI actors may stop, restart and reload the app. They can never start or delete it.
+: AI actors may stop, restart and reload the app, and scale a cluster. They can never start or delete it.
 :::
 
 ## Adapter options

@@ -133,6 +133,14 @@ class SiteCopy(unittest.TestCase):
                       "docs/ai-safety/protected-apps.md"):
             with self.subTest(route=route):
                 self.assertIn("scale", (self.out / route).read_text())
+        for route, sentence in (
+                ("security/index.html", "AI actors may stop, restart, reload and scale it"),
+                ("security/index.html", "can’t stop, restart, reload or scale it"),
+                ("docs/configuration/apps.md", "AI actors may stop, restart and reload the app, and scale a cluster."),
+                ("docs/compare/oxidepm-and-pm2.md", "restart, reload or scale named apps"),
+                ("index.html", "restart, reload or scale individually named apps")):
+            with self.subTest(sentence=sentence):
+                self.assertIn(sentence, (self.out / route).read_text())
 
     def test_widget_and_fleet_state_their_status_and_licence(self):
         page = (self.out / "ui/index.html").read_text()
