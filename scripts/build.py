@@ -44,6 +44,9 @@ ASSET_VERSIONS = {}
 RELEASE_VERSION = "0.5.0"
 # Set this only when a newer pre-release is published.
 PRERELEASE_VERSION = "0.6.0-rc.1"
+# The release the published benchmark and soak results were measured on. It moves only with
+# new data under src/benchmarks/.
+BENCHMARK_VERSION = "0.5.0"
 INSTALL_COMMAND = f"curl -fsSL {SITE}/install.sh | sh"
 AI_CRAWLERS = [
     "GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot",
@@ -782,7 +785,7 @@ def llms_files(nav, flat, adapters, previews):
         "- [UI gallery](%s/ui/): recorded terminal dashboard and status screens" % SITE,
         "- [Omarchy bar widget](https://github.com/oxidekit/oxidepm-omarchy): app status in the Omarchy bar; installs from its git repository",
         "- [OxidePM Fleet](https://github.com/oxidekit/oxidepm-fleet): optional companion, source-available under FSL-1.1-ALv2, separate from the Apache-2.0 core",
-        "- [Benchmarks](%s/benchmarks/): measured OxidePM %s performance, crash recovery and soak results with raw JSON data" % (SITE, RELEASE_VERSION),
+        "- [Benchmarks](%s/benchmarks/): measured OxidePM %s performance, crash recovery and soak results with raw JSON data" % (SITE, BENCHMARK_VERSION),
         "- [Screen manifest](%s/assets/screens/manifest.json): the recorded screens and demos, with checksums" % SITE,
         "- [Adapters](%s/adapters/): the bundled adapters and their permissions" % SITE,
         "- [Security and AI safety](%s/security/): how agents and adapters are limited" % SITE,
@@ -1022,6 +1025,7 @@ def main(argv=None):
         "count_later": str(counts["later"]),
         "count_text": "%d adapters" % counts["all"],
         "release_version": RELEASE_VERSION,
+        "benchmark_version": BENCHMARK_VERSION,
         "recorded_version": manifest["binaries"]["version"].split()[-1],
         "install_command": INSTALL_COMMAND,
     }

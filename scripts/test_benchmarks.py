@@ -166,6 +166,33 @@ class BenchmarkModuleTests(unittest.TestCase):
             problems = benchmarks.verify(tmp_root, tmp_out)
             self.assertTrue(any("sha256" in p for p in problems), problems)
 
+    def test_benchmark_text_names_the_measured_release_not_the_current_one(self):
+        import contextlib
+        import io
+        import json
+        from unittest.mock import patch
+
+        import build
+
+        measured = json.loads((ROOT / "src/benchmarks/manifest.json").read_text())["oxidepm_version"]
+        self.assertEqual(build.BENCHMARK_VERSION, measured)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            with patch.object(build, "RELEASE_VERSION", "9.9.9"), patch.object(build, "OUT", build.OUT), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                build.main(["--out", str(out)])
+            page = (out / "benchmarks/index.html").read_text(encoding="utf-8")
+            self.assertIn(f"soak results for OxidePM {measured} on", page)
+            self.assertNotIn("9.9.9", page)
+            for name in ("llms.txt", "llms-full.txt"):
+                lines = [line for line in (out / name).read_text(encoding="utf-8").splitlines()
+                         if line.startswith("- [Benchmarks](")]
+                with self.subTest(name=name):
+                    for line in lines:
+                        self.assertIn(f"measured OxidePM {measured} performance", line)
+            self.assertIn(f"measured OxidePM {measured} performance",
+                          (out / "llms.txt").read_text(encoding="utf-8"))
+
     def test_two_builds_are_byte_identical(self):
         with tempfile.TemporaryDirectory() as tmp:
             out_a = Path(tmp) / "a"
