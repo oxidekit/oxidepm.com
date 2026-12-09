@@ -4155,6 +4155,6 @@ Not in the release bundle or the catalogue: https://oxidepm.com/adapters/#previe
 - `relay` (preview): Pastes an approved, cleaned, single-line message into a tmux pane and does not press Enter. Agents can only file requests, which a person accepts. Any process that runs as your user can call tmux itself. Needs Landlock ABI 9 or later.
 - `guard` (preview): Watches load, memory, swap and disk space, schedules the builds that ask for a turn by slot and priority, and holds future starts by tag.
 - `sentinel` (preview): Tracks app health and host measurements by rules, including rules on live app logs and a breaker for login loops.
-- `explainer` (preview): Builds structured evidence bundles and daily digests. It can ask a model on loopback for suggestions, which is off by default.
+- `explainer` (preview): Builds structured evidence bundles and daily digests. It can ask a model on loopback for suggestions, or Anthropic's Claude API through an optional remote provider. Both are off by default. The remote provider needs a typed confirmation, takes its key only from OXIDEPM_EXPLAINER_API_KEY, connects only to api.anthropic.com over HTTPS and has a monthly spending cap, counted from the prices you enter (5 USD by default, at most 50 USD).
 - `ledger` (preview): Keeps roadmaps with progress, decisions and evidence in an append-only local journal.
 - `artifacts` (preview): Hashes files into manifests, keeps a list of protected paths and moves files to quarantine only after approval, so that they can be restored.

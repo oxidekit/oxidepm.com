@@ -84,6 +84,21 @@ class SiteCopy(unittest.TestCase):
         self.assertIn("only a proposal", preview)
         self.assertIn("## Preview adapters (build from source)", (self.out / "llms-full.txt").read_text())
 
+    def test_explainer_remote_provider_states_its_limits(self):
+        page = (self.out / "adapters/index.html").read_text()
+        bundled, _, preview = page.partition('<section id="preview-adapters"')
+        self.assertNotIn("api.anthropic.com", bundled)
+        card = preview[preview.index('<h3 class="acard-name">explainer</h3>'):]
+        card = card[:card.index("</li>")]
+        export = next(line for line in (self.out / "llms-full.txt").read_text().splitlines()
+                      if line.startswith("- `explainer` (preview):"))
+        for text in (card, export):
+            for detail in ("off by default", "typed confirmation", "OXIDEPM_EXPLAINER_API_KEY",
+                           "only to api.anthropic.com over HTTPS", "monthly spending cap",
+                           "5 USD by default, at most 50 USD"):
+                with self.subTest(detail=detail):
+                    self.assertIn(detail, text)
+
     def test_features_of_this_release_are_marked_as_new(self):
         pages = {
             "docs/configuration/clusters.md": ("oxidepm scale", "reported, not rolled back", "--dry-run"),
