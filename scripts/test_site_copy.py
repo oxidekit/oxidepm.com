@@ -170,6 +170,14 @@ class SiteCopy(unittest.TestCase):
                       security)
         self.assertIn("<code>hold</code> and <code>release</code> are always refused", security)
 
+    def test_fleet_walkthrough_links_the_recipe_on_main(self):
+        for route in ("docs/recipes/agent-fleet/index.html", "docs/recipes/agent-fleet.md"):
+            with self.subTest(route=route):
+                links = re.findall(r"oxidepm-adapters/blob/([^/]+)/docs/recipes/agent-fleet\.md",
+                                   (self.out / route).read_text())
+                self.assertTrue(links)
+                self.assertEqual(set(links), {"main"})
+
     def test_widget_and_fleet_state_their_status_and_licence(self):
         page = (self.out / "ui/index.html").read_text()
         for detail in ('href="https://github.com/oxidekit/oxidepm-omarchy"', "not yet in a marketplace listing",
