@@ -2,8 +2,9 @@ Daemon requests have a tier. Human actors can use all tiers. Requests classified
 
 | Tier | Requests | An `ai` actor |
 |---|---|---|
-| safe | `status`, `show`, `describe`, `logs`, `ping`, `hello` | Yes, on every app, protected ones too. |
-| caution | `stop`, `restart`, `reload`, `scale` | Only on an app marked `ai_control` and not `protected`. |
+| safe | `status`, `show`, `describe`, `logs`, `ping`, `hello`, `reap --list`, `audit.tail`, `audit.verify` | Yes, on every app, protected ones too. |
+| caution | `stop`, `restart`, `reload`, `scale`, `reap` | Only on an app marked `ai_control` and not `protected`. |
+| caution | `hold`, `release` | Never. An `ai` actor cannot set or clear holds, on any app. |
 | dangerous | `start` (and a config file: a spec is arbitrary code), `delete`, `flush`, `kill`, `save`, `resurrect`, `show --reveal` | Never. |
 
 ## Rules for caution requests
@@ -12,6 +13,7 @@ Daemon requests have a tier. Human actors can use all tiers. Requests classified
 - The check is all or nothing. If one app of the request (an instance of a cluster counts) is not open to the actor, nothing runs, and the error names the apps that are not.
 - The apps that passed the check are the ones acted on. An app that gains a tag or is created while the request is being checked is not touched.
 - `restart` also starts an app that is at rest. That is how an AI brings back what it may control.
+- `reap` ends survivors of completed jobs. An `ai` actor must name the app: `reap --all` is refused. `reap --list` only lists them, so it is a safe request.
 
 ```term cap="agent-denied" label="Terminal output of an agent's requests"
 ```

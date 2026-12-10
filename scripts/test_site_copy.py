@@ -128,7 +128,7 @@ class SiteCopy(unittest.TestCase):
 
     def test_ai_tier_descriptions_include_scale(self):
         security = (self.out / "security/index.html").read_text()
-        self.assertIn("<code>stop, restart, reload, scale</code>", security)
+        self.assertIn("<code>stop, restart, reload, scale, reap, hold, release</code>", security)
         for route in ("docs/ai-safety/permission-tiers.md", "docs/ai-safety/safe-use.md",
                       "docs/ai-safety/protected-apps.md"):
             with self.subTest(route=route):
@@ -141,6 +141,34 @@ class SiteCopy(unittest.TestCase):
                 ("index.html", "restart, reload or scale individually named apps")):
             with self.subTest(sentence=sentence):
                 self.assertIn(sentence, (self.out / route).read_text())
+
+    def test_command_overview_and_dry_run_name_scale(self):
+        overview = (self.out / "docs/commands/overview.md").read_text()
+        self.assertIn("| `scale <cluster> <n>` |", overview)
+        dry_run = (self.out / "docs/commands/dry-run.md").read_text()
+        planned = next(line for line in dry_run.splitlines() if "answers with a plan:" in line)
+        self.assertIn("`scale`", planned)
+
+    def test_tier_tables_cover_reap_holds_and_audit_requests(self):
+        docs = (self.out / "docs/ai-safety/permission-tiers.md").read_text()
+        rows = [line.split("|")[1:4] for line in docs.splitlines() if line.startswith("| ")]
+        rows = [[cell.strip() for cell in row] for row in rows]
+        by_request = {name: (tier, who) for tier, requests, who in rows
+                      for name in re.findall(r"`([^`]+)`", requests)}
+        for name in ("reap --list", "audit.tail", "audit.verify"):
+            with self.subTest(name=name):
+                self.assertEqual(by_request[name][0], "safe")
+                self.assertTrue(by_request[name][1].startswith("Yes"))
+        self.assertEqual(by_request["reap"][0], "caution")
+        self.assertIn("`ai_control`", by_request["reap"][1])
+        for name in ("hold", "release"):
+            with self.subTest(name=name):
+                self.assertEqual(by_request[name][0], "caution")
+                self.assertTrue(by_request[name][1].startswith("Never."))
+        security = (self.out / "security/index.html").read_text()
+        self.assertIn("<code>status, show, describe, logs, ping, hello, reap --list, audit.tail, audit.verify</code>",
+                      security)
+        self.assertIn("<code>hold</code> and <code>release</code> are always refused", security)
 
     def test_widget_and_fleet_state_their_status_and_licence(self):
         page = (self.out / "ui/index.html").read_text()

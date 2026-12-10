@@ -13,6 +13,7 @@ Source: https://oxidepm.com/docs/commands/overview/
 | `stop <selector>` | Stop apps. |
 | `restart <selector>` | Hard restart apps. Also starts an app that is at rest. |
 | `reload <selector>` | Replaces cluster instances one at a time and falls back to a restart for single apps. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload). |
+| `scale <cluster> <n>` | Add or remove instances of a cluster. See [Change the number of instances](https://oxidepm.com/docs/configuration/clusters/#change-the-number-of-instances). |
 | `delete <selector>` | Stop apps and remove them from the registry. |
 | `status [--more\|--daemon]` | The status table. `--more` adds port, working directory and policy markers. `--daemon` shows the daemon itself. |
 | `show <name> [--reveal]` | One app in detail. `--reveal` also prints environment values and hook scripts. |

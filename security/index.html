@@ -163,13 +163,13 @@
       <div class="sheet-head"><span>Tiers and what an AI actor may do</span><span>A person: all tiers</span></div>
       <div class="tier">
         <div class="tier-name"><span class="n">Tier 1</span><span class="t">Safe</span></div>
-        <div class="tier-cmds"><span class="lbl">Requests</span><code>status, show, describe, logs, ping, hello</code></div>
+        <div class="tier-cmds"><span class="lbl">Requests</span><code>status, show, describe, logs, ping, hello, reap --list, audit.tail, audit.verify</code></div>
         <div class="tier-who"><span class="lbl">From an AI actor</span>Allowed on protected apps too. Status and app details mask environment values and script fields. Agent log reads filter known literal environment values and can still contain sensitive text.</div>
       </div>
       <div class="tier">
         <div class="tier-name"><span class="n">Tier 2</span><span class="t">Caution</span></div>
-        <div class="tier-cmds"><span class="lbl">Requests</span><code>stop, restart, reload, scale</code></div>
-        <div class="tier-who"><span class="lbl">From an AI actor</span>Only on an app marked <code>ai_control</code> and not <code>protected</code>, and only when it names the apps (no <code>all</code>, no tags). Written to the audit log before it runs.</div>
+        <div class="tier-cmds"><span class="lbl">Requests</span><code>stop, restart, reload, scale, reap, hold, release</code></div>
+        <div class="tier-who"><span class="lbl">From an AI actor</span>Only on an app marked <code>ai_control</code> and not <code>protected</code>, and only when it names the apps (no <code>all</code>, no tags). Written to the audit log before it runs. <code>hold</code> and <code>release</code> are always refused.</div>
       </div>
       <div class="tier">
         <div class="tier-name"><span class="n">Tier 3</span><span class="t">Dangerous</span></div>

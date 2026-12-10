@@ -1039,6 +1039,7 @@ Source: https://oxidepm.com/docs/commands/overview/
 | `stop <selector>` | Stop apps. |
 | `restart <selector>` | Hard restart apps. Also starts an app that is at rest. |
 | `reload <selector>` | Replaces cluster instances one at a time and falls back to a restart for single apps. See [Reload](https://oxidepm.com/docs/configuration/restarts/#reload). |
+| `scale <cluster> <n>` | Add or remove instances of a cluster. See [Change the number of instances](https://oxidepm.com/docs/configuration/clusters/#change-the-number-of-instances). |
 | `delete <selector>` | Stop apps and remove them from the registry. |
 | `status [--more\|--daemon]` | The status table. `--more` adds port, working directory and policy markers. `--daemon` shows the daemon itself. |
 | `show <name> [--reveal]` | One app in detail. `--reveal` also prints environment values and hook scripts. |
@@ -1375,7 +1376,7 @@ $ oxidepm stop all --dry-run
 
 ## Which commands
 
-- **The daemon answers with a plan:** `start`, `stop`, `restart`, `reload`, `delete`, `flush`, `save`, `resurrect`, `kill` and `policy set`, and `adapter enable`, `disable` and `remove`. The daemon runs the policy exactly as for the real request, records the rehearsal in the audit log (the lines say `"dry_run": true`), and answers with the apps it would reach, the step each happens in (stop and kill go dependents first), and for a refusal the error code.
+- **The daemon answers with a plan:** `start`, `stop`, `restart`, `reload`, `scale`, `delete`, `flush`, `save`, `resurrect`, `kill` and `policy set`, and `adapter enable`, `disable` and `remove`. The daemon runs the policy exactly as for the real request, records the rehearsal in the audit log (the lines say `"dry_run": true`), and answers with the apps it would reach, the step each happens in (stop and kill go dependents first), and for a refusal the error code.
 - **The command rehearses itself:** `startup`, `update`, `backup` and `restore`, and `adapter import` and `adapter update`. A rehearsal never starts a daemon.
 - **Adapters with previews:** `init`, `git-start`, `deploy` and `diff` preview through a running daemon after their adapters are enabled. For example, `oxidepm --dry-run init ./my-project` prints the configuration it would write.
 - **Reads:** a command that only reads ignores the flag.
@@ -2353,8 +2354,9 @@ Daemon requests have a tier. Human actors can use all tiers. Requests classified
 
 | Tier | Requests | An `ai` actor |
 |---|---|---|
-| safe | `status`, `show`, `describe`, `logs`, `ping`, `hello` | Yes, on every app, protected ones too. |
-| caution | `stop`, `restart`, `reload`, `scale` | Only on an app marked `ai_control` and not `protected`. |
+| safe | `status`, `show`, `describe`, `logs`, `ping`, `hello`, `reap --list`, `audit.tail`, `audit.verify` | Yes, on every app, protected ones too. |
+| caution | `stop`, `restart`, `reload`, `scale`, `reap` | Only on an app marked `ai_control` and not `protected`. |
+| caution | `hold`, `release` | Never. An `ai` actor cannot set or clear holds, on any app. |
 | dangerous | `start` (and a config file: a spec is arbitrary code), `delete`, `flush`, `kill`, `save`, `resurrect`, `show --reveal` | Never. |
 
 ## Rules for caution requests
@@ -2363,6 +2365,7 @@ Daemon requests have a tier. Human actors can use all tiers. Requests classified
 - The check is all or nothing. If one app of the request (an instance of a cluster counts) is not open to the actor, nothing runs, and the error names the apps that are not.
 - The apps that passed the check are the ones acted on. An app that gains a tag or is created while the request is being checked is not touched.
 - `restart` also starts an app that is at rest. That is how an AI brings back what it may control.
+- `reap` ends survivors of completed jobs. An `ai` actor must name the app: `reap --all` is refused. `reap --list` only lists them, so it is a safe request.
 
 *Terminal output of an agent's requests*
 
