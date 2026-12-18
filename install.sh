@@ -36,7 +36,7 @@ valid_release_tag() {
     case "$1" in
         *[!A-Za-z0-9.-]*) return 1 ;;
     esac
-    printf '%s\n' "$1" | LC_ALL=C grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9.]+)?$'
+    printf '%s\n' "$1" | LC_ALL=C grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9]+(\.[A-Za-z0-9]+)*)?$'
 }
 
 # Get latest version from GitHub
@@ -84,11 +84,7 @@ select_version() {
         v*) VERSION="$OXIDEPM_VERSION" ;;
         *) VERSION="v$OXIDEPM_VERSION" ;;
     esac
-    case "$VERSION" in
-        *[!A-Za-z0-9.-]*) error "Invalid release tag: $VERSION" ;;
-        v[0-9]*) ;;
-        *) error "Invalid release tag: $VERSION" ;;
-    esac
+    valid_release_tag "$VERSION" || error "Invalid release tag: $VERSION"
 }
 
 # Print the sha256 of a file (sha256sum on Linux, shasum on macOS)
@@ -181,12 +177,19 @@ install() {
     info "Installing to $INSTALL_DIR"
 
     if [ "$(id -u)" -eq 0 ]; then
+        [ -d "$INSTALL_DIR" ] || command install -d -m 0755 -o root -g root -- "$INSTALL_DIR"
         set -- install -m 0755 -o root -g root
-    elif [ -w "$INSTALL_DIR" ]; then
-        set -- install -m 0755
     else
-        warn "Need sudo to install to $INSTALL_DIR"
-        set -- sudo install -m 0755 -o root -g root
+        if [ ! -d "$INSTALL_DIR" ]; then
+            mkdir -p -- "$INSTALL_DIR" 2>/dev/null || true
+        fi
+        if [ -d "$INSTALL_DIR" ] && [ -w "$INSTALL_DIR" ]; then
+            set -- install -m 0755
+        else
+            warn "Need sudo to install to $INSTALL_DIR"
+            [ -d "$INSTALL_DIR" ] || sudo install -d -m 0755 -o root -g root -- "$INSTALL_DIR"
+            set -- sudo install -m 0755 -o root -g root
+        fi
     fi
 
     command "$@" -- "$TEMP_DIR/oxidepm" "$TEMP_DIR/oxidepmd" "$INSTALL_DIR/"
@@ -195,8 +198,24 @@ install() {
         command "$@" -- "$TEMP_DIR/oxidepm-sandbox" "$INSTALL_DIR/"
     fi
 
-    install_adapters
+    install_adapters "$@"
 }
+
+install_bundle_tree() (
+    source_dir=$1
+    destination_dir=$2
+    shift 2
+    command "$@" install -d -m 0755 -- "$destination_dir"
+    for entry in "$source_dir"/* "$source_dir"/.[!.]* "$source_dir"/..?*; do
+        if [ -L "$entry" ]; then
+            "$@" cp -P -- "$entry" "$destination_dir/"
+        elif [ -d "$entry" ]; then
+            install_bundle_tree "$entry" "$destination_dir/${entry##*/}" "$@"
+        elif [ -f "$entry" ]; then
+            command "$@" install -m 0644 -- "$entry" "$destination_dir/"
+        fi
+    done
+)
 
 # The adapters a release carries (the runtimes among them) go to share/oxidepm/adapters next to
 # the programs' directory, where "oxidepm adapter import --bundled" looks for them. A release
@@ -207,13 +226,17 @@ install_adapters() {
     if [ ! -f "$BUNDLE_SRC/index.json" ]; then
         return 0
     fi
-    BUNDLE_DIR="$(dirname "$INSTALL_DIR")/share/oxidepm/adapters"
+    share_dir="$(dirname "$INSTALL_DIR")/share"
+    BUNDLE_DIR="$share_dir/oxidepm/adapters"
     info "Installing the adapters of this release to $BUNDLE_DIR"
-    if [ -w "$INSTALL_DIR" ]; then
-        rm -rf "$BUNDLE_DIR" && mkdir -p "$BUNDLE_DIR" && cp -R "$BUNDLE_SRC/." "$BUNDLE_DIR/"
+    if [ "$1" = sudo ]; then
+        set -- sudo
     else
-        sudo rm -rf "$BUNDLE_DIR" && sudo mkdir -p "$BUNDLE_DIR" && sudo cp -R "$BUNDLE_SRC/." "$BUNDLE_DIR/"
+        set --
     fi
+    "$@" mkdir -p -m 0755 -- "$share_dir" "$share_dir/oxidepm"
+    "$@" rm -rf -- "$BUNDLE_DIR"
+    install_bundle_tree "$BUNDLE_SRC" "$BUNDLE_DIR" "$@"
 }
 
 # The runtimes (node, npm, pnpm, yarn, python, go, rust, cargo) are adapters. One command imports
@@ -231,7 +254,7 @@ import_runtimes() {
     else
         warn "The runtimes were not imported. Run this when the reason above is dealt with:"
         warn "  $IMPORT"
-        warn "On a machine that cannot enforce the adapters' sandbox the command stops and says so; add --allow-unenforced if you accept that."
+        warn "On a machine that cannot enforce the adapters' sandbox, import them without --enable and enable each with: oxidepm adapter enable <name> --allow-unenforced"
     fi
 }
 
