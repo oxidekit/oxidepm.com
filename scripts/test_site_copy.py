@@ -128,7 +128,10 @@ class SiteCopy(unittest.TestCase):
 
     def test_ai_tier_descriptions_include_scale(self):
         security = (self.out / "security/index.html").read_text()
-        self.assertIn("<code>stop, restart, reload, scale, reap, hold, release</code>", security)
+        self.assertIn(
+            "<code>stop, restart, reload, scale, reap, hold, release, save, resurrect, approval.request, approval.cancel, approval.consume</code>",
+            security,
+        )
         for route in ("docs/ai-safety/permission-tiers.md", "docs/ai-safety/safe-use.md",
                       "docs/ai-safety/protected-apps.md"):
             with self.subTest(route=route):
@@ -166,9 +169,56 @@ class SiteCopy(unittest.TestCase):
                 self.assertEqual(by_request[name][0], "caution")
                 self.assertTrue(by_request[name][1].startswith("Never."))
         security = (self.out / "security/index.html").read_text()
-        self.assertIn("<code>status, show, describe, logs, ping, hello, reap --list, audit.tail, audit.verify</code>",
-                      security)
+        self.assertIn(
+            "<code>status, status_snapshot, show, describe, logs, daemon_status, ping, hello, reap --list, audit.tail, audit.verify, approvals list, approvals show, adapter list, adapter info</code>",
+            security,
+        )
         self.assertIn("<code>hold</code> and <code>release</code> are always refused", security)
+
+    def test_permission_tiers_match_daemon_policy(self):
+        docs = (self.out / "docs/ai-safety/permission-tiers.md").read_text()
+        rows = [line.split("|")[1:4] for line in docs.splitlines() if line.startswith("| ")]
+        rows = [[cell.strip() for cell in row] for row in rows]
+        by_request = {name: (tier, who) for tier, requests, who in rows
+                      for name in re.findall(r"`([^`]+)`", requests)}
+        for name in ("status_snapshot", "daemon_status", "approvals list", "approvals show",
+                     "adapter list", "adapter info"):
+            with self.subTest(safe=name):
+                self.assertEqual(by_request[name][0], "safe")
+                self.assertTrue(by_request[name][1].startswith("Yes"))
+        for name in ("approval.request", "approval.cancel", "approval.consume"):
+            with self.subTest(caution_approval=name):
+                self.assertEqual(by_request[name][0], "caution")
+                self.assertTrue(by_request[name][1].startswith("Yes"))
+        for name in ("save", "resurrect"):
+            with self.subTest(caution_global=name):
+                self.assertEqual(by_request[name][0], "caution")
+                self.assertTrue(by_request[name][1].startswith("Never."))
+        for name in ("policy set", "approvals approve", "approvals deny", "describe --reveal",
+                     "adapter install", "adapter enable", "adapter disable", "adapter remove",
+                     "adapter rollback", "adapter index.update"):
+            with self.subTest(dangerous=name):
+                self.assertEqual(by_request[name][0], "dangerous")
+                self.assertTrue(by_request[name][1].startswith("Never."))
+                self.assertIn("Human-only", by_request[name][1])
+
+        security = (self.out / "security/index.html").read_text()
+        tier1, _, rest = security.partition("Tier 2")
+        tier2, _, tier3 = rest.partition("Tier 3")
+        for token in ("status_snapshot", "daemon_status", "approvals list", "approvals show",
+                      "adapter list", "adapter info"):
+            self.assertIn(token, tier1)
+        for token in ("save", "resurrect", "approval.request", "approval.cancel", "approval.consume"):
+            self.assertIn(token, tier2)
+        for token in ("policy set", "approvals approve", "approvals deny", "describe --reveal",
+                      "adapter install/enable/disable/remove/rollback/index.update"):
+            self.assertIn(token, tier3)
+        self.assertNotIn("kill, save, resurrect", tier3)
+
+        save_doc = (self.out / "docs/commands/save-and-resurrect.md").read_text()
+        self.assertIn("global caution requests", save_doc)
+        self.assertIn('"tier": "caution"', save_doc)
+        self.assertNotIn("Both commands are dangerous requests", save_doc)
 
     def test_fleet_walkthrough_links_the_recipe_on_main(self):
         for route in ("docs/recipes/agent-fleet/index.html", "docs/recipes/agent-fleet.md"):

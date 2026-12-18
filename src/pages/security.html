@@ -78,18 +78,18 @@ nav: security
       <div class="sheet-head"><span>Tiers and what an AI actor may do</span><span>A person: all tiers</span></div>
       <div class="tier">
         <div class="tier-name"><span class="n">Tier 1</span><span class="t">Safe</span></div>
-        <div class="tier-cmds"><span class="lbl">Requests</span><code>status, show, describe, logs, ping, hello, reap --list, audit.tail, audit.verify</code></div>
-        <div class="tier-who"><span class="lbl">From an AI actor</span>Allowed on protected apps too. Status and app details mask environment values and script fields. Agent log reads filter known literal environment values and can still contain sensitive text.</div>
+        <div class="tier-cmds"><span class="lbl">Requests</span><code>status, status_snapshot, show, describe, logs, daemon_status, ping, hello, reap --list, audit.tail, audit.verify, approvals list, approvals show, adapter list, adapter info</code></div>
+        <div class="tier-who"><span class="lbl">From an AI actor</span>Allowed on protected apps too. Status and app details mask environment values and script fields. Agent log reads filter known literal environment values and can still contain sensitive text. Approval reads return only requests the actor filed.</div>
       </div>
       <div class="tier">
         <div class="tier-name"><span class="n">Tier 2</span><span class="t">Caution</span></div>
-        <div class="tier-cmds"><span class="lbl">Requests</span><code>stop, restart, reload, scale, reap, hold, release</code></div>
-        <div class="tier-who"><span class="lbl">From an AI actor</span>Only on an app marked <code>ai_control</code> and not <code>protected</code>, and only when it names the apps (no <code>all</code>, no tags). Written to the audit log before it runs. <code>hold</code> and <code>release</code> are always refused.</div>
+        <div class="tier-cmds"><span class="lbl">Requests</span><code>stop, restart, reload, scale, reap, hold, release, save, resurrect, approval.request, approval.cancel, approval.consume</code></div>
+        <div class="tier-who"><span class="lbl">From an AI actor</span><code>stop</code>, <code>restart</code>, <code>reload</code>, <code>scale</code> and <code>reap</code> work only on an app marked <code>ai_control</code> and not <code>protected</code>, and only when it names the apps (no <code>all</code>, no tags). Written to the audit log before it runs. <code>approval.request</code>, <code>approval.cancel</code> and <code>approval.consume</code> work on the actor’s own requests. <code>hold</code> and <code>release</code> are always refused. <code>save</code> and <code>resurrect</code> are global caution requests (recorded as <code>"tier": "caution"</code> in audit logs) and are always refused for AI actors.</div>
       </div>
       <div class="tier">
         <div class="tier-name"><span class="n">Tier 3</span><span class="t">Dangerous</span></div>
-        <div class="tier-cmds"><span class="lbl">Requests</span><code>start (and a config file), delete, flush, kill, save, resurrect, show --reveal</code></div>
-        <div class="tier-who"><span class="lbl">From an AI actor</span>Refused. A person has to run these.</div>
+        <div class="tier-cmds"><span class="lbl">Requests</span><code>start (and a config file), delete, flush, kill, policy set, approvals approve, approvals deny, show --reveal, describe --reveal, adapter install/enable/disable/remove/rollback/index.update</code></div>
+        <div class="tier-who"><span class="lbl">From an AI actor</span>Refused. A person has to run these. <code>kill</code>, <code>policy set</code>, <code>approvals approve/deny</code>, <code>show/describe --reveal</code> and adapter writes are human-only (refused for adapters too).</div>
       </div>
       <p class="sheet-foot">Restart and reload requests from AI actors share a per-app rate limit of one in 10 seconds and five in ten minutes. <a href="/docs/ai-safety/permission-tiers/">Permission tiers and rate limits</a>.</p>
     </div>

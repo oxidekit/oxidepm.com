@@ -27,4 +27,4 @@ oxidepm resurrect
 
 [Survive a reboot](https://oxidepm.com/docs/getting-started/reboot/) shows how to start the daemon at boot with `oxidepm startup`.
 
-Both commands are dangerous requests: an AI actor cannot make them. Both take [`--dry-run`](https://oxidepm.com/docs/commands/dry-run/).
+Both commands are global caution requests (recorded as `"tier": "caution"` in audit logs): an AI actor cannot make them because they act on every app, and an adapter needs an `admin` grant with scope `all`. Both take [`--dry-run`](https://oxidepm.com/docs/commands/dry-run/).
