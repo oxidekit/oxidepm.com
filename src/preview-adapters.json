@@ -54,5 +54,35 @@
   "name": "artifacts",
   "kind": "Tool",
   "summary": "Hashes files into manifests, keeps a list of protected paths and moves files to quarantine only after approval, so that they can be restored."
+ },
+ {
+  "name": "runs",
+  "kind": "Tool",
+  "summary": "Runs programs under wall-time and budget caps in their own process groups and keeps an append-only run record, with campaign, soak, flaky-test, fresh-clone, timing and proof commands.",
+  "limit": "Reads any file, writes in the working directory and its own state directory, and may start any program; has no network access."
+ },
+ {
+  "name": "runs-remote",
+  "kind": "Tool",
+  "summary": "Plans and carries out approval-gated deployments and docs publishes, and inspects remote Git checkouts over SSH.",
+  "limit": "Uses your SSH configuration and agent over outbound network; deploys require a human approval."
+ },
+ {
+  "name": "runs-upgrade",
+  "kind": "Tool",
+  "summary": "Upgrades opted-in apps one at a time with SHA-256 verification, a health gate and automatic rollback on failure.",
+  "limit": "Requires a human approval and replaces target files in the working directory."
+ },
+ {
+  "name": "sentinel-scan",
+  "kind": "Service",
+  "summary": "Monitors configured local Git repositories for remote changes, pushes, commit-diff leaks and canary files.",
+  "limit": "Requests broad read access to inspect configured repositories; has no network, spawn or lifecycle grants."
+ },
+ {
+  "name": "unreal",
+  "kind": "Tool",
+  "summary": "Provides the unreal runtime and commands to run Unreal Engine build tools, commandlets, packages and fixtures with a time limit and JSON results.",
+  "limit": "Tested against stand-in programs only, not a real engine install. Reads any file, writes in the working directory and its own state directory, and may start any program; has no network access."
  }
 ]

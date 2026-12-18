@@ -8,7 +8,7 @@ An adapter declares what it needs in its manifest. The accepted grant sets what 
 
 ## The fields
 
-- `host` (object): `level` is `read`, `lifecycle` or `admin`. `scope` is `all` or `opted-in`. Optionally `max_in_flight`, up to 128.
+- `host` (object): `level` is `read`, `lifecycle` or `admin`. `scope` is `all` or `opted-in`. `admission` (boolean, default `false`) grants `host.admission`, allowing the adapter to set and clear app launch holds (`set_hold` and `clear_hold`). Optionally `max_in_flight`, up to 128.
 - `events` (list, default: none): The event families a service can receive. See [Events](/docs/adapter-protocol/events/) for version-specific families and the separate live log grant. A tool receives no events.
 - `env_pass` (list, default: none): Names of environment variables the adapter receives from the daemon's environment. Nothing else is passed.
 - `connect_env_socket` (list, default: none): Names from `env_pass` whose values are Unix sockets the adapter may connect to, such as an ssh agent. On each launch, a variable that is set must name a socket owned by the daemon's user and outside its data directory, or the adapter is not started. An unset variable adds nothing.
@@ -20,7 +20,7 @@ An adapter declares what it needs in its manifest. The accepted grant sets what 
 
 ## What the host level allows
 
-`read` makes safe requests: `status`, `show`, `describe`, `logs` and the daemon's status. `lifecycle` also stops, restarts and reloads apps. `admin` also starts apps and makes the dangerous and global requests: `delete`, `flush`, `save`, `resurrect`. Changes are allowed only on unprotected apps. With scope `opted-in`, changes also require the app to list the adapter under `adapters`. A host grant can allow reads of protected apps, including apps without that opt-in. `kill`, changing policy markers and revealing environment values are a person's, whatever the grant.
+`read` makes safe requests (`status`, `status_snapshot`, `show`, `describe`, `logs`, `daemon_status`, `reap --list`, `audit.tail`, `audit.verify`, `approvals list`/`show`, `adapter list`/`info`) and may also make `approval.request`, `approval.cancel` and `approval.consume` requests. `lifecycle` also stops, restarts, reloads, scales and reaps apps (`stop`, `restart`, `reload`, `scale`, `reap`). `admin` also starts apps and makes the dangerous and global requests (`start`, `delete`, `flush`, plus `save` and `resurrect` when scope is `all`). Setting and clearing launch holds (`set_hold` and `clear_hold`) requires the separate `host.admission` grant rather than `lifecycle` or `admin`. An adapter that declares `provider.secret` in `provides.serves` supplies `secret_env` values when the daemon asks (only one enabled adapter may serve it; see [Secret provider](https://oxidepm.com/docs/adapter-protocol/messages/#secret-provider)). Changes are allowed only on unprotected apps. With scope `opted-in`, changes also require the app to list the adapter under `adapters`. A host grant can allow reads of protected apps, including apps without that opt-in. `kill`, `set_policy`, `approval.decide`, revealing environment values (`show`/`describe --reveal`) and adapter lifecycle writes (`install`, `enable`, `disable`, `remove`, `rollback`, `index.update`) are human-only, whatever the grant.
 
 ## Who enforces what
 

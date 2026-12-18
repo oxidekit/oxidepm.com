@@ -234,3 +234,54 @@ class SiteCopy(unittest.TestCase):
                        'href="https://github.com/oxidekit/oxidepm-fleet"', "source-available", "FSL-1.1-ALv2",
                        "separate from the Apache-2.0 core"):
             self.assertIn(detail, page)
+
+    def test_commands_config_errors_and_adapter_permissions_are_complete(self):
+        overview = (self.out / "docs/commands/overview.md").read_text()
+        for token in ("`import procfile", "`reap ", "`hold ", "`release ", "`approvals ", "--lanes"):
+            with self.subTest(overview=token):
+                self.assertIn(token, overview)
+        selector_line = next(line for line in overview.splitlines()
+                             if "An AI actor may not use `all` or a tag" in line)
+        for cmd in ("`stop`", "`restart`", "`reload`", "`scale`", "`reap`"):
+            self.assertIn(cmd, selector_line)
+
+        dry_run = (self.out / "docs/commands/dry-run.md").read_text()
+        planned = next(line for line in dry_run.splitlines() if "answers with a plan:" in line)
+        for cmd in ("`reap`", "`hold`", "`release`"):
+            self.assertIn(cmd, planned)
+        unsupported = next(line for line in dry_run.splitlines() if "**Unsupported:**" in line)
+        for cmd in ("`import procfile`", "`approvals approve`", "`approvals deny`"):
+            self.assertIn(cmd, unsupported)
+
+        errors = (self.out / "docs/commands/error-codes.md").read_text()
+        for code in ("E_APPROVAL_NOT_FOUND", "E_APPROVAL_EXPIRED", "E_APPROVAL_CONFLICT",
+                     "E_SECRET_DENIED", "E_SECRET_UNKNOWN"):
+            with self.subTest(code=code):
+                self.assertIn(f"| `{code}` |", errors)
+
+        apps_cfg = (self.out / "docs/configuration/apps.md").read_text()
+        for key in ("`secret_env`", "`reap_on_exit`", "`reload`"):
+            with self.subTest(app_key=key):
+                self.assertIn(key, apps_cfg)
+
+        daemon_cfg = (self.out / "docs/configuration/daemon-settings.md").read_text()
+        for key in ("`approval_max_ttl_secs`", "`approval_allow_noninteractive`", "`reaper_cgroup`"):
+            with self.subTest(daemon_key=key):
+                self.assertIn(key, daemon_cfg)
+
+        for route in ("docs/adapters/permissions.md", "docs/adapter-protocol/host-api.md"):
+            text = (self.out / route).read_text()
+            for detail in ("host.admission", "set_hold", "clear_hold", "scale", "reap",
+                           "approval.request", "approval.cancel", "approval.consume",
+                           "provider.secret", "approval.decide", "index.update"):
+                with self.subTest(route=route, detail=detail):
+                    self.assertIn(detail, text)
+
+        adapters_page = (self.out / "adapters/index.html").read_text()
+        bundled, _, preview = adapters_page.partition('<section id="preview-adapters"')
+        llms_full = (self.out / "llms-full.txt").read_text()
+        for name in ("runs", "runs-remote", "runs-upgrade", "sentinel-scan", "unreal"):
+            with self.subTest(preview=name):
+                self.assertIn(f'<h3 class="acard-name">{name}</h3>', preview)
+                self.assertNotIn(f"<h2>{name}</h2>", bundled)
+                self.assertIn(f"- `{name}` (preview):", llms_full)

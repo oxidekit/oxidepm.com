@@ -4,18 +4,23 @@
 |---|---|
 | `start <target>` | Start a process, or every app of a config file (sent as one batch). |
 | `start <target> --check` | Run preflight using the `check` adapter before starting a single file or project. |
+| `import procfile [path]` | Convert a `Procfile` or `Procfile.dev` into `oxidepm.config.toml` (`--project`, `--port`, `--stdout`, `--force`). |
 | `stop <selector>` | Stop apps. |
 | `restart <selector>` | Hard restart apps. Also starts an app that is at rest. |
 | `reload <selector>` | Replaces cluster instances one at a time and falls back to a restart for single apps. See [Reload](/docs/configuration/restarts/#reload). |
 | `scale <cluster> <n>` | Add or remove instances of a cluster. See [Change the number of instances](/docs/configuration/clusters/#change-the-number-of-instances). |
+| `reap <app>`, `reap --all [--list]` | List (`--list`) or end surviving descendants of completed jobs. |
+| `hold <app> --reason <text>` | Park future launches of an app (`--for <duration>`, `--allow-crash-restarts`). |
+| `release <app>` | Release an app's launch hold. |
 | `delete <selector>` | Stop apps and remove them from the registry. |
-| `status [--more\|--daemon]` | The status table. `--more` adds port, working directory and policy markers. `--daemon` shows the daemon itself. |
+| `status [--more / --daemon / --lanes]` | The status table. `--more` adds port, working directory and policy markers. `--daemon` shows the daemon itself. `--lanes` prints JSON status with a `lane` object for each app. |
 | `show <name> [--reveal]` | One app in detail. `--reveal` also prints environment values and hook scripts. |
 | `logs <name> [-f]` | Read or follow logs. |
 | `top` | A live resource monitor, refreshed every 2 seconds. Press Ctrl+C to exit. |
 | `flush <selector>` | Truncate the active log files. |
 | `describe <name>` | Show the command that would run for an app that is already registered, without starting anything. |
 | `policy set <selector>` | Change the `protected` and `ai_control` markers of running apps. |
+| `approvals list`, `show <id>`, `approve <id>`, `deny <id>` | List, inspect, approve or deny pending approval requests (`--reason` on approve/deny). |
 | `audit` | Read the audit log. |
 | `save [--force]`, `resurrect` | Write and restore the list of apps that should run. |
 | `startup [systemd]` | Generate an autostart script. |
@@ -70,7 +75,7 @@ The import hint uses the signed online catalogue. For an offline import, use `ox
 
 ## Selectors
 
-A selector is an app name, an id, `all`, or `@tag` for a group. A cluster (`web`) and its instances (`web-0`, `web-1`) are selected as one when a tag or `all` matches both. An AI actor may not use `all` or a tag with `stop`, `restart` or `reload`.
+A selector is an app name, an id, `all`, or `@tag` for a group. A cluster (`web`) and its instances (`web-0`, `web-1`) are selected as one when a tag or `all` matches both. An AI actor may not use `all` or a tag with `stop`, `restart`, `reload`, `scale` or `reap` (without `--list`).
 
 ## Global flags
 

@@ -11,6 +11,12 @@ agent_socket | boolean | default: true
 : Bind `agent.sock`, the socket whose every connection is an AI agent. See [Agent connections](/docs/ai-safety/agent-connections/).
 reuse_plan | boolean | default: true
 : An app whose runtime an adapter provides keeps the launch plan the adapter made, and a resurrect at boot or an automatic launch may start from it when the app, the adapter and its executable are unchanged: at once if the plan had no build steps, otherwise only when the adapter cannot be asked, and then with a warning. `false` always asks the adapter. A start or restart by a person never uses a stored plan.
+approval_max_ttl_secs | number | default: 3600
+: Longest lifetime for an approval request, in seconds, from 1 to 3600.
+approval_allow_noninteractive | boolean | default: false
+: Allow otherwise authorized human callers on the main socket to decide approval requests without a verified interactive terminal.
+reaper_cgroup | string | default: "off"
+: Whether to discover job descendants through a delegated cgroup v2 hierarchy: `off` or `auto`.
 :::
 
 ## The data directory

@@ -21,11 +21,14 @@ daemon:  {"jsonrpc":"2.0","id":1,"result":{"response":{"type":"error","code":"E_
 
 ## What a grant allows
 
-- `read`: safe requests (`status`, `show`, `describe`, `logs`, the daemon's status).
-- `lifecycle`: also stops, restarts and reloads apps.
-- `admin`: also starts apps and does the dangerous and global requests (`delete`, `flush`, `save`, `resurrect`).
+- `read`: safe requests (`status`, `status_snapshot`, `show`, `describe`, `logs`, `daemon_status`, `reap --list`, `audit.tail`, `audit.verify`, `approvals list`/`show`, `adapter list`/`info`), plus approval requests (`approval.request`, `approval.cancel`, `approval.consume`).
+- `lifecycle`: also stops, restarts, reloads, scales and reaps apps (`stop`, `restart`, `reload`, `scale`, `reap`).
+- `admin`: also starts apps and does the dangerous and global requests (`start`, `delete`, `flush`, plus `save` and `resurrect` when scope is `all`).
+- `host.admission`: separate boolean grant required to set and clear app launch holds (`set_hold`, `clear_hold`).
 
-Changes require an unprotected app. With an `opted-in` grant, changes also require the app to list the adapter under `adapters`. The host level can allow reads of protected apps and apps without that opt-in. `kill`, `set_policy` and revealing environment values are a person's, whatever the grant.
+Changes require an unprotected app. With an `opted-in` grant, changes also require the app to list the adapter under `adapters`. The host level can allow reads of protected apps and apps without that opt-in. `kill`, `set_policy`, `approval.decide`, revealing environment values (`show`/`describe --reveal`) and adapter lifecycle writes (`install`, `enable`, `disable`, `remove`, `rollback`, `index.update`) are human-only, whatever the grant.
+
+For `provider.secret`, the daemon calls the adapter rather than the other way around: an adapter declaring `provider.secret` in `provides.serves` answers daemon-initiated secret lookups (sending `provider.secret` from an adapter is refused with `-32601`). See [Secret provider](https://oxidepm.com/docs/adapter-protocol/messages/#secret-provider).
 
 ## Reading the audit log
 

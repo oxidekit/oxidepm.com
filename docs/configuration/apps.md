@@ -19,6 +19,7 @@ Every key an app can have in a config file. Times are in the unit the key names:
 ## Environment and tags
 
 - `env` (table, default: empty): Environment variables for the app, for example `env = { RUST_LOG = "info" }`.
+- `secret_env` (table, default: empty): Environment variable names mapped to secret reference names, for example `[apps.secret_env]` with `DB_PASSWORD = "prod.db.password"`. Resolved at launch by a secret provider adapter; only a person may start, restart, reload, scale or resurrect an app that uses it. See [Secret references](/docs/configuration/environment-and-hooks/#secret-references).
 - `env_file` (string): A file of `KEY=VALUE` lines. A missing file is an error.
 - `tags` (list of strings, default: none): Group apps, and select them with `@tag`.
 
@@ -32,6 +33,7 @@ Every key an app can have in a config file. Times are in the unit the key names:
 - `crash_window` (number, default: 600): Seconds. See `max_restarts`.
 - `stable_uptime` (number, default: 60): A run this long, in seconds, starts the delay over.
 - `kill_timeout` (number, default: 3000): Milliseconds the app has to exit after the stop signal.
+- `reap_on_exit` (boolean, default: false): Clean up recorded surviving descendants automatically when a job exits.
 
 ## Dependencies, limits and schedules
 
@@ -47,6 +49,7 @@ Every key an app can have in a config file. Times are in the unit the key names:
 - `instances` (number, default: 1): How many instances, up to 256. See [Clusters](/docs/configuration/clusters/).
 - `port` (number): The base port. Instance `i` gets `port + i`.
 - `port_range` (table): `{ start = 3000, end = 3010 }`. The range must hold every instance. `port` and `port_range` together are refused.
+- `reload` (table): Rolling reload settings for a cluster: `drain_cmd` and `ready_cmd` (optional commands for an external router), `drain_timeout_secs` (default 30, range 1 to 600) and `ready_timeout_secs` (default 60, range 1 to 600). See [Reload](/docs/configuration/restarts/#reload).
 
 ## Checks, hooks and logs
 

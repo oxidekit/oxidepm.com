@@ -49,6 +49,9 @@ A crash loop is not an error code. An app in a crash loop is in the `errored` st
 | `E_PROTECTED` | The app is protected and the actor is not a person. |
 | `E_RATE_LIMITED` | A non-human actor asked too often. |
 | `E_AUDIT_UNAVAILABLE` | A non-human actor's caution or dangerous request was refused because the audit log could not record it first. |
+| `E_APPROVAL_NOT_FOUND` | The approval request does not exist or is not visible to this actor. |
+| `E_APPROVAL_EXPIRED` | The approval request expired before it was decided or consumed. |
+| `E_APPROVAL_CONFLICT` | The approval request is not in the required state, or the action does not match the approval's binding. |
 | `E_DRY_RUN_UNSUPPORTED` | A verb or command has no dry run. |
 
 ## Adapters
@@ -66,3 +69,5 @@ A crash loop is not an error code. An app in a crash loop is in the `errored` st
 | `E_CHECKSUM_MISMATCH` | A downloaded file does not match the checksum published for it. |
 | `E_SIGNATURE_INVALID` | A signature is wrong. |
 | `E_INDEX_STALE` | The index is expired or older than the last one seen. |
+| `E_SECRET_DENIED` | The secret provider denied access to the requested reference. |
+| `E_SECRET_UNKNOWN` | The secret provider does not recognize the requested reference. |
